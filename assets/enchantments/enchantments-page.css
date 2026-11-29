@@ -44,3 +44,9 @@ html body main#main-content#main-content#main-content#main-content .entry.enchan
 
 /* Both enchantment names use white text. */
 html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2>:is(.enchantment-name-zh,.catalog-name-en) {color:#fff}
+
+/* Desktop names read from Traditional Chinese on the left to English on the right. */
+@media screen and (min-width:601px) {
+ html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2 {flex-direction:row;flex-wrap:nowrap;align-items:baseline;column-gap:8px}
+ html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2>:is(.enchantment-name-zh,.catalog-name-en) {width:auto;min-width:0;flex:0 1 auto}
+}

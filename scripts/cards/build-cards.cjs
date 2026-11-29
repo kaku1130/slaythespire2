@@ -340,8 +340,13 @@ for (const group of multiFilters) {
   group.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    const selected = button.getAttribute('aria-pressed') === 'true';
-    button.setAttribute('aria-pressed', String(!selected));
+    if (group === characterFilter) {
+      for (const current of multiFilters) setFilterValues(current, current === characterFilter ? [button.value] : []);
+    }
+    else {
+      const selected = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!selected));
+    }
     filter();
   });
 }
@@ -399,8 +404,7 @@ function cardMatchesSearch(row, queries) {
 function searchAllCards() {
   // Never rewrite the input value while typing: doing so cancels native IME composition.
   resetCardFilterValues(false);
-  const queries=cardSearchQueries();
-  if (queries.length) setFilterValues(characterFilter,[]);
+  if (cardSearchQueries().length) setFilterValues(characterFilter,[]);
   filter();
 }
 window.bindSearchInput(search,searchAllCards);

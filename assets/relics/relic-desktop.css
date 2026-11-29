@@ -1,5 +1,5 @@
 /* Scroll the search, filters, and catalog together. */
-html body main#main-content .entry.relic.catalog-relic-card[data-relic-id] {border-color:var(--plain-rarity-color)}
+html body main#main-content .entry.relic.catalog-relic-card[data-relic-id] {border-color:var(--pool-color,var(--line))}
 html body main#main-content .relic-section {border:0;padding:0;background:transparent;border-radius:0}
 html body main#main-content#main-content .relic-section .catalog>.entry.relic {align-self:stretch;align-content:start}
 html body main#main-content:has(>.relic-filters) {
@@ -27,13 +27,16 @@ html body .entry.relic .relic-ancient-icon img {display:inline-block;width:32px;
 /* No divider beneath the search bar. */
 html body main#main-content>.mobile-search-row,html body main#main-content .catalog-search-tools {border-bottom:0;box-shadow:none}
 
-/* Five characters on the first row, Colorless and Enchantments on the second. */
+/* Colorless follows Defect when six buttons fit; otherwise it fills a new row. */
+html body main#main-content .relic-pool-block {container-type:inline-size}
 html body main#main-content #relic-filter-pool {
-  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));width:100%;min-width:0;gap:8px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;min-width:0;gap:8px;
 }
-html body main#main-content #relic-filter-pool>button {grid-column:span 2}
-html body main#main-content #relic-filter-pool>button[value=Shared] {grid-column:1 / span 5;grid-row:2}
-html body main#main-content #relic-filter-pool>button[data-catalog-filter=enchantments] {grid-column:6 / span 5;grid-row:2}
+html body main#main-content #relic-filter-pool>button[value=Shared] {grid-column:1 / -1}
+@container (min-width:424px) {
+ html body main#main-content #relic-filter-pool {grid-template-columns:repeat(6,minmax(0,1fr))}
+ html body main#main-content #relic-filter-pool>button[value=Shared] {grid-column:auto}
+}
 
 /* Keep one column below the full-width header in a centered quarter-width page. */
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
@@ -106,7 +109,6 @@ html body main#main-content#main-content#main-content .catalog-relic-card .relic
 /* Phone relic cards stack both names above one intact metadata row. */
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
  html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-card-text :is(h2,h3) {flex-direction:column;align-items:center}
- html body main#main-content .relic-ancient-menu {display:none!important}
 }
 
 
@@ -140,5 +142,5 @@ html body main#main-content#main-content#main-content#main-content .catalog-reli
 /* Match card source links with light blue, underlined hover feedback. */
 html body main#main-content#main-content#main-content#main-content .catalog-relic-card>.catalog-source-links>a:hover {color:#8bcaf0;text-decoration:underline}
 
-/* Hide card rarity while keeping the pool centered. */
-html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-metadata-row>.relic-rarity-row {display:none!important}
+/* Classification is shown in section headings, keeping relic cards compact. */
+html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-metadata-row {display:none!important}

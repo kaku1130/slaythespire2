@@ -287,11 +287,12 @@ html body #main-content .entry.relic[data-rarity=Event] {--rarity-color:#f472b6}
 html body #main-content .entry.relic[data-rarity=Event] [data-relic-rarity] {color:#f472b6}
 html body main#main-content#main-content .relic-ancient-block {container-type:inline-size;--plain-rarity-color:#c5a2e8;--selection-color:#c5a2e8;--button-accent:#c5a2e8;border-color:#c5a2e8}
 html body main#main-content#main-content .relic-ancient-buttons {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-html body main#main-content .relic-ancient-menu {grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
+html body main#main-content .relic-ancient-menu {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
 @container (min-width:320px) {
  html body main#main-content .relic-ancient-menu {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@container (min-width:640px) {
+@container (min-width:600px) {
+ html body main#main-content#main-content .relic-ancient-buttons {grid-template-columns:112px minmax(0,1fr);align-items:center}
  html body main#main-content .relic-ancient-menu {grid-template-columns:repeat(8,minmax(0,1fr))}
 }
 html body main#main-content .relic-ancient-menu>button {display:flex;align-items:center;justify-content:center;min-width:0;padding:8px 4px;border:1px solid #344454;border-radius:8px;background:#0b1119;cursor:pointer}
@@ -300,10 +301,9 @@ html body main#main-content#main-content#main-content .relic-ancient-block butto
 html body main#main-content .relic-ancient-menu>button>img {display:block;width:32px;max-width:100%;height:32px;object-fit:contain}
 html body main#main-content#main-content#main-content#main-content#main-content #relic-filter-pool>button {border-color:var(--selection-color)!important}
 html body main#main-content#main-content #relic-filter-pool .filter-character-icon {width:32px;height:32px}
-html body main#main-content#main-content#main-content #relic-filter-pool button[data-catalog-filter=enchantments] {--selection-color:#f472b6;--button-accent:#f472b6;color:#f472b6;border-color:#f472b6}
-html body main#main-content#main-content#main-content #relic-filter-pool button[data-catalog-filter=enchantments]:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:#f472b6!important}
-html body main#main-content#main-content#main-content #relic-filter-pool button[data-catalog-filter=enchantments][aria-pressed=true] {background:color-mix(in srgb,#f472b6 22%,#0d131a)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,#f472b6 40%,transparent)!important}
 .relic-section{margin:0 0 28px;padding:20px;border:1px solid var(--pool-color);border-radius:12px;background:color-mix(in srgb,var(--pool-color) 3%,var(--bg))}.relic-group-icon{width:28px;height:28px;object-fit:contain;flex-shrink:0}@media(max-width:640px){.relic-section{padding:12px}}.relic-section-title{display:flex;align-items:center;gap:10px;color:var(--pool-color);font-size:24px;margin:0 0 16px}.relic-section-count{font-size:16px;font-weight:400;color:var(--muted)}.relic-section .catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.relic[data-rarity=Ancient]{--rarity-color:#c084fc}.relic[data-rarity=Shop]{--rarity-color:#b08968}.relic[data-rarity=Starter],.relic[data-rarity=None]{--rarity-color:#a1a1aa}@media(max-width:1023px){.relic-section .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:639px){.relic-section .catalog{grid-template-columns:1fr}}
+.relic-ancient-group{margin:0 0 24px}.relic-ancient-group[hidden]{display:none!important}.relic-ancient-group-title{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--pool-color);font-size:22px}.relic-ancient-group-count{font-size:16px;font-weight:400;color:var(--muted)}
+.relic-ancient-group-title{flex-wrap:wrap}.relic-ancient-group-names{display:inline-flex;align-items:baseline;gap:8px;min-width:0;max-width:100%}.relic-ancient-group-names>span{min-width:0;overflow-wrap:anywhere}
 .relic-card-text h3 .relic-card-classification { display: inline; margin-inline-start: 6px; font-weight: 400; }
 
 .relic-name-zh { display: block; }
@@ -1503,7 +1503,7 @@ html body main#main-content :is(.relic-filters,.potion-filters)>.catalog-search-
 html body main#main-content#main-content#main-content .search-control input#search {font-size:20px!important;line-height:1.4!important}
 
 /* Scroll the search, filters, and catalog together. */
-html body main#main-content .entry.relic.catalog-relic-card[data-relic-id] {border-color:var(--plain-rarity-color)}
+html body main#main-content .entry.relic.catalog-relic-card[data-relic-id] {border-color:var(--pool-color,var(--line))}
 html body main#main-content .relic-section {border:0;padding:0;background:transparent;border-radius:0}
 html body main#main-content#main-content .relic-section .catalog>.entry.relic {align-self:stretch;align-content:start}
 html body main#main-content:has(>.relic-filters) {
@@ -1531,13 +1531,16 @@ html body .entry.relic .relic-ancient-icon img {display:inline-block;width:32px;
 /* No divider beneath the search bar. */
 html body main#main-content>.mobile-search-row,html body main#main-content .catalog-search-tools {border-bottom:0;box-shadow:none}
 
-/* Five characters on the first row, Colorless and Enchantments on the second. */
+/* Colorless follows Defect when six buttons fit; otherwise it fills a new row. */
+html body main#main-content .relic-pool-block {container-type:inline-size}
 html body main#main-content #relic-filter-pool {
-  display:grid;grid-template-columns:repeat(10,minmax(0,1fr));width:100%;min-width:0;gap:8px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;min-width:0;gap:8px;
 }
-html body main#main-content #relic-filter-pool>button {grid-column:span 2}
-html body main#main-content #relic-filter-pool>button[value=Shared] {grid-column:1 / span 5;grid-row:2}
-html body main#main-content #relic-filter-pool>button[data-catalog-filter=enchantments] {grid-column:6 / span 5;grid-row:2}
+html body main#main-content #relic-filter-pool>button[value=Shared] {grid-column:1 / -1}
+@container (min-width:424px) {
+ html body main#main-content #relic-filter-pool {grid-template-columns:repeat(6,minmax(0,1fr))}
+ html body main#main-content #relic-filter-pool>button[value=Shared] {grid-column:auto}
+}
 
 /* Keep one column below the full-width header in a centered quarter-width page. */
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
@@ -1610,7 +1613,6 @@ html body main#main-content#main-content#main-content .catalog-relic-card .relic
 /* Phone relic cards stack both names above one intact metadata row. */
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
  html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-card-text :is(h2,h3) {flex-direction:column;align-items:center}
- html body main#main-content .relic-ancient-menu {display:none!important}
 }
 
 
@@ -1644,8 +1646,8 @@ html body main#main-content#main-content#main-content#main-content .catalog-reli
 /* Match card source links with light blue, underlined hover feedback. */
 html body main#main-content#main-content#main-content#main-content .catalog-relic-card>.catalog-source-links>a:hover {color:#8bcaf0;text-decoration:underline}
 
-/* Hide card rarity while keeping the pool centered. */
-html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-metadata-row>.relic-rarity-row {display:none!important}
+/* Classification is shown in section headings, keeping relic cards compact. */
+html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-metadata-row {display:none!important}
 
 html body main#main-content#main-content .entry:has(>.catalog-source-links){padding-bottom:12px}
 html body main#main-content#main-content .catalog-relic-card:has(>.catalog-source-links){grid-template-rows:minmax(0,1fr) auto}

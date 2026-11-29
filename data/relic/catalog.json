@@ -49,7 +49,7 @@
         "PotionSlots": 4,
         "potion_slots": 4
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "鍊金寶匣",
       "description": "Upon pickup, gain 4 potion slots filled with random Potions.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -160,7 +160,7 @@
       "vars": {
         "cards": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "奧術卷軸",
       "description": "Upon pickup, obtain a random Rare Card to add to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -194,7 +194,7 @@
       "className": "ArchaicTooth",
       "id": "ARCHAIC_TOOTH",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "古老牙齒",
       "description": "Upon pickup, Transform a starter card into an ancient version.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -254,7 +254,7 @@
       "vars": {
         "cards": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "星盤",
       "description": "Upon pickup, Transform 3 cards, then Upgrade them.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -398,7 +398,7 @@
         "cards": 3,
         "Swift": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "精美手環",
       "description": "Upon pickup, Enchant 4 random cards in your Deck with Swift 2.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -618,7 +618,7 @@
       "vars": {
         "cards": 4
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "大大大抱抱",
       "description": "Upon pickup, remove 4 cards from your Deck. Whenever you shuffle your Draw Pile, add a Soot into your Draw Pile.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -730,7 +730,7 @@
       "className": "BlackStar",
       "id": "BLACK_STAR",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "黑星",
       "description": "Elites drop an additional Relic when defeated.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -759,7 +759,7 @@
         "energy": 1,
         "cards": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "賜福鹿角",
       "description": "Gain <e/> at the start of each turn. At the start of each combat, shuffle 3 Dazed into your Draw Pile.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -810,7 +810,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "血染玫瑰",
       "description": "Upon pickup, add 1 Enthralled to your Deck. Gain <e/> at the start of each turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -1082,7 +1082,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "轟鳴海螺",
       "description": "At the start of Elite combats, draw 2 additional cards and gain <e/>.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -1241,7 +1241,7 @@
       "vars": {
         "cards": 5
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "璀璨圍巾",
       "description": "The 5th card you play from your hand each turn is free.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -1461,7 +1461,7 @@
       "vars": {
         "Relics": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "召喚鈴鐺",
       "description": "Upon pickup, obtain a unique Curse and 3 Relics.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -1773,7 +1773,7 @@
       "vars": {
         "cards": 5
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "選擇悖論",
       "description": "At the start of each combat, add 1 of 5 random cards into your Hand. Add Retain to the chosen card.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -1855,7 +1855,7 @@
       "vars": {
         "cards": 6
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "利爪",
       "description": "Upon pickup, Transform up to 6 cards into Maul.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -1984,7 +1984,7 @@
       "className": "Crossbow",
       "id": "CROSSBOW",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "十字弓",
       "description": "At the start of your turn, add a random Attack into your Hand. It's free to play this turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2021,7 +2021,7 @@
       "vars": {
         "gold": 333
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "詛咒珍珠",
       "description": "Upon pickup, receive Greed. Gain 333 Gold.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2175,7 +2175,7 @@
       "className": "DelicateFrond",
       "id": "DELICATE_FROND",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "纖細葉片",
       "description": "At the start of each combat, fill all empty potion slots with random Potions.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2226,7 +2226,7 @@
         "CardThreshold": 2,
         "card_threshold": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "鑽石冠冕",
       "description": "Start combat with 20 Block. Your Block is not removed at the start of your 2nd turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2299,7 +2299,7 @@
         "hp_loss": 9,
         "cards": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "尊貴披風",
       "description": "Upon pickup, add 2 random Curses and 3 Apparitions to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2535,7 +2535,7 @@
       "className": "Driftwood",
       "id": "DRIFTWOOD",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "浮木",
       "description": "You may reroll each card reward once.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2555,7 +2555,7 @@
       "className": "DustyTome",
       "id": "DUSTY_TOME",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "塵封古籍",
       "description": "Upon pickup, obtain an Ancient Card.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2586,7 +2586,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "靈質",
       "description": "You can no longer gain Gold. Gain <e/> at the start of each turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2619,7 +2619,7 @@
       "className": "ElectricShrymp",
       "id": "ELECTRIC_SHRYMP",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "放電異蝦",
       "description": "Upon pickup, Enchant a Skill with Imbued.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -2722,7 +2722,7 @@
       "vars": {
         "cards": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "空鳥籠",
       "description": "Upon pickup, remove 2 cards from your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -3206,7 +3206,7 @@
       "vars": {
         "cards": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "小提琴",
       "description": "At the start of each turn, draw 2 additional cards. You may not draw cards during your turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -3236,7 +3236,7 @@
       "vars": {
         "Combats": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "釣竿",
       "description": "Every 3 normal combats, Upgrade a random card in your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -3500,7 +3500,7 @@
       "vars": {
         "Combats": 7
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "毛皮大衣",
       "description": "Upon pickup, mark 8 random combats. Enemies in those rooms have 1 HP.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -3714,7 +3714,7 @@
       "className": "GlassEye",
       "id": "GLASS_EYE",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "玻璃眼",
       "description": "Upon pickup, obtain 2 Common cards, 2 Uncommon cards, and 1 Rare card.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -3776,7 +3776,7 @@
       "className": "Glitter",
       "id": "GLITTER",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "亮粉",
       "description": "Enchant all card rewards with Glam.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -3880,7 +3880,7 @@
       "className": "GoldenCompass",
       "id": "GOLDEN_COMPASS",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "黃金羅盤",
       "description": "Upon pickup, replace the Act 2 Map with a single special path.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -3917,7 +3917,7 @@
       "vars": {
         "gold": 150
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "黃金珍珠",
       "description": "Upon pickup, gain 150 Gold.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -4113,7 +4113,7 @@
       "vars": {
         "cards": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "沉重石板",
       "description": "Upon pickup, choose 1 of 3 Rare cards to add to your Deck, and add 1 Injury to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -4415,7 +4415,7 @@
       "vars": {
         "cards": 4
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "鐵棒",
       "description": "Every 4 cards you play, draw 1 card.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -4493,7 +4493,7 @@
       "className": "JeweledMask",
       "id": "JEWELED_MASK",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "珠寶面具",
       "description": "At the start of each combat, put a random Power from your Draw Pile into your Hand. It's free to play this combat.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -4527,7 +4527,7 @@
       "className": "JewelryBox",
       "id": "JEWELRY_BOX",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "珠寶盒",
       "description": "Upon pickup, add 1 Apotheosis to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -4644,7 +4644,7 @@
       "vars": {
         "cards": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "萬花筒",
       "description": "Upon pickup, obtain 2 card rewards from other characters.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -4832,7 +4832,7 @@
       "vars": {
         "Relics": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "巨大扭蛋",
       "description": "Upon pickup, obtain 2 random Relics. Add an additional Strike and Defend to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -4937,7 +4937,7 @@
       "vars": {
         "Relics": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "熔岩石",
       "description": "The Act 1 Boss drops 2 Relics.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -4971,7 +4971,7 @@
       "className": "LeadPaperweight",
       "id": "LEAD_PAPERWEIGHT",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "鉛製紙鎮",
       "description": "Upon pickup, choose 1 of 2 Colorless cards to add to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -5016,7 +5016,7 @@
         "maxHp": 12,
         "max_hp": 12
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "葉片膏藥",
       "description": "Upon pickup, Transform 1 of your Strikes and 1 of your Defends and lose 12 Max HP.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -5188,7 +5188,7 @@
         "maxHp": 31,
         "max_hp": 31
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "織機之果",
       "description": "Upon pickup, raise your Max HP by 31.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -5215,7 +5215,7 @@
       "className": "LordsParasol",
       "id": "LORDS_PARASOL",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "領主陽傘",
       "description": "When you encounter the Merchant, immediately obtain EVERYTHING he sells.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -5242,7 +5242,7 @@
       "className": "LostCoffer",
       "id": "LOST_COFFER",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "失落寶匣",
       "description": "Upon pickup, gain 1 card reward and procure 1 random potion.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -5410,7 +5410,7 @@
       "className": "MassiveScroll",
       "id": "MASSIVE_SCROLL",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "巨型卷軸",
       "description": "Upon pickup, choose 1 of 3 Multiplayer Cards to add to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -5532,7 +5532,7 @@
       "className": "MeatCleaver",
       "id": "MEAT_CLEAVER",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "剁肉刀",
       "description": "You may Cook at Rest Sites.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -5895,7 +5895,7 @@
       "className": "MusicBox",
       "id": "MUSIC_BOX",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "音樂盒",
       "description": "Create an Ethereal copy of the first Attack you play each turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -5960,7 +5960,7 @@
         "Relics": 2,
         "Curses": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "涅奧之骨",
       "description": "Upon pickup, gain 2 random Neow Relics. Add 1 random Curse to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6015,7 +6015,7 @@
       "className": "NeowsTalisman",
       "id": "NEOWS_TALISMAN",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "涅奧的護符",
       "description": "Upon pickup, Upgrade 1 of your Strikes and 1 of your Defends.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6070,7 +6070,7 @@
       "className": "NeowsTorment",
       "id": "NEOWS_TORMENT",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "涅奧的苦痛",
       "description": "Upon pickup, add 1 Neow's Fury to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6114,7 +6114,7 @@
       "vars": {
         "cards": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "新葉",
       "description": "Upon pickup, Transform 1 card.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6234,7 +6234,7 @@
         "maxHp": 11,
         "max_hp": 11
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "營養牡蠣",
       "description": "Upon pickup, raise your Max HP by 11.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6261,7 +6261,7 @@
       "className": "NutritiousSoup",
       "id": "NUTRITIOUS_SOUP",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "營養湯",
       "description": "Upon pickup, Enchant all Strikes in your Deck with Tezcatara's Ember.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6543,7 +6543,7 @@
       "vars": {
         "cards": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾之血",
       "description": "At the start of your turn, draw 1 additional card.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6576,7 +6576,7 @@
       "enchantmentVars": {
         "EnchantmentName": "GOOPY"
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾之爪",
       "description": "Upon pickup, Enchant all Defends with Goopy.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6617,7 +6617,7 @@
       "className": "PaelsEye",
       "id": "PAELS_EYE",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾之眼",
       "description": "The first time each combat you end your turn without playing cards, Exhaust your Hand, and take an extra turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6655,7 +6655,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾之肉",
       "description": "Gain an additional <e/> at the start of your 3rd turn, and every turn after that.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6691,7 +6691,7 @@
       "enchantmentVars": {
         "EnchantmentName": "CLONE"
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾的增生組織",
       "description": "Upon pickup, Enchant a card with Clone.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6725,7 +6725,7 @@
       "className": "PaelsHorn",
       "id": "PAELS_HORN",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾之角",
       "description": "Upon pickup, add 2 Relax to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6769,7 +6769,7 @@
       "vars": {
         "Turns": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾的士兵",
       "description": "Doubles Block gained from a card, then goes to sleep for 2 turns.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6807,7 +6807,7 @@
         "energyGain": 2,
         "energy": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾之淚",
       "description": "If you end your turn with unspent <e/>, gain an additional <e/><e/> next turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6845,7 +6845,7 @@
       "vars": {
         "cards": 5
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾之牙",
       "description": "Upon pickup, remove 5 cards from your Deck. After each combat, randomly add 1 back Upgraded.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6896,7 +6896,7 @@
       "vars": {
         "Sacrifices": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "佩爾之翼",
       "description": "You may sacrifice card rewards to Pael. Every 2 sacrifices, obtain a Relic.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -6930,7 +6930,7 @@
       "className": "PandorasBox",
       "id": "PANDORAS_BOX",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "潘朵拉魔盒",
       "description": "Transform ALL Strikes and Defends.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7297,7 +7297,7 @@
         "potion_slots": 1,
         "Potions": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "藥瓶套",
       "description": "Upon pickup, gain 1 potion slot and procure 2 random Potions.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7344,7 +7344,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "賢者之石",
       "description": "Gain <e/> at the start of each turn. ALL enemies start combat with 1 Strength.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7555,7 +7555,7 @@
       "vars": {
         "cards": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "香盒",
       "description": "Upon pickup, Upgrade a card.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7681,7 +7681,7 @@
         "cards": 2,
         "damage": 16
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "鬆動大剪",
       "description": "Upon pickup, remove 2 cards from your Deck and lose 16 HP.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7725,7 +7725,7 @@
       "vars": {
         "cards": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "精密剪刀",
       "description": "Upon pickup, remove 1 card from your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7762,7 +7762,7 @@
       "vars": {
         "cards": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "封存活霧",
       "description": "Upon pickup, remove 3 cards from your Deck. Add Folly to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7814,7 +7814,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "稜彩寶石",
       "description": "Gain <e/> at the start of each turn. Card rewards now contain cards from other colors.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7846,7 +7846,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "南瓜蠟燭",
       "description": "Gain <e/> at the start of each turn. Extinguishes after 5 combats. Can be Kindled at Rest Sites.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -7940,7 +7940,7 @@
       "vars": {
         "cards": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "光輝珍珠",
       "description": "At the start of each combat, add 1 Luminesce into your Hand.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -8536,7 +8536,7 @@
       "className": "RunicPyramid",
       "id": "RUNIC_PYRAMID",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "符文金字塔",
       "description": "At the end of your turn, you no longer discard your Hand.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -8566,7 +8566,7 @@
       "vars": {
         "block": 7
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "釵",
       "description": "At the start of your turn, gain 7 Block.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -8603,7 +8603,7 @@
       "vars": {
         "cards": 6
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "沙堡",
       "description": "Upon pickup, Upgrade 6 random cards.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -8674,7 +8674,7 @@
       "className": "ScrollBoxes",
       "id": "SCROLL_BOXES",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "卷軸箱",
       "description": "Upon pickup, choose 1 of 2 packs of cards to add to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -8718,7 +8718,7 @@
       "vars": {
         "cards": 15
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "海玻璃",
       "description": "See 15 cards from another character. Choose any number of them to add to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -8757,7 +8757,7 @@
         "energy": 1,
         "gold": 5
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "黃金印記",
       "description": "At the start of your turn, spend 3 Gold to gain <e/>.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -8839,7 +8839,7 @@
         "Curses": 2,
         "Wishes": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "枯萎之爪",
       "description": "Upon pickup, lose 9 Max HP. Add 3 Wishes to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -8970,7 +8970,7 @@
       "vars": {
         "gold": 999
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "印戒",
       "description": "Upon pickup, gain 888 Gold.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9004,7 +9004,7 @@
       "className": "SilkenTress",
       "id": "SILKEN_TRESS",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "絲綢髮束",
       "description": "Upon pickup, lose all Gold. Enchant all cards in your first card reward with Glam.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9048,7 +9048,7 @@
       "vars": {
         "cards": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "白銀坩堝",
       "description": "The first 3 card rewards you see are Upgraded. The first Treasure Chest you open is empty.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9134,7 +9134,7 @@
       "className": "SmallCapsule",
       "id": "SMALL_CAPSULE",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "小型扭蛋",
       "description": "Upon pickup, obtain a random Relic.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9164,7 +9164,7 @@
       "vars": {
         "cards": 2
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "異蛇之眼",
       "description": "At the start of your turn, draw 2 additional cards. Start each combat Confused.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9247,7 +9247,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "添水",
       "description": "Gain <e/> at the start of each turn. You can no longer obtain Potions.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9345,7 +9345,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "帶刺護手",
       "description": "Gain <e/> at the start of each turn. Powers cost 1 more <e/>.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9471,7 +9471,7 @@
         "maxHp": 5,
         "max_hp": 5
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "石製加濕器",
       "description": "Whenever you Rest at a Rest Site, raise your Max HP by 5.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9512,7 +9512,7 @@
       "className": "Storybook",
       "id": "STORYBOOK",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "故事書",
       "description": "Upon pickup, add 1 Brightest Flame to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9778,7 +9778,7 @@
       "className": "TanxsWhistle",
       "id": "TANXS_WHISTLE",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "坦克斯的哨子",
       "description": "Upon pickup, add 1 Whistle to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -9980,7 +9980,7 @@
       "className": "ThrowingAxe",
       "id": "THROWING_AXE",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "飛斧",
       "description": "The first card you play each combat is played an extra time.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -10075,7 +10075,7 @@
         "StrengthPower": 1,
         "strength": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "暖烘烘手套",
       "description": "At the start of your turn, Exhaust 1 card from your Hand and gain 1 Strength.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -10174,7 +10174,7 @@
       "className": "TouchOfOrobas",
       "id": "TOUCH_OF_OROBAS",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "歐洛巴斯之觸",
       "description": "Upon pickup, replace your starter Relic with an Ancient version.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -10283,7 +10283,7 @@
         "Relics": 4,
         "Combats": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "玩具箱",
       "description": "Upon pickup, obtain 5 Wax Relics. Every 3 combats, your left-most Wax Relic will melt away.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -10334,7 +10334,7 @@
       "vars": {
         "cards": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "三刃迴力鏢",
       "description": "Choose 3 Attacks in your Deck. Enchant them with Instinct.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -10658,7 +10658,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "天鵝絨頸圈",
       "description": "Gain <e/> at the start of each turn. You cannot play more than 6 cards per turn.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -10735,7 +10735,7 @@
         "energyGain": 4,
         "energy": 4
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "滾燙可可",
       "description": "Start each combat with an additional 4<e/>.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -10822,7 +10822,7 @@
       "vars": {
         "cards": 4
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "戰鎚",
       "description": "Whenever you kill an Elite, Upgrade 4 random cards.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -10941,7 +10941,7 @@
         "energyGain": 1,
         "energy": 1
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "低語耳環",
       "description": "Gain <e/> at the start of each turn. Vakuu plays your first turn for you.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -11074,7 +11074,7 @@
       "vars": {
         "Rooms": 3
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "有翼靴",
       "description": "You may ignore paths when choosing the next rooms to travel to 3 times.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -11170,12 +11170,12 @@
       "vars": {
         "cards": 4
       },
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "美味餅乾",
       "description": "Upon pickup, Upgrade 4 cards.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
       "image": "yummy_cookie",
-      "imagePath": "/images/relics/yummy_cookie_defect.webp",
+      "imagePath": "https://spirebird.com/img/relics/v113/yummy_cookie.png",
       "descriptionClean": "Upon pickup, Upgrade 4 cards.",
       "nameEn": "Yummy Cookie",
       "descEn": "Upon pickup, Upgrade 4 cards.",
@@ -11204,7 +11204,7 @@
       "className": "DowsingRod",
       "id": "DOWSING_ROD",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "探尋杖",
       "description": "Upon pickup, add 1 Dowsing to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",
@@ -11245,7 +11245,7 @@
       "className": "NeowsSacrifice",
       "id": "NEOWS_SACRIFICE",
       "rarity": "Ancient",
-      "pool": "Shared",
+      "pool": "Ancient",
       "name": "涅奧的犧牲",
       "description": "Upon pickup, procure 1 Ambergris and add 1 Guilty to your Deck.",
       "flavor": "[red]Details for this relic will be revealed in the future...[/red]",

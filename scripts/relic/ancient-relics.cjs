@@ -1,5 +1,6 @@
 const order=require('./ancient-order.cjs');
 const names={neow:'涅奧',orobas:'歐洛巴斯',pael:'佩爾',tezcatara:'特茲卡塔拉',nonupeipe:'諾奴佩普',tanx:'坦克斯',vakuu:'瓦庫',darv:'達弗'};
+const englishNames={neow:'Neow',orobas:'Orobas',pael:'Pael',tezcatara:'Tezcatara',nonupeipe:'Nonupeipe',tanx:'Tanx',vakuu:'Vakuu',darv:'Darv'};
 const owners=new Map(Object.entries(order).flatMap(([slug,ids])=>ids.map(id=>[id,slug])));
 const iconPath=slug=>'assets/relics/icons/ancients/'+slug+'.webp';
 function renderFilterMenu(){
@@ -11,4 +12,4 @@ function renderOwnerIcon(id){
  const slug=owners.get(id);
  return slug?'<span class="relic-ancient-icon" title="'+names[slug]+'" aria-label="'+names[slug]+'"><img src="'+iconPath(slug)+'" alt="" width="20" height="20"></span>':'';
 }
-module.exports={order,owners,renderFilterMenu,renderOwnerIcon};
+module.exports={order,owners,names,englishNames,iconPath,renderFilterMenu,renderOwnerIcon};

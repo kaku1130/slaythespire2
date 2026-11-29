@@ -3,7 +3,7 @@ const pools=['Ironclad','Silent','Regent','Necrobinder','Defect','Shared'];
 const poolColors={Ironclad:'#dc6c68',Silent:'#70bf8b',Defect:'#6faeee',Regent:'#e3bf72',Necrobinder:'#b595dd',Shared:'#aab6c4'};
 const ancientMenu=require('./ancient-relics.cjs').renderFilterMenu();
 const poolButtons=pools.map(value=>'<button type="button" data-catalog-filter="pool" value="'+value+'" aria-pressed="'+(value==='Ironclad')+'" style="--selection-color:'+poolColors[value]+';--button-accent:'+poolColors[value]+'">'+(value==='Shared'?'Colorless':value)+'</button>').join('');
-const controls='<div class="catalog-filter-rows" lang="en"><div class="catalog-filter-row"><div class="catalog-filter-buttons" id="relic-filter-pool" role="group" aria-label="Pool">'+poolButtons+'<button type="button" data-catalog-filter="enchantments" value="true" aria-pressed="false">Enchantments</button></div></div><div class="catalog-filter-row relic-ancient-block" role="group" aria-label="遠古之民遺物"><div class="catalog-filter-buttons relic-ancient-buttons"><button type="button" data-catalog-filter="rarity" value="Ancient" aria-pressed="false">Ancient</button>'+ancientMenu+'</div></div></div>';
+const controls='<div class="catalog-filter-rows" lang="en"><div class="catalog-filter-row relic-pool-block"><div class="catalog-filter-buttons" id="relic-filter-pool" role="group" aria-label="Pool">'+poolButtons+'</div></div><div class="catalog-filter-row relic-ancient-block" role="group" aria-label="遠古之民遺物"><div class="catalog-filter-buttons relic-ancient-buttons"><button type="button" data-catalog-filter="pool" value="Ancient" aria-pressed="false" style="--selection-color:#c5a2e8;--button-accent:#c5a2e8">Ancient</button>'+ancientMenu+'</div></div></div>';
 const styles = `
 main#main-content>.relic-filters {
   --control-height: 40px;
@@ -29,16 +29,6 @@ const script = `const entries = [...document.querySelectorAll('.entry')];
 const search = document.getElementById('search');
 const buttons = [...document.querySelectorAll('[data-catalog-filter]')];
 function filter() {
-  if(!search.value.trim()&&!buttons.some(button=>button.getAttribute('aria-pressed')==='true'))buttons.find(button=>button.dataset.catalogFilter==='pool'&&button.value==='Ironclad').setAttribute('aria-pressed','true');
-  const ancient=buttons.find(button=>button.dataset.catalogFilter==='ancient'&&button.getAttribute('aria-pressed')==='true');
-  if(ancient)for(const button of buttons){
-    const key=button.dataset.catalogFilter;
-    if(key==='ancient')button.setAttribute('aria-pressed',String(button===ancient));
-    if(key==='rarity')button.setAttribute('aria-pressed',String(button.value==='Ancient'));
-    if(key==='pool')button.setAttribute('aria-pressed','false');
-  }
-  const selectedPools=buttons.filter(button=>button.dataset.catalogFilter==='pool'&&button.getAttribute('aria-pressed')==='true');
-  for(const button of selectedPools.slice(1))button.setAttribute('aria-pressed','false');
   const query = search.value.trim().toLowerCase();
   const queries = [...new Set(query.split(/[\\s、，,+]+/).filter(Boolean))];
   const selected = {};
@@ -57,6 +47,11 @@ function filter() {
     entry.hidden = !matches || !matchesSearch;
     if (!entry.hidden) count++;
   }
+  for (const group of document.querySelectorAll('.relic-ancient-group')) {
+    const visible=group.querySelectorAll('.entry:not([hidden])').length;
+    group.hidden=visible===0;
+    group.querySelector('.relic-ancient-group-count').textContent='('+visible+')';
+  }
   for (const section of document.querySelectorAll('.relic-section')) {
     const visible = section.querySelectorAll('.entry:not([hidden])').length;
     section.hidden = visible === 0;
@@ -64,15 +59,13 @@ function filter() {
   }
   document.getElementById('empty').hidden = count > 0;
 }
-const cancelSearch=window.bindSearchInput(search,filter);
+const cancelSearch=window.bindSearchInput(search,()=>{
+  const useDefault=!search.value.trim();
+  for(const button of buttons)button.setAttribute('aria-pressed',String(useDefault&&button.dataset.catalogFilter==='pool'&&button.value==='Ironclad'));
+  filter();
+});
 for (const button of buttons) button.addEventListener('click', () => {
-  if(button.dataset.catalogFilter==='ancient'||(button.dataset.catalogFilter==='rarity'&&button.value==='Ancient')){
-    for(const other of buttons)other.setAttribute('aria-pressed',String(other===button||(button.dataset.catalogFilter==='ancient'&&other.dataset.catalogFilter==='rarity'&&other.value==='Ancient')));
-  }else{
-    const selected=button.dataset.catalogFilter==='pool'||button.getAttribute('aria-pressed') !== 'true';
-    for(const other of buttons)other.setAttribute('aria-pressed','false');
-    button.setAttribute('aria-pressed', String(selected));
-  }
+  for(const other of buttons)other.setAttribute('aria-pressed',String(other===button||(button.dataset.catalogFilter==='ancient'&&other.dataset.catalogFilter==='pool'&&other.value==='Ancient')));
   search.value='';
   search.dispatchEvent(new Event('input',{bubbles:true}));
   cancelSearch();
@@ -115,11 +108,12 @@ module.exports.styles += Object.entries(entryColors).map(([rarity,color]) => '\n
 module.exports.styles += `
 html body main#main-content#main-content .relic-ancient-block {container-type:inline-size;--plain-rarity-color:#c5a2e8;--selection-color:#c5a2e8;--button-accent:#c5a2e8;border-color:#c5a2e8}
 html body main#main-content#main-content .relic-ancient-buttons {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-html body main#main-content .relic-ancient-menu {grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
+html body main#main-content .relic-ancient-menu {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0}
 @container (min-width:320px) {
  html body main#main-content .relic-ancient-menu {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@container (min-width:640px) {
+@container (min-width:600px) {
+ html body main#main-content#main-content .relic-ancient-buttons {grid-template-columns:112px minmax(0,1fr);align-items:center}
  html body main#main-content .relic-ancient-menu {grid-template-columns:repeat(8,minmax(0,1fr))}
 }
 html body main#main-content .relic-ancient-menu>button {display:flex;align-items:center;justify-content:center;min-width:0;padding:8px 4px;border:1px solid #344454;border-radius:8px;background:#0b1119;cursor:pointer}
@@ -128,7 +122,4 @@ html body main#main-content#main-content#main-content .relic-ancient-block butto
 html body main#main-content .relic-ancient-menu>button>img {display:block;width:32px;max-width:100%;height:32px;object-fit:contain}
 html body main#main-content#main-content#main-content#main-content#main-content #relic-filter-pool>button {border-color:var(--selection-color)!important}
 html body main#main-content#main-content #relic-filter-pool .filter-character-icon {width:32px;height:32px}
-html body main#main-content#main-content#main-content #relic-filter-pool button[data-catalog-filter=enchantments] {--selection-color:#f472b6;--button-accent:#f472b6;color:#f472b6;border-color:#f472b6}
-html body main#main-content#main-content#main-content #relic-filter-pool button[data-catalog-filter=enchantments]:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:#f472b6!important}
-html body main#main-content#main-content#main-content #relic-filter-pool button[data-catalog-filter=enchantments][aria-pressed=true] {background:color-mix(in srgb,#f472b6 22%,#0d131a)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,#f472b6 40%,transparent)!important}
 `;

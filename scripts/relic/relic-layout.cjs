@@ -1,17 +1,18 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('fs');
 const source=fs.readFileSync('data/relic/source/index.html','utf8').split('</main>')[0];
-const groups=[['Ironclad','Ironclad','#dc6c68'],['Silent','Silent','#70bf8b'],['Defect','Defect','#6faeee'],['Regent','Regent','#e3bf72'],['Necrobinder','Necrobinder','#b595dd'],['Shared','Colorless','#aab6c4'],['Event','Event','#6ac1b4'],['Fallback','Other','#c8ab79']];
+const groups=[['Ironclad','Ironclad','#dc6c68'],['Silent','Silent','#70bf8b'],['Defect','Defect','#6faeee'],['Regent','Regent','#e3bf72'],['Necrobinder','Necrobinder','#b595dd'],['Shared','Colorless','#aab6c4'],['Ancient','Ancient','#c5a2e8'],['Event','Event','#6ac1b4'],['Fallback','Other','#c8ab79']];
 const iconNames={Ironclad:'ironclad',Silent:'silent',Defect:'defect',Necrobinder:'necrobinder',Regent:'regent',Shared:'colorless',Event:'event',Fallback:'other'};
 const ancientOrder=new Map(Object.values(require('./ancient-order.cjs')).flat().map((id,index)=>[id,index]));
 const ancientOwners=new Map(Object.entries(require('./ancient-order.cjs')).flatMap(([slug,ids])=>ids.map(id=>[id,slug])));
-function compare(a,b){const group=x=>groups.findIndex(g=>g[0]===x.pool),rank=x=>{const i=source.indexOf('src="'+x.imagePath+'"');return i<0?Infinity:i;};return group(a)-group(b)||rank(a)-rank(b)||a.name.localeCompare(b.name,'zh-TW');}
+const rarityOrder=['Starter','Common','Uncommon','Rare','Shop','Event','None'];
+function compare(a,b){const group=x=>groups.findIndex(g=>g[0]===x.pool),rarity=x=>{const i=rarityOrder.indexOf(x.rarity);return i<0?rarityOrder.length:i;},rank=x=>{const i=source.indexOf('src="'+x.imagePath+'"');return i<0?Infinity:i;};return group(a)-group(b)||(a.pool==='Ancient'?(ancientOrder.get(a.id)??Infinity)-(ancientOrder.get(b.id)??Infinity):rarity(a)-rarity(b))||rank(a)-rank(b)||a.name.localeCompare(b.name,'zh-TW');}
 
 const escapeHtml = text => text.replace(/[&<>]/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'})[char]);
 
 const rarityLabels = {Common:'普通',Uncommon:'罕見',Rare:'稀有',Ancient:'先古之民',Shop:'商店',Event:'事件',Starter:'初始',None:'無'};
-function renderClassification(rarity, {localized = false} = {}) {
-  return '<span data-relic-rarity="' + escapeHtml(rarity) + '">' + escapeHtml(localized ? rarityLabels[rarity] || rarity : rarity) + '</span>';
+function renderClassification(rarity, {localized = false, label} = {}) {
+  return '<span data-relic-rarity="' + escapeHtml(rarity) + '">' + escapeHtml(label || (localized ? rarityLabels[rarity] || rarity : rarity)) + '</span>';
 }
 
 function formatCard(article, item, {localizedRarity = false} = {}) {
@@ -31,10 +32,10 @@ function formatCatalogCard(article,item,options={}){
   const icon=iconNames[item.pool]||'other';
   let formatted=formatCard(article,item,options).replace('</article>',require('../cards/item-source-links.cjs').render(item,'relic',options.prefix||'')+'</article>'),ancientIcons='';
   if(item.rarity==='Ancient')formatted=formatted.replace(/<div class="tag relic-card-ranking">([\s\S]*?)<\/div>/,(_,ranking)=>{ancientIcons=ranking;return '';});
-  const rarity='<span class="relic-rarity-row" lang="en">'+ancientIcons+renderClassification(item.rarity)+'</span>';
-  const poolMarkup='<span class="relic-pool-corner" lang="en" title="'+escapeHtml(label)+'" aria-label="'+escapeHtml(label)+'"><img src="'+(options.prefix||'')+'assets/cards/icons/'+icon+'.webp" alt="" width="20" height="20"><span>'+escapeHtml(label)+'</span></span>';
+  const ownerName=item.rarity==='Ancient'?require('./ancient-relics.cjs').englishNames[ancientOwners.get(item.id)]:undefined;
+  const rarity='<span class="relic-rarity-row" lang="en">'+ancientIcons+renderClassification(item.rarity,{label:ownerName})+'</span>';
+  const poolMarkup='<span class="relic-pool-corner" lang="en" title="'+escapeHtml(label)+'" aria-label="'+escapeHtml(label)+'">'+(item.pool==='Ancient'?'':'<img src="'+(options.prefix||'')+'assets/cards/icons/'+icon+'.webp" alt="" width="20" height="20">')+'<span>'+escapeHtml(label)+'</span></span>';
   return formatted
-    .replace('<div class="catalog-source-links">',(options.showActStats?require('./relic-act-stats.cjs')(item.id):'')+'<div class="catalog-source-links">')
     .replace('<article ','<article data-enchantments="'+require('../enchantments/relic-enchantments.cjs').isRelated(item)+'" data-ancient="'+(ancientOwners.get(item.id)||'')+'" ')
     .replace(/<div class="relic-rarity-row"[^>]*>[\s\S]*?<\/div>/,'')
     .replace(/(<img\b[^>]*>)/,'<div class="relic-icon-row">$1</div>')
@@ -43,15 +44,24 @@ function formatCatalogCard(article,item,options={}){
 
 function render(content,items){
  const articles=new Map([...content.matchAll(/<article\b[^>]*id="([^"]+)"[\s\S]*?<\/article>/g)].map(m=>[m[1],m[0]]));
- const colors=require('../cards/rarity-text-colors.cjs');
- return ['Starter','Common','Uncommon','Rare','Ancient','Shop','Event','None'].map(rarity=>{
-  const members=items.filter(x=>x.rarity===rarity),color=colors[rarity];
-  if(rarity==='Ancient')members.sort((a,b)=>(ancientOrder.get(a.id)??Infinity)-(ancientOrder.get(b.id)??Infinity));
-  return members.length?'<section class="relic-section" data-rarity="'+rarity+'" style="--pool-color:'+color+'"><h2 class="relic-section-title" lang="en">'+rarity+' <span class="relic-section-count">('+members.length+')</span></h2><div class="catalog">'+members.map(x=>formatCatalogCard(articles.get(x.id).replace('class="entry relic"','class="entry relic catalog-relic-card" data-relic-id="'+x.id+'"'),x,{localizedRarity:false,showActStats:true})).join('')+'</div></section>':'';
+ const {order,names,englishNames,iconPath}=require('./ancient-relics.cjs');
+ const renderCards=members=>'<div class="catalog">'+members.map(x=>formatCatalogCard(articles.get(x.id).replace('class="entry relic"','class="entry relic catalog-relic-card" data-relic-id="'+x.id+'"'),x,{localizedRarity:false})).join('')+'</div>';
+ return groups.map(([pool,label,color])=>{
+  const members=items.filter(x=>x.pool===pool).sort(compare);
+  const body=pool==='Ancient'?Object.keys(order).map(slug=>{
+   const name=englishNames[slug];
+   const owned=members.filter(x=>ancientOwners.get(x.id)===slug);
+   return owned.length?'<div class="relic-ancient-group" data-ancient-group="'+slug+'"><h3 class="relic-ancient-group-title"><img class="relic-group-icon" src="'+iconPath(slug)+'" alt="" width="28" height="28"><span class="relic-ancient-group-names"><span lang="zh-Hant">'+names[slug]+'</span><span lang="en">'+name+'</span></span> <span class="relic-ancient-group-count">('+owned.length+')</span></h3>'+renderCards(owned)+'</div>':'';
+  }).join(''):renderCards(members);
+  const poolIcon=pool==='Ancient'?iconPath('neow'):'assets/cards/icons/'+(iconNames[pool]||'other')+'.webp';
+  return members.length?'<section class="relic-section" data-pool="'+pool+'" style="--pool-color:'+color+'"><h2 class="relic-section-title" lang="en"><img class="relic-group-icon" src="'+poolIcon+'" alt="" width="28" height="28"><span>'+label+'</span> <span class="relic-section-count">('+members.length+')</span></h2>'+body+'</section>':'';
  }).join('');
 }
 const styles='.relic-section{margin:0 0 28px;padding:20px;border:1px solid var(--pool-color);border-radius:12px;background:color-mix(in srgb,var(--pool-color) 3%,var(--bg))}.relic-group-icon{width:28px;height:28px;object-fit:contain;flex-shrink:0}@media(max-width:640px){.relic-section{padding:12px}}.relic-section-title{display:flex;align-items:center;gap:10px;color:var(--pool-color);font-size:24px;margin:0 0 16px}.relic-section-count{font-size:16px;font-weight:400;color:var(--muted)}.relic-section .catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.relic[data-rarity=Ancient]{--rarity-color:#c084fc}.relic[data-rarity=Shop]{--rarity-color:#b08968}.relic[data-rarity=Starter],.relic[data-rarity=None]{--rarity-color:#a1a1aa}@media(max-width:1023px){.relic-section .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:639px){.relic-section .catalog{grid-template-columns:1fr}}';
 module.exports={compare,render,styles,formatCard,formatCatalogCard,renderClassification};
+
+module.exports.styles += '\n.relic-ancient-group{margin:0 0 24px}.relic-ancient-group[hidden]{display:none!important}.relic-ancient-group-title{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--pool-color);font-size:22px}.relic-ancient-group-count{font-size:16px;font-weight:400;color:var(--muted)}';
+module.exports.styles += '\n.relic-ancient-group-title{flex-wrap:wrap}.relic-ancient-group-names{display:inline-flex;align-items:baseline;gap:8px;min-width:0;max-width:100%}.relic-ancient-group-names>span{min-width:0;overflow-wrap:anywhere}';
 
 module.exports.styles += `
 .relic-card-text h3 .relic-card-classification { display: inline; margin-inline-start: 6px; font-weight: 400; }
