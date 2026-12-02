@@ -32,7 +32,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/ashwater"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/ashwater",
+      "pool": "Ironclad"
     },
     {
       "className": "AttackPotion",
@@ -73,7 +74,8 @@
           "text": ". It's free to play this turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/attack-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/attack-potion",
+      "pool": "Colorless"
     },
     {
       "className": "BeetleJuice",
@@ -107,7 +109,8 @@
           "text": " turns."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/beetle-juice"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/beetle-juice",
+      "pool": "Colorless"
     },
     {
       "className": "BlessingOfTheForge",
@@ -138,7 +141,8 @@
           "text": " for the rest of combat."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/blessing-of-the-forge"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/blessing-of-the-forge",
+      "pool": "Colorless"
     },
     {
       "className": "BlockPotion",
@@ -172,7 +176,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/block-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/block-potion",
+      "pool": "Colorless"
     },
     {
       "className": "BloodPotion",
@@ -199,7 +204,8 @@
           "text": " of your Max HP."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/blood-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/blood-potion",
+      "pool": "Ironclad"
     },
     {
       "className": "BoneBrew",
@@ -230,7 +236,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/bone-brew"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/bone-brew",
+      "pool": "Necrobinder"
     },
     {
       "className": "BottledPotential",
@@ -264,7 +271,8 @@
           "text": " cards."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/bottled-potential"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/bottled-potential",
+      "pool": "Colorless"
     },
     {
       "className": "Clarity",
@@ -305,7 +313,8 @@
           "text": " additional card."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/clarity"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/clarity",
+      "pool": "Colorless"
     },
     {
       "className": "ColorlessPotion",
@@ -346,7 +355,8 @@
           "text": ". It's free to play this turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/colorless-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/colorless-potion",
+      "pool": "Colorless"
     },
     {
       "className": "CosmicConcoction",
@@ -387,7 +397,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/cosmic-concoction"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/cosmic-concoction",
+      "pool": "Regent"
     },
     {
       "className": "CunningPotion",
@@ -428,7 +439,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/cunning-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/cunning-potion",
+      "pool": "Silent"
     },
     {
       "className": "CureAll",
@@ -461,7 +473,8 @@
           "text": " cards."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/cure-all"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/cure-all",
+      "pool": "Colorless"
     },
     {
       "className": "DexterityPotion",
@@ -495,7 +508,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/dexterity-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/dexterity-potion",
+      "pool": "Colorless"
     },
     {
       "className": "DistilledChaos",
@@ -529,7 +543,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/distilled-chaos"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/distilled-chaos",
+      "pool": "Colorless"
     },
     {
       "className": "DropletOfPrecognition",
@@ -563,7 +578,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/droplet-of-precognition"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/droplet-of-precognition",
+      "pool": "Colorless"
     },
     {
       "className": "Duplicator",
@@ -583,7 +599,8 @@
           "text": "This turn, your next card is played an extra time."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/duplicator"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/duplicator",
+      "pool": "Colorless"
     },
     {
       "className": "EnergyPotion",
@@ -612,7 +629,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/energy-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/energy-potion",
+      "pool": "Colorless"
     },
     {
       "className": "EntropicBrew",
@@ -632,7 +650,8 @@
           "text": "Fill all your empty potion slots with random potions."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/entropic-brew"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/entropic-brew",
+      "pool": "Colorless"
     },
     {
       "className": "EssenceOfDarkness",
@@ -670,7 +689,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/essence-of-darkness"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/essence-of-darkness",
+      "pool": "Defect"
     },
     {
       "className": "ExplosiveAmpoule",
@@ -697,7 +717,8 @@
           "text": " damage to ALL enemies."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/explosive-ampoule"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/explosive-ampoule",
+      "pool": "Colorless"
     },
     {
       "className": "FairyInABottle",
@@ -731,7 +752,8 @@
           "text": " of your Max HP."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/fairy-in-a-bottle"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/fairy-in-a-bottle",
+      "pool": "Colorless"
     },
     {
       "className": "FirePotion",
@@ -758,7 +780,8 @@
           "text": " damage."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/fire-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/fire-potion",
+      "pool": "Colorless"
     },
     {
       "className": "FlexPotion",
@@ -806,7 +829,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/flex-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/flex-potion",
+      "pool": "Colorless"
     },
     {
       "className": "FocusPotion",
@@ -840,7 +864,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/focus-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/focus-potion",
+      "pool": "Defect"
     },
     {
       "className": "Fortifier",
@@ -867,7 +892,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/fortifier"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/fortifier",
+      "pool": "Colorless"
     },
     {
       "className": "FoulPotion",
@@ -920,7 +946,8 @@
           "text": " instead."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/foul-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/foul-potion",
+      "pool": "Colorless"
     },
     {
       "className": "FruitJuice",
@@ -947,7 +974,8 @@
           "text": " Max HP."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/fruit-juice"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/fruit-juice",
+      "pool": "Colorless"
     },
     {
       "className": "FyshOil",
@@ -995,7 +1023,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/fysh-oil"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/fysh-oil",
+      "pool": "Colorless"
     },
     {
       "className": "GamblersBrew",
@@ -1015,7 +1044,8 @@
           "text": "Discard any number of cards, then draw that many."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/gamblers-brew"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/gamblers-brew",
+      "pool": "Colorless"
     },
     {
       "className": "GhostInAJar",
@@ -1049,7 +1079,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/ghost-in-a-jar"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/ghost-in-a-jar",
+      "pool": "Silent"
     },
     {
       "className": "GigantificationPotion",
@@ -1069,7 +1100,8 @@
           "text": "The next Attack you play deals triple damage."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/gigantification-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/gigantification-potion",
+      "pool": "Colorless"
     },
     {
       "className": "GlowwaterPotion",
@@ -1107,7 +1139,8 @@
           "text": " cards."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/glowwater-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/glowwater-potion",
+      "pool": "Colorless"
     },
     {
       "className": "HeartOfIron",
@@ -1141,7 +1174,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/heart-of-iron"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/heart-of-iron",
+      "pool": "Colorless"
     },
     {
       "className": "KingsCourage",
@@ -1172,7 +1206,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/kings-courage"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/kings-courage",
+      "pool": "Regent"
     },
     {
       "className": "LiquidBronze",
@@ -1206,7 +1241,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/liquid-bronze"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/liquid-bronze",
+      "pool": "Colorless"
     },
     {
       "className": "LiquidMemories",
@@ -1240,7 +1276,8 @@
           "text": ". It's free to play this turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/liquid-memories"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/liquid-memories",
+      "pool": "Colorless"
     },
     {
       "className": "LuckyTonic",
@@ -1274,7 +1311,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/lucky-tonic"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/lucky-tonic",
+      "pool": "Colorless"
     },
     {
       "className": "MazalethsGift",
@@ -1308,7 +1346,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/mazaleths-gift"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/mazaleths-gift",
+      "pool": "Colorless"
     },
     {
       "className": "OrobicAcid",
@@ -1335,7 +1374,8 @@
           "text": ". They're free to play this turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/orobic-acid"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/orobic-acid",
+      "pool": "Colorless"
     },
     {
       "className": "PoisonPotion",
@@ -1369,7 +1409,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/poison-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/poison-potion",
+      "pool": "Silent"
     },
     {
       "className": "PotOfGhouls",
@@ -1410,7 +1451,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/pot-of-ghouls"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/pot-of-ghouls",
+      "pool": "Necrobinder"
     },
     {
       "className": "PotionOfBinding",
@@ -1458,7 +1500,8 @@
           "text": " to ALL enemies."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/potion-of-binding"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/potion-of-binding",
+      "pool": "Colorless"
     },
     {
       "className": "PotionOfCapacity",
@@ -1492,7 +1535,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/potion-of-capacity"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/potion-of-capacity",
+      "pool": "Defect"
     },
     {
       "className": "PotionOfDoom",
@@ -1526,7 +1570,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/potion-of-doom"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/potion-of-doom",
+      "pool": "Necrobinder"
     },
     {
       "className": "PowderedDemise",
@@ -1553,7 +1598,8 @@
           "text": " HP at the end of each of its turns."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/powdered-demise"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/powdered-demise",
+      "pool": "Colorless"
     },
     {
       "className": "PowerPotion",
@@ -1594,7 +1640,8 @@
           "text": ". It's free to play this turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/power-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/power-potion",
+      "pool": "Colorless"
     },
     {
       "className": "RadiantTincture",
@@ -1633,7 +1680,8 @@
           "text": " turns."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/radiant-tincture"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/radiant-tincture",
+      "pool": "Colorless"
     },
     {
       "className": "RegenPotion",
@@ -1667,7 +1715,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/regen-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/regen-potion",
+      "pool": "Colorless"
     },
     {
       "className": "ShacklingPotion",
@@ -1701,7 +1750,8 @@
           "text": " this turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/shackling-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/shackling-potion",
+      "pool": "Colorless"
     },
     {
       "className": "ShipInABottle",
@@ -1749,7 +1799,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/ship-in-a-bottle"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/ship-in-a-bottle",
+      "pool": "Colorless"
     },
     {
       "className": "SkillPotion",
@@ -1790,7 +1841,8 @@
           "text": ". It's free to play this turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/skill-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/skill-potion",
+      "pool": "Colorless"
     },
     {
       "className": "SneckoOil",
@@ -1824,7 +1876,8 @@
           "text": " this turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/snecko-oil"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/snecko-oil",
+      "pool": "Colorless"
     },
     {
       "className": "SoldiersStew",
@@ -1865,7 +1918,8 @@
           "text": " this combat."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/soldiers-stew"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/soldiers-stew",
+      "pool": "Ironclad"
     },
     {
       "className": "SpeedPotion",
@@ -1913,7 +1967,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/speed-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/speed-potion",
+      "pool": "Colorless"
     },
     {
       "className": "StableSerum",
@@ -1951,7 +2006,8 @@
           "text": " turns."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/stable-serum"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/stable-serum",
+      "pool": "Colorless"
     },
     {
       "className": "StarPotion",
@@ -1983,7 +2039,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/star-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/star-potion",
+      "pool": "Regent"
     },
     {
       "className": "StrengthPotion",
@@ -2017,7 +2074,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/strength-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/strength-potion",
+      "pool": "Colorless"
     },
     {
       "className": "SwiftPotion",
@@ -2044,7 +2102,8 @@
           "text": " cards."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/swift-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/swift-potion",
+      "pool": "Colorless"
     },
     {
       "className": "TouchOfInsanity",
@@ -2071,7 +2130,8 @@
           "text": ". It is free to play this combat."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/touch-of-insanity"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/touch-of-insanity",
+      "pool": "Colorless"
     },
     {
       "className": "VulnerablePotion",
@@ -2105,7 +2165,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/vulnerable-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/vulnerable-potion",
+      "pool": "Colorless"
     },
     {
       "className": "WeakPotion",
@@ -2139,7 +2200,8 @@
           "text": "."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/weak-potion"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/weak-potion",
+      "pool": "Colorless"
     },
     {
       "className": "Ambergris",
@@ -2166,10 +2228,39 @@
           "text": " of your Max HP. If used in combat, take an extra turn."
         }
       ],
-      "sourceEn": "https://sts2.untapped.gg/en/potions/ambergris"
+      "sourceEn": "https://sts2.untapped.gg/en/potions/ambergris",
+      "pool": "Colorless"
+    },
+    {
+      "className": "PotionShapedRock",
+      "id": "POTION_SHAPED_ROCK",
+      "rarity": "Event",
+      "name": "藥水形狀的石頭",
+      "description": "Deal 15 damage.",
+      "image": "potion_shaped_rock",
+      "imagePath": "https://sts2json.untapped.gg/art/potions/potion_shaped_rock.png",
+      "descriptionClean": "Deal 15 damage.",
+      "nameEn": "Potion-Shaped Rock",
+      "descEn": "Deal 15 damage.",
+      "descEnParts": [
+        {
+          "text": "Deal "
+        },
+        {
+          "text": "15",
+          "color": "#87ceeb"
+        },
+        {
+          "text": " damage."
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/potions/potion-shaped-rock",
+      "pool": "Colorless"
     }
   ],
   "englishNameSource": "https://slaythespire2.net/potion",
   "englishSource": "https://sts2.untapped.gg/en/potions",
-  "descriptionSource": "https://sts2.untapped.gg/en/potions"
+  "descriptionSource": "https://sts2.untapped.gg/en/potions",
+  "poolSource": "https://sts2.untapped.gg/en/potions",
+  "poolCheckedAt": "2026-12-02T11:58:59.209Z"
 }

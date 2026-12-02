@@ -152,3 +152,13 @@ html body main#main-content#main-content#main-content#main-content .catalog-reli
 
 /* Classification is shown in section headings, keeping relic cards compact. */
 html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-metadata-row {display:none!important}
+
+/* Pool stays at the top-left, with its name shown only on desktop. */
+html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-icon-row {grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)}
+html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-icon-row>img {grid-column:2;grid-row:1;justify-self:center}
+html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-pool-corner {display:flex!important;font-size:18px!important;font-weight:700!important;line-height:1.4;text-align:left}
+html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-pool-corner>img {width:28px!important;height:28px!important}
+html body main#main-content#main-content .catalog-relic-card .relic-pool-name {display:none}
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
+ html body main#main-content#main-content .catalog-relic-card .relic-pool-name {display:block}
+}

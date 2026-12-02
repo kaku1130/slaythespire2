@@ -2978,6 +2978,8 @@ html {--site-nav-icon-size:36px}
     position:static!important;top:auto;
   }
 }
+
+@media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {html body main#main-content #card-scroll .card-detail[data-catalog-layout] :is(.detail-card-sources,.downloaded-card-links),html body main#main-content .entry>.catalog-source-links {display:none!important}}
 /* Each card occupies one full row with seven detail sections. */
 html body #card-scroll .card-detail-row {
   grid-column:1 / -1;

@@ -101,3 +101,13 @@ html body main#main-content#main-content#main-content#main-content .entry.potion
 
 /* Hide card rarity. */
 html body main#main-content#main-content#main-content#main-content .entry.potion .potion-title-row h2>.potion-rarity-row {display:none!important}
+
+/* Pool occupies the top-left corner while the potion artwork stays centered. */
+html body main#main-content#main-content#main-content#main-content .entry.potion:not(.enchantment)>.potion-icon-row {grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)}
+html body main#main-content#main-content#main-content#main-content .entry.potion:not(.enchantment)>.potion-icon-row>img {grid-column:2;grid-row:1;justify-self:center}
+html body main#main-content .potion-pool-corner {grid-column:1;grid-row:1;justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;max-width:100%;color:var(--pool-color,#aab6c4);font:700 18px/1.4 Arial,"Microsoft JhengHei",sans-serif;text-align:left}
+html body main#main-content .potion-pool-corner>img {display:block;flex:none;width:28px;height:28px;object-fit:contain;margin:0}
+html body main#main-content .potion-pool-name {display:none;min-width:0;overflow-wrap:anywhere}
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
+ html body main#main-content .potion-pool-name {display:block}
+}

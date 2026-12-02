@@ -30,7 +30,9 @@ function writeDesktopPage(page, html, {searchControls = true, attribution = true
   }).replace(/<!--page-script-(\d+)-->/g, (_, index) => scripts[Number(index)]);
   if (!styles.length) throw new Error('Missing stylesheet for ' + page);
   if (['cards','characters','relics','potions'].includes(basename)) styles.push(require('./rarity-labels.cjs'));
-  fs.writeFileSync(stylesheet, styles.join('\n\n') + '\n' + require('./page-frame.cjs') + '\n' + require('./navigation-icons.cjs').styles + require('./page-scroll.cjs'));
+  const itemCards=['relics','potions','enchantments'].includes(basename)?require('./item-card-layout.cjs'):'';
+  const mobileSources=['cards','relics','potions'].includes(basename)?'\n@media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {html body main#main-content #card-scroll .card-detail[data-catalog-layout] :is(.detail-card-sources,.downloaded-card-links),html body main#main-content .entry>.catalog-source-links {display:none!important}}\n':'';
+  fs.writeFileSync(stylesheet, styles.join('\n\n') + '\n' + require('./page-frame.cjs') + '\n' + require('./navigation-icons.cjs').styles + require('./page-scroll.cjs') + itemCards + mobileSources);
   if (!attribution) {
     fs.writeFileSync(page, updated);
     require('./version-stylesheet.cjs')(page,stylesheet);

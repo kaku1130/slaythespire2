@@ -1,12 +1,12 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
-const fs=require('fs');
-const source=fs.readFileSync('data/relic/source/index.html','utf8').split('</main>')[0];
-const groups=[['Ironclad','Ironclad','#dc6c68'],['Silent','Silent','#70bf8b'],['Defect','Defect','#6faeee'],['Regent','Regent','#e3bf72'],['Necrobinder','Necrobinder','#b595dd'],['Shared','Colorless','#aab6c4'],['Ancient','Ancient','#c5a2e8'],['Event','Event','#6ac1b4'],['Fallback','Other','#c8ab79']];
+const comparePoolNames=require('../cards/pool-name-order.cjs');
+const poolColors=require('../cards/pool-colors.cjs');
+const groups=[['Shared','Colorless'],['Ancient','Ancient'],['Event','Event'],['Fallback','Other'],['Ironclad','Ironclad'],['Silent','Silent'],['Regent','Regent'],['Necrobinder','Necrobinder'],['Defect','Defect']].map(([pool,label])=>[pool,label,poolColors[pool]]);
 const iconNames={Ironclad:'ironclad',Silent:'silent',Defect:'defect',Necrobinder:'necrobinder',Regent:'regent',Shared:'colorless',Event:'event',Fallback:'other'};
-const ancientOrder=new Map(Object.values(require('./ancient-order.cjs')).flat().map((id,index)=>[id,index]));
 const ancientOwners=new Map(Object.entries(require('./ancient-order.cjs')).flatMap(([slug,ids])=>ids.map(id=>[id,slug])));
-const rarityOrder=['Starter','Common','Uncommon','Rare','Shop','Event','None'];
-function compare(a,b){const group=x=>groups.findIndex(g=>g[0]===x.pool),rarity=x=>{const i=rarityOrder.indexOf(x.rarity);return i<0?rarityOrder.length:i;},rank=x=>{const i=source.indexOf('src="'+x.imagePath+'"');return i<0?Infinity:i;};return group(a)-group(b)||(a.pool==='Ancient'?(ancientOrder.get(a.id)??Infinity)-(ancientOrder.get(b.id)??Infinity):rarity(a)-rarity(b))||rank(a)-rank(b)||a.name.localeCompare(b.name,'zh-TW');}
+const rarityOrder=['Starter','Common','Uncommon','Rare','Shop','Event','Ancient','None'];
+const firstRelics={Ironclad:['BURNING_BLOOD','BLACK_BLOOD'],Silent:['RING_OF_THE_SNAKE','RING_OF_THE_DRAKE'],Regent:['DIVINE_RIGHT','DIVINE_DESTINY'],Necrobinder:['BOUND_PHYLACTERY','PHYLACTERY_UNBOUND'],Defect:['CRACKED_CORE','INFUSED_CORE']};
+function compare(a,b){const group=x=>groups.findIndex(g=>g[0]===x.pool),first=x=>{const index=firstRelics[x.pool]?.indexOf(x.id)??-1;return index<0?2:index;},rarity=x=>{const index=rarityOrder.indexOf(x.rarity);return index<0?rarityOrder.length:index;};return group(a)-group(b)||first(a)-first(b)||rarity(a)-rarity(b)||comparePoolNames(a,b);}
 
 const escapeHtml = text => text.replace(/[&<>]/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'})[char]);
 
@@ -34,12 +34,16 @@ function formatCatalogCard(article,item,options={}){
   if(item.rarity==='Ancient')formatted=formatted.replace(/<div class="tag relic-card-ranking">([\s\S]*?)<\/div>/,(_,ranking)=>{ancientIcons=ranking;return '';});
   const ownerName=item.rarity==='Ancient'?require('./ancient-relics.cjs').englishNames[ancientOwners.get(item.id)]:undefined;
   const rarity='<span class="relic-rarity-row" lang="en">'+ancientIcons+renderClassification(item.rarity,{label:ownerName})+'</span>';
-  const poolMarkup='<span class="relic-pool-corner" lang="en" title="'+escapeHtml(label)+'" aria-label="'+escapeHtml(label)+'">'+(item.pool==='Ancient'?'':'<img src="'+(options.prefix||'')+'assets/cards/icons/'+icon+'.webp" alt="" width="20" height="20">')+'<span>'+escapeHtml(label)+'</span></span>';
+  const owner=ancientOwners.get(item.id);
+  const ancient=require('./ancient-relics.cjs');
+  const cornerLabel=item.pool==='Ancient'&&owner?ancient.englishNames[owner]:label;
+  const poolIcon=item.pool==='Ancient'?ancient.iconPath(owner||'neow'):'assets/cards/icons/'+icon+'.webp';
+  const poolMarkup=label==='Colorless'?'':'<span class="relic-pool-corner" lang="en" title="'+escapeHtml(cornerLabel)+'" aria-label="'+escapeHtml(cornerLabel)+'"><img src="'+(options.prefix||'')+poolIcon+'" alt="" width="28" height="28"><span class="relic-pool-name">'+escapeHtml(cornerLabel)+'</span></span>';
   return formatted
     .replace('<article ','<article data-enchantments="'+require('../enchantments/relic-enchantments.cjs').isRelated(item)+'" data-ancient="'+(ancientOwners.get(item.id)||'')+'" ')
     .replace(/<div class="relic-rarity-row"[^>]*>[\s\S]*?<\/div>/,'')
-    .replace(/(<img\b[^>]*>)/,'<div class="relic-icon-row">$1</div>')
-    .replace('</h2>','<span class="relic-metadata-row" style="--pool-color:'+pool[2]+'">'+poolMarkup+rarity+'</span></h2>');
+    .replace(/(<img\b[^>]*>)/,'<div class="relic-icon-row">'+poolMarkup+'$1</div>')
+    .replace('</h2>','<span class="relic-metadata-row" style="--pool-color:'+pool[2]+'">'+rarity+'</span></h2>');
 }
 
 function render(content,items){

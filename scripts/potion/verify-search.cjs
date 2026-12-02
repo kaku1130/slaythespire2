@@ -18,7 +18,7 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    const search=page.locator('#search');
    const visibleIds=()=>page.locator('.entry.potion:visible').evaluateAll(nodes=>nodes.map(n=>n.id).sort());
    const entries=await page.locator('.entry.potion').evaluateAll(nodes=>nodes.map(n=>({id:n.id,en:n.querySelector('.catalog-name-en').textContent,rarity:n.dataset.rarity})));
-   assert.equal((await visibleIds()).length,63);
+   assert.equal((await visibleIds()).length,64);
    for(const query of ['力量','strength','STRENGTH','poison','中毒','"Strength Potion"','不存在的藥水']){
     await search.fill(query);
     const actual=await visibleIds();
@@ -33,10 +33,10 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
     await search.fill('"'+entry.en+'"');
     assert.deepEqual(await visibleIds(),[entry.id],'exact-name search shows only '+entry.id);
    }
-   await page.locator('.search-clear').click();assert.equal((await visibleIds()).length,63);
+   await page.locator('.search-clear').click();assert.equal((await visibleIds()).length,64);
    await search.fill('poison');assert.deepEqual(await visibleIds(),['POISON_POTION']);
    assert.equal(await page.locator('[data-catalog-filter][aria-pressed=true]').count(),0,'no rarity controls remain');
-   await page.locator('.search-clear').click();assert.equal((await visibleIds()).length,63);
+   await page.locator('.search-clear').click();assert.equal((await visibleIds()).length,64);
    for(const width of [1280,1920]){
     await page.setViewportSize({width,height:1000});await search.fill('"Strength Potion"');
     assert.deepEqual(await visibleIds(),['STRENGTH_POTION'],'filtered cards stay hidden at '+width);
@@ -44,7 +44,7 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    await page.setViewportSize({width:1440,height:1000});
    if(mode==='file')await page.screenshot({path:'assets/potions/previews/search-fixed-1440.png'});
    assert.deepEqual(errors,[]);
-   console.log('PASS '+mode+': Chinese/English and all 63 exact-name searches show only matching potions; reset, empty results and desktop widths verified.');
+   console.log('PASS '+mode+': Chinese/English and all 64 exact-name searches show only matching potions; reset, empty results and desktop widths verified.');
    await context.close();
   }
  }finally{await browser.close();}

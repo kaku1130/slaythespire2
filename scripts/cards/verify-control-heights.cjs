@@ -35,7 +35,7 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    }),file+' text fits inside search field');
    if(file==='potions.html'){
     assert.equal(await page.locator('[data-catalog-filter],.catalog-filter-rows').count(),0,'potion rarity menu removed');
-    assert.equal(await page.locator('.entry.potion').count(),63,'all potions retained');
+    assert.equal(await page.locator('.entry.potion').count(),64,'all potions retained');
    }
    if(file==='relics.html'||file==='monsters.html')await page.screenshot({path:path.join(process.env.TEMP,file.replace('.html','')+'-control-heights.png')});
   }

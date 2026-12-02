@@ -1108,6 +1108,24 @@
       ]
     },
     {
+      "id": "POTION_SHAPED_ROCK",
+      "name": "Potion-Shaped Rock",
+      "url": "https://sts2.untapped.gg/en/potions/potion-shaped-rock",
+      "parts": [
+        {
+          "text": "Deal "
+        },
+        {
+          "text": "15",
+          "color": "#87ceeb"
+        },
+        {
+          "text": " damage."
+        }
+      ],
+      "checkedAt": "2026-12-02T11:53:44.071Z"
+    },
+    {
       "id": "POWDERED_DEMISE",
       "name": "Powdered Demise",
       "url": "https://sts2.untapped.gg/en/potions/powdered-demise",

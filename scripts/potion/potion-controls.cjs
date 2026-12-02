@@ -28,5 +28,5 @@ function filter() {
 }
 window.bindSearchInput(search, filter);
 filter();`;
-module.exports={controls,description,styles,script,compare:(a,b)=>order.indexOf(a.rarity)-order.indexOf(b.rarity)||a.name.localeCompare(b.name,'zh-TW')||a.id.localeCompare(b.id)};
+module.exports={controls,description,styles,script,compare:(a,b)=>order.indexOf(a.rarity)-order.indexOf(b.rarity)||require('../cards/pool-name-order.cjs')(a,b)};
 
