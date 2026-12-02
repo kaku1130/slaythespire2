@@ -109,6 +109,14 @@ html body main#main-content#main-content#main-content .catalog-relic-card .relic
 /* Phone relic cards stack both names above one intact metadata row. */
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
  html body main#main-content#main-content#main-content#main-content .catalog-relic-card .relic-card-text :is(h2,h3) {flex-direction:column;align-items:center}
+ html body main#main-content#main-content .relic-filters>.catalog-filter-rows {grid-template-columns:repeat(10,minmax(0,1fr));align-items:center}
+ html body main#main-content#main-content :is(.relic-pool-block,.relic-ancient-block,.relic-ancient-buttons),
+ html body main#main-content#main-content #relic-filter-pool {display:contents}
+ html body main#main-content#main-content #relic-filter-pool>button {grid-column:span 2}
+ html body main#main-content#main-content #relic-filter-pool>button[value=Shared] {grid-column:1 / span 5;grid-row:2}
+ html body main#main-content#main-content .relic-ancient-buttons>button[value=Ancient] {grid-column:6 / span 5;grid-row:2}
+ html body main#main-content#main-content#main-content#main-content :is(#relic-filter-pool>button[value=Shared],.relic-ancient-buttons>button[value=Ancient]) {box-sizing:border-box;height:var(--catalog-icon-button-height)!important;min-height:var(--catalog-icon-button-height)!important;max-height:var(--catalog-icon-button-height)!important;align-self:center;display:flex;align-items:center;justify-content:center}
+ html body main#main-content .relic-ancient-menu {display:none}
 }
 
 

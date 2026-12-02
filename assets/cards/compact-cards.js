@@ -64,15 +64,12 @@
     if (status) status.textContent = (index + 1) + ' / ' + variants.length + ' · ' + variant.label;
   });
 
-  document.addEventListener('click', event => {
-    const button = event.target.closest('[data-card-version]');
-    if (!button || button.disabled) return;
-    const card = button.closest('[data-catalog-layout]');
-    if (!card) return;
-    const stateAttribute = button.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
-    const upgraded = button.getAttribute(stateAttribute) !== 'true';
+  function setCardUpgraded(card, upgraded) {
     const version = upgraded ? 'upgraded' : 'base';
-    button.setAttribute(stateAttribute, String(upgraded));
+    for (const button of card.querySelectorAll('[data-card-version]')) {
+      const stateAttribute = button.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
+      button.setAttribute(stateAttribute, String(upgraded));
+    }
     card.dataset.effectVersion = version;
     updateCardImages(card);
     for (const panel of card.querySelectorAll('.detail-effect-panel')) {
@@ -80,6 +77,20 @@
     }
     for (const cost of card.querySelectorAll('[data-cost-version]')) {
       cost.hidden = cost.dataset.costVersion !== version;
+    }
+  }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-card-version]');
+    if (!button || button.disabled) return;
+    const card = button.closest('[data-catalog-layout]');
+    if (!card) return;
+    const stateAttribute = button.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
+    setCardUpgraded(card, button.getAttribute(stateAttribute) !== 'true');
+  });
+  document.getElementById('card-filter-character')?.addEventListener('click', event => {
+    if (!event.target.closest('button')) return;
+    for (const card of document.querySelectorAll('#card-scroll [data-catalog-layout]')) {
+      setCardUpgraded(card, false);
     }
   });
 
