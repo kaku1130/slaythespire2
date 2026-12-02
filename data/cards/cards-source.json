@@ -494,7 +494,9 @@
       ]
     },
     "descBase": "Whenever you gain <g>Block</g> on your turn, other players gain half that much <g>Block</g>.",
-    "descUpgraded": "<g>Innate</g>.\nWhenever you gain <g>Block</g> on your turn, other players gain half that much <g>Block</g>."
+    "descUpgraded": "<g>Innate</g>.\nWhenever you gain <g>Block</g> on your turn, other players gain half that much <g>Block</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "BEAM_CELL",
@@ -564,7 +566,9 @@
       "energygain": "+1"
     },
     "descBase": "Another player gains <e/><e/>.",
-    "descUpgraded": "Another player gains <e/><e/><e/>."
+    "descUpgraded": "Another player gains <e/><e/><e/>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "BIASED_COGNITION",
@@ -650,7 +654,9 @@
       "energy": "-1"
     },
     "descBase": "Add 2 <g>Shivs</g> to ALL players' <g>Hands</g>.",
-    "descUpgraded": "Add 2 <g>Shivs</g> to ALL players' <g>Hands</g>."
+    "descUpgraded": "Add 2 <g>Shivs</g> to ALL players' <g>Hands</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "BLAZE",
@@ -664,7 +670,9 @@
       "strength": "+2"
     },
     "descBase": "Give another player 5 <g>Strength</g>.",
-    "descUpgraded": "Give another player 7 <g>Strength</g>."
+    "descUpgraded": "Give another player 7 <g>Strength</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "BLIGHT_STRIKE",
@@ -1100,7 +1108,9 @@
       "damage": "+33"
     },
     "descBase": "Every 33 cards drawn by ALL players, deal 66 damage to a random enemy.",
-    "descUpgraded": "Every 33 cards drawn by ALL players, deal 99 damage to a random enemy."
+    "descUpgraded": "Every 33 cards drawn by ALL players, deal 99 damage to a random enemy.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "CALAMITY",
@@ -1507,7 +1517,9 @@
       "concoctpower": "+1"
     },
     "descBase": "Choose another player. Whenever their Attacks deal unblocked damage this turn, they apply 3 <g>Poison</g>.",
-    "descUpgraded": "Choose another player. Whenever their Attacks deal unblocked damage this turn, they apply 4 <g>Poison</g>."
+    "descUpgraded": "Choose another player. Whenever their Attacks deal unblocked damage this turn, they apply 4 <g>Poison</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "CONFLAGRATION",
@@ -1550,7 +1562,9 @@
       "block": "+3"
     },
     "descBase": "Another player draws 1 card, gains <e/>, and gains 9 <g>Block</g>.",
-    "descUpgraded": "Another player draws 1 card, gains <e/>, and gains 12 <g>Block</g>."
+    "descUpgraded": "Another player draws 1 card, gains <e/>, and gains 12 <g>Block</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "CONSUMING_SHADOW",
@@ -1620,7 +1634,9 @@
       "strength": "+3"
     },
     "descBase": "Give another player 5 <g>Strength</g> this turn.",
-    "descUpgraded": "Give another player 8 <g>Strength</g> this turn."
+    "descUpgraded": "Give another player 8 <g>Strength</g> this turn.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "CORROSIVE_WAVE",
@@ -2163,7 +2179,9 @@
       ]
     },
     "descBase": "Lose 1 HP.\nGive another player <g>Block</g> equal to your <g>Block</g>.\n<g>Exhaust</g>.",
-    "descUpgraded": "Lose 1 HP.\nGive another player <g>Block</g> equal to your <g>Block</g>."
+    "descUpgraded": "Lose 1 HP.\nGive another player <g>Block</g> equal to your <g>Block</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "DEVASTATE",
@@ -2489,7 +2507,9 @@
       "energygain": "+1"
     },
     "descBase": "ALL players gain <e/><e/>.\n<g>Exhaust</g>.",
-    "descUpgraded": "ALL players gain <e/><e/><e/>.\n<g>Exhaust</g>."
+    "descUpgraded": "ALL players gain <e/><e/><e/>.\n<g>Exhaust</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "ENFEEBLING_TOUCH",
@@ -2710,7 +2730,9 @@
       "dexterity": "+3"
     },
     "descBase": "<g>Retain</g>.\nAnother player gains 6 <g>Dexterity</g> this turn.",
-    "descUpgraded": "<g>Retain</g>.\nAnother player gains 9 <g>Dexterity</g> this turn."
+    "descUpgraded": "<g>Retain</g>.\nAnother player gains 9 <g>Dexterity</g> this turn.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "FALLING_STAR",
@@ -2967,7 +2989,9 @@
       "energy": "-1"
     },
     "descBase": "The enemy takes double attack damage from other players this turn.",
-    "descUpgraded": "The enemy takes double attack damage from other players this turn."
+    "descUpgraded": "The enemy takes double attack damage from other players this turn.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "FLASH_OF_STEEL",
@@ -3193,7 +3217,9 @@
       "extradamage": "+2"
     },
     "descBase": "Deal 5 damage.\nDeals 5 additional damage for each time another player has attacked the enemy this turn.",
-    "descUpgraded": "Deal 5 damage.\nDeals 7 additional damage for each time another player has attacked the enemy this turn."
+    "descUpgraded": "Deal 5 damage.\nDeals 7 additional damage for each time another player has attacked the enemy this turn.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "GATHER_LIGHT",
@@ -3291,7 +3317,9 @@
       "cards": "+1"
     },
     "descBase": "ALL players add 3 <g>Souls</g> into their <g>Draw Pile</g>.\n<g>Exhaust</g>.",
-    "descUpgraded": "ALL players add 4 <g>Souls</g> into their <g>Draw Pile</g>.\n<g>Exhaust</g>."
+    "descUpgraded": "ALL players add 4 <g>Souls</g> into their <g>Draw Pile</g>.\n<g>Exhaust</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "GLITTERSTREAM",
@@ -3487,7 +3515,9 @@
       "energy": "-1"
     },
     "descBase": "Whenever you <g>Forge</g>, all allies <g>Forge</g> as well.",
-    "descUpgraded": "Whenever you <g>Forge</g>, all allies <g>Forge</g> as well."
+    "descUpgraded": "Whenever you <g>Forge</g>, all allies <g>Forge</g> as well.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "HAND_OF_GREED",
@@ -3702,7 +3732,9 @@
       "repeat": "+1"
     },
     "descBase": "This turn, your <g>Frost</g> grants ALL allies <g>Block</g>.\nChannel 2 <g>Frost</g>.",
-    "descUpgraded": "This turn, your <g>Frost</g> grants ALL allies <g>Block</g>.\nChannel 3 <g>Frost</g>."
+    "descUpgraded": "This turn, your <g>Frost</g> grants ALL allies <g>Block</g>.\nChannel 3 <g>Frost</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "HIDDEN_CACHE",
@@ -3817,7 +3849,9 @@
       "cards": "+1"
     },
     "descBase": "ALL players draw 2 cards.\n<g>Exhaust</g>.",
-    "descUpgraded": "ALL players draw 3 cards.\n<g>Exhaust</g>."
+    "descUpgraded": "ALL players draw 3 cards.\n<g>Exhaust</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "HYPERBEAM",
@@ -3875,7 +3909,9 @@
       ]
     },
     "descBase": "Another player <g>Channels</g> <g>Plasma</g>.\n<g>Exhaust</g>.",
-    "descUpgraded": "Another player <g>Channels</g> <g>Plasma</g>."
+    "descUpgraded": "Another player <g>Channels</g> <g>Plasma</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "IMITATION_LEARNING",
@@ -3889,7 +3925,9 @@
       "imitationlearningpower": "+1"
     },
     "descBase": "Choose another player.\nThe next 2 times they play a Power, you play a copy of it.\n<g>Exhaust</g>.",
-    "descUpgraded": "Choose another player.\nThe next 3 times they play a Power, you play a copy of it.\n<g>Exhaust</g>."
+    "descUpgraded": "Choose another player.\nThe next 3 times they play a Power, you play a copy of it.\n<g>Exhaust</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "IMPATIENCE",
@@ -4000,7 +4038,9 @@
       "block": "+4"
     },
     "descBase": "Gain 9 <g>Block</g>.\nRedirect all incoming attacks that would be dealt to another player this turn to you.",
-    "descUpgraded": "Gain 13 <g>Block</g>.\nRedirect all incoming attacks that would be dealt to another player this turn to you."
+    "descUpgraded": "Gain 13 <g>Block</g>.\nRedirect all incoming attacks that would be dealt to another player this turn to you.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "INVOKE",
@@ -4157,7 +4197,9 @@
       "knockdownpower": "+1"
     },
     "descBase": "Deal 10 damage.\nThe enemy takes double damage from other players this turn.",
-    "descUpgraded": "Deal 14 damage.\nThe enemy takes triple damage from other players this turn."
+    "descUpgraded": "Deal 14 damage.\nThe enemy takes triple damage from other players this turn.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "KNOCKOUT_BLOW",
@@ -4209,7 +4251,9 @@
     "slug": "largesse",
     "energy": 0,
     "descBase": "Another player adds 1 random Colorless card to their <g>Hand</g>.",
-    "descUpgraded": "Another player adds 1 random <g>Upgraded</g> Colorless card to their <g>Hand</g>."
+    "descUpgraded": "Another player adds 1 random <g>Upgraded</g> Colorless card to their <g>Hand</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "LEADING_STRIKE",
@@ -4266,7 +4310,9 @@
       "summon": "+2"
     },
     "descBase": "ALL players <g>Summon</g> 6.",
-    "descUpgraded": "ALL players <g>Summon</g> 8."
+    "descUpgraded": "ALL players <g>Summon</g> 8.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "LETHALITY",
@@ -4294,7 +4340,9 @@
       "block": "+5"
     },
     "descBase": "Give another player 11 <g>Block</g>.",
-    "descUpgraded": "Give another player 16 <g>Block</g>."
+    "descUpgraded": "Give another player 16 <g>Block</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "LIGHTNING_ROD",
@@ -4493,7 +4541,8 @@
       "block": "+4"
     },
     "descBase": "Gain 13 <g>Block</g>.\nReduce this card's cost by <e/> whenever ANYONE dies.",
-    "descUpgraded": "Gain 17 <g>Block</g>.\nReduce this card's cost by <e/> whenever ANYONE dies."
+    "descUpgraded": "Gain 17 <g>Block</g>.\nReduce this card's cost by <e/> whenever ANYONE dies.",
+    "multiplayerOnly": false
   },
   {
     "id": "MEMENTO_MORI",
@@ -4565,7 +4614,9 @@
       "damage": "+12"
     },
     "descBase": "Deal 60 damage.\nCosts 1 less <e/> for each card <g>Exhausted</g> this combat by ANYONE.",
-    "descUpgraded": "Deal 72 damage.\nCosts 1 less <e/> for each card <g>Exhausted</g> this combat by ANYONE."
+    "descUpgraded": "Deal 72 damage.\nCosts 1 less <e/> for each card <g>Exhausted</g> this combat by ANYONE.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "MIMIC",
@@ -4581,7 +4632,9 @@
       ]
     },
     "descBase": "Gain <g>Block</g> equal to the <g>Block</g> on another player.\n<g>Exhaust</g>.",
-    "descUpgraded": "Gain <g>Block</g> equal to the <g>Block</g> on another player."
+    "descUpgraded": "Gain <g>Block</g> equal to the <g>Block</g> on another player.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "MIND_BLAST",
@@ -4965,7 +5018,9 @@
       "oneforallpower": "+1"
     },
     "descBase": "EVERYONE'S 0 <e/> Attacks deal 3 additional damage.",
-    "descUpgraded": "EVERYONE'S 0 <e/> Attacks deal 4 additional damage."
+    "descUpgraded": "EVERYONE'S 0 <e/> Attacks deal 4 additional damage.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "ONE_TWO_PUNCH",
@@ -5035,7 +5090,9 @@
       "damage": "+4"
     },
     "descBase": "Deal 9 damage.\nAdd a copy of this card into EVERYONE'S <g>Discard Pile</g>.",
-    "descUpgraded": "Deal 13 damage.\nAdd a copy of this card into EVERYONE'S <g>Discard Pile</g>."
+    "descUpgraded": "Deal 13 damage.\nAdd a copy of this card into EVERYONE'S <g>Discard Pile</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "OVERCLOCK",
@@ -5304,7 +5361,9 @@
       "cards": "+1"
     },
     "descBase": "Next turn, ALL players draw 2 cards.",
-    "descUpgraded": "Next turn, ALL players draw 3 cards."
+    "descUpgraded": "Next turn, ALL players draw 3 cards.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "POISONED_STAB",
@@ -5669,7 +5728,9 @@
       "block": "+5"
     },
     "descBase": "ALL players gain 12 <g>Block</g>.",
-    "descUpgraded": "ALL players gain 17 <g>Block</g>."
+    "descUpgraded": "ALL players gain 17 <g>Block</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "RAMPAGE",
@@ -6582,7 +6643,9 @@
       "sneakypower": "+1"
     },
     "descBase": "<g>Sly</g>.\nWhenever another player attacks an enemy, gain 1 <g>Block</g>.",
-    "descUpgraded": "<g>Sly</g>.\nWhenever another player attacks an enemy, gain 2 <g>Block</g>."
+    "descUpgraded": "<g>Sly</g>.\nWhenever another player attacks an enemy, gain 2 <g>Block</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "SOLAR_STRIKE",
@@ -6627,7 +6690,9 @@
       ]
     },
     "descBase": "Choose an ally.\nWhenever you create a <g>Soul</g>, add a <g>Soul</g> to their <g>Draw Pile</g>.",
-    "descUpgraded": "<g>Innate</g>.\nChoose an ally.\nWhenever you create a <g>Soul</g>, add a <g>Soul</g> to their <g>Draw Pile</g>."
+    "descUpgraded": "<g>Innate</g>.\nChoose an ally.\nWhenever you create a <g>Soul</g>, add a <g>Soul</g> to their <g>Draw Pile</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "SOW",
@@ -7220,7 +7285,9 @@
       "damage": "+4"
     },
     "descBase": "Deal 11 damage.\nThe next Attack another player plays on the enemy is played an extra time.",
-    "descUpgraded": "Deal 15 damage.\nThe next Attack another player plays on the enemy is played an extra time."
+    "descUpgraded": "Deal 15 damage.\nThe next Attack another player plays on the enemy is played an extra time.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "TANK",
@@ -7234,7 +7301,9 @@
       "energy": "-1"
     },
     "descBase": "Take % more damage from enemies.\nAllies take % less damage from enemies.",
-    "descUpgraded": "Take % more damage from enemies.\nAllies take % less damage from enemies."
+    "descUpgraded": "Take % more damage from enemies.\nAllies take % less damage from enemies.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "TAUNT",
@@ -7316,7 +7385,9 @@
       "increase": "+5"
     },
     "descBase": "Deal 10 damage.\nIncrease this card's damage by 10 this combat and give it to a random ally.",
-    "descUpgraded": "Deal 10 damage.\nIncrease this card's damage by 15 this combat and give it to a random ally."
+    "descUpgraded": "Deal 10 damage.\nIncrease this card's damage by 15 this combat and give it to a random ally.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "THE_BOMB",
@@ -7618,7 +7689,9 @@
       "energy": "-1"
     },
     "descBase": "Another player chooses a card in their <g>Draw Pile</g> to add into their <g>Hand</g>.",
-    "descUpgraded": "Another player chooses a card in their <g>Draw Pile</g> to add into their <g>Hand</g>."
+    "descUpgraded": "Another player chooses a card in their <g>Draw Pile</g> to add into their <g>Hand</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "TWIN_STRIKE",
@@ -7706,7 +7779,9 @@
       ]
     },
     "descBase": "Whenever other players deal attack damage this turn, apply that much <g>Doom</g>.\n<g>Exhaust</g>.",
-    "descUpgraded": "Whenever other players deal attack damage this turn, apply that much <g>Doom</g>."
+    "descUpgraded": "Whenever other players deal attack damage this turn, apply that much <g>Doom</g>.",
+    "multiplayerOnly": true,
+    "multiplayerLabel": "多人遊戲卡牌"
   },
   {
     "id": "UNLEASH",

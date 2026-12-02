@@ -3434,7 +3434,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Beam Cell",
@@ -3924,7 +3926,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Biased Cognition",
@@ -4605,7 +4609,9 @@
             "text": "1"
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "id": "BLAZE",
@@ -4681,7 +4687,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Blight Strike",
@@ -7594,7 +7602,9 @@
             "text": " damage to a random enemy."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Calamity",
@@ -10350,7 +10360,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Conflagration",
@@ -10604,7 +10616,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Consuming Shadow",
@@ -11128,7 +11142,9 @@
             "text": " this turn."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Corrosive Wave",
@@ -14745,7 +14761,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Devastate",
@@ -17020,7 +17038,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Enfeebling Touch",
@@ -18602,7 +18622,9 @@
             "text": " this turn."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Falling Star",
@@ -20463,7 +20485,9 @@
             "text": "1"
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Flash of Steel",
@@ -21981,7 +22005,9 @@
             "text": " additional damage for each time another player has attacked the enemy this turn."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Gather Light",
@@ -22758,7 +22784,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Glitterstream",
@@ -24116,7 +24144,9 @@
             "text": "1"
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Hand of Greed",
@@ -25512,7 +25542,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Hidden Cache",
@@ -26384,7 +26416,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Hyperbeam",
@@ -26770,7 +26804,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "id": "IMITATION_LEARNING",
@@ -26869,7 +26905,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Impatience",
@@ -27559,7 +27597,9 @@
             "text": "Redirect all incoming attacks that would be dealt to another player this turn to you."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Invoke",
@@ -28557,7 +28597,9 @@
             "text": " damage from other players this turn."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Knockout Blow",
@@ -28929,7 +28971,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Leading Strike",
@@ -29310,7 +29354,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Lethality",
@@ -29485,7 +29531,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Lightning Rod",
@@ -30716,7 +30764,8 @@
             "text": " whenever ANYONE dies."
           }
         ]
-      }
+      },
+      "multiplayerOnly": false
     },
     {
       "name": "Memento Mori",
@@ -31210,7 +31259,9 @@
             "text": " this combat by ANYONE."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Mimic",
@@ -31310,7 +31361,9 @@
             "text": " on another player."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Mind Blast",
@@ -33896,7 +33949,9 @@
             "text": " additional damage."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "One-Two Punch",
@@ -34320,7 +34375,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Overclock",
@@ -36050,7 +36107,9 @@
             "text": "Next turn, ALL players draw 3 cards."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Poisoned Stab",
@@ -38515,7 +38574,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Rampage",
@@ -44763,7 +44824,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Solar Strike",
@@ -45089,7 +45152,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Sow",
@@ -48874,7 +48939,9 @@
             "text": "The next Attack another player plays on the enemy is played an extra time."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Tank",
@@ -48946,7 +49013,9 @@
             "text": "0"
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Taunt",
@@ -49496,7 +49565,9 @@
             "text": " this combat and give it to a random ally."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "The Bomb",
@@ -51471,7 +51542,9 @@
             "text": "0"
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Twin Strike",
@@ -51974,7 +52047,9 @@
             "text": "."
           }
         ]
-      }
+      },
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌"
     },
     {
       "name": "Unleash",

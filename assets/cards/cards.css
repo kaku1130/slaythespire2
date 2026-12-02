@@ -3260,7 +3260,7 @@ html body main#main-content .card-results-footer .card-source {margin:8px 0 0;co
 /* Keep the five professions above the three shared card pools at every width. */
 html body main#main-content #tools #card-filter-character {display:grid;grid-template-columns:repeat(30,minmax(0,1fr))}
 html body main#main-content #tools #card-filter-character button {grid-column:span 6;width:100%}
-html body main#main-content #tools #card-filter-character button:is([value=Colorless],[value=Event],[value=Curse]) {grid-column:span 10}
+html body main#main-content #tools #card-filter-character button:is([value=Colorless],[value=Ancient],[value=Curse]) {grid-column:span 10}
 
 /* Power, Rare and tier A share the reference Block gold on the card page. */
 html body.cards-desktop main#main-content#main-content#main-content #tools :is(#card-filter-type button[value=Power],#card-filter-rarity button[value=Rare]) {

@@ -13,8 +13,8 @@
     "Necrobinder": 91,
     "Defect": 91,
     "Colorless": 65,
-    "Event": 28,
-    "Curse": 22
+    "Ancient": 9,
+    "Curse": 41
   },
   "cards": [
     {
@@ -794,6 +794,8 @@
       "id": "BLAZE",
       "name": "Blaze",
       "nameZh": "熾焰",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Ironclad",
       "originalPool": "Ironclad",
       "type": "Skill",
@@ -1026,6 +1028,8 @@
       "id": "DEMONIC_SHIELD",
       "name": "Demonic Shield",
       "nameZh": "惡魔護盾",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Ironclad",
       "originalPool": "Ironclad",
       "type": "Skill",
@@ -1506,6 +1510,8 @@
       "id": "OUTRAGE",
       "name": "Outrage",
       "nameZh": "暴怒",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Ironclad",
       "originalPool": "Ironclad",
       "type": "Attack",
@@ -2405,6 +2411,8 @@
       "id": "MIDNIGHT",
       "name": "Midnight",
       "nameZh": "午夜",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Ironclad",
       "originalPool": "Ironclad",
       "type": "Attack",
@@ -2647,6 +2655,8 @@
       "aliases": [
         "肉盾"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Ironclad",
       "originalPool": "Ironclad",
       "type": "Power",
@@ -3700,6 +3710,8 @@
       "id": "BLADE_SYMPHONY",
       "name": "Blade Symphony",
       "nameZh": "刀刃交響曲",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Silent",
       "originalPool": "Silent",
       "type": "Skill",
@@ -3862,6 +3874,8 @@
       "id": "CONCOCT",
       "name": "Concoct",
       "nameZh": "調製",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Silent",
       "originalPool": "Silent",
       "type": "Skill",
@@ -4045,6 +4059,8 @@
       "id": "FADE",
       "name": "Fade",
       "nameZh": "消散",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Silent",
       "originalPool": "Silent",
       "type": "Skill",
@@ -5107,6 +5123,8 @@
       "id": "FLANKING",
       "name": "Flanking",
       "nameZh": "夾擊",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Silent",
       "originalPool": "Silent",
       "type": "Skill",
@@ -5406,6 +5424,8 @@
       "id": "SNEAKY",
       "name": "Sneaky",
       "nameZh": "鬼祟",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Silent",
       "originalPool": "Silent",
       "type": "Power",
@@ -6548,6 +6568,8 @@
       "id": "CONSTELLATION",
       "name": "Constellation",
       "nameZh": "星座",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Regent",
       "originalPool": "Regent",
       "type": "Skill",
@@ -6807,6 +6829,8 @@
       "aliases": [
         "慷慨捐助"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Regent",
       "originalPool": "Regent",
       "type": "Skill",
@@ -7057,6 +7081,8 @@
       "id": "PLOT",
       "name": "Plot",
       "nameZh": "謀劃",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Regent",
       "originalPool": "Regent",
       "type": "Skill",
@@ -7903,6 +7929,8 @@
       "aliases": [
         "錘子時間"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Regent",
       "originalPool": "Regent",
       "type": "Power",
@@ -8247,6 +8275,8 @@
       "id": "TUTOR",
       "name": "Tutor",
       "nameZh": "指導",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Regent",
       "originalPool": "Regent",
       "type": "Skill",
@@ -9749,6 +9779,8 @@
       "id": "LEGION_OF_BONE",
       "name": "Legion of Bone",
       "nameZh": "骸骨軍團",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Necrobinder",
       "originalPool": "Necrobinder",
       "type": "Skill",
@@ -10186,6 +10218,8 @@
       "id": "SOULBOUND",
       "name": "Soulbound",
       "nameZh": "靈魂綁定",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Necrobinder",
       "originalPool": "Necrobinder",
       "type": "Power",
@@ -10247,6 +10281,8 @@
       "id": "UNDERWORLD",
       "name": "Underworld",
       "nameZh": "幽冥之界",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Necrobinder",
       "originalPool": "Necrobinder",
       "type": "Skill",
@@ -10340,6 +10376,8 @@
       "id": "CACOPHONY",
       "name": "Cacophony",
       "nameZh": "不協雜音",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Necrobinder",
       "originalPool": "Necrobinder",
       "type": "Power",
@@ -10563,6 +10601,8 @@
       "id": "GLIMPSE_BEYOND",
       "name": "Glimpse Beyond",
       "nameZh": "彼岸一瞥",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Necrobinder",
       "originalPool": "Necrobinder",
       "type": "Skill",
@@ -12212,6 +12252,8 @@
       "id": "ENERGY_SURGE",
       "name": "Energy Surge",
       "nameZh": "能量湧動",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Defect",
       "originalPool": "Defect",
       "type": "Skill",
@@ -12452,6 +12494,8 @@
       "id": "HIBERNATE",
       "name": "Hibernate",
       "nameZh": "休眠",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Defect",
       "originalPool": "Defect",
       "type": "Skill",
@@ -12474,6 +12518,8 @@
       "id": "IGNITION",
       "name": "Ignition",
       "nameZh": "引火",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Defect",
       "originalPool": "Defect",
       "type": "Skill",
@@ -13595,6 +13641,8 @@
       "id": "IMITATION_LEARNING",
       "name": "Imitation Learning",
       "nameZh": "模仿學習",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Defect",
       "originalPool": "Defect",
       "type": "Skill",
@@ -13741,6 +13789,8 @@
       "id": "ONE_FOR_ALL",
       "name": "One for All",
       "nameZh": "一為全",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Defect",
       "originalPool": "Defect",
       "type": "Power",
@@ -14117,6 +14167,8 @@
       "aliases": [
         "相信著你"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Skill",
@@ -14167,6 +14219,8 @@
       "aliases": [
         "協同配合"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Skill",
@@ -14390,6 +14444,8 @@
       "aliases": [
         "群起攻之"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Attack",
@@ -14415,6 +14471,8 @@
       "aliases": [
         "抱團"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Skill",
@@ -14459,6 +14517,8 @@
       "id": "INTERCEPT",
       "name": "Intercept",
       "nameZh": "攔截",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Skill",
@@ -14509,6 +14569,8 @@
       "aliases": [
         "託舉"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Skill",
@@ -14867,6 +14929,8 @@
       "aliases": [
         "雙打組合"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Attack",
@@ -14889,6 +14953,8 @@
       "id": "THE_BALL",
       "name": "The Ball",
       "nameZh": "魔球",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Attack",
@@ -15097,6 +15163,8 @@
       "id": "BEACON_OF_HOPE",
       "name": "Beacon of Hope",
       "nameZh": "希望燈塔",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Power",
@@ -15336,6 +15404,8 @@
       "id": "KNOCKDOWN",
       "name": "Knockdown",
       "nameZh": "擊倒",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Attack",
@@ -15406,6 +15476,8 @@
       "aliases": [
         "擬態"
       ],
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Skill",
@@ -15452,6 +15524,8 @@
       "id": "RALLY",
       "name": "Rally",
       "nameZh": "集結",
+      "multiplayerOnly": true,
+      "multiplayerLabel": "多人遊戲卡牌",
       "category": "Colorless",
       "originalPool": "Colorless",
       "type": "Skill",
@@ -15642,7 +15716,7 @@
       "id": "ABUNDANCE",
       "name": "Abundance",
       "nameZh": "富足",
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Ancient",
@@ -15664,7 +15738,7 @@
       "id": "APOTHEOSIS",
       "name": "Apotheosis",
       "nameZh": "神化",
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Ancient",
@@ -15686,7 +15760,7 @@
       "id": "APPARITION",
       "name": "Apparition",
       "nameZh": "靈體",
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Ancient",
@@ -15713,7 +15787,7 @@
       "aliases": [
         "至亮之焰"
       ],
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Ancient",
@@ -15739,7 +15813,7 @@
       "aliases": [
         "撕咬"
       ],
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Attack",
       "rarity": "Ancient",
@@ -15762,7 +15836,7 @@
       "id": "NEOWS_FURY",
       "name": "Neow's Fury",
       "nameZh": "涅奧之怒",
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Attack",
       "rarity": "Ancient",
@@ -15785,7 +15859,7 @@
       "id": "RELAX",
       "name": "Relax",
       "nameZh": "放鬆",
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Ancient",
@@ -15809,7 +15883,7 @@
       "id": "WHISTLE",
       "name": "Whistle",
       "nameZh": "吹哨",
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Attack",
       "rarity": "Ancient",
@@ -15834,7 +15908,7 @@
       "aliases": [
         "許願"
       ],
-      "category": "Event",
+      "category": "Ancient",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Ancient",
@@ -15855,57 +15929,10 @@
       "url": "https://slaythespire2.net/zh-TW/card/wish"
     },
     {
-      "id": "BYRD_SWOOP",
-      "name": "Byrd Swoop",
-      "nameZh": "異鳥俯衝",
-      "aliases": [
-        "異鳥撲擊"
-      ],
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Attack",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "造成 14 點傷害。",
-        "upgraded": "造成 18 點傷害。"
-      },
-      "energy": 0,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+4"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/byrd-swoop"
-    },
-    {
-      "id": "CALTROPS",
-      "name": "Caltrops",
-      "nameZh": "鐵蒺藜",
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Power",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "每當你被攻擊時，對攻擊者造成 3 點傷害。",
-        "upgraded": "每當你被攻擊時，對攻擊者造成 5 點傷害。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "thornspower": "+2"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/caltrops"
-    },
-    {
       "id": "CLASH",
       "name": "Clash",
       "nameZh": "交鋒",
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Attack",
       "rarity": "Event",
@@ -15924,32 +15951,10 @@
       "url": "https://slaythespire2.net/zh-TW/card/clash"
     },
     {
-      "id": "DISTRACTION",
-      "name": "Distraction",
-      "nameZh": "聲東擊西",
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "將一張隨機技能牌加入你的<g>手牌</g>。本回合可免費打出。\n<g>消耗</g>。",
-        "upgraded": "將一張隨機技能牌加入你的<g>手牌</g>。本回合可免費打出。\n<g>消耗</g>。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "energy": "-1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/distraction"
-    },
-    {
       "id": "DUAL_WIELD",
       "name": "Dual Wield",
       "nameZh": "雙持",
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Event",
@@ -15968,30 +15973,10 @@
       "url": "https://slaythespire2.net/zh-TW/card/dual-wield"
     },
     {
-      "id": "ENLIGHTENMENT",
-      "name": "Enlightenment",
-      "nameZh": "開悟",
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "本回合中，將你<g>手牌</g>中所有牌的耗能降為 1。\n<g>消耗</g>。",
-        "upgraded": "本場戰鬥中，將你<g>手牌</g>中所有牌的耗能降為 1。\n<g>消耗</g>。"
-      },
-      "energy": 0,
-      "starCost": null,
-      "upgrade": null,
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/enlightenment"
-    },
-    {
       "id": "ENTRENCH",
       "name": "Entrench",
       "nameZh": "鞏固",
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Event",
@@ -16010,13 +15995,226 @@
       "url": "https://slaythespire2.net/zh-TW/card/entrench"
     },
     {
+      "id": "CALTROPS",
+      "name": "Caltrops",
+      "nameZh": "鐵蒺藜",
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Power",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "每當你被攻擊時，對攻擊者造成 3 點傷害。",
+        "upgraded": "每當你被攻擊時，對攻擊者造成 5 點傷害。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "thornspower": "+2"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/caltrops"
+    },
+    {
+      "id": "DISTRACTION",
+      "name": "Distraction",
+      "nameZh": "聲東擊西",
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "將一張隨機技能牌加入你的<g>手牌</g>。本回合可免費打出。\n<g>消耗</g>。",
+        "upgraded": "將一張隨機技能牌加入你的<g>手牌</g>。本回合可免費打出。\n<g>消耗</g>。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "energy": "-1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/distraction"
+    },
+    {
+      "id": "OUTMANEUVER",
+      "name": "Outmaneuver",
+      "nameZh": "搶占先機",
+      "aliases": [
+        "搶佔先機"
+      ],
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "下回合，獲得 <e/><e/>。",
+        "upgraded": "下回合，獲得 <e/><e/><e/>。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "energygain": "+1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/outmaneuver"
+    },
+    {
+      "id": "HELLO_WORLD",
+      "name": "Hello World",
+      "nameZh": "你好世界",
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Power",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "在你的回合開始時，將一張隨機普通牌加入你的<g>手牌</g>。",
+        "upgraded": "<g>固有</g>。\n在你的回合開始時，將一張隨機普通牌加入你的<g>手牌</g>。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "keywords": [
+          "Innate"
+        ]
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/hello-world"
+    },
+    {
+      "id": "REBOUND",
+      "name": "Rebound",
+      "nameZh": "回彈",
+      "aliases": [
+        "彈回"
+      ],
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Attack",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "造成 9 點傷害。\n將你本回合打出的下一張牌放到你的<g>抽牌堆</g>頂部。",
+        "upgraded": "造成 12 點傷害。\n將你本回合打出的下一張牌放到你的<g>抽牌堆</g>頂部。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+3"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/rebound"
+    },
+    {
+      "id": "RIP_AND_TEAR",
+      "name": "Rip and Tear",
+      "nameZh": "撕裂猛扯",
+      "aliases": [
+        "狂亂撕扯"
+      ],
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Attack",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "對一名隨機敵人造成 2 次 7 點傷害。",
+        "upgraded": "對一名隨機敵人造成 2 次 9 點傷害。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+2"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/rip-and-tear"
+    },
+    {
+      "id": "STACK",
+      "name": "Stack",
+      "nameZh": "堆疊",
+      "aliases": [
+        "堆棧"
+      ],
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "獲得與你<g>棄牌堆</g>中卡牌數量等量的<g>格擋</g>。",
+        "upgraded": "獲得與你<g>棄牌堆</g>中卡牌數量 +3等量的<g>格擋</g>。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "calculationbase": "+3"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/stack"
+    },
+    {
+      "id": "BYRD_SWOOP",
+      "name": "Byrd Swoop",
+      "nameZh": "異鳥俯衝",
+      "aliases": [
+        "異鳥撲擊"
+      ],
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Attack",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "造成 14 點傷害。",
+        "upgraded": "造成 18 點傷害。"
+      },
+      "energy": 0,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+4"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/byrd-swoop"
+    },
+    {
+      "id": "ENLIGHTENMENT",
+      "name": "Enlightenment",
+      "nameZh": "開悟",
+      "category": "Curse",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "本回合中，將你<g>手牌</g>中所有牌的耗能降為 1。\n<g>消耗</g>。",
+        "upgraded": "本場戰鬥中，將你<g>手牌</g>中所有牌的耗能降為 1。\n<g>消耗</g>。"
+      },
+      "energy": 0,
+      "starCost": null,
+      "upgrade": null,
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/enlightenment"
+    },
+    {
       "id": "EXTERMINATE",
       "name": "Exterminate",
       "nameZh": "滅絕",
       "aliases": [
         "殺滅"
       ],
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Attack",
       "rarity": "Event",
@@ -16041,7 +16239,7 @@
       "aliases": [
         "瘋狂進食"
       ],
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Event",
@@ -16060,34 +16258,10 @@
       "url": "https://slaythespire2.net/zh-TW/card/feeding-frenzy"
     },
     {
-      "id": "HELLO_WORLD",
-      "name": "Hello World",
-      "nameZh": "你好世界",
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Power",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "在你的回合開始時，將一張隨機普通牌加入你的<g>手牌</g>。",
-        "upgraded": "<g>固有</g>。\n在你的回合開始時，將一張隨機普通牌加入你的<g>手牌</g>。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "keywords": [
-          "Innate"
-        ]
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/hello-world"
-    },
-    {
       "id": "MAD_SCIENCE",
       "name": "Mad Science",
       "nameZh": "瘋狂科學",
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Attack",
       "rarity": "Event",
@@ -16114,7 +16288,7 @@
       "aliases": [
         "羽化"
       ],
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Event",
@@ -16133,35 +16307,10 @@
       "url": "https://slaythespire2.net/zh-TW/card/metamorphosis"
     },
     {
-      "id": "OUTMANEUVER",
-      "name": "Outmaneuver",
-      "nameZh": "搶占先機",
-      "aliases": [
-        "搶佔先機"
-      ],
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "下回合，獲得 <e/><e/>。",
-        "upgraded": "下回合，獲得 <e/><e/><e/>。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "energygain": "+1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/outmaneuver"
-    },
-    {
       "id": "PECK",
       "name": "Peck",
       "nameZh": "啄擊",
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Attack",
       "rarity": "Event",
@@ -16180,60 +16329,10 @@
       "url": "https://slaythespire2.net/zh-TW/card/peck"
     },
     {
-      "id": "REBOUND",
-      "name": "Rebound",
-      "nameZh": "回彈",
-      "aliases": [
-        "彈回"
-      ],
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Attack",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "造成 9 點傷害。\n將你本回合打出的下一張牌放到你的<g>抽牌堆</g>頂部。",
-        "upgraded": "造成 12 點傷害。\n將你本回合打出的下一張牌放到你的<g>抽牌堆</g>頂部。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+3"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/rebound"
-    },
-    {
-      "id": "RIP_AND_TEAR",
-      "name": "Rip and Tear",
-      "nameZh": "撕裂猛扯",
-      "aliases": [
-        "狂亂撕扯"
-      ],
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Attack",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "對一名隨機敵人造成 2 次 7 點傷害。",
-        "upgraded": "對一名隨機敵人造成 2 次 9 點傷害。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+2"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/rip-and-tear"
-    },
-    {
       "id": "SQUASH",
       "name": "Squash",
       "nameZh": "壓扁",
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Attack",
       "rarity": "Event",
@@ -16253,38 +16352,13 @@
       "url": "https://slaythespire2.net/zh-TW/card/squash"
     },
     {
-      "id": "STACK",
-      "name": "Stack",
-      "nameZh": "堆疊",
-      "aliases": [
-        "堆棧"
-      ],
-      "category": "Event",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "獲得與你<g>棄牌堆</g>中卡牌數量等量的<g>格擋</g>。",
-        "upgraded": "獲得與你<g>棄牌堆</g>中卡牌數量 +3等量的<g>格擋</g>。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "calculationbase": "+3"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/stack"
-    },
-    {
       "id": "TORIC_TOUGHNESS",
       "name": "Toric Toughness",
       "nameZh": "環狀韌性",
       "aliases": [
         "堅韌之環"
       ],
-      "category": "Event",
+      "category": "Curse",
       "originalPool": "Event",
       "type": "Skill",
       "rarity": "Event",

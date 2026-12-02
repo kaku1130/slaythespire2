@@ -57,6 +57,8 @@ async function main(){
   const zh=localized.get(raw.id);assert.ok(zh&&zh.slug===raw.slug,raw.id+' localized card');
   const card=Object.fromEntries(fields.filter(key=>raw[key]!==undefined).map(key=>[key,raw[key]]));
   card.descBase=normalizeEffect(raw.descBase,raw);card.descUpgraded=normalizeEffect(raw.descUpgraded,raw);cards.push(card);
+  card.multiplayerOnly=require('./multiplayer-card.cjs')(card);
+  if(card.multiplayerOnly)card.multiplayerLabel='多人遊戲卡牌';
   const prior=oldChinese.get(card.id),aliases=[...(prior?.aliases||[]),...(prior&&prior.name!==zh.name?[prior.name]:[])];
   chinese.push({id:card.id,name:zh.name,slug:card.slug,descBase:normalizeEffect(zh.descBase,zh),descUpgraded:normalizeEffect(zh.descUpgraded,zh),...(aliases.length?{aliases:[...new Set(aliases)].filter(name=>name!==zh.name)}:{})});
   const changed=old.has(card.id)?['name','pool','type','rarity','energy','starCost','upgrade','descBase','descUpgraded'].filter(key=>comparable(old.get(card.id)[key])!==comparable(card[key])):['added'];
@@ -69,6 +71,7 @@ async function main(){
   const available=!!card.upgrade||card.descBase!==card.descUpgraded;
   details.push({...oldDetails.get(card.id),id:card.id,name:card.name,nameZh:zh.name,source:'https://slaythespire2.net/card/'+card.slug,
    type:card.type,rarity:card.rarity,character:card.pool,tier:tiers.get(card.id)||null,
+   multiplayerOnly:card.multiplayerOnly,multiplayerLabel:card.multiplayerOnly?'多人遊戲卡牌':undefined,
    effect:{base:card.descBase,upgraded:available?card.descUpgraded:null},stats,
    keywords:(raw.keywords||[]).map(name=>({name,description:Object.values(pages.en.hoverTips).find(tip=>tip.title===name)?.description||''})),
    builds:oldDetails.get(card.id)?.builds||[],aliases:[...new Set(aliases)].filter(name=>name!==zh.name),version:pages.en.version,

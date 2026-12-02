@@ -8,6 +8,12 @@ const navigation = require('./site-navigation.cjs');
 
 const cards = JSON.parse(fs.readFileSync('data/cards/cards-source.json', 'utf8'));
 const singlePlayerCount=cards.filter(card=>!require('./multiplayer-card.cjs')(card)).length;
+const eventPoolOrder=['ironclad','silent','regent','necrobinder','defect','colorless'];
+const eventCardPoolRanks=Object.fromEntries(cards.filter(card=>card.rarity==='Event').map(card=>{
+  const source=require('../../data/cards/downloaded-card-images.json').cards[card.id]?.source||'';
+  const character=source.match(/\/cards\/(ironclad|silent|regent|necrobinder|defect)\//)?.[1]||'colorless';
+  return [card.id,eventPoolOrder.indexOf(character)];
+}));
 const chineseSource = JSON.parse(fs.readFileSync('data/cards/cards-zh-TW.json','utf8'));
 const chineseCards = new Map(chineseSource.cards.map(c=>[c.id,c]));
 const tierSource = JSON.parse(fs.readFileSync('data/cards/tiers-source.json', 'utf8'));
@@ -24,8 +30,8 @@ function renderCardFilters(groups) {
       return '<button type="button" value="' + value + '" aria-pressed="' + selected + '"' + (key === 'energy' && value === 'gain' ? ' aria-label="增加能量" title="增加能量"' : '') + '>' + (key === 'energy' && value === 'gain' ? '' : (filterLabels[value] || value || 'All')) + (key === 'energy' ? resourceIcons.energy : '') + (key === 'energy' && value === 'gain' ? '<span>Gain Energy</span>' : '') + '</button>';
     }).join('');
     if (key === 'character') buttons = require('./character-filter.cjs')(buttons, {
-      iconPaths:{Colorless:'assets/cards/icons/colorless.webp', Event:'assets/cards/icons/event.webp', Curse:'assets/cards/icons/other.webp'},
-      labels:{Colorless:'Colorless', Event:'Event', Curse:'Curse、Quest'}
+      iconPaths:{Colorless:'assets/cards/icons/colorless.webp', Ancient:'assets/cards/icons/event.webp', Curse:'assets/cards/icons/other.webp'},
+      labels:{Colorless:'Colorless', Ancient:'Ancient', Curse:'Event、Curse、Quest'}
     });
     return '<div class="card-filter-row"><span>' + label + '</span><div class="card-filter-buttons" id="card-filter-' + key + '" role="group" aria-label="' + label + '">' + buttons + '</div></div>';
   }).join('') + '</div>';
@@ -34,9 +40,13 @@ const expected = categories.map(pool=>cards.filter(card=>category(card)===pool).
 assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
 assert.equal(expected.reduce((sum,count)=>sum+count,0), cards.length);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-const poolLabels={Ironclad:'鐵甲戰士',Silent:'靜默獵手',Defect:'故障機器人',Necrobinder:'亡靈契約師',Regent:'儲君',Colorless:'無色',Curse:'詛咒',Event:'事件',Quest:'任務'};
-const poolColors={Ironclad:'#dc6c68',Silent:'#70bf8b',Regent:'#e3bf72',Necrobinder:'#b595dd',Defect:'#6faeee',Colorless:'#aab6c4',Curse:'#cf8098',Status:'#aab6c4',Event:'#6ac1b4',Token:'#aab6c4',Quest:'#c8ab79'};
+const poolLabels={Ironclad:'鐵甲戰士',Silent:'靜默獵手',Defect:'故障機器人',Necrobinder:'亡靈契約師',Regent:'儲君',Colorless:'無色',Ancient:'遠古',Curse:'詛咒',Event:'事件',Quest:'任務'};
+const poolColors={Ironclad:'#dc6c68',Silent:'#70bf8b',Regent:'#e3bf72',Necrobinder:'#b595dd',Defect:'#6faeee',Colorless:'#aab6c4',Ancient:'#c49aef',Curse:'#cf8098',Status:'#aab6c4',Event:'#6ac1b4',Token:'#aab6c4',Quest:'#c8ab79'};
 function compareCards(a,b,key='rarity',direction=1){
+  if(key==='rarity'&&a.rarity==='Event'&&b.rarity==='Event'){
+    const poolDifference=(eventCardPoolRanks[a.id]??5)-(eventCardPoolRanks[b.id]??5);
+    if(poolDifference)return poolDifference;
+  }
   const rarityOrder=['Basic','Common','Uncommon','Rare','Ancient','Event','Curse','Status','Token','Quest'];
   const text=(x,y)=>String(x).localeCompare(String(y),'en',{sensitivity:'base'});
   const rank=x=>{const i=rarityOrder.indexOf(x);return i<0?rarityOrder.length:i;};
@@ -317,7 +327,7 @@ html body main#main-content,html body .site-header>.site-header-inner{width:100%
 ${fs.readFileSync('assets/cards/compact-cards.css','utf8')}
 ${fs.readFileSync('assets/cards/search-control.css','utf8')}
 </style></head><body data-view="grid">${navigation.renderHeader('cards')}<main id="main-content">
-<div class="tools" id="tools"><div class="inline-search card-search"><label class="sr-only" for="search">搜尋關鍵字</label><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍</span></button></div></div>${renderCardFilters([['Character','character',["Ironclad","Silent","Regent","Necrobinder","Defect","Colorless","Event","Curse"]],['Type','type',["Attack","Skill","Power"]],['Rarity','rarity',["Basic","Common","Uncommon","Rare","Ancient"]]])}${renderCardFilters([['Energy','energy',['0','1','2','3+','X','gain','good-upgrade']]])}<p id="card-filter-result" class="card-filter-result" role="status" aria-live="polite" aria-atomic="true">符合張數 / 總卡片數：0 / ${cards.length}</p></div>
+<div class="tools" id="tools"><div class="inline-search card-search"><label class="sr-only" for="search">搜尋關鍵字</label><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍</span></button></div></div>${renderCardFilters([['Character','character',["Ironclad","Silent","Regent","Necrobinder","Defect","Colorless","Ancient","Curse"]],['Type','type',["Attack","Skill","Power"]],['Rarity','rarity',["Basic","Common","Uncommon","Rare"]]])}${renderCardFilters([['Energy','energy',['0','1','2','3+','X','gain','good-upgrade']]])}<p id="card-filter-result" class="card-filter-result" role="status" aria-live="polite" aria-atomic="true">符合張數 / 總卡片數：0 / ${cards.length}</p></div>
 <div id="card-scroll" class="card-scroll" role="region" aria-label="卡牌表格" tabindex="0">${sections}<p id="empty" hidden>找不到符合條件的卡片，請調整搜尋文字、分類或稀有度。</p>
 </div>
 </main>
@@ -366,7 +376,7 @@ function cardMatchesFilters(row, section, selected) {
   const baseEnergy=row.dataset.baseEnergy;
   const energyGroup=Number(baseEnergy)>=3?'3+':baseEnergy;
   const energyCosts=[...energies].filter(value=>!['gain','good-upgrade'].includes(value));
-  return row.dataset.multiplayer!=='true' && (!characters.size||characters.has(section.dataset.filterCategory))
+  return row.dataset.multiplayer!=='true' && (!characters.size||characters.has(section.dataset.filterCategory)||(characters.has('Ancient')&&row.dataset.rarity==='Ancient'))
     && (!rarities.size||rarities.has(row.dataset.rarity))
     && (!types.size||types.has(row.dataset.type))
     && (!energyCosts.length||energyCosts.includes(energyGroup)||(energies.has('X')&&row.dataset.id==='STARDUST'))
@@ -415,6 +425,7 @@ if (search.value.trim()) searchAllCards();
 else filter();
 
 
+const eventCardPoolRanks=${JSON.stringify(eventCardPoolRanks)};
 ${compareCards.toString()}
 for(const table of document.querySelectorAll('table')){
   const tbody=table.querySelector('tbody'),section=table.closest('section');
@@ -459,7 +470,7 @@ window.addEventListener('hashchange',revealLinkedCard);revealLinkedCard();
 
 </script></body></html>`;
 require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>','<script src="assets/cards/search-controls.js"></script><script src="assets/cards/compact-cards.js?v=22"></script></body>'));
-const manifest={source:'https://slaythespire2.net/card',chineseSource:chineseSource.source,retrievedDate:chineseSource.retrievedDate,version:chineseSource.version,balanceUpdate:chineseSource.balanceUpdate,tierSource:tierSource.source,tierRetrievedDate:tierSource.retrievedDate,total:cards.length,categories:Object.fromEntries(categories.map((p,i)=>[p,expected[i]])),cards:groups.flatMap(pool=>cards.filter(c=>group(c)===pool).sort((a,b)=>compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)})).map(c=>({id:c.id,name:c.name,nameZh:chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases?{aliases:chineseCards.get(c.id).aliases}:{}),...(chineseCards.get(c.id).notes?{notes:chineseCards.get(c.id).notes}:{}),...(c.availability?{availability:c.availability}:{}),...(c.canGenerateInCombat!==undefined?{canGenerateInCombat:c.canGenerateInCombat}:{}),category:category(c),originalPool:c.pool,type:c.type,rarity:c.rarity,rarityZh:rarityLabels[c.rarity],tier:tiers.get(c.id)||null,effect:{base:chineseCards.get(c.id).descBase,upgraded:canUpgrade(c)?chineseCards.get(c.id).descUpgraded:null},energy:c.energy??null,starCost:c.starCost??null,upgrade:c.upgrade??null,builds:(buildsByCard[c.id]||[]).map(b=>({...b,sourceUrl:b.url,url:localBuildUrl(b)})),url:c.sourceZh||'https://slaythespire2.net/zh-TW/card/'+c.slug})))};
+const manifest={source:'https://slaythespire2.net/card',chineseSource:chineseSource.source,retrievedDate:chineseSource.retrievedDate,version:chineseSource.version,balanceUpdate:chineseSource.balanceUpdate,tierSource:tierSource.source,tierRetrievedDate:tierSource.retrievedDate,total:cards.length,categories:Object.fromEntries(categories.map((p,i)=>[p,expected[i]])),cards:groups.flatMap(pool=>cards.filter(c=>group(c)===pool).sort((a,b)=>compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)})).map(c=>({id:c.id,name:c.name,nameZh:chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases?{aliases:chineseCards.get(c.id).aliases}:{}),...(chineseCards.get(c.id).notes?{notes:chineseCards.get(c.id).notes}:{}),...(c.availability?{availability:c.availability}:{}),...(require('./multiplayer-card.cjs')(c)?{multiplayerOnly:true,multiplayerLabel:'多人遊戲卡牌'}:{}),...(c.canGenerateInCombat!==undefined?{canGenerateInCombat:c.canGenerateInCombat}:{}),category:category(c),originalPool:c.pool,type:c.type,rarity:c.rarity,rarityZh:rarityLabels[c.rarity],tier:tiers.get(c.id)||null,effect:{base:chineseCards.get(c.id).descBase,upgraded:canUpgrade(c)?chineseCards.get(c.id).descUpgraded:null},energy:c.energy??null,starCost:c.starCost??null,upgrade:c.upgrade??null,builds:(buildsByCard[c.id]||[]).map(b=>({...b,sourceUrl:b.url,url:localBuildUrl(b)})),url:c.sourceZh||'https://slaythespire2.net/zh-TW/card/'+c.slug})))};
 fs.writeFileSync('data/cards/cards.json',JSON.stringify(manifest,null,2));
 assert.equal((html.match(/<tr id="card-[^"]+" role="row" data-name=/g)||[]).length,cards.length);
 assert.equal((html.match(/<section data-pool=/g)||[]).length,groups.length);

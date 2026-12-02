@@ -32,6 +32,7 @@ html = html.replace(/<tr id="card-([^"]+)"[^>]*>[\s\S]*?<\/tr>/g, (original, id)
   let row = original.replace(/^<tr[^>]*>/, tag => {
     tag = attribute(tag, 'class', 'card-detail-row');
     tag = attribute(tag, 'data-multiplayer', String(require('./multiplayer-card.cjs')(card)));
+    if(require('./multiplayer-card.cjs')(card))tag = attribute(tag, 'data-multiplayer-label', '多人遊戲卡牌');
     tag = attribute(tag, 'data-type', card.type);
     const baseEnergy=plain((card.stats.find(stat=>stat.label==='Energy cost')?.value||'').split('→')[0]).match(/^(\d+|X)$/)?.[1]||'';
     tag = attribute(tag, 'data-base-energy', baseEnergy);
