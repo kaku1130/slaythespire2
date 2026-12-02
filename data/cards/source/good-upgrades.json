@@ -1,0 +1,2013 @@
+{
+  "checkedAt": "2026-12-02T15:17:10.158Z",
+  "lists": [
+    {
+      "character": "Ironclad",
+      "url": "https://sts2.untapped.gg/en/tier-list/004de170-026a-4dd4-a280-3b904be0b5d6/beta",
+      "name": "Baalorlord Ironclad Tier List",
+      "version": "v0.111.0",
+      "cards": [
+        {
+          "id": "OFFERING",
+          "goodUpgrade": true
+        },
+        {
+          "id": "UNMOVABLE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BREAK",
+          "goodUpgrade": true
+        },
+        {
+          "id": "COLOSSUS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "EVIL_EYE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DOMINATE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DARK_EMBRACE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "VICIOUS",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BLOODLETTING",
+          "goodUpgrade": true
+        },
+        {
+          "id": "FIEND_FIRE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "STOKE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "THRASH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PILLAGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CRUELTY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "POMMEL_STRIKE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "IMPERVIOUS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RAGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FLASH_OF_STEEL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FINESSE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FISTICUFFS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PROLONG",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PANIC_BUTTON",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SHOCKWAVE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CALAMITY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "MIDNIGHT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "AGGRESSION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CORRUPTION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "JUGGERNAUT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "NOT_YET",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PACTS_END",
+          "goodUpgrade": true
+        },
+        {
+          "id": "PYRE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CRIMSON_MANTLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BATTLE_TRANCE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "FEED",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ONE_TWO_PUNCH",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ANGER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "STOMP",
+          "goodUpgrade": true
+        },
+        {
+          "id": "UPPERCUT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "UNRELENTING",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ASHEN_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BULLY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CASCADE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "FLAME_BARRIER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TAUNT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SHRUG_IT_OFF",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FEEL_NO_PAIN",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FIGHT_ME",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BLUDGEON",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BURNING_PACT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "FORGOTTEN_RITUAL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HEADBUTT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BODY_SLAM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "HEMOKINESIS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "WHIRLWIND",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DEMONIC_SHIELD",
+          "goodUpgrade": false
+        },
+        {
+          "id": "THRUMMING_HATCHET",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DISCOVERY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HAND_OF_GREED",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BLAZE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BRAND",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CONFLAGRATION",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DISMANTLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TEAR_ASUNDER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PRIMAL_FORCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SPITE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "INFERNAL_BLADE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SECOND_WIND",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RUPTURE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BREAKTHROUGH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ARMAMENTS",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BLOOD_WALL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TRUE_GRIT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "STONE_ARMOR",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BARRICADE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "STAMPEDE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "JUGGLING",
+          "goodUpgrade": false
+        },
+        {
+          "id": "IRON_WAVE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TREMBLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MOLTEN_FIST",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PERFECTED_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MANGLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HOWL_FROM_BEYOND",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SETUP_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "THE_GAMBIT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DUAL_WIELD",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ENTRENCH",
+          "goodUpgrade": true
+        },
+        {
+          "id": "OUTRAGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HELLRAISER",
+          "goodUpgrade": true
+        },
+        {
+          "id": "INFERNO",
+          "goodUpgrade": false
+        },
+        {
+          "id": "INFLAME",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CINDER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RAMPAGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "EXPECT_A_FIGHT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TWIN_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "THUNDERCLAP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SWORD_BOOMERANG",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DRUM_OF_BATTLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEMON_FORM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "STRIKE_IRONCLAD",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEFEND_IRONCLAD",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BASH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CLASH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HAVOC",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TANK",
+          "goodUpgrade": false
+        }
+      ]
+    },
+    {
+      "character": "Silent",
+      "url": "https://sts2.untapped.gg/en/tier-list/6d61ea21-0552-4c49-8bb5-a5c15530fc00/beta",
+      "name": "Baalorlord Silent Tier List",
+      "version": "v0.111.0",
+      "cards": [
+        {
+          "id": "ADRENALINE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CALCULATED_GAMBLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "WELL_LAID_PLANS",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CORROSIVE_WAVE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SHADOWMELD",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ACROBATICS",
+          "goodUpgrade": true
+        },
+        {
+          "id": "PREPARED",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BURST",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TOOLS_OF_THE_TRADE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TACTICIAN",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PIERCING_WAIL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HAND_TRICK",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FLANKING",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FASTEN",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SECRET_TECHNIQUE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MASTER_OF_STRATEGY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PRODUCTION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SPLASH",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TRACKING",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SUPPRESS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "WRAITH_FORM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "AFTERIMAGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ACCELERANT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "OUTBREAK",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MALAISE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "UNTOUCHABLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "REFLEX",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ABRASIVE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FOOTWORK",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BLADE_OF_INK",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BACKFLIP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "LEG_SWEEP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BLUR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PINPOINT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FLECHETTES",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ECHOING_SLASH",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BOUNCING_FLASK",
+          "goodUpgrade": true
+        },
+        {
+          "id": "NOXIOUS_FUMES",
+          "goodUpgrade": true
+        },
+        {
+          "id": "HAZE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BUBBLE_BUBBLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HIDDEN_DAGGERS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SPEEDSTER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ESCAPE_PLAN",
+          "goodUpgrade": false
+        },
+        {
+          "id": "NIGHTMARE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SHADOW_STEP",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BULLET_TIME",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SNEAKY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "NEUTRALIZE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SIDESTEP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PANACHE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FINESSE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "IMPATIENCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CALTROPS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CONCOCT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FADE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "EXPOSE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MEMENTO_MORI",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MURDER",
+          "goodUpgrade": true
+        },
+        {
+          "id": "THE_HUNT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "KNIFE_TRAP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ACCURACY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PHANTOM_BLADES",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FAN_OF_KNIVES",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ANTICIPATE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ASSASSINATE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BACKSTAB",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DASH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MIRAGE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "MASTER_PLANNER",
+          "goodUpgrade": true
+        },
+        {
+          "id": "STORM_OF_STEEL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "POUNCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "EXPERTISE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEFLECT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "LEADING_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DAGGER_THROW",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SNAKEBITE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "PREDATOR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SKEWER",
+          "goodUpgrade": true
+        },
+        {
+          "id": "STRANGLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FLICK_FLACK",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FINISHER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SCARE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DODGE_AND_ROLL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SURVIVOR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEFEND_SILENT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "OUTMANEUVER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BLADE_SYMPHONY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEADLY_POISON",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ENVENOM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SERPENT_FORM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GRAND_FINALE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PRECISE_CUT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "POISONED_STAB",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CLOAK_AND_DAGGER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "UP_MY_SLEEVE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FOLLOW_THROUGH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SUCKER_PUNCH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BLADE_DANCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DAGGER_SPRAY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "RICOCHET",
+          "goodUpgrade": false
+        },
+        {
+          "id": "INFINITE_BLADES",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SLICE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DISTRACTION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "STRIKE_SILENT",
+          "goodUpgrade": false
+        }
+      ]
+    },
+    {
+      "character": "Regent",
+      "url": "https://sts2.untapped.gg/en/tier-list/0e6c1e23-bec6-4887-a9e0-dbf49ede974d/beta",
+      "name": "Baalorlord Regent Tierlist",
+      "version": "v0.111.0",
+      "cards": [
+        {
+          "id": "THE_SEALED_THRONE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "REFLECT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "VOID_FORM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BULWARK",
+          "goodUpgrade": false
+        },
+        {
+          "id": "GUARDS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BIG_BANG",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TYRANNY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CHARGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PARTICLE_WALL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BOMBARDMENT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ARSENAL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "COMET",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DECISIONS_DECISIONS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DISCOVERY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SPLASH",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CALAMITY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ENTROPY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "METEOR_SHOWER",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CRASH_LANDING",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ASTRAL_PULSE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ROYAL_GAMBLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HIDDEN_CACHE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GAMMA_BLAST",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ORBIT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "PALE_BLUE_DOT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "THE_SMITH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "KINGLY_KICK",
+          "goodUpgrade": false
+        },
+        {
+          "id": "KINGLY_PUNCH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "GUIDING_STAR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SPECTRUM_SHIFT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CHILD_OF_THE_STARS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PILLAR_OF_CREATION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BEGONE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "GLITTERSTREAM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "QUASAR",
+          "goodUpgrade": true
+        },
+        {
+          "id": "MANIFEST_AUTHORITY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CONVERGENCE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GLOW",
+          "goodUpgrade": true
+        },
+        {
+          "id": "KNOW_THY_PLACE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SUPERMASSIVE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FOREGONE_CONCLUSION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HEAVENLY_DRILL",
+          "goodUpgrade": true
+        },
+        {
+          "id": "LARGESSE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "JACK_OF_ALL_TRADES",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PREP_TIME",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PLOT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TUTOR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BLACK_HOLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ROYALTIES",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SWORD_SAGE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "HAMMER_TIME",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DYING_STAR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "I_AM_INVINCIBLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MAKE_IT_SO",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BUNDLE_OF_JOY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ALIGNMENT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "COLLISION_COURSE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SHINING_STRIKE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SUMMON_FORTH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PHOTON_CUT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GATHER_LIGHT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CLOAK_OF_STARS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PATTER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RADIATE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "STARDUST",
+          "goodUpgrade": true
+        },
+        {
+          "id": "HEGEMONY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CELESTIAL_MIGHT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "REFINE_BLADE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CRUSH_UNDER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CONQUEROR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FURNACE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PARRY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HEIRLOOM_HAMMER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MONARCHS_GAZE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "PROPHESIZE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TERRAFORMING",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FALLING_STAR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "GENESIS",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SEEKING_EDGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "COSMIC_INDIFFERENCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "KNOCKOUT_BLOW",
+          "goodUpgrade": false
+        },
+        {
+          "id": "WROUGHT_IN_WAR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SOLAR_STRIKE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GLIMMER",
+          "goodUpgrade": true
+        },
+        {
+          "id": "MONOLOGUE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SPOILS_OF_BATTLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BEAT_INTO_SHAPE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CRESCENT_SPEAR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "VENERATE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DEFEND_REGENT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CONSTELLATION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "NEUTRON_AEGIS",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SEVEN_STARS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEVASTATE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "LUNAR_BLAST",
+          "goodUpgrade": false
+        },
+        {
+          "id": "STRIKE_REGENT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RESONANCE",
+          "goodUpgrade": false
+        }
+      ]
+    },
+    {
+      "character": "Necrobinder",
+      "url": "https://sts2.untapped.gg/en/tier-list/43d0b41f-7d6d-4ce9-928e-c1310a413983/beta",
+      "name": "Baalorlord Necrobinder Tier List",
+      "version": "v0.111.0",
+      "cards": [
+        {
+          "id": "SLEIGHT_OF_FLESH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEMESNE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "NEUROSURGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CALL_OF_THE_VOID",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BANSHEES_CRY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DEATHS_DOOR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BORROWED_TIME",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DELAY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "END_OF_DAYS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "OBLIVION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SQUEEZE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ERADICATE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SHARED_FATE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ENFEEBLING_TOUCH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PROTECTOR",
+          "goodUpgrade": true
+        },
+        {
+          "id": "FORBIDDEN_GRIMOIRE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "REANIMATE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TRANSFIGURE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEATHBRINGER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FRIENDSHIP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "LETHALITY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SPIRIT_OF_ASH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEFY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "THE_SCYTHE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEBILITATE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "PUTREFY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "UNDEATH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DREDGE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BONE_SHARDS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DANSE_MACABRE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GRAVE_WARDEN",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SPUR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MELANCHOLY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SNAP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FETCH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SEANCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DIRGE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CAPTURE_SPIRIT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HANG",
+          "goodUpgrade": false
+        },
+        {
+          "id": "NECRO_MASTERY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "COUNTDOWN",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SHROUD",
+          "goodUpgrade": true
+        },
+        {
+          "id": "UNLEASH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BODYGUARD",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GLIMPSE_BEYOND",
+          "goodUpgrade": false
+        },
+        {
+          "id": "EIDOLON",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TIMES_UP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "REAPER_FORM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SENTRY_MODE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "NO_ESCAPE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "NEGATIVE_PULSE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "REAP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CALCIFY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CLEANSE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "AFTERLIFE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RATTLE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEATH_MARCH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HIGH_FIVE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "POKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FLATTEN",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SIC_EM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SEVERANCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEFILE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "REAVE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "INVOKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SOW",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DRAIN_POWER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MISERY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PULL_AGGRO",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PAGESTORM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "LEGION_OF_BONE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEVOUR_LIFE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SACRIFICE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SOUL_STORM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HAUNT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PULL_FROM_BELOW",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RIGHT_HAND_HAND",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SCOURGE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SCULPTING_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "VEILPIERCER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FEAR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BLIGHT_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "WISP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "PARSE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEFEND_NECROBINDER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BURY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "GRAVEBLAST",
+          "goodUpgrade": false
+        },
+        {
+          "id": "STRIKE_NECROBINDER",
+          "goodUpgrade": false
+        }
+      ]
+    },
+    {
+      "character": "Defect",
+      "url": "https://sts2.untapped.gg/en/tier-list/5a512e04-4583-4a16-9271-d46864c6cb4c/beta",
+      "name": "Baalorlord Defect Tier List",
+      "version": "v0.111.0",
+      "cards": [
+        {
+          "id": "ECHO_FORM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HOLOGRAM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SUPERCRITICAL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CHILL",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TURBO",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GLACIER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEFRAGMENT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "MODDED",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ALL_FOR_ONE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "COMPILE_DRIVER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "GO_FOR_THE_EYES",
+          "goodUpgrade": true
+        },
+        {
+          "id": "WHITE_NOISE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "OVERCLOCK",
+          "goodUpgrade": true
+        },
+        {
+          "id": "QUADCAST",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SKIM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "JACKPOT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "MASTER_OF_STRATEGY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BIASED_COGNITION",
+          "goodUpgrade": true
+        },
+        {
+          "id": "VOLTAIC",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BEAM_CELL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FERAL",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SUBROUTINE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SPINNER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BUFFER",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SHATTER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HYPERBEAM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ICE_LANCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SHADOW_SHIELD",
+          "goodUpgrade": false
+        },
+        {
+          "id": "REFRACT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "NULL",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GLASSWORK",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BALL_LIGHTNING",
+          "goodUpgrade": false
+        },
+        {
+          "id": "COLD_SNAP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MACHINE_LEARNING",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SYNCHRONIZE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BULK_UP",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SUNDER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DARKNESS",
+          "goodUpgrade": true
+        },
+        {
+          "id": "GENETIC_ALGORITHM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "COOLANT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TESLA_COIL",
+          "goodUpgrade": true
+        },
+        {
+          "id": "BOOST_AWAY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BOOT_SEQUENCE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "LIGHTNING_ROD",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CHARGE_BATTERY",
+          "goodUpgrade": false
+        },
+        {
+          "id": "BARRAGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "GUNK_UP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FOCUSED_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HOTFIX",
+          "goodUpgrade": true
+        },
+        {
+          "id": "TRASH_TO_TREASURE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ROCKET_PUNCH",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ENERGY_SURGE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "AUTOMATION",
+          "goodUpgrade": true
+        },
+        {
+          "id": "EQUILIBRIUM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HIBERNATE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ONE_FOR_ALL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SIGNAL_BOOST",
+          "goodUpgrade": true
+        },
+        {
+          "id": "ITERATION",
+          "goodUpgrade": true
+        },
+        {
+          "id": "SMOKESTACK",
+          "goodUpgrade": false
+        },
+        {
+          "id": "THUNDER",
+          "goodUpgrade": false
+        },
+        {
+          "id": "METEOR_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HELIX_DRILL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CREATIVE_AI",
+          "goodUpgrade": true
+        },
+        {
+          "id": "MULTI_CAST",
+          "goodUpgrade": true
+        },
+        {
+          "id": "CAPACITOR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CLAW",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ADAPTIVE_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RAINBOW",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FTL",
+          "goodUpgrade": false
+        },
+        {
+          "id": "COMPACT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "FIGHT_THROUGH",
+          "goodUpgrade": false
+        },
+        {
+          "id": "COOLHEADED",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SCRAPE",
+          "goodUpgrade": true
+        },
+        {
+          "id": "STORM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "FUSION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SCAVENGE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DOUBLE_ENERGY",
+          "goodUpgrade": true
+        },
+        {
+          "id": "FLAK_CANNON",
+          "goodUpgrade": false
+        },
+        {
+          "id": "ZAP",
+          "goodUpgrade": true
+        },
+        {
+          "id": "DUALCAST",
+          "goodUpgrade": true
+        },
+        {
+          "id": "IGNITION",
+          "goodUpgrade": false
+        },
+        {
+          "id": "REBOUND",
+          "goodUpgrade": false
+        },
+        {
+          "id": "STACK",
+          "goodUpgrade": false
+        },
+        {
+          "id": "MOMENTUM_STRIKE",
+          "goodUpgrade": false
+        },
+        {
+          "id": "IMITATION_LEARNING",
+          "goodUpgrade": false
+        },
+        {
+          "id": "TEMPEST",
+          "goodUpgrade": true
+        },
+        {
+          "id": "HAILSTORM",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CONSUMING_SHADOW",
+          "goodUpgrade": false
+        },
+        {
+          "id": "HELLO_WORLD",
+          "goodUpgrade": false
+        },
+        {
+          "id": "RIP_AND_TEAR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SWEEPING_BEAM",
+          "goodUpgrade": true
+        },
+        {
+          "id": "LEAP",
+          "goodUpgrade": false
+        },
+        {
+          "id": "SYNTHESIS",
+          "goodUpgrade": false
+        },
+        {
+          "id": "DEFEND_DEFECT",
+          "goodUpgrade": false
+        },
+        {
+          "id": "LOOP",
+          "goodUpgrade": true
+        },
+        {
+          "id": "REBOOT",
+          "goodUpgrade": true
+        },
+        {
+          "id": "UPROAR",
+          "goodUpgrade": false
+        },
+        {
+          "id": "CHAOS",
+          "goodUpgrade": true
+        },
+        {
+          "id": "STRIKE_DEFECT",
+          "goodUpgrade": false
+        }
+      ]
+    }
+  ]
+}

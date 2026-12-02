@@ -31,11 +31,10 @@ html = html.replace(/<tr id="card-([^"]+)"[^>]*>[\s\S]*?<\/tr>/g, (original, id)
   count++;
   let row = original.replace(/^<tr[^>]*>/, tag => {
     tag = attribute(tag, 'class', 'card-detail-row');
+    tag = attribute(tag, 'data-multiplayer', String(require('./multiplayer-card.cjs')(card)));
     tag = attribute(tag, 'data-type', card.type);
     const baseEnergy=plain((card.stats.find(stat=>stat.label==='Energy cost')?.value||'').split('→')[0]).match(/^(\d+|X)$/)?.[1]||'';
     tag = attribute(tag, 'data-base-energy', baseEnergy);
-    const upgradedEnergy=plain((card.stats.find(stat=>stat.label==='Energy cost')?.value||'').split('→')[1]||'');
-    tag = attribute(tag, 'data-cost-down', String(card.effect.upgraded!==null && /^\d+$/.test(baseEnergy) && /^\d+$/.test(upgradedEnergy) && Number(upgradedEnergy)<Number(baseEnergy)));
     tag = attribute(tag, 'data-energy-gain', String(require('./energy-gain.cjs')(card)));
     tag = attribute(tag, 'data-rarity', card.rarity);
     tag = attribute(tag, 'data-name-en', card.name.toLowerCase());
