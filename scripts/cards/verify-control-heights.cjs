@@ -8,7 +8,7 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
   const page=await browser.newPage({viewport:{width:1440,height:1100}});
   await page.goto(pathToFileURL(path.resolve('relics.html')).href);
   const height=await page.locator('#search').evaluate(node=>node.getBoundingClientRect().height);
-  assert.equal(height,48);
+  assert.equal(height,50);
   for(const file of ['cards.html','relics.html','potions.html','monsters.html']){
    await page.goto(pathToFileURL(path.resolve(file)).href);
    const fields=page.locator('.search-control,.search-control input#search,.filter-menu-toggle');
@@ -39,6 +39,6 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    }
    if(file==='relics.html'||file==='monsters.html')await page.screenshot({path:path.join(process.env.TEMP,file.replace('.html','')+'-control-heights.png')});
   }
-  console.log('PASS: all catalog search bars and adjacent actions, search controls match card buttons at 48px; potion rarity controls removed.');
+  console.log('PASS: all catalog search bars and adjacent actions, search controls match card buttons at 50px; potion rarity controls removed.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

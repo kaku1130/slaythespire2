@@ -1168,7 +1168,20 @@ html body main#main-content#main-content .site-attribution a {
   color:#6b7280!important;
 }
 
-:root {--catalog-control-height:48px;--catalog-button-height:48px;--catalog-icon-button-height:50px}
+:root {--site-button-height:50px;--catalog-control-height:var(--site-button-height);--catalog-button-height:var(--site-button-height);--catalog-icon-button-height:var(--site-button-height)}
+html body button,
+html body [role=button],
+html body main#main-content#main-content#main-content#main-content#main-content :is(button,[role=button]),
+html body .site-header .site-nav.site-nav>a,
+html body .site-header .game-info-dropdown.game-info-dropdown,
+html body .site-header .game-info-dropdown.game-info-dropdown>summary {
+ box-sizing:border-box;height:var(--site-button-height)!important;
+ min-height:var(--site-button-height)!important;max-height:var(--site-button-height)!important;
+ align-items:center;justify-content:center;
+}
+html body .site-header .site-nav.site-nav>a {padding-block:6px!important}
+html body .site-header .site-nav .site-nav-visual {height:36px!important;max-height:36px!important}
+html body .site-header .site-nav .site-nav-icon {max-width:36px!important;max-height:36px!important}
 html body main#main-content#main-content#main-content .search-control,
 html body main#main-content#main-content#main-content .search-control input#search,
 html body main#main-content#main-content#main-content .shared-page-search input#search,
@@ -2291,7 +2304,20 @@ html body main#main-content#main-content .site-attribution a {
   color:#6b7280!important;
 }
 
-:root {--catalog-control-height:48px;--catalog-button-height:48px;--catalog-icon-button-height:50px}
+:root {--site-button-height:50px;--catalog-control-height:var(--site-button-height);--catalog-button-height:var(--site-button-height);--catalog-icon-button-height:var(--site-button-height)}
+html body button,
+html body [role=button],
+html body main#main-content#main-content#main-content#main-content#main-content :is(button,[role=button]),
+html body .site-header .site-nav.site-nav>a,
+html body .site-header .game-info-dropdown.game-info-dropdown,
+html body .site-header .game-info-dropdown.game-info-dropdown>summary {
+ box-sizing:border-box;height:var(--site-button-height)!important;
+ min-height:var(--site-button-height)!important;max-height:var(--site-button-height)!important;
+ align-items:center;justify-content:center;
+}
+html body .site-header .site-nav.site-nav>a {padding-block:6px!important}
+html body .site-header .site-nav .site-nav-visual {height:36px!important;max-height:36px!important}
+html body .site-header .site-nav .site-nav-icon {max-width:36px!important;max-height:36px!important}
 html body main#main-content#main-content#main-content .search-control,
 html body main#main-content#main-content#main-content .search-control input#search,
 html body main#main-content#main-content#main-content .shared-page-search input#search,
