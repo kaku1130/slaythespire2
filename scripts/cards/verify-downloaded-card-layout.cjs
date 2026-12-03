@@ -23,17 +23,18 @@ const searchText=require('./card-search-text.cjs');
    await root.locator('[data-card-presentation=download]').first().waitFor();
    const rows=await root.locator('.card-detail-row').evaluateAll(ns=>ns.map(n=>({id:n.dataset.id,search:n.dataset.search,nameEn:n.dataset.nameEn,nameZh:n.dataset.nameZh,children:[...n.querySelector('.card-detail').children].map(c=>c.className)})));
    assert.equal(rows.length,cards.length);
-   for(const row of rows){const card=cards.find(c=>c.id===row.id);assert.equal(row.search,searchText(card));assert.equal(row.nameEn,card.name.toLowerCase());assert.equal(row.nameZh,card.nameZh.toLowerCase());assert.deepEqual(row.children,['downloaded-card-heading','downloaded-card-art','downloaded-card-links']);}
+   for(const row of rows){const card=cards.find(c=>c.id===row.id);assert.equal(row.search,searchText(card));assert.equal(row.nameEn,card.name.toLowerCase());assert.equal(row.nameZh,card.nameZh.toLowerCase());assert.deepEqual(row.children.filter(name=>name!=='card-related-resources'),['downloaded-card-heading','downloaded-card-art','downloaded-card-links']);}
    for(const width of [1920,1440,390]){
     await page.setViewportSize({width,height:1100});
-    const card=root.locator('#card-BASH'),parts=await card.locator('.card-detail').evaluate(n=>[...n.children].map(c=>({top:c.getBoundingClientRect().top,bottom:c.getBoundingClientRect().bottom})));
+    const card=root.locator('#card-BASH'),parts=await card.locator('.card-detail').evaluate(n=>[...n.children].filter(c=>getComputedStyle(c).display!=='none').map(c=>({top:c.getBoundingClientRect().top,bottom:c.getBoundingClientRect().bottom})));
     for(let i=1;i<parts.length;i++)assert(parts[i].top>=parts[i-1].bottom-1,'vertical order');
     const positions=await root.locator('[data-card-presentation=download]:visible').evaluateAll(nodes=>nodes.map(n=>{
      const r=selector=>n.querySelector(selector)?.getBoundingClientRect(),heading=r('.downloaded-card-heading'),tier=r('.downloaded-card-tier'),title=r('.downloaded-card-title'),upgrade=r('.downloaded-card-upgrade'),links=r('.downloaded-card-links'),untapped=r('.detail-untapped-link'),spirebird=r('.detail-spirebird-link'),art=r('.downloaded-card-art');
      const center=r=>r.top+r.height/2;
      const inside=r=>r.left>=art.left-1&&r.right<=art.right+1;
      const midpoint=r=>(r.left+r.right)/2;
-     return {tierCenter:tier?Math.abs(tier.left-heading.left):0,titleCenter:Math.abs(midpoint(title)-midpoint(heading)),upgradeCenter:Math.abs(heading.right-upgrade.right),sourcesCentered:Math.abs(spirebird.left-links.left)<1&&Math.abs(untapped.right-links.right)<1&&links.width<=art.width*.9+1,below:upgrade.bottom<=art.top&&links.top>=art.bottom,inside:[tier,upgrade,spirebird,untapped].filter(Boolean).every(inside),gap:art.top-heading.bottom};
+     const sourcesVisible=links.height>0;
+     return {tierCenter:tier?Math.abs(tier.left-heading.left):0,titleCenter:Math.abs(midpoint(title)-midpoint(heading)),upgradeCenter:Math.abs(heading.right-upgrade.right),sourcesCentered:!sourcesVisible||(Math.abs(spirebird.left-links.left)<1&&Math.abs(untapped.right-links.right)<1&&links.width<=art.width*.9+1),below:upgrade.bottom<=art.top&&(!sourcesVisible||links.top>=art.bottom),inside:[tier,upgrade,...(sourcesVisible?[spirebird,untapped]:[])].filter(Boolean).every(inside),gap:art.top-heading.bottom};
     }));
     for(const pos of positions){assert(pos.tierCenter<1);assert(pos.titleCenter<1);assert(pos.upgradeCenter<1);assert(pos.sourcesCentered);assert(pos.below);assert(pos.inside);assert(pos.gap>=0&&pos.gap<=4.5);}
     await card.locator('[data-card-image-version=base]').evaluate(img=>img.decode());

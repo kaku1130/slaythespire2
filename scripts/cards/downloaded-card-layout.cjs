@@ -3,6 +3,7 @@ module.exports=`
 /* Downloaded full-card images keep the original game frame, name and effect. */
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 ${card} {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
+${card}>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
 ${card} .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
 ${card} .downloaded-card-title>.detail-name-zh {grid-column:2;grid-row:1;display:block;width:100%;min-width:0;text-align:center;font:inherit}
 ${card} .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}

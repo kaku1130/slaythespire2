@@ -8,13 +8,14 @@ const data=JSON.parse(fs.readFileSync('data/builds/characters.json','utf8'));
  try{
   const context=await browser.newContext({offline:true,viewport:{width:1440,height:1000}});
   const page=await context.newPage(),errors=[],requests=[];
+  page.setDefaultTimeout(10000);
   page.on('pageerror',error=>errors.push(error.message));
   page.on('request',request=>{if(/^https?:/.test(request.url()))requests.push(request.url());});
   await page.goto(pathToFileURL(path.resolve('characters.html')).href);
   assert.equal(await page.locator('.character-tile').count(),6);
   const missingTranslations=await page.locator('.character-prose a[href]').evaluateAll(nodes=>nodes.filter(node=>{
    const href=node.getAttribute('href'),text=node.textContent.trim();
-   return /(?:cards\.html#|\/(?:cards|relics|potions)\/)/.test(href)&&text&&!text.startsWith('Untapped.gg')&&!node.closest('.guide-card')&&!node.querySelector('img.guide-image')&&!node.querySelector('.guide-resource-name');
+   return /(?:cards\.html#|\/(?:cards|relics|potions)\/)/.test(href)&&text&&!text.startsWith('Untapped.gg')&&!node.matches('.content-resource-link')&&!node.closest('.guide-card')&&!node.querySelector('img.guide-image')&&!node.querySelector('.guide-resource-name');
   }).map(node=>node.textContent));
   assert.deepEqual(missingTranslations,[],'Linked resource names include Chinese translations');
   assert.ok((await page.locator('#character-ironclad .guide-resource-name').allTextContents()).some(text=>text.startsWith("Pael's Legion(")));
@@ -92,9 +93,7 @@ const data=JSON.parse(fs.readFileSync('data/builds/characters.json','utf8'));
    await page.locator('.character-tile[data-character="necrobinder"] .character-tile-link').click();
    await page.waitForFunction(()=>!document.getElementById('character-necrobinder').hidden);
    assert.equal(await page.locator('main').evaluate(node=>node.scrollWidth<=node.clientWidth),true,'Phone detail fits '+width);
-   await page.locator('.game-info-dropdown summary').click();
-   const menuBox=await page.locator('.game-info-menu').boundingBox();
-   assert.ok(menuBox.x>=0&&menuBox.x+menuBox.width<=width,'Phone Game Info fits');
+   assert.equal(await page.locator('.game-info-dropdown').isVisible(),false,'Phone Game Info is hidden');
   }
   await page.setViewportSize({width:1440,height:1000});
   const pages=['cards.html','potions.html','relics.html'];

@@ -26,7 +26,7 @@ const entries = catalog.items.map(item => {
 }).join('');
 const search = '<div class="filters potion-filters enchantment-filters"><div class="catalog-search-tools"><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" aria-label="搜尋附魔" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍</span></button></div></div></div>';
 const html = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/x-icon" href="assets/cards/icons/site-favicon.ico?v=4"><title>Enchantments｜殺戮尖塔 2</title>' +
-  '<link rel="stylesheet" href="assets/potions/potions.css"><link rel="stylesheet" href="assets/enchantments/enchantments-page.css"></head><body>' +
+  '<link rel="stylesheet" href="assets/potions/potions.css"><link rel="stylesheet" href="assets/enchantments/enchantments-page.css"></head><body class="enchantments-page">' +
   nav.renderHeader('enchantments') + '<main id="main-content">' + search +
   '<div id="catalog-scroll" class="catalog-scroll" role="region" aria-label="瀏覽附魔" tabindex="0"><section class="potion-section enchantment-section"><h2 class="potion-section-title" lang="en">Enchantments <span class="potion-section-count">(22)</span></h2><div class="catalog">' + entries +
   '</div></section><p id="empty" hidden>沒有符合條件的內容。</p></div></main><script>' + potion.script + '</script></body></html>';

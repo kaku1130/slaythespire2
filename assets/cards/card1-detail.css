@@ -304,3 +304,16 @@ html body main#main-content .card-detail .detail-bottom-tier>.detail-name-tier[d
 html body main#main-content .card-detail .detail-bottom-tier>.detail-name-tier[data-tier=B] {--name-tier-color:rgb(105, 176, 222)}
 html body main#main-content .card-detail .detail-bottom-tier>.detail-name-tier[data-tier=C] {--name-tier-color:rgb(105, 183, 139)}
 html body main#main-content .card-detail .detail-bottom-tier>.detail-name-tier[data-tier=D] {--name-tier-color:rgb(120, 132, 145)}
+
+/* Linked token and status cards use their local text and artwork. */
+html body[data-resource-detail] main#main-content>:not(.related-card-details):not(#tools){display:none!important}
+html body[data-resource-detail] main#main-content #tools .card-filter-rows{display:none!important}
+html body main#main-content .related-card-details[hidden],html body main#main-content .related-card-detail[hidden]{display:none!important}
+html body main#main-content>.related-card-details{width:100%;max-width:1100px;margin:auto}
+.related-card-details .detail-art{margin:16px auto;text-align:center}
+.related-card-details .detail-art img{width:auto;max-width:100%;height:auto;max-height:360px;object-fit:contain}
+.related-card-details .detail-title{font-size:28px}.related-card-details .detail-name-en{margin-left:12px}
+.related-card-details .detail-effect-columns{display:flex;flex-wrap:wrap;gap:20px}
+.related-card-details .detail-effect-panel{flex:1 1 260px;padding:16px;border:1px solid #293340;border-radius:8px}
+.related-card-details .detail-panel-description{font-size:22px;line-height:1.6}
+.related-card-details .detail-stats{display:flex;flex-wrap:wrap;gap:16px}.related-card-details .detail-stat dd{margin:0}

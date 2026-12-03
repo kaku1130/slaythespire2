@@ -15,7 +15,7 @@ function linkDescription(html, prefix = '') {
     const keyword = /^enchant(?:ment)?s?$|^enchanted$/i.test(name);
     if (!enchantment && !keyword) return original;
     const href = prefix + 'enchantments.html' + (enchantment ? '#enchantment-' + enchantment.id : '');
-    return '<a class="relic-enchantment-link" data-same-tab="true" target="_self" href="' + escape(href) + '" style="color:#f472b6">' + text + '</a>';
+    return '<a class="relic-enchantment-link" target="_blank" rel="noopener noreferrer" href="' + escape(href) + '" style="color:#f472b6">' + text + '</a>';
   });
 }
 

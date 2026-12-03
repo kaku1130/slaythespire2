@@ -78,8 +78,11 @@ html = html.replace(/href="assets\/cards\/cards\.css(?:\?[^" ]*)?"/, 'href="asse
 html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + (output === 'cards' ? 'Slay the Spire 2' : 'Card 1') + '｜' + count + ' 張卡牌詳細資料</title>');
 html = html.replace(/href="(?:cards|card1)\.html#card-/g, 'href="' + (output === 'cards' ? 'cards' : output) + '.html#card-');
 const hashScript = '<script>if(location.hash.startsWith("#card-"))requestAnimationFrame(()=>{const row=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(row){row.style.scrollMarginTop="12px";row.scrollIntoView({block:"start",behavior:"instant"});}});</script>';
-html = html.replaceAll(hashScript, '').replace('</body>', hashScript + '</body>');
+html = html.replaceAll(hashScript, '');
 html = html.replace(/<script src="assets\/cards\/card-effect-language\.js"><\/script>/g,'');
+const specialCards=require('../../data/cards/special-cards.json').cards.map(item=>item.detail).filter(card=>!details.has(card.id));
+const specialDetails='<section class="related-card-details" hidden><a href="cards.html" class="related-card-back">← Cards</a>'+specialCards.map(card=>'<article class="related-card-detail" id="card-'+card.id+'" hidden>'+renderArticle(card,{showBuilds:false,showTierRating:false})+'</article>').join('')+'</section>';
+html=html.replace('</main>',specialDetails+'</main>');
 const baseCss = fs.readFileSync('assets/cards/cards.css', 'utf8').split('/* Each card occupies one full row with seven detail sections. */')[0].replaceAll('#tools > .card-filter-rows','#tools .card-filter-rows').trimEnd();
 fs.writeFileSync('assets/cards/' + output + '.css', baseCss + '\n' + fs.readFileSync('assets/cards/card1-detail.css', 'utf8') + require('./navigation-icons.cjs').styles + require('./desktop-content-width.cjs') + require('./filter-frames.cjs') + require('./page-scroll.cjs') + require('./tier-colors.cjs') + require('./tier-labels.cjs') + require('./card-content-width.cjs'));
 html = html.replace(/<!--card-effect-tooltips-->[\s\S]*?<!--\/card-effect-tooltips-->/g, '');

@@ -102,3 +102,4 @@ html body main#main-content#main-content .site-attribution a {
 `;
 
 module.exports+=require('./control-heights.cjs');
+module.exports+='\nhtml body main#main-content a[href]{text-decoration-line:none;text-underline-offset:3px}html body main#main-content a[href]:hover{text-decoration-line:underline}html body main#main-content a.content-resource-link{color:inherit;text-decoration-color:#74b3e6}html body main#main-content a.content-resource-link:hover{color:#8bcaf0}\n';

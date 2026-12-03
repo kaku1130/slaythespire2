@@ -67,7 +67,7 @@
     doc.addEventListener('click',event=>{
       if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
       const link=event.target.closest('a[href]');
-      if(!link||link.hasAttribute('download'))return;
+      if(!link||link.hasAttribute('download')||link.target==='_blank')return;
       const href=link.getAttribute('href');
       const url=new URL(href,doc.baseURI);
       const target=routeFor(url);

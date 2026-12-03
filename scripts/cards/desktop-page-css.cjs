@@ -5,6 +5,8 @@ const path = require('node:path');
 function writeDesktopPage(page, html, {searchControls = true, attribution = true} = {}) {
   if (html.includes('id="search"') && !html.includes('src="assets/cards/search-input.js"')) html = html.replace(/(<html\b[^>]*>)/i, '$1<script src="assets/cards/search-input.js"></script>');
   html=require('./content-links.cjs').normalize(html);
+  const referenceVersion=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../../assets/cards/resource-target.js'))).digest('hex').slice(0,12);
+  if(!html.includes('src="assets/cards/resource-target.js'))html=html.replace('</body>','<script src="assets/cards/resource-target.js?v='+referenceVersion+'"></script></body>');
   html=require('./page-load-progress.cjs')(html);
   if (!/src="assets\/cards\/page-scroll\.js(?:\?[^" ]*)?"/.test(html)) html = html.replace('</body>', '<script src="assets/cards/page-scroll.js?v=2"></script></body>');
   if (searchControls && !html.includes('src="assets/cards/search-controls.js"')) html = html.replace('</body>', '<script src="assets/cards/search-controls.js"></script></body>');

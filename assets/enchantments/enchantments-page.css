@@ -1,4 +1,12 @@
 /* Enchantments share the potion catalog layout, search and card typography. */
+/* Keep one bounded scroll area, including on the first Safari iframe load. */
+@media screen {
+ html:has(body.enchantments-page main#main-content){height:100%!important;min-height:0!important;overflow:hidden!important}
+ html body.enchantments-page:has(main#main-content){position:static!important;inset:auto!important;display:flex!important;flex-direction:column;height:100dvh!important;min-height:0!important;overflow:hidden!important}
+ html body.enchantments-page>.site-header{position:relative!important;top:0!important;flex:none}
+ html body.enchantments-page main#main-content#main-content#main-content{display:block!important;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+ html body.enchantments-page main#main-content#main-content#main-content>.catalog-scroll{height:auto!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto}
+}
 html body main#main-content .enchantment-section {--group-color:#f472b6;border:0;padding:0;background:transparent;border-radius:0}
 html body main#main-content .entry.enchantment {--plain-rarity-color:#f472b6}
 html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2 {align-items:center}
