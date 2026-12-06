@@ -11,7 +11,7 @@ function parse(html,section='description'){
   if(/^<br\b/.test(token)){parts.push({text:'\n'});continue;}
   if(/^<img\b/.test(token)){
    const identity=token.toLowerCase();assert(/energy|star/.test(identity),'Unexpected description image '+token);
-   parts.push({resource:identity.includes('energy')?'energy':'star'});continue;
+   parts.push({resource:identity.includes('star')?'star':'energy'});continue;
   }
   if(token.startsWith('<')){
    const category=token.match(/ParsedTextDisplay-[^"\s]*__(\w+)/)?.[1];

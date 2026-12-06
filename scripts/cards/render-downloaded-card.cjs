@@ -22,14 +22,11 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  const variantArrows=hasVariants?[-1,1].map(direction=>'<button type="button" class="downloaded-card-arrow" data-card-variant-step="'+direction+'" aria-label="'+(direction<0?'上一個':'下一個')+' Mad Science 版本" aria-controls="'+prefix+'-images">'+chevron(direction)+'</button>').join('')+'<span class="sr-only" data-card-variant-status aria-live="polite" aria-atomic="true">1 / '+variants.length+' · '+esc(variants[0].label)+'</span>':'';
  const tier=showTierRating?renderTier(card).label:'';
  const upgradeControl=hasUpgrade?'<span class="downloaded-card-upgrade"><button type="button" id="'+prefix+'-upgrade" data-card-version="upgraded" aria-label="upgrade+" aria-pressed="false" aria-controls="'+prefix+'-images"><span class="downloaded-card-upgrade-symbol" aria-hidden="true">＋</span></button></span>':'';
- const source=variants[0]?.source||require('./card-source-link.cjs')(card),spirebird=require('./spirebird-link.cjs')(card);
+ const source=variants[0]?.source||require('./card-source-link.cjs')(card);
  return '<article class="card-detail" data-card-layout="compact" data-catalog-layout="true" data-card-presentation="download" data-effect-version="base"'+(hasVariants?' data-card-variant="'+esc(variants[0].slug)+'"':'')+' data-character="'+esc(card.character)+'" data-card-name-en="'+esc(card.name)+'" aria-labelledby="'+prefix+'-title" lang="en">'+
  '<header class="downloaded-card-heading">'+
- '<h2 class="downloaded-card-title" id="'+prefix+'-title"><span class="detail-name-zh" lang="zh-Hant">'+displayNameHtml+'</span>'+(tier?'<span class="downloaded-card-tier">'+tier+'</span>':'')+upgradeControl+'</h2>'+
+ '<h2 class="downloaded-card-title" id="'+prefix+'-title"><a class="detail-name-zh downloaded-card-source detail-untapped-link" lang="zh-Hant" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Untapped.gg')+'">'+displayNameHtml+'</a>'+(tier?'<span class="downloaded-card-tier">'+tier+'</span>':'')+upgradeControl+'</h2>'+
  '</header>'+
  '<figure class="downloaded-card-art" id="'+prefix+'-images"'+variantData+'>'+art+variantArrows+'</figure>'+
- '<footer class="downloaded-card-links">'+
- '<a class="downloaded-card-source detail-spirebird-link" href="'+esc(spirebird)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Spirebird')+'">spirebird.com</a>'+
- '<a class="downloaded-card-source detail-untapped-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Untapped.gg')+'">untapped.gg</a>'+
- '</footer></article>';
+ '</article>';
 };

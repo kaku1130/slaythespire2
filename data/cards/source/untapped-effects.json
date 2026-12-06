@@ -4754,7 +4754,7 @@
           "text": "Whenever you spend "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": ", gain 2 "
@@ -4767,7 +4767,7 @@
           "text": " for each "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": " spent."
@@ -4778,7 +4778,7 @@
           "text": "Whenever you spend "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": ", gain "
@@ -4798,7 +4798,7 @@
           "text": " for each "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": " spent."
@@ -11206,10 +11206,10 @@
           "text": "At the start of your turn, gain "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -11220,13 +11220,13 @@
           "text": "At the start of your turn, gain "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -11585,7 +11585,7 @@
           "text": "Gain "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -11608,10 +11608,10 @@
           "text": "Gain "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -13108,7 +13108,7 @@
           "text": "Gain "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -13120,13 +13120,13 @@
           "text": "Next turn, gain "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -13137,7 +13137,7 @@
           "text": "Gain "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -13149,16 +13149,16 @@
           "text": "Next turn, gain "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -19545,7 +19545,7 @@
           "text": "Deal 3 damage to ALL enemies for each "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": " gained this turn."
@@ -19563,7 +19563,7 @@
           "text": " damage to ALL enemies for each "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": " gained this turn."
@@ -20822,7 +20822,7 @@
           "text": "Gain 9 "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."
@@ -20853,7 +20853,7 @@
           "text": "Gain 9 "
         },
         {
-          "resource": "energy"
+          "resource": "star"
         },
         {
           "text": "."

@@ -8766,8 +8766,8 @@
       "character": "Regent",
       "tier": "S",
       "effect": {
-        "base": "Whenever you spend <e/>, gain 2 Block for each <e/> spent.",
-        "upgraded": "Whenever you spend <e/>, gain 3 Block for each <e/> spent."
+        "base": "Whenever you spend <s/>, gain 2 Block for each <s/> spent.",
+        "upgraded": "Whenever you spend <s/>, gain 3 Block for each <s/> spent."
       },
       "stats": [
         {
@@ -8821,7 +8821,7 @@
             "text": "Whenever you spend "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": ", gain 2 "
@@ -8834,7 +8834,7 @@
             "text": " for each "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": " spent."
@@ -8845,7 +8845,7 @@
             "text": "Whenever you spend "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": ", gain "
@@ -8865,7 +8865,7 @@
             "text": " for each "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": " spent."
@@ -22127,8 +22127,8 @@
       "character": "Regent",
       "tier": "C",
       "effect": {
-        "base": "At the start of your turn, gain <e/><e/>.",
-        "upgraded": "At the start of your turn, gain <e/><e/><e/>."
+        "base": "At the start of your turn, gain <s/><s/>.",
+        "upgraded": "At the start of your turn, gain <s/><s/><s/>."
       },
       "stats": [
         {
@@ -22184,10 +22184,10 @@
             "text": "At the start of your turn, gain "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -22198,13 +22198,13 @@
             "text": "At the start of your turn, gain "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -22905,8 +22905,8 @@
       "character": "Regent",
       "tier": "S",
       "effect": {
-        "base": "Gain <e/>. Draw 1 card. Next turn, draw 1 card.",
-        "upgraded": "Gain <e/><e/>. Draw 1 card. Next turn, draw 1 card."
+        "base": "Gain <s/>. Draw 1 card. Next turn, draw 1 card.",
+        "upgraded": "Gain <s/><s/>. Draw 1 card. Next turn, draw 1 card."
       },
       "stats": [
         {
@@ -22967,7 +22967,7 @@
             "text": "Gain "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -22990,10 +22990,10 @@
             "text": "Gain "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -25554,8 +25554,8 @@
       "character": "Regent",
       "tier": "A",
       "effect": {
-        "base": "Gain <e/>. Next turn, gain <e/><e/><e/>.",
-        "upgraded": "Gain <e/>. Next turn, gain <e/><e/><e/><e/>."
+        "base": "Gain <s/>. Next turn, gain <s/><s/><s/>.",
+        "upgraded": "Gain <s/>. Next turn, gain <s/><s/><s/><s/>."
       },
       "stats": [
         {
@@ -25604,7 +25604,7 @@
             "text": "Gain "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -25616,13 +25616,13 @@
             "text": "Next turn, gain "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -25633,7 +25633,7 @@
             "text": "Gain "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -25645,16 +25645,16 @@
             "text": "Next turn, gain "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -38175,8 +38175,8 @@
       "character": "Regent",
       "tier": "A",
       "effect": {
-        "base": "Deal 3 damage to ALL enemies for each <e/> gained this turn.",
-        "upgraded": "Deal 4 damage to ALL enemies for each <e/> gained this turn."
+        "base": "Deal 3 damage to ALL enemies for each <s/> gained this turn.",
+        "upgraded": "Deal 4 damage to ALL enemies for each <s/> gained this turn."
       },
       "stats": [
         {
@@ -38230,7 +38230,7 @@
             "text": "Deal 3 damage to ALL enemies for each "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": " gained this turn."
@@ -38248,7 +38248,7 @@
             "text": " damage to ALL enemies for each "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": " gained this turn."
@@ -40746,8 +40746,8 @@
       "character": "Regent",
       "tier": "S",
       "effect": {
-        "base": "Gain 9 <e/>. Exhaust.",
-        "upgraded": "Retain. Gain 9 <e/>. Exhaust."
+        "base": "Gain 9 <s/>. Exhaust.",
+        "upgraded": "Retain. Gain 9 <s/>. Exhaust."
       },
       "stats": [
         {
@@ -40805,7 +40805,7 @@
             "text": "Gain 9 "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."
@@ -40836,7 +40836,7 @@
             "text": "Gain 9 "
           },
           {
-            "resource": "energy"
+            "resource": "star"
           },
           {
             "text": "."

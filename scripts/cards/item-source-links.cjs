@@ -22,4 +22,7 @@ html body main#main-content .catalog-source-links .catalog-spirebird-link{flex:0
 html body main#main-content .catalog-source-links>a>img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;margin:0}
 html body main#main-content .catalog-source-links>a:focus-visible{outline:2px solid #74b3e6;outline-offset:4px;border-radius:4px}
 `;
-module.exports={render,styles};
+function nameLink(item,html,className,language){
+ return '<a class="'+className+' catalog-untapped-link" lang="'+language+'" href="'+esc(item.sourceEn)+'" target="_blank" rel="noopener noreferrer" title="'+esc(item.nameEn)+' · Untapped.gg">'+html+'</a>';
+}
+module.exports={render,nameLink,styles:styles+'\nhtml body main#main-content .entry h2>a.catalog-untapped-link{color:inherit;text-decoration:none}\n'};

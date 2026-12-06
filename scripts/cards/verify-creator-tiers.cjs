@@ -29,24 +29,24 @@ for(const list of source){
   })));
   assert.equal(rows.length,cards.length);
   for(const row of rows){
-   const tier=expected.get(row.id);
-   assert.equal(row.badges.length,tier?1:0,row.id+' badge count');
-   if(tier){assert.equal(row.badges[0].tier,tier,row.id+' badge tier');assert.equal(row.badges[0].text,tier);assert.equal(row.badges[0].color,'rgb(0, 0, 0)');}
+   assert.equal(row.badges.length,0,row.id+' omits Tier badge');
   }
   for(const list of source){
    await root.locator('#card-filter-character button[value="'+list.character+'"]').click();
    const sample=cards.find(card=>card.character===list.character&&expected.has(card.id)&&!require('./multiplayer-card.cjs')(card));
-   await root.locator('#card-'+sample.id+' .creator-tier-badge').waitFor({state:'visible'});
+   await root.locator('#card-'+sample.id).waitFor({state:'visible'});
+   const link=root.locator('section[data-pool="'+list.character+'"] [data-tier-author="Jorbs"]');
+   assert.equal(await link.getAttribute('href'),list.url,'Pool Tier List link remains available');
   }
   fs.mkdirSync('assets/cards/previews',{recursive:true});
   for(const width of [1440,390]){
    await page.setViewportSize({width,height:1100});
    await root.locator('#card-DARK_SHACKLES').scrollIntoViewIfNeeded();
-   assert.equal(await root.locator('#card-DARK_SHACKLES .creator-tier-badge').textContent(),'S');
+   assert.equal(await root.locator('.creator-tier-badge,.downloaded-card-tier').count(),0,'No Tier badges in card content');
    assert.equal(await root.locator('#main-content').evaluate(node=>node.scrollWidth<=node.clientWidth),true,'No overflow at '+width);
    await page.screenshot({path:'assets/cards/previews/creator-tiers-'+width+'.png'});
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS homepage iframe: '+expected.size+' Jorbs beta ratings match all six source lists, including Colorless; all pool filters and desktop/phone layouts');
+  console.log('PASS homepage iframe: all cards omit Tier badges, six Pool Tier List links preserved, desktop/phone layouts fit; '+expected.size+' stored source ratings unchanged');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

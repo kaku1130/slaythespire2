@@ -18,8 +18,8 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    page.on('pageerror',error=>errors.push(error.message));
    await page.goto(mode==='file'?pathToFileURL(path.resolve('relics.html')).href:'http://relics.test/relics.html');
    assert.equal(await page.locator('.card-language-toggle,[data-effect-language]').count(),0);
-   for(const item of items)assert.equal(await page.locator('#'+item.id+' .catalog-untapped-link').getAttribute('href'),item.sourceEn,item.id+' source link');
-   assert.equal(await page.locator('#BURNING_BLOOD .catalog-untapped-link').getAttribute('href'),'https://sts2.untapped.gg/en/relics/ironclad/burning-blood');
+   for(const item of items)assert.deepEqual(await page.locator('#'+item.id+' .catalog-untapped-link').evaluateAll(links=>links.map(link=>link.getAttribute('href'))),[item.sourceEn,item.sourceEn],item.id+' bilingual name links');
+   assert.equal(await page.locator('#BURNING_BLOOD .catalog-untapped-link').first().getAttribute('href'),'https://sts2.untapped.gg/en/relics/ironclad/burning-blood');
    assert.equal(await page.locator('#CIRCLET').count(),0);
    const rendered=await page.locator('.entry.relic').evaluateAll(nodes=>nodes.map(n=>{
     const effect=n.querySelector('.relic-card-text > p'),clone=effect.cloneNode(true);
@@ -34,11 +34,11 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
     const expected=await page.evaluate(({parts,names})=>parts.filter(p=>p.color).map(p=>{const span=document.createElement('span');span.style.color=names.includes(p.text.toLowerCase())||/^enchant(?:ment)?s?$|^enchanted$/i.test(p.text)?'#f472b6':p.color;return {text:p.text,color:span.style.color}}),{parts:reference.parts,names:enchantmentNames});
     assert.deepEqual(actual.colors,expected,item.id+' source colors with pink enchantment links');
    }
-   const search=page.locator('#search');await search.fill('Vigor');assert(await page.locator('#AKABEKO').isVisible());
-   await search.fill('赤牛');assert(await page.locator('#AKABEKO').isVisible());
-   await search.fill('');await page.locator('[data-catalog-filter=pool][value=Shared]').click();assert.equal(await page.locator('.entry.relic:visible').count(),252);
+   const search=page.locator('#search');await search.fill('Vigor');await page.locator('#AKABEKO').waitFor({state:'visible'});
+   await search.fill('赤牛');await page.waitForFunction(()=>document.querySelectorAll('.entry.relic:not([hidden])').length===1);assert(await page.locator('#AKABEKO').isVisible());
+   await search.fill('');await page.waitForFunction(()=>document.querySelectorAll('.entry.relic:not([hidden])').length===9);await page.locator('[data-catalog-filter=pool][value=Shared]').click();assert.equal(await page.locator('.entry.relic:visible').count(),items.filter(item=>item.pool==='Shared').length);
    await page.locator('[data-catalog-filter=pool][value=Ironclad]').click();assert.equal(await page.locator('[data-catalog-filter=pool][aria-pressed=true]').count(),1);assert.equal(await page.locator('.entry.relic:visible').count(),9);
-   await search.fill('"Akabeko"');assert.equal(await page.locator('.entry.relic:visible').count(),1);
+   await search.fill('"Akabeko"');await page.waitForFunction(()=>document.querySelectorAll('.entry.relic:not([hidden])').length===1);assert.equal(await page.locator('.entry.relic:visible').count(),1);
    assert.deepEqual(errors,[]);
    if(mode==='file')await page.screenshot({path:'assets/relics/previews/untapped-effects-1440.png'});
    console.log('PASS '+mode+': 297 source descriptions/colors, Chinese names, source links, Circlet removed, English-only display, search and Pool filters.');await context.close();

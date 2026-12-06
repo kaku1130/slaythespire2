@@ -5,6 +5,7 @@ module.exports=`
 /* One card format for relics, potions and enchantments. Category colors stay local. */
 ${main} :is(.relic-section,.potion-section)>.catalog {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 ${main} ${card} {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-auto-rows:auto;gap:12px;box-sizing:border-box;width:100%;min-width:0;padding:18px;border-width:1px;border-style:solid;border-radius:10px;background:var(--paper,#0d131a);align-self:stretch;align-content:start;justify-items:center;text-align:center}
+${main} :is(.catalog-relic-card,.entry.potion:not(.enchantment)):not(:has(>.catalog-source-links)) {grid-template-rows:auto auto minmax(0,1fr)}
 ${main} .catalog-relic-card>.relic-card-text {display:contents}
 ${main} ${card} :is(.relic-icon-row,.potion-icon-row) {grid-area:1 / 1 / 2 / 2;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:8px;align-items:start;justify-items:center;width:100%;min-width:0;margin:0;padding:0}
 ${main} ${card} :is(.relic-icon-row,.potion-icon-row)>:is(img,.enchantment-image-link) {grid-column:2;grid-row:1;display:block;justify-self:center;box-sizing:border-box;width:72px;height:72px;max-width:100%;margin:0;padding:0;object-fit:contain}
