@@ -23,14 +23,11 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  const tier=showTierRating?renderTier(card).label:'';
  const upgradeControl=hasUpgrade?'<span class="downloaded-card-upgrade"><button type="button" id="'+prefix+'-upgrade" data-card-version="upgraded" aria-label="upgrade+" aria-pressed="false" aria-controls="'+prefix+'-images"><span class="downloaded-card-upgrade-symbol" aria-hidden="true">＋</span></button></span>':'';
  const source=variants[0]?.source||require('./card-source-link.cjs')(card),spirebird=require('./spirebird-link.cjs')(card);
- const related=[...new Map(require('./content-links.cjs').references([card.effect.base,card.effect.upgraded,...variants.flatMap(v=>Object.values(v.effect||{}))].filter(Boolean).join(' '),card.character).filter(({entry})=>entry.url!=='cards.html#card-'+card.id).map(({entry})=>[entry.url,entry])).values()];
- const relatedLinks=related.length?'<aside class="card-related-resources" aria-label="相關項目"><span>相關：</span>'+related.map(entry=>'<a class="content-resource-link" href="'+entry.url+'" target="_blank" rel="noopener noreferrer">'+esc(entry.name)+'</a>').join(' · ')+'</aside>':'';
  return '<article class="card-detail" data-card-layout="compact" data-catalog-layout="true" data-card-presentation="download" data-effect-version="base"'+(hasVariants?' data-card-variant="'+esc(variants[0].slug)+'"':'')+' data-character="'+esc(card.character)+'" data-card-name-en="'+esc(card.name)+'" aria-labelledby="'+prefix+'-title" lang="en">'+
  '<header class="downloaded-card-heading">'+
  '<h2 class="downloaded-card-title" id="'+prefix+'-title"><span class="detail-name-zh" lang="zh-Hant">'+displayNameHtml+'</span>'+(tier?'<span class="downloaded-card-tier">'+tier+'</span>':'')+upgradeControl+'</h2>'+
  '</header>'+
  '<figure class="downloaded-card-art" id="'+prefix+'-images"'+variantData+'>'+art+variantArrows+'</figure>'+
- relatedLinks+
  '<footer class="downloaded-card-links">'+
  '<a class="downloaded-card-source detail-spirebird-link" href="'+esc(spirebird)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Spirebird')+'">spirebird.com</a>'+
  '<a class="downloaded-card-source detail-untapped-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Untapped.gg')+'">untapped.gg</a>'+

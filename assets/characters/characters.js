@@ -3,7 +3,7 @@
  const detail=document.getElementById('character-detail');
  const panels=[...document.querySelectorAll('[data-character-panel]')];
  let current='';
- const scrollArea=document.getElementById('main-content');
+ const scrollArea=document.scrollingElement||document.documentElement;
  function applyRoute(fallbackHash=''){
   let hash;
   try{hash=decodeURIComponent(location.hash.slice(1)||(typeof fallbackHash==='string'?fallbackHash:''));}catch{hash='';}

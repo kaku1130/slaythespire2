@@ -2651,12 +2651,12 @@ html body main#main-content#main-content#main-content#main-content#main-content 
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {html body main#main-content #card-scroll .card-detail[data-catalog-layout] :is(.detail-card-sources,.downloaded-card-links),html body main#main-content .entry>.catalog-source-links {display:none!important}}
 
 /* Enchantments share the potion catalog layout, search and card typography. */
-/* Keep one bounded scroll area, including on the first Safari iframe load. */
+/* Scroll the search, heading and enchantments together as one document. */
 @media screen {
- html:has(body.enchantments-page main#main-content){height:100%!important;min-height:0!important;overflow:hidden!important}
- html body.enchantments-page:has(main#main-content){position:static!important;inset:auto!important;display:flex!important;flex-direction:column;height:100dvh!important;min-height:0!important;overflow:hidden!important}
- html body.enchantments-page>.site-header{position:relative!important;top:0!important;flex:none}
- html body.enchantments-page main#main-content#main-content#main-content{display:block!important;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+ html:has(body.enchantments-page main#main-content){height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important}
+ html body.enchantments-page:has(main#main-content){position:static!important;inset:auto!important;display:block!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}
+ html body.enchantments-page>.site-header{position:sticky!important;top:0!important;z-index:100;flex:none}
+ html body.enchantments-page main#main-content#main-content#main-content{display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
  html body.enchantments-page main#main-content#main-content#main-content>.catalog-scroll{height:auto!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto}
 }
 html body main#main-content .enchantment-section {--group-color:#f472b6;border:0;padding:0;background:transparent;border-radius:0}
@@ -3367,11 +3367,10 @@ html body[data-view=grid] main#main-content#main-content#main-content #card-scro
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-title-row {display:block;width:100%}
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-name-tier {display:inline-flex;flex-wrap:nowrap;align-items:center;max-width:100%}
 }
-/* Compact layouts keep character, type and Good Upgrade; rarity/cost stay on desktop. */
+/* Compact layouts keep character, type and keywords; rarity/cost stay on desktop. */
 @media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse) {
  html body main#main-content #tools .card-filter-row:has(#card-filter-rarity) {display:none!important}
- html body main#main-content #tools .card-filter-row:has(#card-filter-energy)>span,
- html body main#main-content #tools #card-filter-energy>button:not([value="good-upgrade"]) {display:none!important}
+ html body main#main-content #tools .card-filter-row:has(#card-filter-energy) {display:none!important}
 }
 
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-tier-label {cursor:default;pointer-events:none;transition:none;animation:none;box-shadow:none;filter:none;transform:none;text-decoration:none}
@@ -3434,7 +3433,6 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-upgrade {grid-column:3;grid-row:1;position:static;display:flex;align-items:center;justify-content:flex-end;width:32px;margin:0;transform:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button {--site-button-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:32px;min-height:32px;margin:0;padding:0;border:1px solid #7fff00;border-radius:4px;background:#101923;color:#7fff00;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol {display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 30px/1 Arial,"Microsoft JhengHei",sans-serif;color:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol.downloaded-card-good-upgrade {font-size:24px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button:not(:disabled):active {transform:scale(.88);filter:brightness(1.35)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true] {background:#7fff00;border-color:#7fff00;color:#000;box-shadow:inset 0 0 0 1px #b4ff6980;animation:card-upgrade-activate .24s ease-out}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true]>.downloaded-card-upgrade-symbol {color:#000;text-shadow:none}
