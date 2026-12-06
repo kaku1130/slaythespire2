@@ -37,6 +37,7 @@ html = html.replace(/<tr id="card-([^"]+)"[^>]*>[\s\S]*?<\/tr>/g, (original, id)
     const baseEnergy=plain((card.stats.find(stat=>stat.label==='Energy cost')?.value||'').split('→')[0]).match(/^(\d+|X)$/)?.[1]||'';
     tag = attribute(tag, 'data-base-energy', baseEnergy);
     tag = attribute(tag, 'data-energy-gain', String(require('./energy-gain.cjs')(card)));
+    tag = attribute(tag, 'data-keywords', require('./card-keywords.cjs')(card).join(' '));
     tag = attribute(tag, 'data-rarity', card.rarity);
     tag = attribute(tag, 'data-name-en', card.name.toLowerCase());
     tag = attribute(tag, 'data-name-zh', card.nameZh.toLowerCase());
