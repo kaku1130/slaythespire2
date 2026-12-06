@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-11-23T15:58:59.086Z",
+  "checkedAt": "2026-12-06T04:41:09.813Z",
   "lists": [
     {
       "character": "Ironclad",
       "author": "Jorbs",
       "id": "6b3390b7-bcbc-4ebc-ae78-ae9a400c66dc",
-      "url": "https://sts2.untapped.gg/en/tier-list/6b3390b7-bcbc-4ebc-ae78-ae9a400c66dc",
+      "url": "https://sts2.untapped.gg/en/tier-list/6b3390b7-bcbc-4ebc-ae78-ae9a400c66dc/beta",
       "name": "Jorbs Ironclad Tier List",
-      "version": "v0.107.1",
+      "version": "v0.111.0",
       "tiers": [
         {
           "name": "S",
@@ -50,7 +50,9 @@
             "ARMAMENTS",
             "DUAL_WIELD",
             "TRUE_GRIT",
-            "DEMONIC_SHIELD"
+            "DEMONIC_SHIELD",
+            "OUTRAGE",
+            "MIDNIGHT"
           ]
         },
         {
@@ -116,7 +118,8 @@
             "TEAR_ASUNDER",
             "DRUM_OF_BATTLE",
             "JUGGERNAUT",
-            "TANK"
+            "TANK",
+            "BLAZE"
           ]
         },
         {
@@ -342,9 +345,9 @@
       "character": "Silent",
       "author": "Jorbs",
       "id": "2cd72d4b-eeb4-42ab-89ca-4ac682137672",
-      "url": "https://sts2.untapped.gg/en/tier-list/2cd72d4b-eeb4-42ab-89ca-4ac682137672",
+      "url": "https://sts2.untapped.gg/en/tier-list/2cd72d4b-eeb4-42ab-89ca-4ac682137672/beta",
       "name": "Jorbs Silent Tier List",
-      "version": "v0.107.1",
+      "version": "v0.111.0",
       "tiers": [
         {
           "name": "S",
@@ -363,7 +366,6 @@
             "ESCAPE_PLAN",
             "PREPARED",
             "ECHOING_SLASH",
-            "MIRAGE",
             "RICOCHET",
             "UNTOUCHABLE",
             "BULLET_TIME",
@@ -403,7 +405,9 @@
             "ACCELERANT",
             "SURVIVOR",
             "FLANKING",
-            "SNEAKY"
+            "SNEAKY",
+            "TRACKING",
+            "MIRAGE"
           ]
         },
         {
@@ -426,11 +430,9 @@
             "DAGGER_THROW",
             "DEADLY_POISON",
             "BUBBLE_BUBBLE",
-            "EXPERTISE",
             "FINISHER",
             "HIDDEN_DAGGERS",
             "MEMENTO_MORI",
-            "TRACKING",
             "POUNCE",
             "PINPOINT",
             "LEADING_STRIKE",
@@ -464,6 +466,7 @@
           "color": "#a04836",
           "cards": [
             "SLICE",
+            "EXPERTISE",
             "GRAND_FINALE",
             "SHADOW_STEP",
             "STRIKE_SILENT"
@@ -680,9 +683,9 @@
       "character": "Regent",
       "author": "Jorbs",
       "id": "c47dbfda-4983-4107-8c9c-c33d5ae32b23",
-      "url": "https://sts2.untapped.gg/en/tier-list/c47dbfda-4983-4107-8c9c-c33d5ae32b23",
+      "url": "https://sts2.untapped.gg/en/tier-list/c47dbfda-4983-4107-8c9c-c33d5ae32b23/beta",
       "name": "Jorbs Regent Tier List",
-      "version": "v0.107.1",
+      "version": "v0.111.0",
       "tiers": [
         {
           "name": "S",
@@ -699,7 +702,10 @@
             "TYRANNY",
             "METEOR_SHOWER",
             "THE_SEALED_THRONE",
-            "GLITTERSTREAM"
+            "GLITTERSTREAM",
+            "CONSTELLATION",
+            "PLOT",
+            "TUTOR"
           ]
         },
         {
@@ -1008,9 +1014,9 @@
       "character": "Necrobinder",
       "author": "Jorbs",
       "id": "3ae661e6-6190-4a45-b00e-63e8400fff94",
-      "url": "https://sts2.untapped.gg/en/tier-list/3ae661e6-6190-4a45-b00e-63e8400fff94",
+      "url": "https://sts2.untapped.gg/en/tier-list/3ae661e6-6190-4a45-b00e-63e8400fff94/beta",
       "name": "Jorbs Necrobinder Tier List",
-      "version": "v0.107.1",
+      "version": "v0.111.0",
       "tiers": [
         {
           "name": "S",
@@ -1082,6 +1088,7 @@
             "PAGESTORM",
             "VEILPIERCER",
             "CALL_OF_THE_VOID",
+            "EIDOLON",
             "REANIMATE",
             "REAPER_FORM",
             "SPIRIT_OF_ASH",
@@ -1109,8 +1116,10 @@
             "SENTRY_MODE",
             "SOUL_STORM",
             "THE_SCYTHE",
+            "SACRIFICE",
             "TIMES_UP",
-            "FORBIDDEN_GRIMOIRE"
+            "FORBIDDEN_GRIMOIRE",
+            "SHROUD"
           ]
         },
         {
@@ -1123,11 +1132,8 @@
             "SOW",
             "CALCIFY",
             "RATTLE",
-            "SHROUD",
             "SIC_EM",
-            "EIDOLON",
-            "NECRO_MASTERY",
-            "SACRIFICE"
+            "NECRO_MASTERY"
           ]
         },
         {
@@ -1330,9 +1336,9 @@
       "character": "Defect",
       "author": "Jorbs",
       "id": "5f8d3e04-1f50-4b56-b51a-d8650b000ce3",
-      "url": "https://sts2.untapped.gg/en/tier-list/5f8d3e04-1f50-4b56-b51a-d8650b000ce3",
+      "url": "https://sts2.untapped.gg/en/tier-list/5f8d3e04-1f50-4b56-b51a-d8650b000ce3/beta",
       "name": "Jorbs Defect Tier List",
-      "version": "v0.107.1",
+      "version": "v0.111.0",
       "tiers": [
         {
           "name": "S",
@@ -1379,7 +1385,8 @@
             "COMPACT",
             "TESLA_COIL",
             "HELLO_WORLD",
-            "RIP_AND_TEAR"
+            "RIP_AND_TEAR",
+            "HYPERBEAM"
           ]
         },
         {
@@ -1416,6 +1423,7 @@
             "CHARGE_BATTERY",
             "COMPILE_DRIVER",
             "HOTFIX",
+            "MOMENTUM_STRIKE",
             "UPROAR",
             "DARKNESS",
             "DOUBLE_ENERGY",
@@ -1430,7 +1438,6 @@
             "WHITE_NOISE",
             "ADAPTIVE_STRIKE",
             "CONSUMING_SHADOW",
-            "HYPERBEAM",
             "RAINBOW",
             "SPINNER",
             "ZAP",
@@ -1441,7 +1448,6 @@
           "name": "D",
           "color": "#a04836",
           "cards": [
-            "MOMENTUM_STRIKE",
             "SWEEPING_BEAM",
             "CHAOS",
             "FUSION",
@@ -1655,6 +1661,146 @@
         },
         {
           "name": "Almost Never",
+          "color": "#a03636",
+          "cards": []
+        }
+      ]
+    },
+    {
+      "character": "Colorless",
+      "author": "Jorbs",
+      "id": "81684acf-26a7-4e44-a649-84f4c2824ec0",
+      "url": "https://sts2.untapped.gg/en/tier-list/81684acf-26a7-4e44-a649-84f4c2824ec0/beta",
+      "name": "Jorbs Colorless Tier List",
+      "version": "v0.111.0",
+      "tiers": [
+        {
+          "name": "S",
+          "color": "#408abf",
+          "cards": [
+            "DARK_SHACKLES",
+            "DISCOVERY",
+            "FINESSE",
+            "FLASH_OF_STEEL",
+            "PANIC_BUTTON",
+            "SHOCKWAVE",
+            "SPLASH",
+            "MASTER_OF_STRATEGY",
+            "HUDDLE_UP",
+            "BEACON_OF_HOPE"
+          ]
+        },
+        {
+          "name": "A",
+          "color": "#6ba036",
+          "cards": [
+            "CATASTROPHE",
+            "EQUILIBRIUM",
+            "FASTEN",
+            "FISTICUFFS",
+            "PANACHE",
+            "PRODUCTION",
+            "PROWESS",
+            "THINKING_AHEAD",
+            "ULTIMATE_DEFEND",
+            "ETERNAL_ARMOR",
+            "JACKPOT",
+            "MAYHEM",
+            "ROLLING_BOULDER",
+            "SECRET_TECHNIQUE",
+            "RALLY",
+            "BELIEVE_IN_YOU",
+            "GANG_UP",
+            "TAG_TEAM",
+            "MIMIC"
+          ]
+        },
+        {
+          "name": "B",
+          "color": "#92a036",
+          "cards": [
+            "DRAMATIC_ENTRANCE",
+            "JACK_OF_ALL_TRADES",
+            "OMNISLICE",
+            "PROLONG",
+            "THE_BALL",
+            "SEEKER_STRIKE",
+            "ULTIMATE_STRIKE",
+            "ALCHEMIZE",
+            "ANOINTED",
+            "CALAMITY",
+            "ENTROPY",
+            "GOLD_AXE",
+            "HIDDEN_GEM",
+            "NOSTALGIA",
+            "SALVO",
+            "SCRAWL",
+            "SECRET_WEAPON",
+            "THE_GAMBIT",
+            "COORDINATE",
+            "INTERCEPT",
+            "KNOCKDOWN"
+          ]
+        },
+        {
+          "name": "C",
+          "color": "#a9792c",
+          "cards": [
+            "AUTOMATION",
+            "PREP_TIME",
+            "PURITY",
+            "STRATAGEM",
+            "THE_BOMB",
+            "THRUMMING_HATCHET",
+            "VOLLEY",
+            "BEAT_DOWN",
+            "BOLAS",
+            "HAND_OF_GREED",
+            "REND",
+            "LIFT"
+          ]
+        },
+        {
+          "name": "D",
+          "color": "#a04836",
+          "cards": [
+            "IMPATIENCE",
+            "MIND_BLAST",
+            "RESTLESSNESS"
+          ]
+        },
+        {
+          "name": "F",
+          "color": "#a03636",
+          "cards": []
+        },
+        {
+          "name": "S",
+          "color": "#408abf",
+          "cards": []
+        },
+        {
+          "name": "A",
+          "color": "#6ba036",
+          "cards": []
+        },
+        {
+          "name": "B",
+          "color": "#92a036",
+          "cards": []
+        },
+        {
+          "name": "C",
+          "color": "#a9792c",
+          "cards": []
+        },
+        {
+          "name": "D",
+          "color": "#a04836",
+          "cards": []
+        },
+        {
+          "name": "F",
           "color": "#a03636",
           "cards": []
         }
