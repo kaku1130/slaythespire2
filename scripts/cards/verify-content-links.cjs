@@ -57,8 +57,7 @@ assert.equal(normalize(source),source);
    ['Enchantments','a[href="relics.html#KIFUDA"]','KIFUDA'],
    ['Relics','a[href="enchantments.html#enchantment-SHARP"]','enchantment-SHARP','Gnarled Hammer'],
    ['Relics','a[href="potions.html#POTION_SHAPED_ROCK"]','POTION_SHAPED_ROCK'],
-   ['Potions','a[href="cards.html#card-SHIV"]','card-SHIV','Cunning Potion'],
-   ['Cards','#card-BLADE_DANCE .card-related-resources a[href="cards.html#card-SHIV"]','card-SHIV','Blade Dance']
+   ['Potions','a[href="cards.html#card-SHIV"]','card-SHIV','Cunning Potion']
   ]){
    const frame=await select(label);
    if(label==='Characters')await frame.locator('.character-tile[data-character=ironclad] .character-tile-link').click();
@@ -98,8 +97,9 @@ assert.equal(normalize(source),source);
    await page.setViewportSize({width,height:1000});
    const frame=await select('Cards');
    await frame.locator('#search').fill('Blade Dance');
-   await frame.locator('#card-BLADE_DANCE .card-related-resources').waitFor({state:'visible'});
-   await frame.locator('#card-BLADE_DANCE .card-related-resources').scrollIntoViewIfNeeded();
+   await frame.locator('#card-BLADE_DANCE').waitFor({state:'visible'});
+   assert.equal(await frame.locator('.card-related-resources').count(),0,'Cards omit related resource rows');
+   await frame.locator('#card-BLADE_DANCE').scrollIntoViewIfNeeded();
    fs.mkdirSync('assets/cards/previews',{recursive:true});
    await page.screenshot({path:'assets/cards/previews/internal-references-'+width+'.png'});
    await frame.evaluate(()=>{location.hash='card-SHIV';});
@@ -109,6 +109,6 @@ assert.equal(normalize(source),source);
    await page.screenshot({path:'assets/cards/previews/internal-reference-search-'+width+'.png'});
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS '+count+' internal links, six real popup destinations, source preservation and responsive related links.');
+  console.log('PASS '+count+' internal links, five real popup destinations, source preservation and responsive token destinations without related resource rows.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

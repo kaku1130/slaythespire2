@@ -11,7 +11,7 @@ const plain = value => value.replace(/<\/?(?:article|section|div|p|header|h[1-6]
 }).replace(/\s+/g, ' ').trim();
 const renderArticle = require('./render-card-detail.cjs');
 function render(card) {
-  const options={localBuilds,showBuilds:false,showKeywords:false,searchableEffects:true,rarityBeforeType:true,showEffectNotes:false,metadataAboveEffects:true,cornerMetadata:true,catalogLayout:true};
+  const options={localBuilds,showBuilds:false,showKeywords:false,showTierRating:false,searchableEffects:true,rarityBeforeType:true,showEffectNotes:false,metadataAboveEffects:true,cornerMetadata:true,catalogLayout:true};
   const article=renderArticle(card,options);
   return '<td class="card-detail-cell" data-field="detail" role="cell" colspan="10">'+article+'</td>';
 }
@@ -37,6 +37,7 @@ html = html.replace(/<tr id="card-([^"]+)"[^>]*>[\s\S]*?<\/tr>/g, (original, id)
     const baseEnergy=plain((card.stats.find(stat=>stat.label==='Energy cost')?.value||'').split('→')[0]).match(/^(\d+|X)$/)?.[1]||'';
     tag = attribute(tag, 'data-base-energy', baseEnergy);
     tag = attribute(tag, 'data-energy-gain', String(require('./energy-gain.cjs')(card)));
+    tag = attribute(tag, 'data-keywords', require('./card-keywords.cjs')(card).join(' '));
     tag = attribute(tag, 'data-rarity', card.rarity);
     tag = attribute(tag, 'data-name-en', card.name.toLowerCase());
     tag = attribute(tag, 'data-name-zh', card.nameZh.toLowerCase());

@@ -250,6 +250,7 @@ html body main#main-content #tools #card-filter-type button[value="Status"] { --
 html body main#main-content #tools #card-filter-type button[value="Curse"] { --selection-color: #cf8098; }
 html body main#main-content #tools #card-filter-type button[value="Event"] { --selection-color: #6ac1b4; }
 html body main#main-content #tools #card-filter-type button[value="Quest"] { --selection-color: #c8ab79; }
+html body main#main-content #tools #card-filter-keyword button { --selection-color: #b595dd; }
 
 html body main#main-content #tools .card-search {grid-template-columns:minmax(0,1fr)}
 

@@ -6,7 +6,10 @@ const styles=`
 .presentation-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px}.presentation-controls button{font:inherit;font-size:large;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:5px 14px;cursor:pointer}.presentation-controls button[aria-pressed=true]{border-color:var(--focus);color:var(--focus)}.presentation-controls button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.grid-pool-heading{display:none}
 body[data-view=grid] .card-scroll section{min-width:0;width:100%;margin-bottom:28px}
 body[data-view=grid] .grid-pool-heading{display:flex;align-items:center;gap:10px;margin:8px 4px 14px;color:var(--accent);font-size:x-large;font-weight:600}
-.grid-pool-heading img{width:28px;height:28px;object-fit:contain}.grid-pool-count{font-size:large;font-weight:400;color:var(--muted)}
+.grid-pool-heading img{width:28px;height:28px;object-fit:contain}.grid-pool-count{font-size:inherit;line-height:inherit;font-weight:400;color:var(--muted);align-self:center}
+.grid-pool-heading .grid-pool-tier-links{min-width:0;max-width:100%;margin-inline-start:auto;text-align:right}
+.grid-pool-heading .grid-pool-tier-link{min-width:0;max-width:100%;text-align:right;color:inherit;font:inherit;overflow-wrap:anywhere}
+@media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse){.grid-pool-heading .grid-pool-tier-links{display:none}}
 body[data-view=grid] .card-scroll .table-wrap{border:0;border-radius:0;overflow:visible;background:transparent;max-width:100%}
 body[data-view=grid] .card-scroll table{display:block;width:100%;min-width:0;max-width:100%;border:0}
 body[data-view=grid] .card-scroll :is(thead,colgroup,.mobile-sort){display:none!important}

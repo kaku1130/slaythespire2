@@ -2648,6 +2648,17 @@ html body main#main-content#main-content#main-content#main-content#main-content 
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {html body main#main-content #card-scroll .card-detail[data-catalog-layout] :is(.detail-card-sources,.downloaded-card-links),html body main#main-content .entry>.catalog-source-links {display:none!important}}
 
 /* Enchantments share the potion catalog layout, search and card typography. */
+<<<<<<< HEAD
+=======
+/* Scroll the search, heading and enchantments together as one document. */
+@media screen {
+ html:has(body.enchantments-page main#main-content){height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important}
+ html body.enchantments-page:has(main#main-content){position:static!important;inset:auto!important;display:block!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}
+ html body.enchantments-page>.site-header{position:sticky!important;top:0!important;z-index:100;flex:none}
+ html body.enchantments-page main#main-content#main-content#main-content{display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ html body.enchantments-page main#main-content#main-content#main-content>.catalog-scroll{height:auto!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto}
+}
+>>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
 html body main#main-content .enchantment-section {--group-color:#f472b6;border:0;padding:0;background:transparent;border-radius:0}
 html body main#main-content .entry.enchantment {--plain-rarity-color:#f472b6}
 html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2 {align-items:center}
@@ -3353,11 +3364,10 @@ html body[data-view=grid] main#main-content#main-content#main-content #card-scro
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-title-row {display:block;width:100%}
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-name-tier {display:inline-flex;flex-wrap:nowrap;align-items:center;max-width:100%}
 }
-/* Compact layouts keep character, type and Good Upgrade; rarity/cost stay on desktop. */
+/* Compact layouts keep character, type and keywords; rarity/cost stay on desktop. */
 @media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse) {
  html body main#main-content #tools .card-filter-row:has(#card-filter-rarity) {display:none!important}
- html body main#main-content #tools .card-filter-row:has(#card-filter-energy)>span,
- html body main#main-content #tools #card-filter-energy>button:not([value="good-upgrade"]) {display:none!important}
+ html body main#main-content #tools .card-filter-row:has(#card-filter-energy) {display:none!important}
 }
 
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-tier-label {cursor:default;pointer-events:none;transition:none;animation:none;box-shadow:none;filter:none;transform:none;text-decoration:none}

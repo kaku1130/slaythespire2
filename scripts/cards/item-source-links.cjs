@@ -22,6 +22,7 @@ html body main#main-content .catalog-source-links .catalog-spirebird-link{flex:0
 html body main#main-content .catalog-source-links>a>img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;margin:0}
 html body main#main-content .catalog-source-links>a:focus-visible{outline:2px solid #74b3e6;outline-offset:4px;border-radius:4px}
 `;
+<<<<<<< HEAD
 function renderName(item, names) {
  return '<a class="catalog-item-name catalog-untapped-link" href="'+esc(item.sourceEn)+'" target="_blank" rel="noopener noreferrer">'+names+'</a>';
 }
@@ -33,3 +34,9 @@ html body main#main-content .catalog-item-name:hover {text-decoration:underline;
 }
 `;
 module.exports={render,styles,renderName,nameStyles};
+=======
+function nameLink(item,html,className,language){
+ return '<a class="'+className+' catalog-untapped-link" lang="'+language+'" href="'+esc(item.sourceEn)+'" target="_blank" rel="noopener noreferrer" title="'+esc(item.nameEn)+' · Untapped.gg">'+html+'</a>';
+}
+module.exports={render,nameLink,styles:styles+'\nhtml body main#main-content .entry h2>a.catalog-untapped-link{color:inherit;text-decoration:none}\n'};
+>>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2

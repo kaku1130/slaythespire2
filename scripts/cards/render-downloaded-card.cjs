@@ -1,6 +1,5 @@
 const images=require('../../data/cards/downloaded-card-images.json').cards;
 const renderTier=require('./creator-tier-section.cjs');
-const goodUpgrades=new Set(require('../../data/cards/source/good-upgrades.json').lists.flatMap(list=>list.cards.filter(card=>card.goodUpgrade).map(card=>card.id)));
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true}={})=>{
  const aliases=[...new Set(card.aliases||[])].filter(name=>name&&name!==card.nameZh);
@@ -22,6 +21,7 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  const chevron=direction=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(direction<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
  const variantArrows=hasVariants?[-1,1].map(direction=>'<button type="button" class="downloaded-card-arrow" data-card-variant-step="'+direction+'" aria-label="'+(direction<0?'上一個':'下一個')+' Mad Science 版本" aria-controls="'+prefix+'-images">'+chevron(direction)+'</button>').join('')+'<span class="sr-only" data-card-variant-status aria-live="polite" aria-atomic="true">1 / '+variants.length+' · '+esc(variants[0].label)+'</span>':'';
  const tier=showTierRating?renderTier(card).label:'';
+<<<<<<< HEAD
  const goodUpgrade=goodUpgrades.has(card.id);
  const upgradeControl=hasUpgrade?'<span class="downloaded-card-upgrade"><button type="button" id="'+prefix+'-upgrade" data-card-version="upgraded" aria-label="'+(goodUpgrade?'升級 · Good Upgrade':'upgrade+')+'"'+(goodUpgrade?' title="Good Upgrade · Baalorlord"':'')+' aria-pressed="false" aria-controls="'+prefix+'-images"><span class="downloaded-card-upgrade-symbol'+(goodUpgrade?' downloaded-card-good-upgrade':'')+'" aria-hidden="true">＋</span></button></span>':'';
  const source=variants[0]?.source||require('./card-source-link.cjs')(card),spirebird=require('./spirebird-link.cjs')(card);
@@ -30,11 +30,14 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  return '<article class="card-detail" data-card-layout="compact" data-catalog-layout="true" data-card-presentation="download" data-effect-version="base"'+(hasVariants?' data-card-variant="'+esc(variants[0].slug)+'"':'')+' data-character="'+esc(card.character)+'" data-card-name-en="'+esc(card.name)+'" aria-labelledby="'+prefix+'-title" lang="en">'+
  '<header class="downloaded-card-heading">'+
  '<h2 class="downloaded-card-title" id="'+prefix+'-title"><a class="detail-name-zh catalog-untapped-link card-name-link" lang="zh-Hant" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+displayNameHtml+'</a>'+(tier?'<span class="downloaded-card-tier">'+tier+'</span>':'')+upgradeControl+'</h2>'+
+=======
+ const upgradeControl=hasUpgrade?'<span class="downloaded-card-upgrade"><button type="button" id="'+prefix+'-upgrade" data-card-version="upgraded" aria-label="upgrade+" aria-pressed="false" aria-controls="'+prefix+'-images"><span class="downloaded-card-upgrade-symbol" aria-hidden="true">＋</span></button></span>':'';
+ const source=variants[0]?.source||require('./card-source-link.cjs')(card);
+ return '<article class="card-detail" data-card-layout="compact" data-catalog-layout="true" data-card-presentation="download" data-effect-version="base"'+(hasVariants?' data-card-variant="'+esc(variants[0].slug)+'"':'')+' data-character="'+esc(card.character)+'" data-card-name-en="'+esc(card.name)+'" aria-labelledby="'+prefix+'-title" lang="en">'+
+ '<header class="downloaded-card-heading">'+
+ '<h2 class="downloaded-card-title" id="'+prefix+'-title"><a class="detail-name-zh downloaded-card-source detail-untapped-link" lang="zh-Hant" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Untapped.gg')+'">'+displayNameHtml+'</a>'+(tier?'<span class="downloaded-card-tier">'+tier+'</span>':'')+upgradeControl+'</h2>'+
+>>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
  '</header>'+
  '<figure class="downloaded-card-art" id="'+prefix+'-images"'+variantData+'>'+art+variantArrows+'</figure>'+
- relatedLinks+
- '<footer class="downloaded-card-links">'+
- '<a class="downloaded-card-source detail-spirebird-link" href="'+esc(spirebird)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Spirebird')+'">spirebird.com</a>'+
- '<a class="downloaded-card-source detail-untapped-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Untapped.gg')+'">untapped.gg</a>'+
- '</footer></article>';
+ '</article>';
 };

@@ -37,6 +37,7 @@ const {chromium} = require(path.join(process.env.USERPROFILE, '.cache/codex-runt
         await cdp.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
       }
       async function checkScroll(label, required=true) {
+<<<<<<< HEAD
         const main = frame().locator('main#main-content');
         const metrics = await main.evaluate(el => {
           const root = document.scrollingElement;
@@ -44,12 +45,27 @@ const {chromium} = require(path.join(process.env.USERPROFILE, '.cache/codex-runt
         });
         assert.equal(metrics.overflow, 'visible', label + ' content flows into the document');
         assert.ok(metrics.height > 0 && metrics.height < height, label + ' document is bounded by the iframe');
+=======
+        const documentScroll = await frame().locator('body').evaluate(el=>el.matches('.characters-page,.enchantments-page'));
+        const main = frame().locator(documentScroll ? 'html' : 'main#main-content');
+        const metrics = await main.evaluate(el => ({height:el.clientHeight, total:el.scrollHeight, top:el.scrollTop, overflow:getComputedStyle(el).overflowY, width:el.clientWidth, totalWidth:el.scrollWidth}));
+        assert.equal(metrics.overflow, 'auto', label + ' owns scrolling');
+        assert.ok(metrics.height > 0 && metrics.height <= height, label + ' is bounded by the iframe');
+        if(documentScroll)assert.equal(await frame().locator('main').evaluate(el=>getComputedStyle(el).overflowY),'visible',label+' main has no nested scrolling');
+>>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
         assert.ok(metrics.totalWidth <= metrics.width, label + ' fits horizontally');
         if (!required && metrics.total <= metrics.height) return;
         assert.ok(metrics.total > metrics.height, label + ' has content below viewport');
         assert.equal(metrics.top, 0, label + ' starts at top');
         await swipe();
+<<<<<<< HEAD
         await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.scrollingElement.scrollTop > 0, null, {timeout:5000}).catch(error => {
+=======
+        await page.waitForFunction(documentScroll => {
+          const doc=document.querySelector('iframe')?.contentDocument;
+          return (documentScroll?doc?.scrollingElement:doc?.getElementById('main-content'))?.scrollTop>0;
+        }, documentScroll, {timeout:5000}).catch(error => {
+>>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
           console.error(label, metrics);
           throw error;
         });
@@ -66,7 +82,11 @@ const {chromium} = require(path.join(process.env.USERPROFILE, '.cache/codex-runt
           await frame().evaluate(() => window.scrollTo(0,0));
           await frame().locator('.character-back').click();
           await frame().locator('#character-index').waitFor({state:'visible'});
+<<<<<<< HEAD
           assert.equal(await frame().evaluate(() => window.scrollY), 0);
+=======
+          assert.equal(await frame().evaluate(() => document.scrollingElement.scrollTop), 0);
+>>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
         } else {
           await frame().locator('#search').fill('Adroit');
           await frame().waitForFunction(() => [...document.querySelectorAll('.enchantment')].filter(el => !el.hidden).length === 1);

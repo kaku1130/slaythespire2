@@ -284,11 +284,10 @@ html body[data-view=grid] main#main-content#main-content#main-content #card-scro
  ${textCard} .detail-title-row {display:block;width:100%}
  ${textCard} .detail-name-tier {display:inline-flex;flex-wrap:nowrap;align-items:center;max-width:100%}
 }
-/* Compact layouts keep character, type and Good Upgrade; rarity/cost stay on desktop. */
+/* Compact layouts keep character, type and keywords; rarity/cost stay on desktop. */
 @media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse) {
  html body main#main-content #tools .card-filter-row:has(#card-filter-rarity) {display:none!important}
- html body main#main-content #tools .card-filter-row:has(#card-filter-energy)>span,
- html body main#main-content #tools #card-filter-energy>button:not([value="good-upgrade"]) {display:none!important}
+ html body main#main-content #tools .card-filter-row:has(#card-filter-energy) {display:none!important}
 }
 `;
 
