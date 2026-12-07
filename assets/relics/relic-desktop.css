@@ -63,6 +63,7 @@ html body main#main-content#main-content .catalog-relic-card .relic-icon-row>.re
 html body main#main-content#main-content .catalog-relic-card .relic-icon-row>.relic-rarity-row>[data-relic-rarity] {display:block;max-width:100%;overflow-wrap:anywhere;text-align:right}
 html body main#main-content .catalog-relic-card .relic-pool-corner>img {display:block;width:28px;height:28px;object-fit:contain;margin:0;flex:none}
 html body main#main-content .catalog-relic-card[data-relic-id] {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:auto;align-items:start}
+html body main#main-content#main-content#main-content#main-content#main-content .relic-section .catalog-relic-card:not(:has(>.catalog-source-links)) {grid-template-rows:auto auto minmax(0,1fr)}
 html body main#main-content .catalog-relic-card .relic-card-text {grid-column:1;grid-row:1}
 html body main#main-content#main-content .catalog-relic-card .relic-icon-row>.relic-rarity-row:has(>.relic-ancient-icon) {display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;max-width:none;white-space:nowrap}
 html body main#main-content .catalog-relic-card .relic-rarity-row .relic-ancient-icon {display:inline-flex;align-items:center;justify-content:center;flex:none;margin:0;padding:0}

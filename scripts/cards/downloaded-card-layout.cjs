@@ -1,4 +1,5 @@
-const card='html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]';
+const catalogCard='main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]';
+const card='html body '+catalogCard;
 module.exports=`
 /* Downloaded full-card images keep the original game frame, name and effect. */
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
@@ -21,7 +22,6 @@ ${card} .downloaded-card-tier>.detail-tier-label {display:inline-flex;align-item
 ${card} .downloaded-card-title>.downloaded-card-upgrade {grid-column:3;grid-row:1;position:static;display:flex;align-items:center;justify-content:flex-end;width:32px;margin:0;transform:none}
 ${card} .downloaded-card-upgrade>button {--site-button-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:32px;min-height:32px;margin:0;padding:0;border:1px solid #7fff00;border-radius:4px;background:#101923;color:#7fff00;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s}
 ${card} .downloaded-card-upgrade-symbol {display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 30px/1 Arial,"Microsoft JhengHei",sans-serif;color:#7fff00}
-${card} .downloaded-card-upgrade-symbol.downloaded-card-good-upgrade {font-size:24px}
 ${card} .downloaded-card-upgrade>button:not(:disabled):active {transform:scale(.88);filter:brightness(1.35)}
 ${card} .downloaded-card-upgrade>button[aria-pressed=true] {background:#7fff00;border-color:#7fff00;color:#000;box-shadow:inset 0 0 0 1px #b4ff6980;animation:card-upgrade-activate .24s ease-out}
 ${card} .downloaded-card-upgrade>button[aria-pressed=true]>.downloaded-card-upgrade-symbol {color:#000;text-shadow:none}
@@ -38,4 +38,5 @@ ${card} .downloaded-card-links>.downloaded-card-source {display:block;flex:none;
 ${card} .downloaded-card-links>.detail-spirebird-link {text-align:left}
 ${card} .downloaded-card-links>.detail-untapped-link {margin-left:auto;text-align:right}
 ${card} .downloaded-card-links>.downloaded-card-source:hover {color:#8bcaf0;text-decoration:underline}
+html body.cards-desktop ${catalogCard} :is(.downloaded-card-title>.downloaded-card-tier,.downloaded-card-links) {display:none}
 `;

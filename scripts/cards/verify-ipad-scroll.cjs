@@ -38,15 +38,18 @@ const {chromium} = require(path.join(process.env.USERPROFILE, '.cache/codex-runt
       }
       async function checkScroll(label, required=true) {
         const main = frame().locator('main#main-content');
-        const metrics = await main.evaluate(el => ({height:el.clientHeight, total:el.scrollHeight, top:el.scrollTop, overflow:getComputedStyle(el).overflowY, width:el.clientWidth, totalWidth:el.scrollWidth}));
-        assert.equal(metrics.overflow, 'auto', label + ' owns scrolling');
-        assert.ok(metrics.height > 0 && metrics.height < height, label + ' is bounded by the iframe');
+        const metrics = await main.evaluate(el => {
+          const root = document.scrollingElement;
+          return {height:root.clientHeight, total:root.scrollHeight, top:root.scrollTop, overflow:getComputedStyle(el).overflowY, width:root.clientWidth, totalWidth:root.scrollWidth};
+        });
+        assert.equal(metrics.overflow, 'visible', label + ' content flows into the document');
+        assert.ok(metrics.height > 0 && metrics.height < height, label + ' document is bounded by the iframe');
         assert.ok(metrics.totalWidth <= metrics.width, label + ' fits horizontally');
         if (!required && metrics.total <= metrics.height) return;
         assert.ok(metrics.total > metrics.height, label + ' has content below viewport');
         assert.equal(metrics.top, 0, label + ' starts at top');
         await swipe();
-        await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.getElementById('main-content').scrollTop > 0, null, {timeout:5000}).catch(error => {
+        await page.waitForFunction(() => document.querySelector('iframe')?.contentDocument?.scrollingElement.scrollTop > 0, null, {timeout:5000}).catch(error => {
           console.error(label, metrics);
           throw error;
         });
@@ -60,10 +63,10 @@ const {chromium} = require(path.join(process.env.USERPROFILE, '.cache/codex-runt
           await frame().locator('.character-tile[data-character=ironclad] .character-tile-link').click();
           await frame().locator('#character-ironclad').waitFor({state:'visible'});
           await checkScroll('Character guide');
-          await frame().locator('main').evaluate(el => el.scrollTo(0,0));
+          await frame().evaluate(() => window.scrollTo(0,0));
           await frame().locator('.character-back').click();
           await frame().locator('#character-index').waitFor({state:'visible'});
-          assert.equal(await frame().locator('main').evaluate(el => el.scrollTop), 0);
+          assert.equal(await frame().evaluate(() => window.scrollY), 0);
         } else {
           await frame().locator('#search').fill('Adroit');
           await frame().waitForFunction(() => [...document.querySelectorAll('.enchantment')].filter(el => !el.hidden).length === 1);

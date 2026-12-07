@@ -1307,7 +1307,6 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-upgrade {grid-column:3;grid-row:1;position:static;display:flex;align-items:center;justify-content:flex-end;width:32px;margin:0;transform:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button {--site-button-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:32px;min-height:32px;margin:0;padding:0;border:1px solid #7fff00;border-radius:4px;background:#101923;color:#7fff00;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol {display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 30px/1 Arial,"Microsoft JhengHei",sans-serif;color:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol.downloaded-card-good-upgrade {font-size:24px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button:not(:disabled):active {transform:scale(.88);filter:brightness(1.35)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true] {background:#7fff00;border-color:#7fff00;color:#000;box-shadow:inset 0 0 0 1px #b4ff6980;animation:card-upgrade-activate .24s ease-out}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true]>.downloaded-card-upgrade-symbol {color:#000;text-shadow:none}
@@ -1324,6 +1323,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-spirebird-link {text-align:left}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-untapped-link {margin-left:auto;text-align:right}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.downloaded-card-source:hover {color:#8bcaf0;text-decoration:underline}
+html body.cards-desktop main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] :is(.downloaded-card-title>.downloaded-card-tier,.downloaded-card-links) {display:none}
 
 /* Nested catalog panels fill the shared page frame. */
 html body:not([data-detail-kind]) main#main-content#main-content:is(.ancient-browser,:has(>.relic-filters),:has(>.potion-filters),:has(>.character-sidebar),:has(>[data-ancient-top-menu]))>:is(.filters,.catalog-scroll,.character-sidebar,.tier-sidebar,.build-layout,.split-body),
@@ -1609,6 +1609,28 @@ html {--site-nav-icon-size:36px}
 @media print{.card-search{display:none}}
 html{--site-width:100%}
 html body main#main-content,html body .site-header>.site-header-inner{width:100%;max-width:none}
+.cards-desktop img[aria-haspopup="dialog"] {cursor:zoom-in}
+.cards-desktop img[aria-haspopup="dialog"]:focus-visible {outline:2px solid var(--focus,#6faeee);outline-offset:-2px}
+/* Card art uses its original dimensions even when it has button semantics. */
+html body.cards-desktop main#main-content#main-content#main-content#main-content#main-content img[aria-haspopup="dialog"] {
+  height:auto!important;min-height:0!important;max-height:none!important;
+}
+html body.cards-desktop main#main-content#main-content#main-content#main-content#main-content .related-card-details img[aria-haspopup="dialog"] {
+  max-height:360px!important;
+}
+#card-image-dialog {max-width:calc(100% - 48px);max-height:calc(100% - 32px);padding:0;border:0;background:transparent;overflow:hidden}
+#card-image-dialog::backdrop {background:#040609de}
+#card-image-dialog img {display:block;width:min(calc(100dvw - 48px),calc((100dvh - 32px)*var(--preview-aspect)));height:auto;max-height:calc(100dvh - 32px);object-fit:contain;cursor:zoom-out}
+.card-detail a.card-name-link {color:inherit;text-decoration:none}
+.card-detail a.card-name-link:hover {text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion: no-preference) {
+  #card-image-dialog[open] {animation:card-image-popup 180ms ease-out}
+  @keyframes card-image-popup {
+    from {opacity:0;transform:scale(.94)}
+    to {opacity:1;transform:scale(1)}
+  }
+}
+
 @media screen and (max-width:1440px) {
   html body main#main-content:has(>#card-scroll) {display:flex!important;flex-direction:column;overflow-y:auto!important;gap:16px}
   html body main#main-content>:is(.card-search,#tools,#card-scroll) {flex:none;width:100%;max-width:none;min-height:0;max-height:none;overflow:visible;margin:0;padding:0}
@@ -2771,7 +2793,6 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-upgrade {grid-column:3;grid-row:1;position:static;display:flex;align-items:center;justify-content:flex-end;width:32px;margin:0;transform:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button {--site-button-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:32px;min-height:32px;margin:0;padding:0;border:1px solid #7fff00;border-radius:4px;background:#101923;color:#7fff00;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol {display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 30px/1 Arial,"Microsoft JhengHei",sans-serif;color:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol.downloaded-card-good-upgrade {font-size:24px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button:not(:disabled):active {transform:scale(.88);filter:brightness(1.35)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true] {background:#7fff00;border-color:#7fff00;color:#000;box-shadow:inset 0 0 0 1px #b4ff6980;animation:card-upgrade-activate .24s ease-out}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true]>.downloaded-card-upgrade-symbol {color:#000;text-shadow:none}
@@ -2788,6 +2809,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-spirebird-link {text-align:left}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-untapped-link {margin-left:auto;text-align:right}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.downloaded-card-source:hover {color:#8bcaf0;text-decoration:underline}
+html body.cards-desktop main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] :is(.downloaded-card-title>.downloaded-card-tier,.downloaded-card-links) {display:none}
 
 /* Nested catalog panels fill the shared page frame. */
 html body:not([data-detail-kind]) main#main-content#main-content:is(.ancient-browser,:has(>.relic-filters),:has(>.potion-filters),:has(>.character-sidebar),:has(>[data-ancient-top-menu]))>:is(.filters,.catalog-scroll,.character-sidebar,.tier-sidebar,.build-layout,.split-body),
@@ -4057,7 +4079,6 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-upgrade {grid-column:3;grid-row:1;position:static;display:flex;align-items:center;justify-content:flex-end;width:32px;margin:0;transform:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button {--site-button-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:32px;min-height:32px;margin:0;padding:0;border:1px solid #7fff00;border-radius:4px;background:#101923;color:#7fff00;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol {display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 30px/1 Arial,"Microsoft JhengHei",sans-serif;color:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol.downloaded-card-good-upgrade {font-size:24px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button:not(:disabled):active {transform:scale(.88);filter:brightness(1.35)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true] {background:#7fff00;border-color:#7fff00;color:#000;box-shadow:inset 0 0 0 1px #b4ff6980;animation:card-upgrade-activate .24s ease-out}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true]>.downloaded-card-upgrade-symbol {color:#000;text-shadow:none}
@@ -4074,6 +4095,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-spirebird-link {text-align:left}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-untapped-link {margin-left:auto;text-align:right}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.downloaded-card-source:hover {color:#8bcaf0;text-decoration:underline}
+html body.cards-desktop main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] :is(.downloaded-card-title>.downloaded-card-tier,.downloaded-card-links) {display:none}
 
 /* Rarity uses the same filled label in filters and entry details. */
 html body main#main-content :is(.rarity-label,[data-relic-rarity],.potion-rarity-row) {

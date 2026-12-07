@@ -3,7 +3,6 @@
  const detail=document.getElementById('character-detail');
  const panels=[...document.querySelectorAll('[data-character-panel]')];
  let current='';
- const scrollArea=document.getElementById('main-content');
  function applyRoute(fallbackHash=''){
   let hash;
   try{hash=decodeURIComponent(location.hash.slice(1)||(typeof fallbackHash==='string'?fallbackHash:''));}catch{hash='';}
@@ -16,7 +15,7 @@
   document.title=(panel?panel.querySelector('h1').textContent+'｜':'')+'Characters｜殺戮尖塔2';
   if(selected!==current){
    current=selected;
-   scrollArea.scrollTo({top:0,behavior:'instant'});
+   window.scrollTo({top:0,behavior:'instant'});
   }
   if(target&&target!==panel&&panel)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
  }
@@ -28,7 +27,7 @@
   event.preventDefault();
   location.hash='characters';
   applyRoute();
-  scrollArea.scrollTo({top:0,behavior:'instant'});
+  window.scrollTo({top:0,behavior:'instant'});
  },true);
  window.restoreCharacterRoute=hash=>{if(!location.hash)applyRoute(hash);};
  applyRoute();

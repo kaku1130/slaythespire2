@@ -26,7 +26,13 @@ const searchText=require('./card-search-text.cjs');
    for(const row of rows){const card=cards.find(c=>c.id===row.id);assert.equal(row.search,searchText(card));assert.equal(row.nameEn,card.name.toLowerCase());assert.equal(row.nameZh,card.nameZh.toLowerCase());assert.deepEqual(row.children.filter(name=>name!=='card-related-resources'),['downloaded-card-heading','downloaded-card-art','downloaded-card-links']);}
    for(const width of [1920,1440,390]){
     await page.setViewportSize({width,height:1100});
+    const desktop=width>1024;
+    await root.locator(desktop?'body.cards-desktop':'body:not(.cards-desktop)').waitFor();
     const card=root.locator('#card-BASH'),parts=await card.locator('.card-detail').evaluate(n=>[...n.children].filter(c=>getComputedStyle(c).display!=='none').map(c=>({top:c.getBoundingClientRect().top,bottom:c.getBoundingClientRect().bottom})));
+    if(desktop){
+     assert(!await card.locator('.downloaded-card-tier').isVisible(),'desktop hides the tier label');
+     assert(!await card.locator('.downloaded-card-links').isVisible(),'desktop hides the source links');
+    }
     for(let i=1;i<parts.length;i++)assert(parts[i].top>=parts[i-1].bottom-1,'vertical order');
     const positions=await root.locator('[data-card-presentation=download]:visible').evaluateAll(nodes=>nodes.map(n=>{
      const r=selector=>n.querySelector(selector)?.getBoundingClientRect(),heading=r('.downloaded-card-heading'),tier=r('.downloaded-card-tier'),title=r('.downloaded-card-title'),upgrade=r('.downloaded-card-upgrade'),links=r('.downloaded-card-links'),untapped=r('.detail-untapped-link'),spirebird=r('.detail-spirebird-link'),art=r('.downloaded-card-art');
@@ -34,10 +40,16 @@ const searchText=require('./card-search-text.cjs');
      const inside=r=>r.left>=art.left-1&&r.right<=art.right+1;
      const midpoint=r=>(r.left+r.right)/2;
      const sourcesVisible=links.height>0;
-     return {tierCenter:tier?Math.abs(tier.left-heading.left):0,titleCenter:Math.abs(midpoint(title)-midpoint(heading)),upgradeCenter:Math.abs(heading.right-upgrade.right),sourcesCentered:!sourcesVisible||(Math.abs(spirebird.left-links.left)<1&&Math.abs(untapped.right-links.right)<1&&links.width<=art.width*.9+1),below:upgrade.bottom<=art.top&&(!sourcesVisible||links.top>=art.bottom),inside:[tier,upgrade,...(sourcesVisible?[spirebird,untapped]:[])].filter(Boolean).every(inside),gap:art.top-heading.bottom};
+     const visibleTier=tier?.height>0?tier:null;
+     return {tierCenter:visibleTier?Math.abs(visibleTier.left-heading.left):0,titleCenter:Math.abs(midpoint(title)-midpoint(heading)),upgradeCenter:Math.abs(heading.right-upgrade.right),sourcesCentered:!sourcesVisible||(Math.abs(spirebird.left-links.left)<1&&Math.abs(untapped.right-links.right)<1&&links.width<=art.width*.9+1),below:upgrade.bottom<=art.top&&(!sourcesVisible||links.top>=art.bottom),inside:[visibleTier,upgrade,...(sourcesVisible?[spirebird,untapped]:[])].filter(Boolean).every(inside),gap:art.top-heading.bottom};
     }));
     for(const pos of positions){assert(pos.tierCenter<1);assert(pos.titleCenter<1);assert(pos.upgradeCenter<1);assert(pos.sourcesCentered);assert(pos.below);assert(pos.inside);assert(pos.gap>=0&&pos.gap<=4.5);}
-    await card.locator('[data-card-image-version=base]').evaluate(img=>img.decode());
+    const artwork=await card.locator('[data-card-image-version=base]').evaluate(async img=>{
+     await img.decode();
+     const {width,height}=img.getBoundingClientRect();
+     return {height,expectedHeight:width*img.naturalHeight/img.naturalWidth};
+    });
+    assert(Math.abs(artwork.height-artwork.expectedHeight)<1,'card image retains its original aspect ratio');
     await card.locator('[data-card-version]').click();assert(await card.locator('[data-card-image-version=upgraded]').isVisible());assert(!await card.locator('[data-card-image-version=base]').isVisible());
     await card.locator('[data-card-version]').click();assert(await card.locator('[data-card-image-version=base]').isVisible());
    }

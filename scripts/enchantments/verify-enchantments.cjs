@@ -11,11 +11,12 @@ const expected = ['BEAUTIFUL_BRACELET','ELECTRIC_SHRYMP','FRESNEL_LENS','GLITTER
     await page.goto(pathToFileURL(path.resolve('enchantments.html')).href);
     assert.equal(await page.locator('.enchantment').count(), 22);
     assert.equal(await page.locator('.enchantment .catalog-source-links').count(), 0);
-    assert.equal(await page.locator('.enchantment-image-link').count(), 22);
+    assert.equal(await page.locator('.enchantment .potion-icon-row > img').count(), 22);
+    assert.equal(await page.locator('.enchantment .potion-icon-row a').count(), 0);
     assert.equal(await page.locator('.enchantment .catalog-name-en').first().evaluate(n => getComputedStyle(n).color), 'rgb(244, 114, 182)');
     assert.equal(await page.locator('.enchantment-found-in').first().evaluate(n => getComputedStyle(n).borderTopWidth), '0px');
     for (const item of require('../../data/enchantments/catalog.json').items) {
-      assert.equal(await page.locator('#enchantment-'+item.id+' .enchantment-image-link').getAttribute('href'), item.sourceEn);
+      assert.equal(await page.locator('#enchantment-'+item.id+' .potion-icon-row > img').getAttribute('src'), item.image);
     }
     const colors = [];
     for (const type of ['Event','Ancient','Shop','Card']) colors.push(await page.locator('[data-source-type='+type+']').first().evaluate(n => getComputedStyle(n).color));

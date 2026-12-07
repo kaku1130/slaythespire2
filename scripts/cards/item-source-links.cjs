@@ -22,4 +22,14 @@ html body main#main-content .catalog-source-links .catalog-spirebird-link{flex:0
 html body main#main-content .catalog-source-links>a>img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;margin:0}
 html body main#main-content .catalog-source-links>a:focus-visible{outline:2px solid #74b3e6;outline-offset:4px;border-radius:4px}
 `;
-module.exports={render,styles};
+function renderName(item, names) {
+ return '<a class="catalog-item-name catalog-untapped-link" href="'+esc(item.sourceEn)+'" target="_blank" rel="noopener noreferrer">'+names+'</a>';
+}
+const nameStyles=`
+html body main#main-content .catalog-item-name {display:inline-flex;align-items:baseline;justify-content:center;flex-wrap:inherit;gap:inherit;min-width:0;max-width:100%;color:inherit;text-decoration:none}
+html body main#main-content .catalog-item-name:hover {text-decoration:underline;text-underline-offset:3px}
+@media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
+ html body main#main-content .catalog-item-name {flex-direction:column;align-items:center}
+}
+`;
+module.exports={render,styles,renderName,nameStyles};

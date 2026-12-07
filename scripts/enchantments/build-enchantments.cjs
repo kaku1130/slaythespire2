@@ -19,7 +19,7 @@ const entries = catalog.items.map(item => {
     return '<a class="enchantment-source" data-source-type="' + type + '" href="' + escape(source.url) + '" target="_blank" rel="noopener noreferrer"><span class="enchantment-source-type">' + type + '</span><span>' + escape(source.name) + '</span></a>';
   }).join(' ') : '';
   return '<article class="entry potion enchantment" id="enchantment-' + item.id + '" data-enchantment-id="' + item.id + '">' +
-    '<div class="potion-icon-row"><a class="enchantment-image-link" href="' + escape(item.sourceEn) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escape(item.name) + ' — untapped.gg"><img src="' + item.image + '" alt="' + escape(item.name) + '" width="72" height="72" loading="lazy"></a></div>' +
+    '<div class="potion-icon-row"><img src="' + item.image + '" alt="' + escape(item.name) + '" width="72" height="72" loading="lazy"></div>' +
     '<div class="potion-title-row"><h2><span class="potion-name-zh enchantment-name-zh" lang="zh-Hant">' + escape(localizedNames.names[item.slug]) + '</span><span class="catalog-name-en" lang="en">' + escape(item.name) + '</span></h2></div>' +
     '<p lang="en">' + potion.description(item) + '</p>' +
     (found ? '<div class="enchantment-found-in" role="group" aria-label="取得來源"><span class="enchantment-sources">' + found + '</span></div>' : '') + '</article>';

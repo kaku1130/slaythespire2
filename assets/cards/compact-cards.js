@@ -1,12 +1,50 @@
 (() => {
   const desktop = matchMedia('(min-width: 1441px), (width > 1024px) and (hover: hover) and (pointer: fine)');
+  const imageDialog = document.getElementById('card-image-dialog');
+  const preview = imageDialog?.querySelector('img');
+  const cardImages = imageDialog ? document.querySelectorAll('.downloaded-card-image, .related-card-details .detail-art > img') : [];
 
   function update() {
     document.body.classList.toggle('cards-desktop', desktop.matches);
+    for (const image of cardImages) {
+      if (desktop.matches) {
+        image.tabIndex = 0;
+        image.setAttribute('role', 'button');
+        image.setAttribute('aria-haspopup', 'dialog');
+      } else {
+        image.removeAttribute('tabindex');
+        image.removeAttribute('role');
+        image.removeAttribute('aria-haspopup');
+      }
+    }
+    if (!desktop.matches && imageDialog?.open) imageDialog.close();
   }
 
   desktop.addEventListener('change', update);
   update();
+
+  const imageTrigger = 'img[aria-haspopup="dialog"]';
+  document.addEventListener('click', event => {
+    const image = event.target.closest(imageTrigger);
+    if (!image) return;
+    const {width, height} = image.getBoundingClientRect();
+    if (!height) return;
+    preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height);
+    preview.alt = image.alt;
+    preview.src = image.currentSrc || image.src;
+    imageDialog.showModal();
+  });
+  document.addEventListener('keydown', event => {
+    if (!event.target.matches(imageTrigger) || !['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    if (!event.repeat) event.target.click();
+  });
+  preview?.addEventListener('click', () => imageDialog.close());
+  imageDialog?.addEventListener('click', event => {
+    if (event.target !== imageDialog) return;
+    const bounds = imageDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) imageDialog.close();
+  });
 
   const titleWidths = new WeakMap();
   function fitEnglishTitle(title) {
@@ -55,8 +93,7 @@
     const variant = variants[index];
     card.dataset.cardVariant = variant.slug;
     updateCardImages(card);
-    const source = card.querySelector('.detail-untapped-link');
-    if (source) {
+    for (const source of card.querySelectorAll('.card-name-link, .detail-untapped-link')) {
       source.href = variant.source;
       source.title = card.dataset.cardNameEn + ' (' + variant.label + ') · Untapped.gg';
     }

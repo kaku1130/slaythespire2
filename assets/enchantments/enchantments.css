@@ -245,15 +245,11 @@ main#main-content .potion-title-row h2 .catalog-name-en {
   color: var(--rarity-color, var(--ink));
 }
 
-html body main#main-content#main-content .entry:has(>.catalog-source-links){padding-bottom:12px}
-html body main#main-content#main-content .catalog-relic-card:has(>.catalog-source-links){grid-template-rows:minmax(0,1fr) auto}
-html body main#main-content#main-content .potion:has(>.catalog-source-links){grid-template-rows:auto auto minmax(0,1fr) auto}
-html body main#main-content .catalog-source-links{display:flex;align-self:end;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;width:100%;min-width:0;margin-top:auto;padding-top:8px}
-html body main#main-content .catalog-source-links>a{display:inline-flex;align-items:center;min-width:0;color:#cbd5df;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;text-decoration:none}
-html body main#main-content .catalog-source-links .catalog-untapped-link{flex:0 0 auto;width:auto;justify-content:flex-start}
-html body main#main-content .catalog-source-links .catalog-spirebird-link{flex:0 0 auto;width:auto;justify-content:flex-end;margin-left:auto}
-html body main#main-content .catalog-source-links>a>img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;margin:0}
-html body main#main-content .catalog-source-links>a:focus-visible{outline:2px solid #74b3e6;outline-offset:4px;border-radius:4px}
+html body main#main-content .catalog-item-name {display:inline-flex;align-items:baseline;justify-content:center;flex-wrap:inherit;gap:inherit;min-width:0;max-width:100%;color:inherit;text-decoration:none}
+html body main#main-content .catalog-item-name:hover {text-decoration:underline;text-underline-offset:3px}
+@media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
+ html body main#main-content .catalog-item-name {flex-direction:column;align-items:center}
+}
 /* Shared page frame: content and navigation use the same edges. */
 :root{--site-width:90%;--site-page-gap:20px}
 main#main-content,.site-header>.site-header-inner{box-sizing:border-box;width:var(--site-width);max-width:none;margin-inline:auto;padding-inline:0}
@@ -1161,7 +1157,6 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-upgrade {grid-column:3;grid-row:1;position:static;display:flex;align-items:center;justify-content:flex-end;width:32px;margin:0;transform:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button {--site-button-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:32px;min-height:32px;margin:0;padding:0;border:1px solid #7fff00;border-radius:4px;background:#101923;color:#7fff00;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol {display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 30px/1 Arial,"Microsoft JhengHei",sans-serif;color:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol.downloaded-card-good-upgrade {font-size:24px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button:not(:disabled):active {transform:scale(.88);filter:brightness(1.35)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true] {background:#7fff00;border-color:#7fff00;color:#000;box-shadow:inset 0 0 0 1px #b4ff6980;animation:card-upgrade-activate .24s ease-out}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true]>.downloaded-card-upgrade-symbol {color:#000;text-shadow:none}
@@ -1178,6 +1173,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-spirebird-link {text-align:left}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-untapped-link {margin-left:auto;text-align:right}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.downloaded-card-source:hover {color:#8bcaf0;text-decoration:underline}
+html body.cards-desktop main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] :is(.downloaded-card-title>.downloaded-card-tier,.downloaded-card-links) {display:none}
 
 /* Nested catalog panels fill the shared page frame. */
 html body:not([data-detail-kind]) main#main-content#main-content:is(.ancient-browser,:has(>.relic-filters),:has(>.potion-filters),:has(>.character-sidebar),:has(>[data-ancient-top-menu]))>:is(.filters,.catalog-scroll,.character-sidebar,.tier-sidebar,.build-layout,.split-body),
@@ -1473,6 +1469,7 @@ html body main#main-content .potion-filters button:is([data-filter-group=rarity]
 
 /* Match the restored relic cards: icon, bilingual title, description, then rarity. */
 html body main#main-content .entry.potion {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,auto);align-items:start;gap:12px;padding:18px;text-align:center;border-radius:10px}
+html body main#main-content#main-content#main-content#main-content#main-content .entry.potion:not(.enchantment):not(:has(>.catalog-source-links)) {grid-template-rows:auto auto minmax(0,1fr)}
 html body main#main-content :is(.entry.potion,.potion-section)[hidden] {display:none!important}
 html body main#main-content .entry.potion > .potion-icon-row {grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:8px;align-items:start;width:100%;min-width:0}
 html body main#main-content .entry.potion .potion-icon-row>img {grid-column:2;display:block;width:72px;height:72px;margin:0;object-fit:contain}
@@ -2405,7 +2402,6 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-upgrade {grid-column:3;grid-row:1;position:static;display:flex;align-items:center;justify-content:flex-end;width:32px;margin:0;transform:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button {--site-button-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:32px;min-height:32px;margin:0;padding:0;border:1px solid #7fff00;border-radius:4px;background:#101923;color:#7fff00;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol {display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 30px/1 Arial,"Microsoft JhengHei",sans-serif;color:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol.downloaded-card-good-upgrade {font-size:24px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button:not(:disabled):active {transform:scale(.88);filter:brightness(1.35)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true] {background:#7fff00;border-color:#7fff00;color:#000;box-shadow:inset 0 0 0 1px #b4ff6980;animation:card-upgrade-activate .24s ease-out}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true]>.downloaded-card-upgrade-symbol {color:#000;text-shadow:none}
@@ -2422,6 +2418,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-spirebird-link {text-align:left}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-untapped-link {margin-left:auto;text-align:right}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.downloaded-card-source:hover {color:#8bcaf0;text-decoration:underline}
+html body.cards-desktop main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] :is(.downloaded-card-title>.downloaded-card-tier,.downloaded-card-links) {display:none}
 
 /* Nested catalog panels fill the shared page frame. */
 html body:not([data-detail-kind]) main#main-content#main-content:is(.ancient-browser,:has(>.relic-filters),:has(>.potion-filters),:has(>.character-sidebar),:has(>[data-ancient-top-menu]))>:is(.filters,.catalog-scroll,.character-sidebar,.tier-sidebar,.build-layout,.split-body),
@@ -2651,20 +2648,10 @@ html body main#main-content#main-content#main-content#main-content#main-content 
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {html body main#main-content #card-scroll .card-detail[data-catalog-layout] :is(.detail-card-sources,.downloaded-card-links),html body main#main-content .entry>.catalog-source-links {display:none!important}}
 
 /* Enchantments share the potion catalog layout, search and card typography. */
-/* Keep one bounded scroll area, including on the first Safari iframe load. */
-@media screen {
- html:has(body.enchantments-page main#main-content){height:100%!important;min-height:0!important;overflow:hidden!important}
- html body.enchantments-page:has(main#main-content){position:static!important;inset:auto!important;display:flex!important;flex-direction:column;height:100dvh!important;min-height:0!important;overflow:hidden!important}
- html body.enchantments-page>.site-header{position:relative!important;top:0!important;flex:none}
- html body.enchantments-page main#main-content#main-content#main-content{display:block!important;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
- html body.enchantments-page main#main-content#main-content#main-content>.catalog-scroll{height:auto!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto}
-}
 html body main#main-content .enchantment-section {--group-color:#f472b6;border:0;padding:0;background:transparent;border-radius:0}
 html body main#main-content .entry.enchantment {--plain-rarity-color:#f472b6}
 html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2 {align-items:center}
 html body main#main-content .entry.enchantment>p {width:100%;max-width:100%;min-width:0;justify-self:start;margin-inline:0;text-align:left}
-html body main#main-content .enchantment-image-link {position:relative;grid-column:1;grid-row:1;display:block;width:72px;height:72px;color:#d6dee8;text-decoration:none}
-html body main#main-content .enchantment-image-link img {display:block;width:72px;height:72px;object-fit:contain}
 html body main#main-content .enchantment-found-in {display:block;width:100%;min-width:0;text-align:center}
 html body main#main-content .enchantment-sources {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
 html body main#main-content .enchantment-source {--source-color:#88bcec;display:inline-flex;vertical-align:middle;align-items:center;flex-wrap:nowrap;gap:4px;max-width:100%;padding:4px 6px;border:1px solid color-mix(in srgb,var(--source-color) 40%,transparent);border-radius:6px;background:color-mix(in srgb,var(--source-color) 8%,#0d131a);color:var(--source-color);font:400 14px/1.4 Arial,"Microsoft JhengHei",sans-serif;text-decoration:none;overflow-wrap:anywhere}
@@ -2683,7 +2670,6 @@ html body main#main-content .enchantment-source:hover {border-color:var(--source
 }
 
 /* Center enchantment artwork, names, sources and descriptions. */
-html body main#main-content#main-content#main-content#main-content .entry.enchantment .enchantment-image-link {justify-self:center;max-width:100%}
 html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2 {flex-direction:column;justify-content:center;align-items:center;text-align:center}
 html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2>:is(.enchantment-name-zh,.catalog-name-en) {width:100%;text-align:center}
 html body main#main-content#main-content#main-content#main-content .entry.enchantment>p {justify-self:center;margin-inline:auto;text-align:center}
@@ -3434,7 +3420,6 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-upgrade {grid-column:3;grid-row:1;position:static;display:flex;align-items:center;justify-content:flex-end;width:32px;margin:0;transform:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button {--site-button-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:32px;min-height:32px;margin:0;padding:0;border:1px solid #7fff00;border-radius:4px;background:#101923;color:#7fff00;font:700 18px/1.4 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,filter .15s}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol {display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 30px/1 Arial,"Microsoft JhengHei",sans-serif;color:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade-symbol.downloaded-card-good-upgrade {font-size:24px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button:not(:disabled):active {transform:scale(.88);filter:brightness(1.35)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true] {background:#7fff00;border-color:#7fff00;color:#000;box-shadow:inset 0 0 0 1px #b4ff6980;animation:card-upgrade-activate .24s ease-out}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-upgrade>button[aria-pressed=true]>.downloaded-card-upgrade-symbol {color:#000;text-shadow:none}
@@ -3451,6 +3436,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-spirebird-link {text-align:left}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.detail-untapped-link {margin-left:auto;text-align:right}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-links>.downloaded-card-source:hover {color:#8bcaf0;text-decoration:underline}
+html body.cards-desktop main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] :is(.downloaded-card-title>.downloaded-card-tier,.downloaded-card-links) {display:none}
 
 /* Nested catalog panels fill the shared page frame. */
 html body:not([data-detail-kind]) main#main-content#main-content:is(.ancient-browser,:has(>.relic-filters),:has(>.potion-filters),:has(>.character-sidebar),:has(>[data-ancient-top-menu]))>:is(.filters,.catalog-scroll,.character-sidebar,.tier-sidebar,.build-layout,.split-body),

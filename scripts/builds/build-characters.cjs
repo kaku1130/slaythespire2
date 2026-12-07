@@ -29,6 +29,7 @@ function annotateNames(html){
 const colors={ironclad:'#dc6c68',silent:'#70bf8b',regent:'#e3bf72',necrobinder:'#b595dd',defect:'#6faeee',fool:'#ef9acc'};
 const buildHeadingAliases={ironclad:{Strength:'Vulnerable Builds'},necrobinder:{Souls:'Soul Builds'},defect:{Orbs:'Orb and Focus Builds'}};
 const effect=require('../event/untapped-effect.cjs');
+const icons=require('../cards/resource-icons.cjs');
 function rarityAttributes(rarity){
  const name=rarity.charAt(0).toUpperCase()+rarity.slice(1).toLowerCase();
  return ' data-rarity="'+esc(name)+'" style="--card-name-color:'+ (rarityColors[name]||rarityColors.Common)+'"';
@@ -37,7 +38,9 @@ function rarityAttributes(rarity){
 function cardPreview(id){
  const card=cards.get(id);
  if(!card)throw Error('Missing character guide card: '+id);
- const description=card.effectParts?effect({descEnParts:card.effectParts.base}):esc(card.effect.base);
+ const description=(card.effectParts?effect({descEnParts:card.effectParts.base}):esc(card.effect.base)
+  .replaceAll('&lt;e/&gt;',icons.energy).replaceAll('&lt;s/&gt;',icons.star))
+  .replaceAll(icons.energy,icons.energyFor(card.character));
  return '<figure class="guide-card" data-card-id="'+esc(id)+'"'+rarityAttributes(card.rarity)+'><a class="guide-card-art" href="cards.html#card-'+esc(id)+'"><img src="'+esc(card.image)+'" alt="'+esc(card.name)+'" loading="lazy"></a><figcaption><span class="guide-card-zh">'+esc(card.nameZh)+'</span><span class="guide-card-name">'+esc(card.name)+'</span><span class="guide-card-meta">'+esc(card.rarity)+' · '+esc(card.type)+'</span><p>'+description+'</p></figcaption></figure>';
 }
 
@@ -73,6 +76,6 @@ const panels=data.characters.map(character=>{
 
 const tiles=data.characters.map(character=>'<article class="character-tile" data-character="'+character.id+'" style="--character-accent:'+colors[character.id]+'"><img src="'+esc(character.background)+'" alt="" width="900" height="600"><a class="character-tile-link" href="#character-'+character.id+'" aria-label="'+esc(character.name)+' · '+esc(names[character.id])+'"></a><div class="character-tile-content"><span class="character-tile-name">'+esc(character.name)+'</span><span class="character-tile-zh">'+esc(names[character.id])+'</span><div class="character-tags">'+buildTagsByCharacter.get(character.id)+(character.id==='fool'?'<span>Beta</span>':'')+'</div></div></article>').join('');
 
-const html='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="icon" type="image/x-icon" href="assets/cards/icons/site-favicon.ico?v=4"><title>Characters｜殺戮尖塔2</title><style>'+navigation.styles+navigation.layoutStyles+fs.readFileSync('assets/characters/characters-layout.css','utf8')+'</style></head><body class="characters-page">'+navigation.renderHeader('builds')+'<main id="main-content"><div id="character-index"><div class="character-grid">'+tiles+'</div></div><div id="character-detail" hidden><div class="character-toolbar"><a class="character-back" href="#characters">← All Characters</a></div>'+panels+'</div></main><script src="assets/characters/characters.js"></script></body></html>';
+const html='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="icon" type="image/x-icon" href="assets/cards/icons/site-favicon.ico?v=4"><title>Characters｜殺戮尖塔2</title><style>'+navigation.styles+navigation.layoutStyles+icons.styles+fs.readFileSync('assets/characters/characters-layout.css','utf8')+'</style></head><body class="characters-page">'+navigation.renderHeader('builds')+'<main id="main-content"><div id="character-index"><div class="character-grid">'+tiles+'</div></div><div id="character-detail" hidden><div class="character-toolbar"><a class="character-back" href="#characters">← All Characters</a></div>'+panels+'</div></main><script src="assets/characters/characters.js?v=2"></script></body></html>';
 require('../cards/desktop-page-css.cjs').writeDesktopPage('characters.html',navigation.openPageLinksInNewTab(html),{searchControls:false,attribution:false});
 console.log('Created local Characters page: '+data.characters.length+' characters, five guides and 90 Fool cards.');

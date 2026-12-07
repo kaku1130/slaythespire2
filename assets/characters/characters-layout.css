@@ -74,12 +74,12 @@ body.characters-page{margin:0;background:#040609;color:#e3e8ee;font:16px/1.7 Ari
  .character-hero h1{font-size:clamp(32px,8vw,48px);overflow-wrap:anywhere}
 }
 
-/* Give Safari a bounded scroll area as soon as the page opens in an index frame. */
+/* The guide and overview scroll with the document beneath the navigation. */
 @media screen {
- html:has(body.characters-page){height:100%!important;min-height:0;overflow:hidden!important}
- html body.characters-page{position:static!important;inset:auto!important;display:flex!important;flex-direction:column;height:100dvh!important;min-height:0;overflow:hidden!important}
- html body.characters-page main#main-content#main-content#main-content{display:block!important;flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
- html body.characters-page>.site-header{position:relative!important;top:0;flex:none}
+ html:has(body.characters-page){height:auto!important;min-height:100%;overflow-x:clip!important;overflow-y:auto!important}
+ html body.characters-page{position:static!important;display:block!important;height:auto!important;min-height:100dvh;overflow:visible!important}
+ html body.characters-page main#main-content#main-content#main-content{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ html body.characters-page>.site-header{position:sticky!important;top:0}
 }
 
 /* Keep inline card-name links free of underlines, including on hover. */
