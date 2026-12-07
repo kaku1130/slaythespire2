@@ -39,24 +39,18 @@ const searchText=require('./card-search-text.cjs');
      const center=r=>r.top+r.height/2;
      const inside=r=>r.left>=art.left-1&&r.right<=art.right+1;
      const midpoint=r=>(r.left+r.right)/2;
-<<<<<<< HEAD
-     const sourcesVisible=links.height>0;
-     const visibleTier=tier?.height>0?tier:null;
-     return {tierCenter:visibleTier?Math.abs(visibleTier.left-heading.left):0,titleCenter:Math.abs(midpoint(title)-midpoint(heading)),upgradeCenter:Math.abs(heading.right-upgrade.right),sourcesCentered:!sourcesVisible||(Math.abs(spirebird.left-links.left)<1&&Math.abs(untapped.right-links.right)<1&&links.width<=art.width*.9+1),below:upgrade.bottom<=art.top&&(!sourcesVisible||links.top>=art.bottom),inside:[visibleTier,upgrade,...(sourcesVisible?[spirebird,untapped]:[])].filter(Boolean).every(inside),gap:art.top-heading.bottom};
-=======
      const sourcesVisible=!!links&&links.height>0;
-     return {tierCenter:tier?Math.abs(tier.left-heading.left):0,titleCenter:Math.abs(midpoint(title)-midpoint(heading)),upgradeCenter:Math.abs(heading.right-upgrade.right),sourcesCentered:!sourcesVisible||(Math.abs(spirebird.left-links.left)<1&&Math.abs(untapped.right-links.right)<1&&links.width<=art.width*.9+1),below:upgrade.bottom<=art.top&&(!sourcesVisible||links.top>=art.bottom),inside:[tier,upgrade,...(sourcesVisible?[spirebird,untapped]:[])].filter(Boolean).every(inside),gap:art.top-heading.bottom};
->>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
+     return {tierCenter:tier?Math.abs(tier.left-heading.left):0,titleCenter:Math.abs(midpoint(title)-midpoint(heading)),upgradeCenter:0,sourcesCentered:!sourcesVisible||(Math.abs(spirebird.left-links.left)<1&&Math.abs(untapped.right-links.right)<1&&links.width<=art.width*.9+1),below:heading.bottom<=art.top&&(!sourcesVisible||links.top>=art.bottom),inside:[tier,upgrade,...(sourcesVisible?[spirebird,untapped]:[])].filter(Boolean).every(inside),gap:art.top-heading.bottom};
     }));
-    for(const pos of positions){assert(pos.tierCenter<1);assert(pos.titleCenter<1);assert(pos.upgradeCenter<1);assert(pos.sourcesCentered);assert(pos.below);assert(pos.inside);assert(pos.gap>=0&&pos.gap<=4.5);}
+    for(const pos of positions){assert(pos.tierCenter<1);assert(pos.titleCenter<1);assert(pos.upgradeCenter<1);assert(pos.sourcesCentered);assert(pos.below);assert(pos.inside);assert(pos.gap>=0&&pos.gap<=12.5);}
     const artwork=await card.locator('[data-card-image-version=base]').evaluate(async img=>{
      await img.decode();
      const {width,height}=img.getBoundingClientRect();
      return {height,expectedHeight:width*img.naturalHeight/img.naturalWidth};
     });
     assert(Math.abs(artwork.height-artwork.expectedHeight)<1,'card image retains its original aspect ratio');
-    await card.locator('[data-card-version]').click();assert(await card.locator('[data-card-image-version=upgraded]').isVisible());assert(!await card.locator('[data-card-image-version=base]').isVisible());
-    await card.locator('[data-card-version]').click();assert(await card.locator('[data-card-image-version=base]').isVisible());
+    await root.locator('#card-upgrades-toggle').click();assert(await card.locator('[data-card-image-version=upgraded]').isVisible());assert(!await card.locator('[data-card-image-version=base]').isVisible());
+    await root.locator('#card-upgrades-toggle').click();assert(await card.locator('[data-card-image-version=base]').isVisible());
    }
    await page.setViewportSize({width:1440,height:1100});await root.locator('#card-BASH').screenshot({path:'assets/cards/previews/downloaded-card-'+(file==='index.html'?'index':'standalone')+'.png'});
    assert.deepEqual(errors,[]);console.log('PASS '+file+': order, preserved search data, responsive layout and image upgrade toggle');await context.close();

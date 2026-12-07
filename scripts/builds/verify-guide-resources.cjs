@@ -21,13 +21,13 @@ assert.equal(cards.get('RADIATE').effectParts.base.find(part=>part.resource).res
    const figures=await root.locator('#character-'+character+' .guide-card[data-card-id]').evaluateAll(figures=>figures.map(figure=>({
     id:figure.dataset.cardId,icons:[...figure.querySelectorAll('figcaption p .energy-resource-icon,figcaption p .star-resource-icon')].map(icon=>{
      const style=getComputedStyle(icon),bounds=icon.getBoundingClientRect();
-     return{type:icon.classList.contains('star-resource-icon')?'star':'energy',background:style.backgroundImage,width:bounds.width,height:bounds.height};
+     return{type:icon.classList.contains('star-resource-icon')?'star':'energy',background:style.backgroundImage,src:icon.getAttribute('src'),width:bounds.width,height:bounds.height};
     })
    })));
    for(const figure of figures){
     const expected=(cards.get(figure.id).effectParts?.base||[]).filter(part=>part.resource).map(part=>part.resource);
     assert.deepEqual(figure.icons.map(icon=>icon.type),expected,figure.id+' resource identities/count');
-    for(const icon of figure.icons){assert(icon.background.startsWith('url("data:image/webp;base64,'),figure.id+' local website icon');assert(icon.width>0&&icon.height>0,figure.id+' visible icon');resources++;}
+    for(const icon of figure.icons){assert(icon.background.startsWith('url("data:image/webp;base64,')||/^assets\/cards\/source\/card-template\/energy_inline_[a-z]+\.webp$/.test(icon.src||''),figure.id+' local website icon');assert(icon.width>0&&icon.height>0,figure.id+' visible icon');resources++;}
     checked++;
    }
   }

@@ -1,7 +1,6 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
 const comparePoolNames=require('../cards/pool-name-order.cjs');
 const poolColors=require('../cards/pool-colors.cjs');
-const sourceLinks=require('../cards/item-source-links.cjs');
 const groups=[['Shared','Colorless'],['Ancient','Ancient'],['Event','Event'],['Fallback','Other'],['Ironclad','Ironclad'],['Silent','Silent'],['Regent','Regent'],['Necrobinder','Necrobinder'],['Defect','Defect']].map(([pool,label])=>[pool,label,poolColors[pool]]);
 const iconNames={Ironclad:'ironclad',Silent:'silent',Defect:'defect',Necrobinder:'necrobinder',Regent:'regent',Shared:'colorless',Event:'event',Fallback:'other'};
 const ancientOwners=new Map(Object.entries(require('./ancient-order.cjs')).flatMap(([slug,ids])=>ids.map(id=>[id,slug])));
@@ -19,15 +18,9 @@ function renderClassification(rarity, {localized = false, label} = {}) {
 function formatCard(article, item, {localizedRarity = false, titleSourceLink = false} = {}) {
   return article.replace(/(<img\b[^>]*>)<div class="relic-title-row"><h2>(.*?) <span class="catalog-name-en" lang="en">(.*?)<\/span><\/h2><div class="tag">[^<]*(.*?)<\/div><\/div><p(?: lang="en")?>(.*?)<\/p>/s,
     (_, image, localizedName, englishName, ranking, localizedEffect) => {
-<<<<<<< HEAD
-      const names = '<span class="relic-name-zh" lang="zh-Hant">' + localizedName
-        + '</span> <span class="relic-name-en" lang="en">' + englishName + '</span>';
-      return '<div class="relic-card-text">' + image + '<h2>' + (titleSourceLink ? sourceLinks.renderName(item, names) : names)
-=======
       const {nameLink}=require('../cards/item-source-links.cjs');
       return '<div class="relic-card-text">' + image + '<h2>' + nameLink(item,localizedName,'relic-name-zh','zh-Hant')
         + nameLink(item,englishName,'relic-name-en','en')
->>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
         + '</h2><p lang="en">' + localizedEffect + '</p>'
         + '<div class="relic-rarity-row" lang="' + (localizedRarity ? 'zh-Hant' : 'en') + '">' + renderClassification(item.rarity, {localized:localizedRarity}) + '</div>'
         + (ranking ? '<div class="tag relic-card-ranking">' + ranking + '</div>' : '') + '</div>';
@@ -39,10 +32,6 @@ function formatCatalogCard(article,item,options={}){
   const label=pool?.[1]||item.pool;
   const icon=iconNames[item.pool]||'other';
   let formatted=formatCard(article,item,options),ancientIcons='';
-<<<<<<< HEAD
-  if(!options.titleSourceLink)formatted=formatted.replace('</article>',sourceLinks.render(item,'relic',options.prefix||'')+'</article>');
-=======
->>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
   if(item.rarity==='Ancient')formatted=formatted.replace(/<div class="tag relic-card-ranking">([\s\S]*?)<\/div>/,(_,ranking)=>{ancientIcons=ranking;return '';});
   const ownerName=item.rarity==='Ancient'?require('./ancient-relics.cjs').englishNames[ancientOwners.get(item.id)]:undefined;
   const rarity='<span class="relic-rarity-row" lang="en">'+ancientIcons+renderClassification(item.rarity,{label:ownerName})+'</span>';
@@ -122,5 +111,3 @@ module.exports.styles += `
 }
 .relic-card-classification [data-relic-rarity] { display: none; }
 `;
-
-module.exports.styles+=sourceLinks.nameStyles;

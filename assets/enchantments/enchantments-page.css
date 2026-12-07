@@ -1,6 +1,4 @@
 /* Enchantments share the potion catalog layout, search and card typography. */
-<<<<<<< HEAD
-=======
 /* Scroll the search, heading and enchantments together as one document. */
 @media screen {
  html:has(body.enchantments-page main#main-content){height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important}
@@ -9,7 +7,6 @@
  html body.enchantments-page main#main-content#main-content#main-content{display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
  html body.enchantments-page main#main-content#main-content#main-content>.catalog-scroll{height:auto!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto}
 }
->>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
 html body main#main-content .enchantment-section {--group-color:#f472b6;border:0;padding:0;background:transparent;border-radius:0}
 html body main#main-content .entry.enchantment {--plain-rarity-color:#f472b6}
 html body main#main-content#main-content#main-content#main-content .entry.enchantment .potion-title-row h2 {align-items:center}

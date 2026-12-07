@@ -2,7 +2,11 @@ process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('node:fs');
 const {createHash}=require('node:crypto');
 const navigation=require('./site-navigation.cjs');
-const pages=Object.fromEntries(navigation.items.map(([key,label,file])=>[key,{label,file,html:fs.readFileSync(file,'utf8')}]));
+const pages=Object.fromEntries(navigation.items.map(([key,label,file])=>{
+ const html=fs.readFileSync(file,'utf8');
+ if(/^(?:<<<<<<< |=======\r?$|>>>>>>> )/m.test(html))throw Error('Unresolved merge conflict in '+file+'; rebuild this page before building index.html.');
+ return [key,{label,file,html}];
+}));
 fs.writeFileSync('assets/index/index-pages.js','window.sitePages='+JSON.stringify(pages).replace(/</g,'\\u003c')+';\n');
 const css=navigation.styles+'\n'+navigation.layoutStyles+`\n
 html {height:100%;background:#040609;color-scheme:dark}

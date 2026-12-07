@@ -28,10 +28,6 @@ function renderCardFilters(groups) {
   return '<div class="card-filter-rows" lang="en">' + groups.map(([label,key,values]) => {
     let buttons = values.map(value => {
       const selected = key === 'character' && value === 'Ironclad';
-<<<<<<< HEAD
-      if (key === 'energy' && value === 'good-upgrade') return '<button type="button" value="good-upgrade" aria-pressed="false" aria-label="Good Upgrade：只顯示推薦升級的卡牌" title="Good Upgrade：只顯示推薦升級的卡牌">👍</button>';
-=======
->>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
       return '<button type="button" value="' + value + '" aria-pressed="' + selected + '"' + (key === 'energy' && value === 'gain' ? ' aria-label="增加能量" title="增加能量"' : '') + '>' + (key === 'energy' && value === 'gain' ? '' : (filterLabels[value] || value || 'All')) + (key === 'energy' ? resourceIcons.energy : '') + (key === 'energy' && value === 'gain' ? '<span>Gain Energy</span>' : '') + '</button>';
     }).join('');
     if (key === 'character') buttons = require('./character-filter.cjs')(buttons, {
@@ -116,6 +112,7 @@ const sections = groups.map(pool => {
   }).join('\n');
   return `<section data-pool="${pool}" data-filter-category="${filterCategory(pool)}"${pool === 'Ironclad' ? '' : ' hidden'} style="--accent:${poolColors[pool]}"><h2 class="grid-pool-heading"><img src="${poolIcons[pool]}" alt="" width="28" height="28">${pool} <span class="grid-pool-count">(${list.length})</span>${tierLink}</h2><div class="mobile-sort"><label for="sort-${pool}">Sort by</label><select id="sort-${pool}" class="mobile-sort-key">${columns.filter(([key])=>visibleColumns.has(key)).map(([key,label])=>`<option value="${key}"${key==='pool'?' hidden disabled':''}${key==='rarity'?' selected':''}>${label}</option>`).join('')}</select><button type="button" class="mobile-sort-direction" aria-label="Ascending; click to sort descending">↑ Asc</button></div><div class="table-wrap"><table role="table"><caption class="sr-only">${pool} 卡片名稱，共 ${list.length} 張</caption>${columnGroup}${tableHead}<tbody role="rowgroup">${rows}</tbody></table></div></section>`;
 }).join('\n');
+const previewArrow = direction => '<button type="button" class="card-image-arrow" data-card-image-step="'+direction+'" aria-label="'+(direction<0?'上一張卡片':'下一張卡片')+'" aria-controls="card-image-preview"><svg viewBox="0 0 80 80" aria-hidden="true"'+(direction<0?' style="transform:scaleX(-1)"':'')+'><defs><linearGradient id="preview-arrow-gold-'+direction+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe58a"/><stop offset="1" stop-color="#d9a21a"/></linearGradient></defs><path d="M21 8 Q15 5 15 13 V67 Q15 75 22 71 L68 44 Q75 40 68 36 Z" fill="url(#preview-arrow-gold-'+direction+')" stroke="#63420f" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V66 L66 40 Z" fill="none" stroke="#f8d75b" stroke-width="2" stroke-linejoin="round"/></svg></button>';
 const html = `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="icon" type="image/x-icon" href="assets/cards/icons/site-favicon.ico?v=4"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slay the Spire 2｜${cards.length} 張卡片名稱索引</title>
 <style>
@@ -338,7 +335,8 @@ ${fs.readFileSync('assets/cards/search-control.css','utf8')}
 <div id="card-scroll" class="card-scroll" role="region" aria-label="卡牌表格" tabindex="0">${sections}<p id="empty" hidden>找不到符合條件的卡片，請調整搜尋文字、分類或稀有度。</p>
 </div>
 </main>
-<dialog id="card-image-dialog" aria-label="卡牌圖片預覽"><img alt=""></dialog>
+<footer class="card-upgrade-footer" aria-label="卡牌升級顯示"><button type="button" id="card-upgrades-toggle" class="card-global-upgrade" aria-pressed="false" aria-controls="card-scroll"><span class="card-upgrade-state" aria-hidden="true">🔳</span><span class="card-upgrade-label">View Upgrades</span></button></footer>
+<dialog id="card-image-dialog" aria-labelledby="card-image-title"><div class="card-image-heading"><h2 id="card-image-title" class="card-image-title" lang="zh-Hant"></h2></div><div class="card-image-stage">${previewArrow(-1)}<img id="card-image-preview" alt="">${previewArrow(1)}</div><button type="button" class="card-image-upgrade" aria-pressed="false" aria-controls="card-image-preview" hidden><span class="card-upgrade-state" aria-hidden="true">🔳</span><span class="card-upgrade-label">View Upgrades</span></button></dialog>
 <script>
 
 const search=document.getElementById('search');
@@ -483,7 +481,8 @@ window.addEventListener('hashchange',revealLinkedCard);revealLinkedCard();
 
 
 </script></body></html>`;
-require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>','<script src="assets/cards/search-controls.js"></script><script src="assets/cards/compact-cards.js?v=25"></script></body>'));
+const compactScriptVersion=require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/cards/compact-cards.js')).digest('hex').slice(0,12);
+require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>','<script src="assets/cards/search-controls.js"></script><script src="assets/cards/compact-cards.js?v='+compactScriptVersion+'"></script></body>'));
 const manifest={source:'https://slaythespire2.net/card',chineseSource:chineseSource.source,retrievedDate:chineseSource.retrievedDate,version:chineseSource.version,balanceUpdate:chineseSource.balanceUpdate,tierSource:tierSource.source,tierRetrievedDate:tierSource.retrievedDate,total:cards.length,categories:Object.fromEntries(categories.map((p,i)=>[p,expected[i]])),cards:groups.flatMap(pool=>cards.filter(c=>group(c)===pool).sort((a,b)=>compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)})).map(c=>({id:c.id,name:c.name,nameZh:chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases?{aliases:chineseCards.get(c.id).aliases}:{}),...(chineseCards.get(c.id).notes?{notes:chineseCards.get(c.id).notes}:{}),...(c.availability?{availability:c.availability}:{}),...(require('./multiplayer-card.cjs')(c)?{multiplayerOnly:true,multiplayerLabel:'多人遊戲卡牌'}:{}),...(c.canGenerateInCombat!==undefined?{canGenerateInCombat:c.canGenerateInCombat}:{}),category:category(c),originalPool:c.pool,type:c.type,rarity:c.rarity,rarityZh:rarityLabels[c.rarity],tier:tiers.get(c.id)||null,effect:{base:chineseCards.get(c.id).descBase,upgraded:canUpgrade(c)?chineseCards.get(c.id).descUpgraded:null},energy:c.energy??null,starCost:c.starCost??null,upgrade:c.upgrade??null,builds:(buildsByCard[c.id]||[]).map(b=>({...b,sourceUrl:b.url,url:localBuildUrl(b)})),url:c.sourceZh||'https://slaythespire2.net/zh-TW/card/'+c.slug})))};
 fs.writeFileSync('data/cards/cards.json',JSON.stringify(manifest,null,2));
 assert.equal((html.match(/<tr id="card-[^"]+" role="row" data-name=/g)||[]).length,cards.length);

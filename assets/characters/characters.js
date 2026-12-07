@@ -3,10 +3,6 @@
  const detail=document.getElementById('character-detail');
  const panels=[...document.querySelectorAll('[data-character-panel]')];
  let current='';
-<<<<<<< HEAD
-=======
- const scrollArea=document.scrollingElement||document.documentElement;
->>>>>>> 7bccd53aa7254001a1fc6a399fc2d7746a1588b2
  function applyRoute(fallbackHash=''){
   let hash;
   try{hash=decodeURIComponent(location.hash.slice(1)||(typeof fallbackHash==='string'?fallbackHash:''));}catch{hash='';}

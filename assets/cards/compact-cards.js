@@ -2,6 +2,47 @@
   const desktop = matchMedia('(min-width: 1441px), (width > 1024px) and (hover: hover) and (pointer: fine)');
   const imageDialog = document.getElementById('card-image-dialog');
   const preview = imageDialog?.querySelector('img');
+  const previewTitle = imageDialog?.querySelector('.card-image-title');
+  const previewUpgrade = imageDialog?.querySelector('.card-image-upgrade');
+  const globalUpgrade = document.getElementById('card-upgrades-toggle');
+  let previewCard, previewImage;
+  let allCardsUpgraded = false;
+  const previewArrows = [...(imageDialog?.querySelectorAll('[data-card-image-step]') || [])];
+  function galleryImages() {
+    return [...document.querySelectorAll('.downloaded-card-image:not([hidden]), .related-card-details .detail-art > img')]
+      .filter(image => image.getClientRects().length && getComputedStyle(image).display !== 'none');
+  }
+  function navigatePreview(step) {
+    const images = galleryImages();
+    if (images.length < 2) return;
+    const index = images.findIndex(image => previewCard ? image.closest('[data-catalog-layout]') === previewCard : image === previewImage);
+    previewImage = images[(index + step + images.length) % images.length];
+    previewCard = previewImage.closest('[data-catalog-layout]');
+    syncImagePreview();
+  }
+  function setUpgradeButtonState(button, upgraded) {
+    const stateAttribute = button.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
+    button.setAttribute(stateAttribute, String(upgraded));
+    const icon = button.querySelector('.card-upgrade-state');
+    if (icon) icon.textContent = upgraded ? '✅' : '🔳';
+  }
+  function syncImagePreview() {
+    if (!previewImage) return;
+    const image = previewCard?.querySelector('.downloaded-card-image:not([hidden])') || previewImage;
+    const {width, height} = image.getBoundingClientRect();
+    preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height);
+    preview.alt = image.alt;
+    preview.src = image.currentSrc || image.src;
+    const nameSource = previewCard || image.closest('.card-detail,.related-card-detail');
+    previewTitle.textContent = nameSource?.querySelector('.downloaded-card-primary-name')?.textContent.trim() || nameSource?.querySelector('.detail-name-zh')?.textContent.trim() || image.alt.split(' — ')[0];
+    const canUpgrade = !!previewCard?.querySelector('[data-card-image-version=upgraded]');
+    previewUpgrade.hidden = !canUpgrade;
+    setUpgradeButtonState(previewUpgrade, allCardsUpgraded);
+    imageDialog.classList.toggle('has-upgrade', canUpgrade);
+    const hasNavigation = galleryImages().length > 1;
+    imageDialog.classList.toggle('has-navigation', hasNavigation);
+    for (const arrow of previewArrows) arrow.hidden = !hasNavigation;
+  }
   const cardImages = imageDialog ? document.querySelectorAll('.downloaded-card-image, .related-card-details .detail-art > img') : [];
 
   function update() {
@@ -29,12 +70,27 @@
     if (!image) return;
     const {width, height} = image.getBoundingClientRect();
     if (!height) return;
-    preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height);
-    preview.alt = image.alt;
-    preview.src = image.currentSrc || image.src;
+    previewImage = image;
+    previewCard = image.closest('[data-catalog-layout]');
+    syncImagePreview();
     imageDialog.showModal();
   });
+  previewUpgrade?.addEventListener('click', () => {
+    if (!previewCard) return;
+    setAllCardsUpgraded(!allCardsUpgraded);
+  });
+  globalUpgrade?.addEventListener('click', () => setAllCardsUpgraded(!allCardsUpgraded));
+  for (const arrow of previewArrows) arrow.addEventListener('click', () => navigatePreview(Number(arrow.dataset.cardImageStep)));
+  imageDialog?.addEventListener('close', () => {
+    previewCard = null;
+    previewImage = null;
+  });
   document.addEventListener('keydown', event => {
+    if (imageDialog?.open && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      navigatePreview(event.key === 'ArrowLeft' ? -1 : 1);
+      return;
+    }
     if (!event.target.matches(imageTrigger) || !['Enter', ' '].includes(event.key)) return;
     event.preventDefault();
     if (!event.repeat) event.target.click();
@@ -104,8 +160,7 @@
   function setCardUpgraded(card, upgraded) {
     const version = upgraded ? 'upgraded' : 'base';
     for (const button of card.querySelectorAll('[data-card-version]')) {
-      const stateAttribute = button.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
-      button.setAttribute(stateAttribute, String(upgraded));
+      setUpgradeButtonState(button, upgraded);
     }
     card.dataset.effectVersion = version;
     updateCardImages(card);
@@ -116,20 +171,14 @@
       cost.hidden = cost.dataset.costVersion !== version;
     }
   }
-  document.addEventListener('click', event => {
-    const button = event.target.closest('[data-card-version]');
-    if (!button || button.disabled) return;
-    const card = button.closest('[data-catalog-layout]');
-    if (!card) return;
-    const stateAttribute = button.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed';
-    setCardUpgraded(card, button.getAttribute(stateAttribute) !== 'true');
-  });
-  document.getElementById('card-filter-character')?.addEventListener('click', event => {
-    if (!event.target.closest('button')) return;
-    for (const card of document.querySelectorAll('#card-scroll [data-catalog-layout]')) {
-      setCardUpgraded(card, false);
+  function setAllCardsUpgraded(upgraded) {
+    allCardsUpgraded = upgraded;
+    if (globalUpgrade) setUpgradeButtonState(globalUpgrade, upgraded);
+    for (const card of document.querySelectorAll('[data-catalog-layout]')) {
+      if (card.querySelector('[data-card-image-version=upgraded]')) setCardUpgraded(card, upgraded);
     }
-  });
+    syncImagePreview();
+  }
 
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-effect-search]');
