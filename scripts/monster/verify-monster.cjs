@@ -54,12 +54,13 @@ catalog.items = catalog.items.filter(item => item.type !== 'Event');
       });
       assert.equal(searchLayout.height,48,'search control matches card button height');
       assert.ok(searchLayout.iconOffset<1,'search icon aligns with the input');
-      const links = await root.locator('.monster-card').evaluateAll(cards => cards.map(card => ({id:card.id.slice(8), url:card.href, target:card.target, zh:card.querySelector('.monster-name-zh').textContent,en:card.querySelector('.monster-name-en').textContent,names:[...card.querySelectorAll('img')].map(img=>img.alt)})));
+      const links = await root.locator('.monster-card').evaluateAll(cards => cards.map(card => ({id:card.id.slice(8), url:card.href, target:card.target, titleLinked:!!card.querySelector('.monster-card-head').closest('a'), zh:card.querySelector('.monster-name-zh').textContent,en:card.querySelector('.monster-name-en').textContent,names:[...card.querySelectorAll('img')].map(img=>img.alt)})));
       for (const card of links) {
         const expected = catalog.items.find(item => item.id === card.id);
         assert.ok(expected, card.id);
         assert.equal(card.url, expected.url);
         assert.equal(card.target, '_blank');
+        assert.equal(card.titleLinked,true,'whole monster card is linked');
         assert.equal(card.zh,namesZh[card.id],'Chinese encounter name');
         assert.equal(card.en,expected.name,'English encounter name retained');
         assert.deepEqual(card.names, expected.members.map(member => member.name));

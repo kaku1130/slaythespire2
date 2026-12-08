@@ -1407,6 +1407,8 @@ html body:not([data-detail-kind]) main#main-content#main-content#main-content.mo
 .monster-category-title {margin:0 0 12px;color:var(--category-color);font:700 20px/1.4 Arial,"Microsoft JhengHei",sans-serif}
 .monster-card {display:flex;flex-direction:column;gap:12px;min-width:0;padding:12px;border:1px solid #354454;border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
 .monster-card:hover {border-color:var(--category-color);background:#101b25}
+html body main#main-content a.monster-card[href],
+html body main#main-content a.monster-card[href]:is(:hover,:focus-visible,:active) {text-decoration:none}
 .monster-card-head {display:flex;align-items:center;justify-content:center;text-align:center}
 .monster-card h4 {display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;min-width:0;max-width:100%;font-size:18px;line-height:1.4;overflow-wrap:anywhere;color:var(--category-color)}
 .monster-lineup {display:grid;grid-template-columns:repeat(var(--members),minmax(0,1fr));align-items:stretch;gap:6px;flex:1;min-width:0;padding:8px 0}

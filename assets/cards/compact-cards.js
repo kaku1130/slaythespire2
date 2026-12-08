@@ -24,7 +24,13 @@
     if (!tabs.length || !tabs[0].clientWidth) return;
     for (const tab of tabs) tab.style.removeProperty('font-size');
     let size=parseFloat(getComputedStyle(tabs[0]).fontSize);
-    while (size > 14 && tabs.some(tab=>tab.scrollWidth>tab.clientWidth+1)) {
+    while (size > 14 && tabs.some(tab=>{
+      const style=getComputedStyle(tab);
+      const rect=tab.getBoundingClientRect();
+      const scale=rect.width/parseFloat(style.width);
+      const edge=rect.right-(parseFloat(style.paddingRight)+parseFloat(style.borderRightWidth))*scale;
+      return tab.scrollWidth>tab.clientWidth+1 || tab.querySelector('.preview-tier').getBoundingClientRect().right>edge+.25;
+    })) {
       size-=.5;
       for (const tab of tabs) tab.style.fontSize=size+'px';
     }
