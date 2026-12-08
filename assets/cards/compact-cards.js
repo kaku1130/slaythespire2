@@ -172,17 +172,10 @@
   function update() {
     document.body.classList.toggle('cards-desktop', desktop.matches);
     for (const image of cardImages) {
-      if (desktop.matches) {
-        image.tabIndex = 0;
-        image.setAttribute('role', 'button');
-        image.setAttribute('aria-haspopup', 'dialog');
-      } else {
-        image.removeAttribute('tabindex');
-        image.removeAttribute('role');
-        image.removeAttribute('aria-haspopup');
-      }
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
     }
-    if (!desktop.matches && imageDialog?.open) imageDialog.close();
   }
 
   desktop.addEventListener('change', update);

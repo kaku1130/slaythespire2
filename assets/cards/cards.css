@@ -1613,10 +1613,10 @@ html body main#main-content,html body .site-header>.site-header-inner{width:100%
 .cards-desktop img[aria-haspopup="dialog"] {cursor:zoom-in}
 .cards-desktop img[aria-haspopup="dialog"]:focus-visible {outline:2px solid var(--focus,#6faeee);outline-offset:-2px}
 /* Card art uses its original dimensions even when it has button semantics. */
-html body.cards-desktop main#main-content#main-content#main-content#main-content#main-content img[aria-haspopup="dialog"] {
+html body main#main-content#main-content#main-content#main-content#main-content img[aria-haspopup="dialog"] {
   height:auto!important;min-height:0!important;max-height:none!important;
 }
-html body.cards-desktop main#main-content#main-content#main-content#main-content#main-content .related-card-details img[aria-haspopup="dialog"] {
+html body main#main-content#main-content#main-content#main-content#main-content .related-card-details img[aria-haspopup="dialog"] {
   max-height:360px!important;
 }
 #card-image-dialog {--preview-controls-height:72px;--preview-arrow-size:0px;--preview-arrow-gap:0px;max-width:calc(100% - 48px);max-height:calc(100% - 32px);padding:0;border:0;background:transparent;overflow:hidden}
@@ -2075,7 +2075,29 @@ html body main#main-content #tools #card-filter-tier button[value="D"] {--select
 #card-image-dialog .preview-review-header .preview-language-toggle[aria-pressed=true] {background:#163047;border-bottom-color:#238cc2}
 #card-image-dialog .preview-review-header .preview-language-toggle:focus-visible {outline-offset:-4px}
 #card-image-dialog .preview-author-tabs .preview-tier {flex-shrink:0}
-
+@media (max-width:1100px), (hover:none), (pointer:coarse) {
+  #card-image-dialog:has(#card-image-ratings) {padding:20px 12px 24px;overflow:auto;overscroll-behavior:contain}
+  #card-image-dialog:has(#card-image-ratings)[open] {display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  #card-image-dialog:has(#card-image-ratings) .card-image-heading {align-self:stretch;width:100%;gap:10px}
+  #card-image-dialog:has(#card-image-ratings) .card-image-title {font-size:clamp(30px,6vw,44px)}
+  #card-image-dialog:has(#card-image-ratings) .card-image-stage {position:relative;align-self:stretch;width:100%;padding:0;gap:0}
+  #card-image-dialog:has(#card-image-ratings) .card-image-versions,
+  #card-image-dialog:has(#card-image-ratings) .card-image-versions:has(#card-image-upgraded-panel[hidden]) {flex:none;flex-direction:column;align-items:center;width:100%;gap:12px}
+  #card-image-dialog:has(#card-image-ratings) .card-image-versions figure {flex:none;width:100%;max-width:none}
+  #card-image-dialog:has(#card-image-ratings) .card-image-versions img {width:100%;height:auto;max-height:none}
+  #card-image-dialog:has(#card-image-ratings) .card-image-arrow {--site-button-height:56px;position:absolute;top:calc(var(--preview-frame-height,0px) * .5);width:44px;height:56px}
+  #card-image-dialog:has(#card-image-ratings) .card-image-arrow[data-card-image-step="-1"] {left:0;transform:translateY(-50%)}
+  #card-image-dialog:has(#card-image-ratings) .card-image-arrow[data-card-image-step="1"] {right:0;transform:translateY(-50%)}
+  #card-image-dialog:has(#card-image-ratings) .card-image-arrow svg {width:28px;height:40px}
+  #card-image-dialog #card-image-ratings {align-self:stretch;flex:none;width:100%;height:auto;max-height:none;margin:0;overflow:visible}
+  #card-image-dialog #card-image-ratings > .card-image-rating {max-height:none;overflow:visible}
+}
+/* Tablet previews compare base and upgraded artwork side by side. */
+@media (min-width:768px) and (max-width:1100px), (min-width:768px) and (hover:none), (min-width:768px) and (pointer:coarse) {
+  #card-image-dialog:has(#card-image-ratings) .card-image-versions,
+  #card-image-dialog:has(#card-image-ratings) .card-image-versions:has(#card-image-upgraded-panel[hidden]) {flex-direction:row;align-items:flex-start;gap:12px}
+  #card-image-dialog:has(#card-image-ratings) .card-image-versions figure {flex:1 1 0;width:0;min-width:0}
+}
 /* Search icons are present and styled in the initial HTML. */
 html body main#main-content .search-control{position:relative;display:block;min-width:0;width:100%;flex:1 1 240px}
 html body main#main-content .search-control input#search{display:block;width:100%;max-width:none;margin:0;padding-left:50px!important;box-sizing:border-box}
