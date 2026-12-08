@@ -15,12 +15,12 @@ function renderClassification(rarity, {localized = false, label} = {}) {
   return '<span data-relic-rarity="' + escapeHtml(rarity) + '">' + escapeHtml(label || (localized ? rarityLabels[rarity] || rarity : rarity)) + '</span>';
 }
 
-function formatCard(article, item, {localizedRarity = false, titleSourceLink = false} = {}) {
+function formatCard(article, item, {localizedRarity = false, imageSourceLink = false} = {}) {
   return article.replace(/(<img\b[^>]*>)<div class="relic-title-row"><h2>(.*?) <span class="catalog-name-en" lang="en">(.*?)<\/span><\/h2><div class="tag">[^<]*(.*?)<\/div><\/div><p(?: lang="en")?>(.*?)<\/p>/s,
     (_, image, localizedName, englishName, ranking, localizedEffect) => {
       const {nameLink}=require('../cards/item-source-links.cjs');
-      return '<div class="relic-card-text">' + image + '<h2>' + nameLink(item,localizedName,'relic-name-zh','zh-Hant')
-        + nameLink(item,englishName,'relic-name-en','en')
+      return '<div class="relic-card-text">' + (imageSourceLink ? nameLink(item,image,'relic-image-link','zh-Hant') : image) + '<h2>' + (imageSourceLink ? '<span class="relic-name-zh" lang="zh-Hant">'+localizedName+'</span>' : nameLink(item,localizedName,'relic-name-zh','zh-Hant'))
+        + (imageSourceLink ? '<span class="relic-name-en" lang="en">'+englishName+'</span>' : nameLink(item,englishName,'relic-name-en','en'))
         + '</h2><p lang="en">' + localizedEffect + '</p>'
         + '<div class="relic-rarity-row" lang="' + (localizedRarity ? 'zh-Hant' : 'en') + '">' + renderClassification(item.rarity, {localized:localizedRarity}) + '</div>'
         + (ranking ? '<div class="tag relic-card-ranking">' + ranking + '</div>' : '') + '</div>';
@@ -43,14 +43,14 @@ function formatCatalogCard(article,item,options={}){
   return formatted
     .replace('<article ','<article data-enchantments="'+require('../enchantments/relic-enchantments.cjs').isRelated(item)+'" data-ancient="'+(ancientOwners.get(item.id)||'')+'" ')
     .replace(/<div class="relic-rarity-row"[^>]*>[\s\S]*?<\/div>/,'')
-    .replace(/(<img\b[^>]*>)/,'<div class="relic-icon-row">'+poolMarkup+'$1</div>')
+    .replace(/(<a\b[^>]*class="relic-image-link[^"]*"[^>]*><img\b[^>]*><\/a>|<img\b[^>]*>)/,'<div class="relic-icon-row">'+poolMarkup+'$1</div>')
     .replace('</h2>','<span class="relic-metadata-row" style="--pool-color:'+pool[2]+'">'+rarity+'</span></h2>');
 }
 
 function render(content,items){
  const articles=new Map([...content.matchAll(/<article\b[^>]*id="([^"]+)"[\s\S]*?<\/article>/g)].map(m=>[m[1],m[0]]));
  const {order,names,englishNames,iconPath}=require('./ancient-relics.cjs');
- const renderCards=members=>'<div class="catalog">'+members.map(x=>formatCatalogCard(articles.get(x.id).replace('class="entry relic"','class="entry relic catalog-relic-card" data-relic-id="'+x.id+'"'),x,{titleSourceLink:true})).join('')+'</div>';
+ const renderCards=members=>'<div class="catalog">'+members.map(x=>formatCatalogCard(articles.get(x.id).replace('class="entry relic"','class="entry relic catalog-relic-card" data-relic-id="'+x.id+'"'),x,{imageSourceLink:true})).join('')+'</div>';
  return groups.map(([pool,label,color])=>{
   const members=items.filter(x=>x.pool===pool).sort(compare);
   const body=pool==='Ancient'?Object.keys(order).map(slug=>{
@@ -110,4 +110,10 @@ module.exports.styles += `
   color: var(--rarity-color, var(--ink));
 }
 .relic-card-classification [data-relic-rarity] { display: none; }
+`;
+
+module.exports.styles += `
+html body main#main-content .relic-icon-row > .relic-image-link {grid-column:2;grid-row:1;justify-self:center;display:block;width:72px;height:72px}
+html body main#main-content .relic-image-link > img {display:block;width:72px;height:72px;object-fit:contain;margin:0}
+html body main#main-content .relic-image-link:focus-visible {outline:2px solid #74b3e6;outline-offset:4px;border-radius:4px}
 `;

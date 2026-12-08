@@ -303,3 +303,163 @@ html body main#main-content .card-scroll .grid-pool-heading {margin-block:var(--
 html body main#main-content#main-content#main-content#main-content #tools .card-filter-buttons button,
 html body main#main-content#main-content#main-content#main-content #tools .card-filter-buttons button:is(:hover,:focus-visible,[aria-pressed=true]) {border-color:currentColor!important}
 html body main#main-content#main-content #card-scroll .detail-version-controls button {border-color:currentColor}
+
+/* Keep Pool visible while the remaining filters are collapsed. */
+html body main#main-content #tools #card-extra-filters {display:grid;gap:24px;width:100%;min-width:0}
+html body main#main-content #tools #card-extra-filters#card-extra-filters .card-filter-row {display:grid!important}
+html body main#main-content #tools #card-extra-filters[hidden] {display:none!important}
+html body main#main-content #tools #card-filters-toggle {grid-area:1 / 1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:48px;height:48px;min-height:48px;white-space:nowrap;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--control-bg,#0d131a);font:inherit;cursor:pointer}
+html body main#main-content #tools #card-filters-toggle:focus-visible {outline:2px solid #74b3e6;outline-offset:3px}
+
+/* Place the menu toggle immediately before the search icon. */
+html body main#main-content #tools .card-search:has(#card-filters-toggle) {grid-template-columns:48px 48px minmax(0,1fr) 48px;gap:8px}
+html body main#main-content #tools .card-search:has(#card-filters-toggle) > .search-control {grid-area:1 / 3}
+
+html body main#main-content #tools :is(#card-filters-toggle,#card-filters-clear,#card-random) > span {font:28px/1 Arial,sans-serif}
+
+html body main#main-content #tools #card-filters-clear {grid-area:1 / 4;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:48px;height:48px;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--control-bg,#0d131a);font:inherit;cursor:pointer}
+html body main#main-content #tools #card-filters-clear:focus-visible {outline:2px solid #74b3e6;outline-offset:3px}
+
+/* Match the active navigation treatment while the filter menu is open. */
+html body main#main-content #tools #card-filters-toggle[aria-expanded=true] {
+  background:#163047!important;
+  border-color:#238cc2!important;
+  box-shadow:inset 0 0 0 1px #238cc2!important;
+}
+
+html body main#main-content #tools #card-random {grid-area:1 / 2;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:48px;height:48px;min-height:48px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--control-bg,#0d131a);cursor:pointer}
+html body main#main-content #tools #card-random:focus-visible {outline:2px solid #74b3e6;outline-offset:3px}
+html body main#main-content #tools #card-random:disabled {opacity:.4;cursor:not-allowed}
+
+/* Keep preview actions together below the enlarged card. */
+#card-image-dialog .card-image-controls {position:absolute;top:calc(32px + (100% - 72px)*.94 + 12px);left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;gap:8px}
+#card-image-dialog .card-image-controls .card-image-upgrade {position:static;transform:none}
+#card-image-dialog #card-image-random {display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;color:#f6ce48;font:28px/1 Arial,sans-serif;cursor:pointer}
+#card-image-dialog #card-image-random:focus-visible {outline:2px solid #f6ce48;outline-offset:3px}
+#card-image-dialog #card-image-random:disabled {opacity:.4;cursor:not-allowed}
+
+/* Compare both card versions directly in the preview. */
+#card-image-dialog {width:max-content;max-width:calc(100dvw - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:12px;box-sizing:border-box}
+#card-image-dialog[open] {gap:12px}
+#card-image-dialog .card-image-heading {position:static;transform:none;width:100%;pointer-events:auto}
+#card-image-dialog .card-image-title {font-size:clamp(34px,3vw,44px)}
+#card-image-dialog .card-image-stage {gap:8px;max-width:100%}
+#card-image-dialog .card-image-versions {display:flex;align-items:start;justify-content:center;gap:16px;min-width:0}
+#card-image-dialog .card-image-versions figure {margin:0;min-width:0;width:min(36dvw,calc(68dvh * .72));text-align:center}
+#card-image-dialog .card-image-versions figure[hidden] {display:none}
+#card-image-dialog figcaption {margin-bottom:8px;color:#e3e8ee;font:600 18px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+#card-image-dialog .card-image-versions img {width:100%;height:auto;max-height:68dvh;object-fit:contain;margin:0}
+#card-image-dialog .card-image-controls {position:static;transform:none;flex:none}
+#card-image-dialog .card-image-arrow {transform:none;width:44px;height:44px}
+
+/* Creator reviews remain readable beneath both card versions. */
+#card-image-dialog:has(#card-image-ratings) .card-image-versions figure {width:min(38dvw,calc(64dvh * .72))}
+#card-image-dialog:has(#card-image-ratings) .card-image-versions img {max-height:64dvh}
+#card-image-dialog #card-image-ratings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(1400px,calc(100dvw - 80px));max-width:100%;flex:none;text-align:left}
+#card-image-dialog .card-image-rating {min-width:0;padding:14px 16px;border:1px solid #354454;border-radius:8px;background:#0d131af5;color:#e3e8ee}
+#card-image-dialog .card-image-rating h3 {margin:0 0 10px;font:700 24px/1.4 Arial,sans-serif}
+#card-image-dialog .card-image-rating h3 a {color:#8bcaf0;text-decoration:none}
+#card-image-dialog .card-image-rating h3 a:hover {text-decoration:underline}
+#card-image-dialog .card-image-rating p {margin:0;font:400 22px/1.6 Arial,"Microsoft JhengHei",sans-serif;white-space:pre-line;overflow-wrap:anywhere}
+#card-image-dialog .preview-tier {color:#cbd5e1}
+#card-image-dialog .preview-tier[data-tier=S] {color:#c49aef}
+#card-image-dialog .preview-tier[data-tier=A] {color:#e3bf72}
+#card-image-dialog .preview-tier[data-tier=B] {color:#74b3e6}
+
+/* Larger bilingual reviews scroll within the enlarged preview. */
+#card-image-dialog .card-image-heading,#card-image-dialog .card-image-stage {flex:none}
+#card-image-dialog .card-image-rating .preview-review-translation {margin-top:10px;padding-top:10px;border-top:1px solid #354454;color:#fff0ce;font-size:24px;line-height:1.65}
+#card-image-dialog .card-image-rating {padding:18px 20px}
+
+/* 5% outer margins, 60% card comparison, and 30% tabbed reviews. */
+#card-image-dialog:has(#card-image-ratings) {width:100dvw;max-width:100dvw;height:100dvh;max-height:100dvh;margin:0;inset:0;padding:48px 5dvw 24px;overflow:hidden;background:#080d14f5;border:0;border-radius:0}
+#card-image-dialog:has(#card-image-ratings)[open] {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;align-items:center}
+#card-image-dialog:has(#card-image-ratings) .card-image-heading {grid-column:1;grid-row:1}
+#card-image-dialog:has(#card-image-ratings) .card-image-title {font-size:clamp(40px,3.5vw,64px);line-height:1.2}
+#card-image-dialog:has(#card-image-ratings) .card-image-stage {grid-column:1;grid-row:2;min-width:0;gap:4px;width:100%;max-height:none;padding-inline:12px;box-sizing:border-box}
+#card-image-dialog:has(#card-image-ratings) .card-image-versions {flex:0 1 auto;width:min(calc(100% - 136px),103.68dvh);gap:8px;min-width:0}
+#card-image-dialog:has(#card-image-ratings) .card-image-versions figure {flex:1;width:0;max-width:calc(72dvh * .72)}
+#card-image-dialog:has(#card-image-ratings) .card-image-versions img {width:100%;max-height:72dvh}
+#card-image-dialog:has(#card-image-ratings) .card-image-arrow {--site-button-height:64px;width:64px;height:64px}
+#card-image-dialog:has(#card-image-ratings) .card-image-controls {grid-column:1;grid-row:3}
+#card-image-dialog #card-image-ratings {grid-column:2;grid-row:2 / 4;display:flex;flex-direction:column;align-self:start;gap:0;width:100%;height:var(--preview-frame-height,auto);min-height:0;max-height:none;margin:var(--preview-frame-offset,0px) 0 0;padding:0;overflow:hidden;border:1px solid #354454;border-radius:8px;background:#0d131af5;box-sizing:border-box}
+#card-image-dialog .card-image-rating {flex:none;padding:14px 12px}
+#card-image-dialog .card-image-rating h3 {font-size:26px}
+#card-image-dialog .card-image-rating p {font-size:22px;line-height:1.6}
+#card-image-dialog .card-image-rating .preview-review-translation {font-size:24px;line-height:1.65}
+
+/* Only the selected author is shown below the tabs. */
+#card-image-dialog #card-image-ratings > .card-image-rating {flex:1 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;margin:0;border:0;border-radius:0}
+#card-image-dialog #card-image-ratings > [data-author="Baalorlord"] {grid-column:1}
+#card-image-dialog #card-image-ratings > [data-author="Jorbs"] {grid-column:3}
+
+#card-image-dialog .preview-language-toggle {display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;font:28px/1 Arial,sans-serif;cursor:pointer}
+#card-image-dialog .preview-language-toggle[aria-pressed=true] {background:#163047;border-color:#238cc2;box-shadow:inset 0 0 0 1px #238cc2}
+#card-image-dialog .preview-language-toggle:focus-visible {outline:2px solid #74b3e6;outline-offset:3px}
+#card-image-dialog .preview-review-translation[hidden] {display:none!important}
+
+#card-image-dialog:has(#card-image-ratings)[open] {grid-template-rows:auto minmax(0,1fr)}
+#card-image-dialog:has(#card-image-ratings) .card-image-heading {display:flex;flex-direction:column;gap:12px}
+#card-image-dialog #card-image-ratings {grid-row:1 / 3}
+#card-image-dialog .preview-language-toggle {margin:12px 0 0}
+#card-image-dialog .preview-tier {display:inline-block;padding:2px 9px;border:1px solid currentColor;border-radius:6px;background:color-mix(in srgb,currentColor 12%,transparent);color:#aab6c4}
+#card-image-dialog .preview-tier[data-tier="S"] {color:rgb(225, 112, 132)}
+#card-image-dialog .preview-tier[data-tier="A"] {color:rgb(227, 191, 114)}
+#card-image-dialog .preview-tier[data-tier="B"] {color:rgb(105, 176, 222)}
+#card-image-dialog .preview-tier[data-tier="C"] {color:rgb(105, 183, 139)}
+#card-image-dialog .preview-tier[data-tier="D"] {color:rgb(120, 132, 145)}
+#card-image-dialog .preview-tier[data-tier="F"] {color:#b595dd}
+
+/* Full-width preview uses larger artwork, review text, and controls. */
+#card-image-dialog .card-image-rating h3 {font-size:clamp(20px,1.5vw,28px)}
+#card-image-dialog .card-image-rating p {font-size:clamp(20px,1.45vw,26px);line-height:1.4}
+#card-image-dialog .card-image-rating .preview-review-translation {font-size:clamp(21px,1.5vw,28px);line-height:1.45}
+#card-image-dialog #card-image-random,#card-image-dialog .preview-language-toggle {width:52px;height:52px;min-height:52px;font-size:34px}
+#card-image-dialog:has(#card-image-ratings) .card-image-versions {gap:4px}
+
+/* Keep the title and dice immediately above the card artwork. */
+#card-image-dialog:has(#card-image-ratings)[open] {grid-template-rows:auto auto minmax(0,1fr);row-gap:8px}
+#card-image-dialog:has(#card-image-ratings) .card-image-heading {grid-row:1;align-self:end;gap:6px}
+#card-image-dialog:has(#card-image-ratings) .card-image-stage {grid-row:2;align-self:start}
+#card-image-dialog #card-image-ratings {grid-row:2 / 4}
+
+/* Keep both languages readable in the narrow creator panels. */
+#card-image-dialog .card-image-rating h3 {display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+#card-image-dialog .card-image-rating h3 .preview-language-toggle {flex:none;margin:0 0 0 auto}
+
+/* Tier filters share the creator-rating palette. */
+html body main#main-content #tools #card-filter-tier button[value="S"] {--selection-color:rgb(225, 112, 132)}
+html body main#main-content #tools #card-filter-tier button[value="A"] {--selection-color:rgb(227, 191, 114)}
+html body main#main-content #tools #card-filter-tier button[value="B"] {--selection-color:rgb(105, 176, 222)}
+html body main#main-content #tools #card-filter-tier button[value="C"] {--selection-color:rgb(105, 183, 139)}
+html body main#main-content #tools #card-filter-tier button[value="D"] {--selection-color:rgb(120, 132, 145)}
+
+#card-image-dialog .preview-review-original[hidden] {display:none!important}
+#card-image-dialog .card-image-rating .preview-review-original[hidden] + .preview-review-translation {margin-top:0;padding-top:0;border-top:0}
+
+/* Move enlarged arrows into the transparent art margins, clear of the frame. */
+#card-image-dialog:has(#card-image-ratings) .card-image-arrow[data-card-image-step="-1"] {transform:translateX(min(32px,5dvh));z-index:3}
+#card-image-dialog:has(#card-image-ratings) .card-image-arrow[data-card-image-step="1"] {transform:translateX(max(-32px,-5dvh));z-index:3}
+
+#card-image-dialog:has(#card-image-ratings) .card-image-versions:has(#card-image-upgraded-panel[hidden]) {width:min(calc(100% - 136px),51.84dvh)}
+
+#card-image-dialog #card-image-ratings > .card-image-rating[hidden] {display:none!important}
+#card-image-dialog .preview-author-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:none;border-bottom:1px solid #354454}
+#card-image-dialog .preview-author-tabs button {--site-button-height:52px;min-width:0;padding:6px 8px;border:0;border-bottom:3px solid transparent;background:transparent;color:#aab6c4;font:700 clamp(22px,1.65vw,30px)/1.2 Arial,sans-serif;cursor:pointer}
+#card-image-dialog .preview-author-tabs button[aria-selected=true] {color:#8bcaf0;background:#163047;border-bottom-color:#238cc2}
+#card-image-dialog .preview-author-tabs button:focus-visible {outline:2px solid #74b3e6;outline-offset:-4px}
+#card-image-dialog .preview-author-tabs button {display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;white-space:nowrap;gap:4px 14px}
+#card-image-dialog .preview-author-tabs .preview-tier {padding:2px 6px;font-size:1em;white-space:nowrap}
+#card-image-dialog .preview-review-controls {display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;margin:0;background:#0d131a}
+#card-image-dialog .preview-review-controls:empty {display:none}
+#card-image-dialog .preview-review-controls .preview-language-toggle {flex:none;margin:0}
+#card-image-dialog .preview-review-header {display:flex;align-items:stretch;flex:none;border-bottom:1px solid #354454}
+#card-image-dialog .preview-review-header .preview-author-tabs {flex:1;min-width:0;border-bottom:0}
+#card-image-dialog .preview-review-header .preview-author-tabs button {--site-button-height:56px}
+#card-image-dialog .preview-review-header .preview-review-controls[hidden],#card-image-dialog .preview-review-header .preview-language-toggle[hidden] {display:none!important}
+#card-image-dialog #card-image-ratings > .card-image-rating {padding-top:10px}
+#card-image-dialog .preview-review-header .preview-author-tabs button {border-left:1px solid #354454}
+#card-image-dialog .preview-review-header .preview-language-toggle {--site-button-height:56px;width:auto;height:56px;min-height:56px;padding:0 8px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;box-shadow:none}
+#card-image-dialog .preview-review-header .preview-language-toggle[aria-pressed=true] {background:#163047;border-bottom-color:#238cc2}
+#card-image-dialog .preview-review-header .preview-language-toggle:focus-visible {outline-offset:-4px}
+#card-image-dialog .preview-author-tabs .preview-tier {flex-shrink:0}

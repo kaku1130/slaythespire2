@@ -170,7 +170,7 @@ html body main#main-content:is(.event-browser,.monster-browser,.encounter-browse
   clear.className = 'search-clear';
   clear.setAttribute('aria-label', '清除搜尋關鍵字');
   clear.title = '清除搜尋關鍵字';
-  clear.innerHTML = '<span class="search-icon" aria-hidden="true">🔍</span>';
+  if (!clear.querySelector('.search-icon')) clear.innerHTML = '<span class="search-icon" aria-hidden="true">🔍︎</span>';
   field.append(search, clear);
   clear.addEventListener('click', () => {
     search.value = '';

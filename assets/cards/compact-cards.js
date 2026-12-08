@@ -3,8 +3,119 @@
   const imageDialog = document.getElementById('card-image-dialog');
   const preview = imageDialog?.querySelector('img');
   const previewTitle = imageDialog?.querySelector('.card-image-title');
-  const previewUpgrade = imageDialog?.querySelector('.card-image-upgrade');
+  // Match the review container to the full card image, including transparent margins.
+  if (preview) new ResizeObserver(([entry]) => {
+    if (entry.contentRect.height > 0) {
+      imageDialog.style.setProperty('--preview-frame-offset', '0px');
+      imageDialog.style.setProperty('--preview-frame-height', entry.contentRect.height + 'px');
+    }
+  }).observe(preview);
+  const upgradedPreview = imageDialog?.querySelector('#card-image-preview-upgraded');
+  const upgradedPanel = imageDialog?.querySelector('#card-image-upgraded-panel');
+  const previewRandom = imageDialog?.querySelector('#card-image-random');
+
   const globalUpgrade = document.getElementById('card-upgrades-toggle');
+  const previewRatings = imageDialog?.querySelector('#card-image-ratings');
+  const ratingsData = JSON.parse(document.getElementById('card-preview-ratings-data')?.textContent || '{}');
+
+  let activePreviewAuthor = 'Jorbs';
+  function fitPreviewAuthorTabs() {
+    const tabs=[...previewRatings.querySelectorAll('[role=tab]')];
+    if (!tabs.length || !tabs[0].clientWidth) return;
+    for (const tab of tabs) tab.style.removeProperty('font-size');
+    let size=parseFloat(getComputedStyle(tabs[0]).fontSize);
+    while (size > 14 && tabs.some(tab=>tab.scrollWidth>tab.clientWidth+1)) {
+      size-=.5;
+      for (const tab of tabs) tab.style.fontSize=size+'px';
+    }
+  }
+  let previewRatingsWidth=0;
+  if (previewRatings) new ResizeObserver(([entry])=>{
+    if (entry.contentRect.width!==previewRatingsWidth) {
+      previewRatingsWidth=entry.contentRect.width;
+      fitPreviewAuthorTabs();
+    }
+  }).observe(previewRatings);
+  function syncPreviewAuthor() {
+    for (const tab of previewRatings.querySelectorAll('[role=tab]')) {
+      const active=tab.dataset.author===activePreviewAuthor;
+      tab.setAttribute('aria-selected',String(active));
+      tab.tabIndex=active?0:-1;
+    }
+    for (const panel of previewRatings.querySelectorAll('[role=tabpanel]')) {
+      panel.hidden=panel.dataset.author!==activePreviewAuthor;
+    }
+  }
+  function renderPreviewRatings(id) {
+    if (!previewRatings) return;
+    previewRatings.replaceChildren();
+    const tabs=document.createElement('div');
+    tabs.className='preview-author-tabs';
+    tabs.setAttribute('role','tablist');
+    tabs.setAttribute('aria-label','評語作者');
+    for (const name of ['Jorbs','Baalorlord']) {
+      const tab=document.createElement('button');
+      tab.type='button';
+      tab.id='preview-author-'+name.toLowerCase();
+      tab.dataset.author=name;
+      tab.textContent=name;
+      tab.setAttribute('role','tab');
+      tab.setAttribute('aria-controls','preview-rating-'+name.toLowerCase());
+      tab.addEventListener('click',()=>{
+        activePreviewAuthor=name;
+        syncPreviewAuthor();
+      });
+      tabs.append(tab);
+    }
+    tabs.addEventListener('keydown',event=>{
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const buttons=[...tabs.children];
+      const index=buttons.findIndex(button=>button.dataset.author===activePreviewAuthor);
+      const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+      buttons[next].click();
+      buttons[next].focus();
+    });
+    const header=document.createElement('div');
+    header.className='preview-review-header';
+    header.append(tabs);
+    previewRatings.append(header);
+    const ratings=ratingsData[id]||['Jorbs','Baalorlord'].map(author=>({author}));
+    for (const rating of ratings) {
+      const article=document.createElement('article');
+      article.className='card-image-rating';
+      article.dataset.author=rating.author;
+      article.id='preview-rating-'+rating.author.toLowerCase();
+      article.setAttribute('role','tabpanel');
+      article.setAttribute('aria-labelledby','preview-author-'+rating.author.toLowerCase());
+      const tier=document.createElement('span');
+      tier.className='preview-tier';
+      tier.dataset.tier=rating.tier||'unranked';
+      tier.textContent=rating.tier&&rating.tier!=='—'?rating.tier+'-Tier':'未提供評價';
+
+      const authorTab=[...tabs.children].find(tab=>tab.dataset.author===rating.author);
+      authorTab?.append(tier);
+      const comment=document.createElement('p');
+      comment.className='preview-review-original';
+      comment.lang=rating.comment?'en':'zh-Hant';
+      comment.textContent=rating.comment||(rating.tier?'此卡尚未提供說明。':'此卡尚未列入此作者的 Tier 清單。');
+      article.append(comment);
+      if (rating.comment && rating.translation) {
+        const translation=document.createElement('p');
+        translation.className='preview-review-translation';
+        translation.lang='zh-Hant';
+
+        translation.textContent=rating.translation;
+        translation.id='preview-translation-'+rating.author.toLowerCase();
+        article.append(translation);
+      }
+      previewRatings.append(article);
+    }
+    syncPreviewAuthor();
+    requestAnimationFrame(fitPreviewAuthorTabs);
+
+  }
   let previewCard, previewImage;
   let allCardsUpgraded = false;
   const previewArrows = [...(imageDialog?.querySelectorAll('[data-card-image-step]') || [])];
@@ -28,17 +139,24 @@
   }
   function syncImagePreview() {
     if (!previewImage) return;
-    const image = previewCard?.querySelector('.downloaded-card-image:not([hidden])') || previewImage;
+    const versionImages = [...(previewCard?.querySelectorAll('[data-card-image-version]') || [])]
+      .filter(image => !image.dataset.cardVariant || image.dataset.cardVariant === previewCard.dataset.cardVariant);
+    const image = versionImages.find(image=>image.dataset.cardImageVersion==='base') || previewImage;
+    const upgraded = versionImages.find(image=>image.dataset.cardImageVersion==='upgraded');
+    upgradedPanel.hidden = !upgraded;
+    if (upgraded) { upgradedPreview.src=upgraded.currentSrc||upgraded.src; upgradedPreview.alt=upgraded.alt; }
+    else upgradedPreview.removeAttribute('src');
+    imageDialog.dataset.cardId = previewImage.closest('tr')?.id || '';
+    renderPreviewRatings((imageDialog.dataset.cardId || previewImage.closest('.related-card-detail')?.id || '').replace(/^card-/,''));
+    const hasChoices = !!window.randomCardChoices?.(imageDialog.dataset.cardId).length;
+    if (previewRandom) previewRandom.disabled = !hasChoices;
     const {width, height} = image.getBoundingClientRect();
     preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height);
     preview.alt = image.alt;
     preview.src = image.currentSrc || image.src;
     const nameSource = previewCard || image.closest('.card-detail,.related-card-detail');
     previewTitle.textContent = nameSource?.querySelector('.downloaded-card-primary-name')?.textContent.trim() || nameSource?.querySelector('.detail-name-zh')?.textContent.trim() || image.alt.split(' — ')[0];
-    const canUpgrade = !!previewCard?.querySelector('[data-card-image-version=upgraded]');
-    previewUpgrade.hidden = !canUpgrade;
-    setUpgradeButtonState(previewUpgrade, allCardsUpgraded);
-    imageDialog.classList.toggle('has-upgrade', canUpgrade);
+
     const hasNavigation = galleryImages().length > 1;
     imageDialog.classList.toggle('has-navigation', hasNavigation);
     for (const arrow of previewArrows) arrow.hidden = !hasNavigation;
@@ -75,14 +193,21 @@
     syncImagePreview();
     imageDialog.showModal();
   });
-  previewUpgrade?.addEventListener('click', () => {
-    if (!previewCard) return;
-    setAllCardsUpgraded(!allCardsUpgraded);
+
+  previewRandom?.addEventListener('click', () => {
+    const row = window.randomizeCardSearch?.(imageDialog.dataset.cardId);
+    const image = row?.querySelector('.downloaded-card-image:not([hidden])');
+    if (!image) return;
+    previewImage = image;
+    previewCard = image.closest('[data-catalog-layout]');
+    syncImagePreview();
   });
   globalUpgrade?.addEventListener('click', () => setAllCardsUpgraded(!allCardsUpgraded));
   for (const arrow of previewArrows) arrow.addEventListener('click', () => navigatePreview(Number(arrow.dataset.cardImageStep)));
   imageDialog?.addEventListener('close', () => {
+    delete imageDialog.dataset.cardId;
     previewCard = null;
+    window.filter?.();
     previewImage = null;
   });
   document.addEventListener('keydown', event => {
@@ -95,7 +220,7 @@
     event.preventDefault();
     if (!event.repeat) event.target.click();
   });
-  preview?.addEventListener('click', () => imageDialog.close());
+  for (const image of [preview,upgradedPreview]) image?.addEventListener('click', () => imageDialog.close());
   imageDialog?.addEventListener('click', event => {
     if (event.target !== imageDialog) return;
     const bounds = imageDialog.getBoundingClientRect();

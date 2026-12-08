@@ -24,7 +24,7 @@ const entries = catalog.items.map(item => {
     '<p lang="en">' + potion.description(item) + '</p>' +
     (found ? '<div class="enchantment-found-in" role="group" aria-label="取得來源"><span class="enchantment-sources">' + found + '</span></div>' : '') + '</article>';
 }).join('');
-const search = '<div class="filters potion-filters enchantment-filters"><div class="catalog-search-tools"><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" aria-label="搜尋附魔" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍</span></button></div></div></div>';
+const search = '<div class="filters potion-filters enchantment-filters"><div class="catalog-search-tools"><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" aria-label="搜尋附魔" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍︎</span></button></div></div></div>';
 const scrollVersion = require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/cards/page-scroll.js')).digest('hex').slice(0,12);
 const html = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/x-icon" href="assets/cards/icons/site-favicon.ico?v=4"><title>Enchantments｜殺戮尖塔 2</title>' +
   '<link rel="stylesheet" href="assets/potions/potions.css"><link rel="stylesheet" href="assets/enchantments/enchantments-page.css"></head><body class="enchantments-page">' +

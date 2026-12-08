@@ -8,7 +8,7 @@ function formatCard(article, item) {
   const poolBadge=pool==='Colorless'?'':'<span class="potion-pool-corner" lang="en" aria-label="Pool: '+pool+'" title="'+pool+'" style="--pool-color:'+poolColors[pool]+'"><img src="assets/cards/icons/'+pool.toLowerCase()+'.webp" alt="" width="28" height="28"><span class="potion-pool-name">'+pool+'</span></span>';
   const {nameLink}=require('../cards/item-source-links.cjs');
   return article.replace('<article ','<article data-pool="'+pool+'" ').replace(/(<img\b[^>]*>)<div class="potion-title-row"><h2>(.*?) <span class="catalog-name-en" lang="en">(.*?)<\/span><\/h2><div class="tag">.*?<\/div><\/div><p(?: lang="en")?>(.*?)<\/p>/s,
-    (_, image, localizedName, englishName, description) => '<div class="potion-icon-row">' + poolBadge + image + '</div><div class="potion-title-row"><h2>' + nameLink(item,localizedName,'potion-name-zh','zh-Hant') + nameLink(item,englishName,'catalog-name-en','en') + '<span class="potion-rarity-row" lang="en">' + rarity + '</span></h2></div><p lang="en">' + description + '</p>');
+    (_, image, localizedName, englishName, description) => '<div class="potion-icon-row">' + poolBadge + nameLink(item,image,'potion-image-link','zh-Hant') + '</div><div class="potion-title-row"><h2>' + '<span class="potion-name-zh" lang="zh-Hant">' + localizedName + '</span><span class="catalog-name-en" lang="en">' + englishName + '</span>' + '<span class="potion-rarity-row" lang="en">' + rarity + '</span></h2></div><p lang="en">' + description + '</p>');
 }
 
 function render(content,items){const articles=new Map([...content.matchAll(/<article\b[^>]*id="([^"]+)"[\s\S]*?<\/article>/g)].map(m=>[m[1],m[0]]));return groups.map(([rarity,label,color])=>{const members=items.filter(x=>x.rarity===rarity);return '<section class="potion-section" data-rarity="'+rarity+'" style="--group-color:'+color+'"><h2 class="potion-section-title" lang="en">'+rarity+' <span class="potion-section-count">('+members.length+')</span></h2><div class="catalog">'+members.map(x=>formatCard(articles.get(x.id),x)).join('')+'</div></section>';}).join('');}
@@ -26,4 +26,10 @@ module.exports.styles += `
 main#main-content .potion-title-row h2 .catalog-name-en {
   color: var(--rarity-color, var(--ink));
 }
+`;
+
+module.exports.styles += `
+html body main#main-content .potion-icon-row > .potion-image-link {grid-column:2;grid-row:1;justify-self:center;display:block;width:72px;height:72px}
+html body main#main-content .potion-image-link > img {display:block;width:72px;height:72px;object-fit:contain;margin:0}
+html body main#main-content .potion-image-link:focus-visible {outline:2px solid #74b3e6;outline-offset:4px;border-radius:4px}
 `;

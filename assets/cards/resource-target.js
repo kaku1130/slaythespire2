@@ -10,7 +10,7 @@
     const name = target.querySelector('.card-detail[data-card-name-en]')?.dataset.cardNameEn
       || target.querySelector('.detail-name-en,.relic-name-en,.catalog-name-en')?.textContent.trim();
     if (!search || !name) return;
-    search.value = name;
+    search.value = '"' + name + '"';
     for (const button of document.querySelectorAll('[data-catalog-filter]')) button.setAttribute('aria-pressed', 'false');
     if (window.searchAllCards) window.searchAllCards();
     else window.filter?.();
