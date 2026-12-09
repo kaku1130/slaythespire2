@@ -3,105 +3,88 @@
   const imageDialog = document.getElementById('card-image-dialog');
   const preview = imageDialog?.querySelector('img');
   const previewTitle = imageDialog?.querySelector('.card-image-title');
-  // Match the review container to the full card image, including transparent margins.
-  if (preview) new ResizeObserver(([entry]) => {
-    if (entry.contentRect.height > 0) {
-      imageDialog.style.setProperty('--preview-frame-offset', '0px');
-      imageDialog.style.setProperty('--preview-frame-height', entry.contentRect.height + 'px');
+  const pageSearch = document.getElementById('search');
+  const clearLabel = '清除搜尋關鍵字與 Pool 以外的篩選';
+  const listClear = pageSearch?.closest('.search-control').querySelector('.search-clear');
+  if(listClear){listClear.title=clearLabel;listClear.setAttribute('aria-label',clearLabel);}
+  let previewSearch;
+  if (imageDialog && pageSearch) {
+    const searchBar = document.createElement('div');
+    searchBar.className = 'preview-search search-control';
+    previewSearch = pageSearch.cloneNode();
+    previewSearch.id = 'card-preview-search';
+    previewSearch.setAttribute('aria-label', '搜尋關鍵字');
+    const clear = pageSearch.closest('.search-control').querySelector('.search-clear').cloneNode(true);
+    clear.type = 'button';
+    clear.className = 'search-clear';
+    clear.setAttribute('aria-label', clearLabel);
+    clear.title = clearLabel;
+    const status = document.createElement('span');
+    status.className = 'preview-search-status';
+    status.setAttribute('role', 'status');
+    function searchPreviewCards() {
+      pageSearch.value = previewSearch.value;
+      window.searchAllCards?.();
+      const images = galleryImages();
+      status.textContent = images.length ? '' : '沒有符合的卡片';
+      if (!images.length) return;
+      previewImage = images[0];
+      previewCard = previewImage.closest('[data-catalog-layout]');
+      syncImagePreview();
     }
-  }).observe(preview);
+    const cancelPreviewSearch = window.bindSearchInput(previewSearch, searchPreviewCards);
+    clear.addEventListener('click', () => {
+      cancelPreviewSearch();
+      previewSearch.value = '';
+      window.clearCardSearchFilters?.();
+      const images = galleryImages();
+      status.textContent = images.length ? '' : '沒有符合的卡片';
+      if(images.length){previewImage=images[0];previewCard=previewImage.closest('[data-catalog-layout]');syncImagePreview();}
+      previewSearch.focus({preventScroll:true});
+    });
+    imageDialog.addEventListener('close', cancelPreviewSearch);
+    searchBar.append(previewSearch, clear, status);
+    imageDialog.prepend(searchBar);
+  }
+  // Align controls with visible card frames for any viewport and one or two cards.
+  if (preview) {
+    const frameObserver = new ResizeObserver(() => {
+      const frames = [...imageDialog.querySelectorAll('.card-image-versions figure:not([hidden]) img')]
+        .map(image => image.getBoundingClientRect()).filter(rect => rect.width > 0 && rect.height > 0);
+      if (!frames.length) return;
+      const left = Math.min(...frames.map(rect => rect.left + rect.width * .11));
+      const right = Math.max(...frames.map(rect => rect.right - rect.width * .11));
+      const scale = imageDialog.getBoundingClientRect().width / imageDialog.offsetWidth;
+      imageDialog.style.setProperty('--preview-visible-width', (right - left) / scale + 'px');
+      imageDialog.style.setProperty('--preview-frame-offset', '0px');
+      imageDialog.style.setProperty('--preview-frame-height', frames[0].height + 'px');
+    });
+    imageDialog.querySelectorAll('.card-image-versions,.card-image-versions img').forEach(node => frameObserver.observe(node));
+  }
   const upgradedPreview = imageDialog?.querySelector('#card-image-preview-upgraded');
   const upgradedPanel = imageDialog?.querySelector('#card-image-upgraded-panel');
-  const previewRandom = imageDialog?.querySelector('#card-image-random');
+  const previewRandomButtons = [...(imageDialog?.querySelectorAll('#card-image-random,#card-image-random-bottom') || [])];
 
   const globalUpgrade = document.getElementById('card-upgrades-toggle');
   const previewRatings = imageDialog?.querySelector('#card-image-ratings');
   const ratingsData = JSON.parse(document.getElementById('card-preview-ratings-data')?.textContent || '{}');
 
-  let activePreviewAuthor = 'Jorbs';
-  function fitPreviewAuthorTabs() {
-    const tabs=[...previewRatings.querySelectorAll('[role=tab]')];
-    if (!tabs.length || !tabs[0].clientWidth) return;
-    for (const tab of tabs) tab.style.removeProperty('font-size');
-    let size=parseFloat(getComputedStyle(tabs[0]).fontSize);
-    while (size > 14 && tabs.some(tab=>{
-      const style=getComputedStyle(tab);
-      const rect=tab.getBoundingClientRect();
-      const scale=rect.width/parseFloat(style.width);
-      const edge=rect.right-(parseFloat(style.paddingRight)+parseFloat(style.borderRightWidth))*scale;
-      return tab.scrollWidth>tab.clientWidth+1 || tab.querySelector('.preview-tier').getBoundingClientRect().right>edge+.25;
-    })) {
-      size-=.5;
-      for (const tab of tabs) tab.style.fontSize=size+'px';
-    }
-  }
-  let previewRatingsWidth=0;
-  if (previewRatings) new ResizeObserver(([entry])=>{
-    if (entry.contentRect.width!==previewRatingsWidth) {
-      previewRatingsWidth=entry.contentRect.width;
-      fitPreviewAuthorTabs();
-    }
-  }).observe(previewRatings);
-  function syncPreviewAuthor() {
-    for (const tab of previewRatings.querySelectorAll('[role=tab]')) {
-      const active=tab.dataset.author===activePreviewAuthor;
-      tab.setAttribute('aria-selected',String(active));
-      tab.tabIndex=active?0:-1;
-    }
-    for (const panel of previewRatings.querySelectorAll('[role=tabpanel]')) {
-      panel.hidden=panel.dataset.author!==activePreviewAuthor;
-    }
-  }
   function renderPreviewRatings(id) {
     if (!previewRatings) return;
     previewRatings.replaceChildren();
-    const tabs=document.createElement('div');
-    tabs.className='preview-author-tabs';
-    tabs.setAttribute('role','tablist');
-    tabs.setAttribute('aria-label','評語作者');
-    for (const name of ['Jorbs','Baalorlord']) {
-      const tab=document.createElement('button');
-      tab.type='button';
-      tab.id='preview-author-'+name.toLowerCase();
-      tab.dataset.author=name;
-      tab.textContent=name;
-      tab.setAttribute('role','tab');
-      tab.setAttribute('aria-controls','preview-rating-'+name.toLowerCase());
-      tab.addEventListener('click',()=>{
-        activePreviewAuthor=name;
-        syncPreviewAuthor();
-      });
-      tabs.append(tab);
-    }
-    tabs.addEventListener('keydown',event=>{
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      const buttons=[...tabs.children];
-      const index=buttons.findIndex(button=>button.dataset.author===activePreviewAuthor);
-      const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
-      buttons[next].click();
-      buttons[next].focus();
-    });
-    const header=document.createElement('div');
-    header.className='preview-review-header';
-    header.append(tabs);
-    previewRatings.append(header);
     const ratings=ratingsData[id]||['Jorbs','Baalorlord'].map(author=>({author}));
-    for (const rating of ratings) {
+    for (const rating of [...ratings].sort((a,b)=>['Jorbs','Baalorlord'].indexOf(a.author)-['Jorbs','Baalorlord'].indexOf(b.author))) {
       const article=document.createElement('article');
       article.className='card-image-rating';
       article.dataset.author=rating.author;
       article.id='preview-rating-'+rating.author.toLowerCase();
-      article.setAttribute('role','tabpanel');
-      article.setAttribute('aria-labelledby','preview-author-'+rating.author.toLowerCase());
-      const tier=document.createElement('span');
-      tier.className='preview-tier';
-      tier.dataset.tier=rating.tier||'unranked';
-      tier.textContent=rating.tier&&rating.tier!=='—'?rating.tier+'-Tier':'未提供評價';
-
-      const authorTab=[...tabs.children].find(tab=>tab.dataset.author===rating.author);
-      authorTab?.append(tier);
+      article.setAttribute('role','region');
+      article.setAttribute('aria-labelledby','preview-heading-'+rating.author.toLowerCase());
+      const stackedHeading=document.createElement('h3');
+      stackedHeading.className='preview-stacked-heading';
+      stackedHeading.id='preview-heading-'+rating.author.toLowerCase();
+      stackedHeading.textContent=rating.author;
+      article.append(stackedHeading);
       const comment=document.createElement('p');
       comment.className='preview-review-original';
       comment.lang=rating.comment?'en':'zh-Hant';
@@ -118,8 +101,7 @@
       }
       previewRatings.append(article);
     }
-    syncPreviewAuthor();
-    requestAnimationFrame(fitPreviewAuthorTabs);
+
 
   }
   let previewCard, previewImage;
@@ -145,6 +127,7 @@
   }
   function syncImagePreview() {
     if (!previewImage) return;
+    if (previewSearch) previewSearch.value = pageSearch.value;
     const versionImages = [...(previewCard?.querySelectorAll('[data-card-image-version]') || [])]
       .filter(image => !image.dataset.cardVariant || image.dataset.cardVariant === previewCard.dataset.cardVariant);
     const image = versionImages.find(image=>image.dataset.cardImageVersion==='base') || previewImage;
@@ -155,13 +138,18 @@
     imageDialog.dataset.cardId = previewImage.closest('tr')?.id || '';
     renderPreviewRatings((imageDialog.dataset.cardId || previewImage.closest('.related-card-detail')?.id || '').replace(/^card-/,''));
     const hasChoices = !!window.randomCardChoices?.(imageDialog.dataset.cardId).length;
-    if (previewRandom) previewRandom.disabled = !hasChoices;
+    for (const button of previewRandomButtons) button.disabled = !hasChoices;
     const {width, height} = image.getBoundingClientRect();
     preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height);
     preview.alt = image.alt;
     preview.src = image.currentSrc || image.src;
     const nameSource = previewCard || image.closest('.card-detail,.related-card-detail');
-    previewTitle.textContent = nameSource?.querySelector('.downloaded-card-primary-name')?.textContent.trim() || nameSource?.querySelector('.detail-name-zh')?.textContent.trim() || image.alt.split(' — ')[0];
+    const titleText = nameSource?.dataset.previewName || nameSource?.querySelector('.downloaded-card-primary-name')?.textContent.trim() || nameSource?.querySelector('.detail-name-zh')?.textContent.trim() || image.alt.split(' — ')[0];
+    const titleName = document.createElement('span');
+    titleName.className = 'preview-title-name';
+    titleName.textContent = titleText;
+    previewTitle.replaceChildren(titleName);
+    previewTitle.setAttribute('aria-label', titleText);
 
     const hasNavigation = galleryImages().length > 1;
     imageDialog.classList.toggle('has-navigation', hasNavigation);
@@ -193,16 +181,32 @@
     imageDialog.showModal();
   });
 
-  previewRandom?.addEventListener('click', () => {
+  function scrollPreviewToTop(control) {
+    if (control.closest('.preview-navigation-bottom')) {
+      imageDialog.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }
+
+  for (const button of previewRandomButtons) button.addEventListener('click', () => {
+    const scrollTop = imageDialog.scrollTop;
+    const controlTop = button.getBoundingClientRect().top;
     const row = window.randomizeCardSearch?.(imageDialog.dataset.cardId);
     const image = row?.querySelector('.downloaded-card-image:not([hidden])');
     if (!image) return;
     previewImage = image;
     previewCard = image.closest('[data-catalog-layout]');
     syncImagePreview();
+    if (button.closest('.preview-navigation-bottom')) {
+      imageDialog.scrollTop += button.getBoundingClientRect().top - controlTop;
+    } else {
+      imageDialog.scrollTop = scrollTop;
+    }
   });
   globalUpgrade?.addEventListener('click', () => setAllCardsUpgraded(!allCardsUpgraded));
-  for (const arrow of previewArrows) arrow.addEventListener('click', () => navigatePreview(Number(arrow.dataset.cardImageStep)));
+  for (const arrow of previewArrows) arrow.addEventListener('click', () => {
+    navigatePreview(Number(arrow.dataset.cardImageStep));
+    scrollPreviewToTop(arrow);
+  });
   imageDialog?.addEventListener('close', () => {
     delete imageDialog.dataset.cardId;
     previewCard = null;
@@ -210,7 +214,7 @@
     previewImage = null;
   });
   document.addEventListener('keydown', event => {
-    if (imageDialog?.open && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+    if (imageDialog?.open && !event.target.matches('input,textarea') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
       event.preventDefault();
       navigatePreview(event.key === 'ArrowLeft' ? -1 : 1);
       return;

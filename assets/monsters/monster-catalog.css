@@ -4,7 +4,7 @@ body {margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,"Micros
 [hidden] {display:none!important}
 html body:not([data-detail-kind]) main#main-content#main-content#main-content.monster-catalog {width:80%!important;margin-inline:auto!important;padding:8px 16px 32px!important}
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
-  html body:not([data-detail-kind]) main#main-content#main-content#main-content.monster-catalog {width:60%!important}
+  html body:not([data-detail-kind]) main#main-content#main-content#main-content.monster-catalog {width:50%!important}
 }
 .monster-tools {display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
 .monster-search-tools {display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
