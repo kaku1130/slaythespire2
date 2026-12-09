@@ -67,6 +67,24 @@
 
   const globalUpgrade = document.getElementById('card-upgrades-toggle');
   const previewRatings = imageDialog?.querySelector('#card-image-ratings');
+  const previewChoiceStats=imageDialog?.querySelector('#card-image-choice-stats');
+  function renderPreviewChoiceStats(id,name) {
+    if(!previewChoiceStats)return;
+    const source=document.getElementById('card-'+id)?.querySelector('.card-choice-stats');
+    const template=source||document.querySelector('#card-scroll .card-choice-stats');
+    previewChoiceStats.replaceChildren();
+    if(!template)return;
+    const table=template.cloneNode(true);
+    table.setAttribute('aria-label',name+' · Untapped.gg Singleplayer statistics');
+    if(!source)for(const cell of table.querySelectorAll('[role=cell]')){
+      cell.textContent='—';
+      cell.removeAttribute('data-rate');
+      cell.removeAttribute('aria-label');
+      cell.dataset.missing='true';
+      cell.title='來源尚無統計資料';
+    }
+    previewChoiceStats.append(table);
+  }
   const ratingsData = JSON.parse(document.getElementById('card-preview-ratings-data')?.textContent || '{}');
 
   function renderPreviewRatings(id) {
@@ -150,6 +168,7 @@
     titleName.textContent = titleText;
     previewTitle.replaceChildren(titleName);
     previewTitle.setAttribute('aria-label', titleText);
+    renderPreviewChoiceStats((imageDialog.dataset.cardId || previewImage.closest('.related-card-detail')?.id || '').replace(/^card-/,''),titleText);
 
     const hasNavigation = galleryImages().length > 1;
     imageDialog.classList.toggle('has-navigation', hasNavigation);

@@ -575,3 +575,13 @@ html body main#main-content #tools .card-choice-sort select[data-stat=bought],
 html body main#main-content #tools .card-choice-sort select option[value^="bought-"] {color:#e4c58a}
 html body main#main-content #tools .card-choice-sort select[data-stat=upgraded],
 html body main#main-content #tools .card-choice-sort select option[value^="upgraded-"] {color:#9ccbed}
+html body #card-image-dialog #card-image-choice-stats {flex:none;align-self:center;width:var(--preview-visible-width,78%);max-width:100%;min-width:0}
+html body #card-image-dialog #card-image-choice-stats>.card-choice-stats {width:100%;max-width:100%;margin:0}
+/* The enlarged statistics use the same readable size as English reviews. */
+html body #card-image-dialog {--preview-english-font-size:clamp(20px,1.45vw,26px)}
+html body #card-image-dialog .card-image-rating .preview-review-original {font-size:var(--preview-english-font-size)}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row {font-size:var(--preview-english-font-size);grid-template-columns:minmax(5em,1.35fr) repeat(3,minmax(0,1fr))}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row>:is([role=rowheader],[role=cell]) {font-size:var(--preview-english-font-size)}
+@media (max-width:767px), (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (pointer:coarse) {
+  html body #card-image-dialog {--preview-english-font-size:17px}
+}

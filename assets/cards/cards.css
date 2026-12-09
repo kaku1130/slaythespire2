@@ -1289,6 +1289,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number-upgraded {color:#7fff00}
 
 /* Downloaded full-card images keep the original game frame, name and effect. */
+
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:minmax(clamp(62px,44cqw,76px),1.35fr) repeat(3,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
@@ -1309,6 +1310,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {padding-inline:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong {border-radius:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong[data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
@@ -1634,6 +1636,28 @@ html {--site-nav-icon-size:36px}
 @media print{.card-search{display:none}}
 html{--site-width:100%}
 html body main#main-content,html body .site-header>.site-header-inner{width:100%;max-width:none}
+
+html body #card-image-dialog #card-image-choice-stats>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row {display:grid;grid-template-columns:minmax(clamp(62px,44cqw,76px),1.35fr) repeat(3,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row>[role=rowheader] {text-align:center}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row>* {min-width:0;white-space:nowrap}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-header {color:#aab6c4;font-size:clamp(13px,9cqw,16px)}
+
+/* Segmented, dark-metal statistics inspired by the source game's badges. */
+html body #card-image-dialog #card-image-choice-stats>.card-choice-stats {margin:4px 0 8px;padding:4px 0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row {padding-block:4px;font-variant-numeric:tabular-nums}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row:not(.choice-stats-header) {border-top:1px solid #41535d66}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-header {color:#a8bac5;letter-spacing:.02em}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-header>[role=columnheader] {color:#b9cbd5;font-weight:600;white-space:nowrap;line-height:1.25}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-header>[role=columnheader]:first-child {text-align:center;padding:0}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row[data-stat=picked] {--choice-accent:#a6d7c6}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row[data-stat=bought] {--choice-accent:#e4c58a}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row[data-stat=upgraded] {--choice-accent:#9ccbed}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row>:is([role=rowheader],[role=cell]) {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;background:transparent;box-shadow:none;text-shadow:none}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row>[role=rowheader] {padding-inline:0}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row strong {border-radius:0}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row strong[data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+
 .cards-desktop img[aria-haspopup="dialog"] {cursor:zoom-in}
 .cards-desktop img[aria-haspopup="dialog"]:focus-visible {outline:2px solid var(--focus,#6faeee);outline-offset:-2px}
 /* Card art uses its original dimensions even when it has button semantics. */
@@ -2211,6 +2235,16 @@ html body main#main-content #tools .card-choice-sort select[data-stat=bought],
 html body main#main-content #tools .card-choice-sort select option[value^="bought-"] {color:#e4c58a}
 html body main#main-content #tools .card-choice-sort select[data-stat=upgraded],
 html body main#main-content #tools .card-choice-sort select option[value^="upgraded-"] {color:#9ccbed}
+html body #card-image-dialog #card-image-choice-stats {flex:none;align-self:center;width:var(--preview-visible-width,78%);max-width:100%;min-width:0}
+html body #card-image-dialog #card-image-choice-stats>.card-choice-stats {width:100%;max-width:100%;margin:0}
+/* The enlarged statistics use the same readable size as English reviews. */
+html body #card-image-dialog {--preview-english-font-size:clamp(20px,1.45vw,26px)}
+html body #card-image-dialog .card-image-rating .preview-review-original {font-size:var(--preview-english-font-size)}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row {font-size:var(--preview-english-font-size);grid-template-columns:minmax(5em,1.35fr) repeat(3,minmax(0,1fr))}
+html body #card-image-dialog #card-image-choice-stats .choice-stats-row>:is([role=rowheader],[role=cell]) {font-size:var(--preview-english-font-size)}
+@media (max-width:767px), (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (pointer:coarse) {
+  html body #card-image-dialog {--preview-english-font-size:17px}
+}
 
 /* Match every existing search field to the card toolbar. */
 html body #card-image-dialog input#card-preview-search{
@@ -3112,6 +3146,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number-upgraded {color:#7fff00}
 
 /* Downloaded full-card images keep the original game frame, name and effect. */
+
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:minmax(clamp(62px,44cqw,76px),1.35fr) repeat(3,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
@@ -3132,6 +3167,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {padding-inline:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong {border-radius:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong[data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
@@ -4420,6 +4456,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number-upgraded {color:#7fff00}
 
 /* Downloaded full-card images keep the original game frame, name and effect. */
+
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:minmax(clamp(62px,44cqw,76px),1.35fr) repeat(3,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
@@ -4440,6 +4477,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {padding-inline:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong {border-radius:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong[data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
