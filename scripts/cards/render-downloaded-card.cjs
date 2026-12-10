@@ -1,9 +1,11 @@
 const images=require('../../data/cards/downloaded-card-images.json').cards;
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true}={})=>{
- const aliases=[...new Set(card.aliases||[])].filter(name=>name&&name!==card.nameZh);
- const displayNameHtml='<span class="downloaded-card-primary-name">'+esc(card.nameZh)+'</span>';
- const previewName=card.nameZh+(aliases.length?' ('+aliases.join('、')+')':'');
+ const cleanName=name=>name.replace(/[\p{P}\p{S}]/gu,'').trim();
+ const displayName=cleanName(card.nameZh);
+ const aliases=[...new Set((card.aliases||[]).map(cleanName))].filter(name=>name&&name!==displayName);
+ const displayNameHtml='<span class="downloaded-card-primary-name">'+esc(displayName)+'</span>';
+ const previewName=displayName+(aliases.length?' ('+aliases.join('、')+')':'');
  const image=images[card.id];
  if(!image?.base&&!image?.unavailable)throw Error('Missing downloaded card image: '+card.id);
  const variants=image.variants||[];
@@ -23,7 +25,7 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  const source=variants[0]?.source||require('./card-source-link.cjs')(card);
  return '<article class="card-detail" data-card-layout="compact" data-catalog-layout="true" data-card-presentation="download" data-effect-version="base"'+(hasVariants?' data-card-variant="'+esc(variants[0].slug)+'"':'')+' data-preview-name="'+esc(previewName)+'" data-character="'+esc(card.character)+'" data-card-name-en="'+esc(card.name)+'" aria-labelledby="'+prefix+'-title" lang="en">'+
  '<header class="downloaded-card-heading">'+
- '<h2 class="downloaded-card-title" id="'+prefix+'-title"><a class="detail-name-zh downloaded-card-source detail-untapped-link" lang="zh-Hant" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · Untapped.gg')+'">'+displayNameHtml+'</a></h2>'+
+ '<h2 class="downloaded-card-title" id="'+prefix+'-title"><button type="button" class="detail-name-zh downloaded-card-source" lang="zh-Hant" data-source-url="'+esc(source)+'" aria-haspopup="dialog" title="'+esc(card.name+' · 放大卡片')+'">'+displayNameHtml+'</button>'+(hasUpgrade||hasVariants?'<button type="button" class="card-upgrades-toggle" data-all-card-upgrades aria-label="切換全部卡牌升級" aria-pressed="false" title="切換全部卡牌升級">+</button>':'')+'</h2>'+
  '</header>'+
  '<figure class="downloaded-card-art" id="'+prefix+'-images"'+variantData+'>'+art+variantArrows+'</figure>'+
  require('./render-choice-stats.cjs')(card)+

@@ -12,9 +12,9 @@ ${card} .choice-stats-row:not(.choice-stats-header) {border-top:1px solid #41535
 ${card} .choice-stats-header {color:#a8bac5;letter-spacing:.02em}
 ${card} .choice-stats-header>[role=columnheader] {color:#b9cbd5;font-weight:600;white-space:nowrap;line-height:1.25}
 ${card} .choice-stats-header>[role=columnheader]:first-child {text-align:center;padding:0}
-${card} .choice-stats-row[data-stat=picked] {--choice-accent:#a6d7c6}
-${card} .choice-stats-row[data-stat=bought] {--choice-accent:#e4c58a}
-${card} .choice-stats-row[data-stat=upgraded] {--choice-accent:#9ccbed}
+${card} .choice-stats-row[data-stat=picked] {--choice-accent:#88bcec}
+${card} .choice-stats-row[data-stat=bought] {--choice-accent:#efc851}
+${card} .choice-stats-row[data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
 ${card} .choice-stats-row>:is([role=rowheader],[role=cell]) {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;background:transparent;box-shadow:none;text-shadow:none}
 ${card} .choice-stats-row>[role=rowheader] {padding-inline:0}
 ${card} .choice-stats-row strong {border-radius:0}

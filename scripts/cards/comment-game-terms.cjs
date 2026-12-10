@@ -1,0 +1,28 @@
+// Wording from cards-zh-TW.json card effects and effect-tooltips.json definitions.
+// Inflected English forms use the same in-game Chinese term.
+module.exports=[
+ ['Exhaust','消耗',['exhausted','exhausting','exhausts']],
+ ['Block','格擋',['blocking','blocked','blocks']],
+ ['Vulnerable','易傷'],['Weak','虛弱'],['Frail','脆弱'],
+ ['Strength','力量'],['Dexterity','敏捷'],['Focus','集中'],
+ ['Poison','中毒',['poisoned','poisoning']],['Doom','惡兆'],
+ ['Retain','保留',['retained','retaining']],['Ethereal','虛無'],
+ ['Innate','固有'],['Intangible','無形'],['Sly','奇巧'],
+ ['Unplayable','無法打出'],['Eternal','永恆'],['Fatal','致死'],
+ ['Thorns','荊棘'],['Vigor','活力'],['Plating','鍍甲'],['Artifact','人工製品'],
+ ['Channel','凝聚',['channeled','channelled','channeling','channelling','channels']],
+ ['Evoke','激發',['evoked','evoking','evokes']],
+ ['Forge','鑄造',['forged','forging','forges']],
+ ['Summon','召喚',['summoned','summoning','summons']],
+ ['Transform','轉化',['transformed','transforming','transforms']],
+ ['Replay','重演',['replayed','replaying','replays']],
+ ['Lightning','閃電'],['Frost','冰霜'],['Dark','黑暗'],['Plasma','電漿'],
+ ['Energy','能量'],['Orb','充能球',['orbs']],
+ ['Draw Pile','抽牌堆'],['Discard Pile','棄牌堆'],['Exhaust Pile','消耗堆'],
+ ['Hand','手牌'],['Max HP','最大生命'],['HP','生命'],
+ ['Upgrade','升級',['upgraded','upgrading','upgrades']],
+ ['Shiv','小刀',['shivs']],['Soul','靈魂',['souls']],
+ ['Wound','傷口',['wounds']],['Dazed','暈眩'],['Burn','灼傷'],['Void','虛空'],
+ ['Skill','技能牌',['skills']],['Power','能力牌',['powers']],
+ ['Card Draw','抽牌'],['Discard','丟棄',['discarded','discarding','discards']],
+];

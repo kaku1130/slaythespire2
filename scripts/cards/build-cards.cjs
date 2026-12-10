@@ -22,7 +22,7 @@ const buildsByCard = buildSource.byCard;
 const tiers = new Map(tierSource.rankings.map(c=>[c.id,c.tier]));
 const {categories, category, groups, group, filterCategory} = require('./card-categories.cjs');
 const filterLabels = {Basic:'Starter', Event:'Event', Curse:'Curse', Other:'Other'};
-const choiceSortOptions = '<option value="default" selected>預設</option>' + ['Picked','Bought','Upgraded'].flatMap(label=>[1,2,3].map(act=>'<option value="'+label.toLowerCase()+'-'+act+'">'+label+' Act '+act+'</option>')).join('');
+const choiceSortOptions = '<div class="card-choice-sort-row" role="group" aria-label="統計項目">'+[['picked','Picked'],['bought','Bought'],['upgraded','Plus+']].map(([key,label])=>'<button type="button" data-choice-metric="'+key+'" aria-pressed="false">'+label+'</button>').join('')+'</div><div class="card-choice-sort-row" role="group" aria-label="章節">'+[1,2,3].map(act=>'<button type="button" data-choice-act="'+act+'" aria-pressed="false" disabled>Act '+act+'</button>').join('')+'</div>';
 function renderCardFilters(groups) {
   return '<div class="card-filter-rows" lang="en">' + groups.map(([label,key,values]) => {
     let buttons = values.map(value => {
@@ -107,7 +107,7 @@ const sections = groups.map(pool => {
     const values={english:'<a class="name-en" href="'+esc(require('./wiki-card-link.cjs')(c))+'" target="_blank" rel="noopener noreferrer">'+esc(c.name)+'</a>',name:'<span class="name-zh" lang="zh-Hant" data-rarity="'+esc(c.rarity)+'">'+esc(chineseCards.get(c.id).name)+'</span>',type:'<span class="type" data-type="'+esc(c.type)+'">'+esc(typeLabels[c.type])+'</span>',energy:renderEnergy(c),effect:renderEffect(chineseCards.get(c.id).descBase)+(chineseCards.get(c.id).notes?'<br><small>'+renderEffect(chineseCards.get(c.id).notes)+'</small>':''),upgraded:renderUpgraded(c),rarity:'<span class="rarity" data-rarity="'+esc(c.rarity)+'">'+esc(displayedRarities.includes(c.rarity)?rarityLabels[c.rarity]:'—')+'</span>',tier:'<span class="tier" data-tier="'+(tiers.get(c.id)||'unranked')+'"'+(tiers.has(c.id)?'':' title="Not ranked by source"')+'>'+(tiers.get(c.id)||'—')+'</span>',builds:renderBuilds(c),pool:esc(pool)};
     return '<tr id="card-'+esc(c.id)+'" role="row" data-name="'+esc((c.name+' '+chineseCards.get(c.id).name).toLowerCase())+'" data-id="'+esc(c.id)+'" data-search="'+esc([c.id,c.name,chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases||[]),chineseCards.get(c.id).notes||'',chineseCards.get(c.id).descBase,canUpgrade(c)?chineseCards.get(c.id).descUpgraded:''].join(' ').replace(/<[^>]*>/g,'').toLowerCase())+'" data-type="'+esc(c.type)+'" data-rarity="'+esc(c.rarity)+'">'+columns.map(([key,label])=>'<td role="cell" data-field="'+key+'" data-label="'+label+'"'+(key==='energy'?' data-sort-value="'+esc(costLabel(c.energy))+'"':key==='name'?' data-sort-value="'+esc(c.name)+'"':key==='rarity'?' data-sort-value="'+esc(c.rarity)+'"':key==='type'?' data-sort-value="'+esc(c.type)+'"':'')+' class="'+({english:'english-name',name:'name',pool:'category',effect:'effect',upgraded:'effect upgraded',builds:'builds',energy:'energy'}[key]||key)+'">'+values[key]+'</td>').join('')+'</tr>';
   }).join('\n');
-  return `<section data-pool="${pool}" data-filter-category="${filterCategory(pool)}"${pool === 'Ironclad' ? '' : ' hidden'} style="--accent:${poolColors[pool]}"><h2 class="grid-pool-heading"><img src="${poolIcons[pool]}" alt="" width="28" height="28">${pool} <span class="grid-pool-count">(${list.length})</span></h2><div class="mobile-sort"><label for="sort-${pool}">Sort by</label><select id="sort-${pool}" class="mobile-sort-key">${columns.filter(([key])=>visibleColumns.has(key)).map(([key,label])=>`<option value="${key}"${key==='pool'?' hidden disabled':''}${key==='rarity'?' selected':''}>${label}</option>`).join('')}</select><button type="button" class="mobile-sort-direction" aria-label="Ascending; click to sort descending">↑ Asc</button></div><div class="table-wrap"><table role="table"><caption class="sr-only">${pool} 卡片名稱，共 ${list.length} 張</caption>${columnGroup}${tableHead}<tbody role="rowgroup">${rows}</tbody></table></div></section>`;
+  return `<section data-pool="${pool}" data-filter-category="${filterCategory(pool)}"${pool === 'Ironclad' ? '' : ' hidden'} style="--accent:${poolColors[pool]}"><h2 class="grid-pool-heading"><img src="${poolIcons[pool]}" alt="" width="28" height="28">${pool} <span class="grid-pool-count">(${list.length})</span></h2><div class="mobile-sort"><label for="sort-${pool}">⇅</label><select id="sort-${pool}" class="mobile-sort-key">${columns.filter(([key])=>visibleColumns.has(key)).map(([key,label])=>`<option value="${key}"${key==='pool'?' hidden disabled':''}${key==='rarity'?' selected':''}>${label}</option>`).join('')}</select><button type="button" class="mobile-sort-direction" aria-label="Ascending; click to sort descending">↑ Asc</button></div><div class="table-wrap"><table role="table"><caption class="sr-only">${pool} 卡片名稱，共 ${list.length} 張</caption>${columnGroup}${tableHead}<tbody role="rowgroup">${rows}</tbody></table></div></section>`;
 }).join('\n');
 const previewArrow = direction => '<button type="button" class="card-image-arrow" data-card-image-step="'+direction+'" aria-label="'+(direction<0?'上一張卡片':'下一張卡片')+'" aria-controls="card-image-preview"><svg viewBox="0 0 80 80" aria-hidden="true"'+(direction<0?' style="transform:scaleX(-1)"':'')+'><defs><linearGradient id="preview-arrow-gold-'+direction+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe58a"/><stop offset="1" stop-color="#d9a21a"/></linearGradient></defs><path d="M21 8 Q15 5 15 13 V67 Q15 75 22 71 L68 44 Q75 40 68 36 Z" fill="url(#preview-arrow-gold-'+direction+')" stroke="#63420f" stroke-width="4" stroke-linejoin="round"/><path d="M22 14 V66 L66 40 Z" fill="none" stroke="#f8d75b" stroke-width="2" stroke-linejoin="round"/></svg></button>';
 const html = `<!doctype html>
@@ -331,11 +331,10 @@ ${require('./search-theme.cjs').split('html body main#main-content .tools .inlin
 ${fs.readFileSync('assets/cards/search-control.css','utf8').split('/* Show filter menus')[0].replaceAll('main#main-content','#card-image-dialog').replaceAll('input#search','input#card-preview-search')}
 ${fs.readFileSync('assets/cards/search-control.css','utf8')}
 </style></head><body data-view="grid">${navigation.renderHeader('cards')}<main id="main-content">
-<div class="tools" id="tools"><div class="inline-search card-search"><label class="sr-only" for="search">搜尋關鍵字</label><button type="button" id="card-filters-toggle" aria-expanded="false" aria-controls="card-extra-filters" aria-label="顯示選單" title="顯示選單"><span aria-hidden="true">☰</span></button><button type="button" id="card-random" aria-label="依篩選條件隨機選卡" title="依篩選條件隨機選卡"><span aria-hidden="true">🎲</span></button><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍︎</span></button></div></div><div class="card-choice-sort"><label for="card-choice-sort">Sort by</label><select id="card-choice-sort" aria-label="卡牌統計排序" title="預設維持原順序；統計排序由高到低，無資料排最後">${choiceSortOptions}</select></div>${renderCardFilters([['Character','character',["Ironclad","Silent","Regent","Necrobinder","Defect","Colorless","Ancient","Curse"]]])}<div id="card-extra-filters" hidden>${renderCardFilters([['Type','type',["Attack","Skill","Power"]],['Rarity','rarity',["Basic","Common","Uncommon","Rare"]]])}${renderCardFilters([['Energy','energy',['0','1','2','3+','X','gain']]])}</div><p id="card-filter-result" class="card-filter-result" role="status" aria-live="polite" aria-atomic="true">符合張數 / 總卡片數：0 / ${cards.length}</p></div>
+<div class="tools" id="tools"><div class="inline-search card-search"><label class="sr-only" for="search">搜尋關鍵字</label><button type="button" id="card-filters-toggle" aria-expanded="false" aria-controls="card-extra-filters" aria-label="顯示選單" title="顯示選單"><span aria-hidden="true">☰</span></button><button type="button" id="card-random" aria-label="依篩選條件隨機選卡" title="依篩選條件隨機選卡"><span aria-hidden="true">🎲</span></button><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍︎</span></button></div></div>${renderCardFilters([['Character','character',["Ironclad","Silent","Regent","Necrobinder","Defect","Colorless","Ancient","Curse"]]])}<div class="card-choice-sort" id="card-choice-sort" role="group" aria-label="卡牌統計排序" title="未選取時維持原順序；統計排序由高到低，無資料排最後">${choiceSortOptions}</div><div id="card-extra-filters" hidden>${renderCardFilters([['Rarity','rarity',["Common","Uncommon","Rare"]],['Type','type',["Attack","Skill","Power"]]])}${renderCardFilters([['Energy','energy',['0','1','2','3+','X','gain']]])}</div><p id="card-filter-result" class="card-filter-result" role="status" aria-live="polite" aria-atomic="true">符合張數 / 總卡片數：0 / ${cards.length}</p></div>
 <div id="card-scroll" class="card-scroll" role="region" aria-label="卡牌表格" tabindex="0">${sections}<p id="empty" hidden>找不到符合條件的卡片，請調整搜尋文字、分類或稀有度。</p>
 </div>
 </main>
-<footer class="card-upgrade-footer" aria-label="卡牌升級顯示"><button type="button" id="card-upgrades-toggle" class="card-global-upgrade" aria-pressed="false" aria-controls="card-scroll"><span class="card-upgrade-state" aria-hidden="true">🔳</span><span class="card-upgrade-label">View Upgrades</span></button></footer>
 <dialog id="card-image-dialog" aria-labelledby="card-image-title"><div class="card-image-heading"><div class="preview-navigation" aria-label="卡片導航">${previewArrow(-1)}<button type="button" id="card-image-random" aria-label="依篩選條件隨機選卡" title="依篩選條件隨機選卡"><span aria-hidden="true">🎲</span></button>${previewArrow(1)}</div><h2 id="card-image-title" class="card-image-title" lang="zh-Hant"></h2></div><div class="card-image-stage"><div class="card-image-versions"><figure aria-label="升級前"><img id="card-image-preview" alt=""></figure><figure id="card-image-upgraded-panel" aria-label="升級後" hidden><img id="card-image-preview-upgraded" alt=""></figure></div></div><div id="card-image-choice-stats"></div><section id="card-image-ratings" aria-label="創作者 Tier 評價"></section><div class="preview-navigation preview-navigation-bottom" aria-label="底部卡片導航">${previewArrow(-1).replaceAll('preview-arrow-gold-','preview-bottom-arrow-gold-')}<button type="button" id="card-image-random-bottom" aria-label="依篩選條件隨機選卡" title="依篩選條件隨機選卡"><span aria-hidden="true">🎲</span></button>${previewArrow(1).replaceAll('preview-arrow-gold-','preview-bottom-arrow-gold-')}</div></dialog><script type="application/json" id="card-preview-ratings-data">${JSON.stringify(require('./preview-ratings.cjs')).replace(/</g,'\\u003c')}</script>
 <script>
 
@@ -350,6 +349,10 @@ filtersToggle.addEventListener('click',()=>{
 });
 const search=document.getElementById('search');
 const characterFilter=document.getElementById('card-filter-character');
+const cardPoolStorageKey='sts2.cards.pool';
+let rememberedCardPool='Ironclad';
+try {const saved=localStorage.getItem(cardPoolStorageKey);if([...characterFilter.querySelectorAll('button')].some(button=>button.value===saved))rememberedCardPool=saved;} catch {}
+
 const typeFilter=document.getElementById('card-filter-type');
 const rarityFilter=document.getElementById('card-filter-rarity');
 const energyFilter=document.getElementById('card-filter-energy');
@@ -368,6 +371,8 @@ for (const group of multiFilters) {
     if (!button) return;
     if (group === characterFilter) {
       setFilterValues(characterFilter, [button.value]);
+      rememberedCardPool=button.value;
+      try {localStorage.setItem(cardPoolStorageKey,rememberedCardPool);} catch {}
     }
     else {
       const selected = button.getAttribute('aria-pressed') === 'true';
@@ -384,7 +389,7 @@ function selectedCardFilters() {
 }
 function resetCardFilterValues(clearSearch = true) {
   if (clearSearch) search.value='';
-  for (const group of multiFilters) setFilterValues(group, group === characterFilter ? ['Ironclad'] : []);
+  for (const group of multiFilters) setFilterValues(group, group === characterFilter ? [rememberedCardPool] : []);
 }
 function cardMatchesFilters(row, section, selected) {
   const {characters, rarities, types, energies}=selected;
@@ -392,7 +397,7 @@ function cardMatchesFilters(row, section, selected) {
   const energyGroup=Number(baseEnergy)>=3?'3+':baseEnergy;
   const energyCosts=[...energies].filter(value=>value!=='gain');
   return row.dataset.multiplayer!=='true' && (!characters.size||characters.has(section.dataset.filterCategory)||(characters.has('Ancient')&&row.dataset.rarity==='Ancient'))
-    && (!rarities.size||rarities.has(row.dataset.rarity))
+    && (!rarities.size||rarities.has(row.dataset.rarity)||(rarities.has('Common')&&row.dataset.rarity==='Basic'))
     && (!types.size||types.has(row.dataset.type))
     && (!energyCosts.length||energyCosts.includes(energyGroup)||(energies.has('X')&&row.dataset.id==='STARDUST'))
     && (!energies.has('gain')||row.dataset.energyGain==='true');
@@ -508,13 +513,19 @@ for(const table of document.querySelectorAll('table')){
 }
 const choiceSortControl=document.getElementById('card-choice-sort');
 const originalChoiceRows=new Map(sections.map(section=>[section,[...section.querySelector('tbody').rows]]));
+let choiceSortValue='default';
 function applyChoiceSort(){
-  choiceSortControl.dataset.stat=choiceSortControl.value.split('-')[0];
-  if(choiceSortControl.value==='default'){
+  const [selectedMetric,selectedAct]=choiceSortValue.split('-');
+  for(const button of choiceSortControl.querySelectorAll('[data-choice-metric]'))button.setAttribute('aria-pressed',String(button.dataset.choiceMetric===selectedMetric));
+  for(const button of choiceSortControl.querySelectorAll('[data-choice-act]')){
+    button.setAttribute('aria-pressed',String(button.dataset.choiceAct===selectedAct));
+    button.disabled=choiceSortValue==='default';
+  }
+  if(choiceSortValue==='default'){
     for(const [section,rows] of originalChoiceRows)section.querySelector('tbody').append(...rows);
     return;
   }
-  const [metric,act]=choiceSortControl.value.split('-');
+  const [metric,act]=choiceSortValue.split('-');
   const value=row=>{
     const cell=row.querySelector('.choice-stats-row[data-stat="'+metric+'"] [data-act="'+act+'"]');
     const raw=cell?.getAttribute('data-rate');
@@ -535,7 +546,17 @@ function applyChoiceSort(){
     tbody.append(...rows);
   }
 }
-choiceSortControl.addEventListener('change',applyChoiceSort);
+choiceSortControl.addEventListener('click',event=>{
+  const button=event.target.closest('[data-choice-metric],[data-choice-act]');
+  if(!button||button.disabled)return;
+  const metric=choiceSortValue.split('-')[0];
+  if(button.dataset.choiceMetric){
+    choiceSortValue=metric===button.dataset.choiceMetric?'default':button.dataset.choiceMetric+'-1';
+  }else if(choiceSortValue!=='default'){
+    choiceSortValue=metric+'-'+button.dataset.choiceAct;
+  }
+  applyChoiceSort();
+});
 applyChoiceSort();
 const siteHeader=document.querySelector('.site-header');
 function updateSiteHeaderHeight(){document.documentElement.style.setProperty('--site-header-height',siteHeader.getBoundingClientRect().height+'px');}

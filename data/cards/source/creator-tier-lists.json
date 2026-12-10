@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T04:41:09.813Z",
+  "checkedAt": "2026-12-10T06:21:59.030Z",
   "lists": [
     {
       "character": "Ironclad",
@@ -174,7 +174,7 @@
       "character": "Ironclad",
       "author": "Baalorlord",
       "id": "004de170-026a-4dd4-a280-3b904be0b5d6",
-      "url": "https://sts2.untapped.gg/en/tier-list/004de170-026a-4dd4-a280-3b904be0b5d6",
+      "url": "https://sts2.untapped.gg/en/tier-list/004de170-026a-4dd4-a280-3b904be0b5d6/beta",
       "name": "Baalorlord Ironclad Tier List",
       "version": "v0.107.1",
       "tiers": [
@@ -513,7 +513,7 @@
       "character": "Silent",
       "author": "Baalorlord",
       "id": "6d61ea21-0552-4c49-8bb5-a5c15530fc00",
-      "url": "https://sts2.untapped.gg/en/tier-list/6d61ea21-0552-4c49-8bb5-a5c15530fc00",
+      "url": "https://sts2.untapped.gg/en/tier-list/6d61ea21-0552-4c49-8bb5-a5c15530fc00/beta",
       "name": "Baalorlord Silent Tier List",
       "version": "v0.107.1",
       "tiers": [
@@ -849,7 +849,7 @@
       "character": "Regent",
       "author": "Baalorlord",
       "id": "0e6c1e23-bec6-4887-a9e0-dbf49ede974d",
-      "url": "https://sts2.untapped.gg/en/tier-list/0e6c1e23-bec6-4887-a9e0-dbf49ede974d",
+      "url": "https://sts2.untapped.gg/en/tier-list/0e6c1e23-bec6-4887-a9e0-dbf49ede974d/beta",
       "name": "Baalorlord Regent Tierlist",
       "version": "v0.107.1",
       "tiers": [
@@ -1177,7 +1177,7 @@
       "character": "Necrobinder",
       "author": "Baalorlord",
       "id": "43d0b41f-7d6d-4ce9-928e-c1310a413983",
-      "url": "https://sts2.untapped.gg/en/tier-list/43d0b41f-7d6d-4ce9-928e-c1310a413983",
+      "url": "https://sts2.untapped.gg/en/tier-list/43d0b41f-7d6d-4ce9-928e-c1310a413983/beta",
       "name": "Baalorlord Necrobinder Tier List",
       "version": "v0.107.1",
       "tiers": [
@@ -1503,7 +1503,7 @@
       "character": "Defect",
       "author": "Baalorlord",
       "id": "5a512e04-4583-4a16-9271-d46864c6cb4c",
-      "url": "https://sts2.untapped.gg/en/tier-list/5a512e04-4583-4a16-9271-d46864c6cb4c",
+      "url": "https://sts2.untapped.gg/en/tier-list/5a512e04-4583-4a16-9271-d46864c6cb4c/beta",
       "name": "Baalorlord Defect Tier List",
       "version": "v0.107.1",
       "tiers": [
@@ -1801,6 +1801,140 @@
         },
         {
           "name": "F",
+          "color": "#a03636",
+          "cards": []
+        }
+      ]
+    },
+    {
+      "character": "Colorless",
+      "author": "Baalorlord",
+      "id": "0a626c22-dc49-433e-ac6e-76cc9abf5684",
+      "url": "https://sts2.untapped.gg/en/tier-list/0a626c22-dc49-433e-ac6e-76cc9abf5684",
+      "name": "Baalorlord Colorless Tier List",
+      "version": "v0.111.1",
+      "tiers": [
+        {
+          "name": "S",
+          "color": "#408abf",
+          "cards": [
+            "HIDDEN_GEM",
+            "SCRAWL",
+            "RALLY",
+            "JACKPOT",
+            "ALCHEMIZE",
+            "SHOCKWAVE",
+            "SPLASH",
+            "FASTEN",
+            "DARK_SHACKLES",
+            "HUDDLE_UP"
+          ]
+        },
+        {
+          "name": "A",
+          "color": "#6ba036",
+          "cards": [
+            "MASTER_OF_STRATEGY",
+            "SECRET_TECHNIQUE",
+            "CALAMITY",
+            "HAND_OF_GREED",
+            "KNOCKDOWN",
+            "NOSTALGIA",
+            "PANIC_BUTTON",
+            "PROWESS",
+            "FISTICUFFS",
+            "LIFT",
+            "ULTIMATE_DEFEND",
+            "EQUILIBRIUM",
+            "ULTIMATE_STRIKE",
+            "DISCOVERY",
+            "PRODUCTION",
+            "BELIEVE_IN_YOU",
+            "PROLONG",
+            "GANG_UP",
+            "TAG_TEAM"
+          ]
+        },
+        {
+          "name": "B",
+          "color": "#92a036",
+          "cards": [
+            "FINESSE",
+            "FLASH_OF_STEEL",
+            "OMNISLICE",
+            "DRAMATIC_ENTRANCE",
+            "AUTOMATION",
+            "STRATAGEM",
+            "PANACHE",
+            "ENTROPY",
+            "MAYHEM",
+            "REND",
+            "SALVO",
+            "ROLLING_BOULDER",
+            "GOLD_AXE",
+            "BEACON_OF_HOPE",
+            "THRUMMING_HATCHET",
+            "MIND_BLAST",
+            "SEEKER_STRIKE"
+          ]
+        },
+        {
+          "name": "C",
+          "color": "#a9792c",
+          "cards": [
+            "ETERNAL_ARMOR",
+            "BOLAS",
+            "ANOINTED",
+            "SECRET_WEAPON",
+            "MIMIC",
+            "RESTLESSNESS",
+            "PURITY",
+            "PREP_TIME",
+            "VOLLEY",
+            "IMPATIENCE",
+            "INTERCEPT",
+            "JACK_OF_ALL_TRADES",
+            "THE_BOMB",
+            "CATASTROPHE"
+          ]
+        },
+        {
+          "name": "D",
+          "color": "#a04836",
+          "cards": [
+            "THE_GAMBIT",
+            "BEAT_DOWN",
+            "THINKING_AHEAD",
+            "COORDINATE"
+          ]
+        },
+        {
+          "name": "F",
+          "color": "#a03636",
+          "cards": []
+        },
+        {
+          "name": "Always Amazing",
+          "color": "#408abf",
+          "cards": []
+        },
+        {
+          "name": "Always Good",
+          "color": "#6ba036",
+          "cards": []
+        },
+        {
+          "name": "Needs Synergy",
+          "color": "#92a036",
+          "cards": []
+        },
+        {
+          "name": "Inconsistent",
+          "color": "#a9792c",
+          "cards": []
+        },
+        {
+          "name": "Almost Never",
           "color": "#a03636",
           "cards": []
         }

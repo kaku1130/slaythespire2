@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const {prepare,version,terminologyVersion,translationParts}=require('./comment-card-names.cjs');
+const translations=require('../../data/cards/preview-creator-translations-zh-TW.json').comments;
+const {lists}=require('../../data/cards/preview-creator-ratings.json');
+const example=prepare('Tremble is like Bash+; Fiend Fire and Second Wind.');
+assert.equal(example.restore(example.text),'戰慄 is like 猛擊+; 惡魔之焰 and 重振精神.');
+assert.equal(prepare('feed the enemy and strike first; offering help.').names.length,0);
+assert.throws(()=>example.restore('A translation missing card names'));
+const keywords=prepare('Exhausted cards gain Block against Vulnerable, Weak and Frail enemies.');
+assert.equal(keywords.restore(keywords.text),'消耗 cards gain 格擋 against 易傷, 虛弱 and 脆弱 enemies.');
+assert.equal(prepare('focus on a weak card; on the other hand').names.length,0);
+const parts=translationParts('猛擊+施加易傷，無懼疼痛提供格擋。','Bash+ applies Vulnerable; Feel No Pain provides Block.');
+assert.deepEqual(parts.filter(part=>part.strong).map(part=>part.text),['猛擊+','易傷','無懼疼痛','格擋']);
+assert.equal(parts.map(part=>part.text).join(''),'猛擊+施加易傷，無懼疼痛提供格擋。');
+assert.deepEqual(translationParts('<img src=x>','No keywords here.'),[{text:'<img src=x>',strong:false}]);
+let checked=0;
+for(const list of lists)for(const [id,rating] of Object.entries(list.ratings)){
+ if(!rating.comment)continue;
+ const key=list.author+':'+list.character+':'+id,translation=translations[key];
+ assert.equal(translation.sourceHash,createHash('sha256').update(rating.comment).digest('hex'),key+' source unchanged');
+ assert(!/ZXQCARD\d+QXZ/.test(translation.text),key+' no placeholders');
+ const {names}=prepare(rating.comment);
+ if(!names.length)continue;
+ assert.equal(translation.cardNamesVersion,version,key+' glossary version');
+ assert.equal(translation.terminologyVersion,terminologyVersion,key+' terminology version');
+ for(const name of new Set(names.map(item=>item.name)))assert(translation.text.includes(name),key+' missing '+name);
+ const segments=translationParts(translation.text,rating.comment);
+ assert.equal(segments.map(part=>part.text).join(''),translation.text,key+' bold preserves text');
+ for(const name of new Set(names.map(item=>item.name)))assert(segments.some(part=>part.strong&&part.text.includes(name)),key+' unbolded '+name);
+ checked++;
+}
+console.log('PASS '+checked+' reviews use canonical Chinese card names and game terms; bold segments, source hashes and upgrade notation preserved.');

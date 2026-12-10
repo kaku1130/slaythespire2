@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T08:57:26.868Z",
+  "checkedAt": "2026-12-10T06:21:59.008Z",
   "lists": [
     {
       "character": "Ironclad",
@@ -389,7 +389,7 @@
     {
       "character": "Ironclad",
       "author": "Baalorlord",
-      "url": "https://sts2.untapped.gg/en/tier-list/004de170-026a-4dd4-a280-3b904be0b5d6",
+      "url": "https://sts2.untapped.gg/en/tier-list/004de170-026a-4dd4-a280-3b904be0b5d6/beta",
       "name": "Baalorlord Ironclad Tier List",
       "version": "v0.107.1",
       "ratings": {
@@ -1183,7 +1183,7 @@
     {
       "character": "Silent",
       "author": "Baalorlord",
-      "url": "https://sts2.untapped.gg/en/tier-list/6d61ea21-0552-4c49-8bb5-a5c15530fc00",
+      "url": "https://sts2.untapped.gg/en/tier-list/6d61ea21-0552-4c49-8bb5-a5c15530fc00/beta",
       "name": "Baalorlord Silent Tier List",
       "version": "v0.107.1",
       "ratings": {
@@ -1965,7 +1965,7 @@
     {
       "character": "Regent",
       "author": "Baalorlord",
-      "url": "https://sts2.untapped.gg/en/tier-list/0e6c1e23-bec6-4887-a9e0-dbf49ede974d",
+      "url": "https://sts2.untapped.gg/en/tier-list/0e6c1e23-bec6-4887-a9e0-dbf49ede974d/beta",
       "name": "Baalorlord Regent Tierlist",
       "version": "v0.107.1",
       "ratings": {
@@ -2711,7 +2711,7 @@
     {
       "character": "Necrobinder",
       "author": "Baalorlord",
-      "url": "https://sts2.untapped.gg/en/tier-list/43d0b41f-7d6d-4ce9-928e-c1310a413983",
+      "url": "https://sts2.untapped.gg/en/tier-list/43d0b41f-7d6d-4ce9-928e-c1310a413983/beta",
       "name": "Baalorlord Necrobinder Tier List",
       "version": "v0.107.1",
       "ratings": {
@@ -3449,7 +3449,7 @@
     {
       "character": "Defect",
       "author": "Baalorlord",
-      "url": "https://sts2.untapped.gg/en/tier-list/5a512e04-4583-4a16-9271-d46864c6cb4c",
+      "url": "https://sts2.untapped.gg/en/tier-list/5a512e04-4583-4a16-9271-d46864c6cb4c/beta",
       "name": "Baalorlord Defect Tier List",
       "version": "v0.107.1",
       "ratings": {
@@ -4105,6 +4105,271 @@
         "RESTLESSNESS": {
           "tier": "D",
           "comment": "The issue with Restlessness is that it's very hard to have an empty Hand. In a run where your Hand is regularly running out of cards, you want to take cards which draw cards... which means you're back to not running out of cards in Hand again! It can occasionally be played, but its ceiling is usually quite low."
+        }
+      }
+    },
+    {
+      "character": "Colorless",
+      "author": "Baalorlord",
+      "url": "https://sts2.untapped.gg/en/tier-list/0a626c22-dc49-433e-ac6e-76cc9abf5684",
+      "name": "Baalorlord Colorless Tier List",
+      "version": "v0.111.1",
+      "ratings": {
+        "HIDDEN_GEM": {
+          "tier": "S",
+          "comment": "Adding Replay to even basic cards allows you to get tons of output for low cost.  This works best in a very small deck, where you are able to repeatedly draw cards with Replay."
+        },
+        "SCRAWL": {
+          "tier": "S",
+          "comment": "The definitive BEST card draw card.  Well worth paying 200 gold for in many situations."
+        },
+        "RALLY": {
+          "tier": "S",
+          "comment": "An extremely efficient block option even if you only have 2 players.  A must-take in 3- or 4-player games."
+        },
+        "JACKPOT": {
+          "tier": "S",
+          "comment": "The utility of this card definitely varies by character.  Very strong on Defect and Necrobinder, worst on Regent unless you have Stars to spend."
+        },
+        "ALCHEMIZE": {
+          "tier": "S",
+          "comment": "1 potion per fight is a very strong effect allowing you to spend potions aggressively in short fights or save up useful potions for a boss fight.  If you find ways to duplicate or Replay this card, even better!"
+        },
+        "SHOCKWAVE": {
+          "tier": "S",
+          "comment": "An extremely efficient and effective source of debuffs for almost any fight.  Well worth the upgrade for boss combats."
+        },
+        "SPLASH": {
+          "tier": "S",
+          "comment": "A shockingly effective damage source that is quite flexible from combat to combat.  Frequently creates 2- or 3-cost attacks for free."
+        },
+        "FASTEN": {
+          "tier": "S",
+          "comment": "If you still have all your starting blocks this can be an excellent source of block.  Works on Ultimate Defend too."
+        },
+        "DARK_SHACKLES": {
+          "tier": "S",
+          "comment": "A 0-cost card that can singlehandedly stop attacks from endgame bosses.  Consistently useful damage mitigation through the whole game."
+        },
+        "HUDDLE_UP": {
+          "tier": "S",
+          "comment": "All your friends will appreciate bonus card draw, and you will too!  A must-upgrade for games with 3 or more players."
+        },
+        "MASTER_OF_STRATEGY": {
+          "tier": "A",
+          "comment": "Free upfront draw is great in any deck.  The only downside to this one is the price of acquisition."
+        },
+        "SECRET_TECHNIQUE": {
+          "tier": "A",
+          "comment": "Find a block card on a crucial turn or get some debuffs set up for later in the fight.  Especially helpful if you have any per-card effects in play."
+        },
+        "CALAMITY": {
+          "tier": "A",
+          "comment": "The generated attacks will ALSO create more attacks, so this power lets you keep playing random attacks until you spend all your energy!  Very useful if you happen to have tons of energy lying around."
+        },
+        "HAND_OF_GREED": {
+          "tier": "A",
+          "comment": "A solid source of physical damage in addition to the gold gain.  Since it doesn't Exhaust, you can use this card repeatedly.  Will easily pay for itself if purchased in Act I."
+        },
+        "KNOCKDOWN": {
+          "tier": "A",
+          "comment": "While this card is very expensive, the damage multiplication can allow your allies to down powerful foes extremely quickly.   Upgrade for maximum effect!"
+        },
+        "NOSTALGIA": {
+          "tier": "A",
+          "comment": "You can use this to play your best block card every turn or to re-draw cards that get stronger from repeat plays.  The card can be drawn immediately and played again if you want.  Especially good with Ancient cards."
+        },
+        "PANIC_BUTTON": {
+          "tier": "A",
+          "comment": "'2 turns' includes the turn you play this, so there is actually only one turn without block.  You can still gain block from powers, potions and relics while the debuff is in effect."
+        },
+        "PROWESS": {
+          "tier": "A",
+          "comment": "A very valuable source of Dexterity, particularly for classes that don't normally have access to it.  Really wants an upgrade to be effective."
+        },
+        "FISTICUFFS": {
+          "tier": "A",
+          "comment": "A very efficient card that benefits massively from damage boosts.  Both Strength and Dexterity affect the block from this card."
+        },
+        "LIFT": {
+          "tier": "A",
+          "comment": "A very efficient block for your chosen recipient.  Better with more players."
+        },
+        "ULTIMATE_DEFEND": {
+          "tier": "A",
+          "comment": "An overall very efficient source of block.   Even better with an upgrade."
+        },
+        "EQUILIBRIUM": {
+          "tier": "A",
+          "comment": "Retaining your hand is appreciated by a wide variety of builds, and you don't feel like you're wasting energy because of the dense block.  You can replay the card to retain your hand for additional turns."
+        },
+        "ULTIMATE_STRIKE": {
+          "tier": "A",
+          "comment": "Good enough damage to carry many Act I encounters on its own.  Significantly improves with an upgrade."
+        },
+        "DISCOVERY": {
+          "tier": "A",
+          "comment": "A very useful card that can help in a wide variety of situations thanks to the three options.  The upgraded version can be a scaling method since it can repeatedly generate powers."
+        },
+        "PRODUCTION": {
+          "tier": "A",
+          "comment": "A great source of one-time energy to create a burst turn or let you get powers down.  Combine with card draw sources."
+        },
+        "BELIEVE_IN_YOU": {
+          "tier": "A",
+          "comment": "A very abusable source of energy since this card does not Exhaust."
+        },
+        "PROLONG": {
+          "tier": "A",
+          "comment": "Uses the current block you have when you play it, so it doesn't matter if you lose block during the enemy turn.  The upgraded version is extremely powerful if you can play it every turn."
+        },
+        "GANG_UP": {
+          "tier": "A",
+          "comment": "This is lots of damage most of the time even in a 2-player game.  Be sure to coordinate with your allies to get the most out of this."
+        },
+        "TAG_TEAM": {
+          "tier": "A",
+          "comment": "If your allies have expensive attacks, this can be extremely powerful.  You will need to coordinate to properly make the most of the effect."
+        },
+        "FINESSE": {
+          "tier": "B",
+          "comment": "A little bit of extra block never hurts.  This card is much more valuable if it comes upgraded already or if you have Dexterity."
+        },
+        "FLASH_OF_STEEL": {
+          "tier": "B",
+          "comment": "A reasonable 'free' damage add that works a lot better if you have Strength or improved physical damage.  A nice combo piece for creating infinites."
+        },
+        "OMNISLICE": {
+          "tier": "B",
+          "comment": "Think of this like an AoE card except debuffs on one target can benefit the damage on all targets.  Nice if you can only make one enemy Vulnerable."
+        },
+        "DRAMATIC_ENTRANCE": {
+          "tier": "B",
+          "comment": "No-nonsense turn 1 damage helps in a lot of shorter combats.  Very nice if you have Bag of Marbles for turn 1 Vulnerable."
+        },
+        "AUTOMATION": {
+          "tier": "B",
+          "comment": "This includes the cards you draw at the start of your turn, so by default this is 1 energy every other turn.  The more card draw you have, the better!  Enables infinites."
+        },
+        "STRATAGEM": {
+          "tier": "B",
+          "comment": "Smaller decks will trigger the effect more often, but large decks benefit more from choosing any card.  Either way, this is 1 draw per deck reshuffle.  Also useful for being a 0-cost power when upgraded."
+        },
+        "PANACHE": {
+          "tier": "B",
+          "comment": "Most characters have a hard time playing 5 cards in a turn at the start of the game.  Certain builds can turn this into an extremely effective source of damage."
+        },
+        "ENTROPY": {
+          "tier": "B",
+          "comment": "Lets you simultaneously look at a new card while getting rid of something you don't plan to play.  Beware: Transforming a curse or status card will give you another card of the same type."
+        },
+        "MAYHEM": {
+          "tier": "B",
+          "comment": "A free card play each turn can be useful but beware potential side-effects from playing certain cards at the start of your turn.  Attacks will get randomly targeted."
+        },
+        "REND": {
+          "tier": "B",
+          "comment": "This card really pops off if you can get three or more debuffs on the enemy.  A variety of potions can be used situationally to get an extra debuff or two."
+        },
+        "SALVO": {
+          "tier": "B",
+          "comment": "Retaining your hand is useful, but this card just isn't worth paying gold for.  Pretty good if you get it from Neow."
+        },
+        "ROLLING_BOULDER": {
+          "tier": "B",
+          "comment": "Slow and steady damage that is a nice answer to many boss fights.  Won't do much in shorter fights, so don't rely on it for AoE damage."
+        },
+        "GOLD_AXE": {
+          "tier": "B",
+          "comment": "For most decks the damage will only increase by 3 or 4 per turn, but this can really pop off if you are generating lots of cards or if you have a lot of 0-cost cards."
+        },
+        "BEACON_OF_HOPE": {
+          "tier": "B",
+          "comment": "An extremely helpful power for 3- or 4-player games.  Even if you don't make a huge amount of block yourself the other players will appreciate the added output."
+        },
+        "THRUMMING_HATCHET": {
+          "tier": "B",
+          "comment": "A reasonably-efficient attack that makes itself continually available as long as you keep playing it.  Especially useful if discounted or if your deck is thin on attack cards."
+        },
+        "MIND_BLAST": {
+          "tier": "B",
+          "comment": "There are a few ways to get a large number of cards into your deck and turn this into a massive attack.  Particularly effective with certain Daily modifiers."
+        },
+        "SEEKER_STRIKE": {
+          "tier": "B",
+          "comment": "The selective draw effect of this can be useful to help you get whatever you need at the current moment.  Not really worth it unless you need another attack."
+        },
+        "ETERNAL_ARMOR": {
+          "tier": "C",
+          "comment": "The added plating is nice supplemental block, but the high energy cost makes this power hard to easily get in play.  Losing 1 plating per turn will hurt in longer boss fights."
+        },
+        "BOLAS": {
+          "tier": "C",
+          "comment": "3 damage per turn that you only have to draw once.  This just isn't enough damage to be worth buying unless you have Strength or a relic that activates when playing attacks."
+        },
+        "ANOINTED": {
+          "tier": "C",
+          "comment": "This card is at its best when you have multiple rare cards that work extremely well when drawn together.  For example, Nightmare + Adrenaline on Silent or Supercritical + Echo Form on Defect."
+        },
+        "SECRET_WEAPON": {
+          "tier": "C",
+          "comment": "Fetching a specific attack is useful but not really worth buying at full price for most decks.  The upgraded version is nice if you can return it from your discard pile."
+        },
+        "MIMIC": {
+          "tier": "C",
+          "comment": "Only good if your friends are good at blocking.  Better with more players."
+        },
+        "RESTLESSNESS": {
+          "tier": "C",
+          "comment": "The upside of this card is quite strong, but for most characters it's quite hard to play every card in your hand.  More reliable if you can Exhaust or Discard cards from your hand.  Can be used to make an infinite combo."
+        },
+        "PURITY": {
+          "tier": "C",
+          "comment": "Most useful when you want to thin your deck down to create an infinite combo.  Also a useful way to deal with especially harmful curses like Bad Luck."
+        },
+        "PREP_TIME": {
+          "tier": "C",
+          "comment": "The Vigor can be saved across many turns to create a large bonus on one attack.  Combine with a multi-hit attack for massive damage."
+        },
+        "VOLLEY": {
+          "tier": "C",
+          "comment": "A reasonably effective attack that serves as a solid way to spend extra energy.  Much more powerful with an upgrade or Enchantment."
+        },
+        "IMPATIENCE": {
+          "tier": "C",
+          "comment": "For most decks it is quite hard to empty your hand of attacks and still have energy for other cards.  Very strong in skill-heavy builds."
+        },
+        "INTERCEPT": {
+          "tier": "C",
+          "comment": "Redirecting damage from another player means double damage to you.  You must have additional block cards to play alongside this or you will be overwhelmed."
+        },
+        "JACK_OF_ALL_TRADES": {
+          "tier": "C",
+          "comment": "The unpredictability of this card limits it somewhat.  You will need energy available to spend on the created cards."
+        },
+        "THE_BOMB": {
+          "tier": "C",
+          "comment": "Big damage, but you have to be able to wait.  Don't rely on this for AoE damage.  Best against bosses."
+        },
+        "CATASTROPHE": {
+          "tier": "C",
+          "comment": "Both unpredictable and expensive, but it can be worthwhile if you have expensive cards in the deck.  Multiple copies can chain-react for tons of card plays."
+        },
+        "THE_GAMBIT": {
+          "tier": "D",
+          "comment": "The key to using this card is understanding that you can play it more than once.  If you can reliably play this every single turn you'll never need any other block.  Easier said than done."
+        },
+        "BEAT_DOWN": {
+          "tier": "D",
+          "comment": "The high energy cost combined with the random choice of cards makes this very difficult to use effectively.  Works best if you can limit the number of potential targets."
+        },
+        "THINKING_AHEAD": {
+          "tier": "D",
+          "comment": "Think of this like being able to Retain 1 card.  While the manipulation effect can be handy, this card doesn't do enough compared to other colorless cards to be worth buying."
+        },
+        "COORDINATE": {
+          "tier": "D",
+          "comment": "Fairly difficult to use since you must draw this on the same turn that the other player gets their damage cards.  More useful with more players."
         }
       }
     }

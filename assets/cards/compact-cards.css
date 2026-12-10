@@ -27,12 +27,6 @@ html body main#main-content#main-content#main-content#main-content#main-content 
 #card-image-dialog .card-image-upgrade[hidden] {display:none}
 #card-image-dialog .card-image-upgrade[aria-pressed=true] {color:#f6ce48}
 #card-image-dialog .card-image-upgrade:focus-visible {outline:2px solid #f6ce48;outline-offset:3px}
-.card-upgrade-footer {position:fixed;inset:auto 0 0;z-index:150;display:flex;align-items:center;justify-content:center;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #293340;background:#0d131af5;backdrop-filter:blur(12px)}
-.card-upgrade-footer .card-global-upgrade {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 8px;border:1px solid transparent;border-radius:4px;background:transparent;color:#f6ce48;font:700 24px/1.3 Arial,sans-serif;white-space:nowrap;cursor:pointer}
-.card-upgrade-footer .card-upgrade-state {font-size:28px;line-height:1}
-.card-upgrade-footer .card-global-upgrade:focus-visible {outline:2px solid #f6ce48;outline-offset:3px}
-body:has(#card-image-dialog[open]) .card-upgrade-footer {visibility:hidden}
-html body:has(#card-upgrades-toggle) main#main-content#main-content#main-content {padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 .card-detail a.card-name-link {color:inherit;text-decoration:none}
 .card-detail a.card-name-link:hover {text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion: no-preference) {
@@ -433,6 +427,7 @@ html body main#main-content #tools #card-filter-tier button[value="C"] {--select
 html body main#main-content #tools #card-filter-tier button[value="D"] {--selection-color:rgb(120, 132, 145)}
 
 #card-image-dialog .preview-review-original[hidden] {display:none!important}
+html body #card-image-dialog .preview-review-translation strong {font-weight:700;color:inherit}
 #card-image-dialog .card-image-rating .preview-review-original[hidden] + .preview-review-translation {margin-top:0;padding-top:0;border-top:0}
 
 /* Move enlarged arrows into the transparent art margins, clear of the frame. */
@@ -559,22 +554,15 @@ html body #card-image-dialog .preview-navigation button {height:52px!important;m
 #card-image-dialog:has(#card-image-ratings) .card-image-title {min-height:2.4em;flex:none}
 #card-image-dialog .card-image-versions img {aspect-ratio:512 / 654}
 
-html body main#main-content #tools .card-choice-sort {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;width:100%;margin:0}
-html body main#main-content #tools .card-choice-sort label {flex:none;margin:0;color:#e3e8ee;font:700 20px/1.4 Arial,sans-serif}
-html body main#main-content #tools .card-choice-sort select {flex:1;min-width:180px;width:auto;max-width:100%;height:var(--site-button-height,50px);padding:6px 10px;border:1px solid #354454;border-radius:6px;background:#0d131a;color:#e3e8ee;font:20px/1.4 Arial,sans-serif}
-html body main#main-content #tools .card-choice-sort select {background:#0d131a;color:#e3e8ee;border-color:#293340;box-shadow:none}
-html body main#main-content #tools .card-choice-sort select:hover {border-color:#293340}
-html body main#main-content #tools .card-choice-sort select:focus {border-color:#37a8ec;outline:none;box-shadow:0 0 0 1px #37a8ec}
-html body main#main-content #tools .card-choice-sort select {-webkit-appearance:none;appearance:none}
-
-html body main#main-content #tools .card-choice-sort select,
-html body main#main-content #tools .card-choice-sort select option {color:#b9cbd5}
-html body main#main-content #tools .card-choice-sort select[data-stat=picked],
-html body main#main-content #tools .card-choice-sort select option[value^="picked-"] {color:#a6d7c6}
-html body main#main-content #tools .card-choice-sort select[data-stat=bought],
-html body main#main-content #tools .card-choice-sort select option[value^="bought-"] {color:#e4c58a}
-html body main#main-content #tools .card-choice-sort select[data-stat=upgraded],
-html body main#main-content #tools .card-choice-sort select option[value^="upgraded-"] {color:#9ccbed}
+html body main#main-content #tools .card-choice-sort {display:flex;flex-wrap:wrap;gap:8px 24px;width:100%;min-width:0;margin:0}
+html body main#main-content #tools .card-choice-sort-row {display:grid;flex:1 1 300px;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;color:#b9cbd5}
+html body main#main-content #tools .card-choice-sort-row button[data-choice-metric=bought] {--selection-color:#efc851}
+html body main#main-content #tools .card-choice-sort-row button[data-choice-metric=upgraded] {--selection-color:lab(78.503% -64.9265 39.7492)}
+html body main#main-content #tools .card-choice-sort-row button {--selection-color:#b9cbd5;position:relative;box-sizing:border-box;min-width:0;min-height:44px;padding:6px;border:1px solid currentColor;border-radius:6px;background:#0d131a;color:inherit;font:18px/1.4 Arial,sans-serif;cursor:pointer}
+html body main#main-content #tools .card-choice-sort-row button[aria-pressed=true] {background:color-mix(in srgb,var(--selection-color) 35%,#0d131a)!important;border-color:var(--selection-color)!important;box-shadow:inset 0 0 0 2px var(--selection-color),0 0 8px color-mix(in srgb,var(--selection-color) 35%,transparent)!important;font-weight:700}
+html body main#main-content #tools .card-choice-sort-row button[aria-pressed=true]::after {content:'✓';position:absolute;right:4px;top:1px;color:var(--selection-color);font:700 12px/1 Arial,sans-serif}
+html body main#main-content #tools .card-choice-sort-row button:hover {background:#24313f}
+html body main#main-content #tools .card-choice-sort-row button:focus-visible {outline:2px solid currentColor;outline-offset:2px}
 html body #card-image-dialog #card-image-choice-stats {flex:none;align-self:center;width:var(--preview-visible-width,78%);max-width:100%;min-width:0}
 html body #card-image-dialog #card-image-choice-stats>.card-choice-stats {width:100%;max-width:100%;margin:0}
 /* The enlarged statistics use the same readable size as English reviews. */
@@ -585,3 +573,38 @@ html body #card-image-dialog #card-image-choice-stats .choice-stats-row>:is([rol
 @media (max-width:767px), (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (pointer:coarse) {
   html body #card-image-dialog {--preview-english-font-size:17px}
 }
+
+html body main#main-content #card-scroll [data-effect-version="upgraded"] .downloaded-card-primary-name {color:#7fff00}
+
+html body main#main-content #card-scroll .downloaded-card-title .detail-name-zh {touch-action:manipulation;user-select:none}
+
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .downloaded-card-title>button.detail-name-zh {height:auto!important;min-height:0!important;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer}
+#card-image-dialog .preview-title-name {color:inherit;text-decoration:none}
+#card-image-dialog a.preview-title-name:focus-visible {outline:2px solid #74b3e6;outline-offset:3px}
+
+#card-image-dialog #card-image-ratings:empty {display:none}
+
+/* Solid creator tier badges beside the review author. */
+#card-image-dialog .preview-tier.creator-tier-badge[data-tier="S"] {--creator-tier-color:rgb(225, 112, 132)}
+#card-image-dialog .preview-tier.creator-tier-badge[data-tier="A"] {--creator-tier-color:#efc851}
+#card-image-dialog .preview-tier.creator-tier-badge[data-tier="B"] {--creator-tier-color:#4f9bd9}
+#card-image-dialog .preview-tier.creator-tier-badge[data-tier="C"] {--creator-tier-color:#a8dca4}
+#card-image-dialog .preview-tier.creator-tier-badge[data-tier="D"] {--creator-tier-color:#b9c2cc}
+#card-image-dialog .preview-tier.creator-tier-badge[data-tier="F"] {--creator-tier-color:#b595dd}
+
+/* Author and tier occupy opposite ends of the review heading. */
+#card-image-dialog .card-image-rating .preview-stacked-heading {display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box}
+#card-image-dialog .preview-stacked-heading>.preview-tier {flex:none;margin-left:auto}
+
+#card-image-dialog .card-image-rating h3 a.creator-tier-badge,
+#card-image-dialog .card-image-rating h3 a.creator-tier-badge:is(:hover,:focus,:active),
+html body main#main-content .detail-creator-rating:is(:hover,:focus,:active) {text-decoration:none!important}
+
+html body main#main-content #tools .card-choice-sort-row button[data-choice-metric=picked] {--selection-color:#88bcec}
+html body main#main-content #tools .card-choice-sort-row button[data-choice-metric] {font-weight:700}
+html body main#main-content #tools .card-choice-sort-row button:disabled {opacity:.45;cursor:default;background:#0d131a}
+html body main#main-content #tools .card-choice-sort:has([data-choice-metric][aria-pressed=true]) .card-choice-sort-row button[data-choice-act][aria-pressed=true] {--selection-color:var(--active-sort-color)}
+html body main#main-content #tools .card-choice-sort:has([data-choice-metric=picked][aria-pressed=true]) {--active-sort-color:#88bcec}
+html body main#main-content #tools .card-choice-sort:has([data-choice-metric=bought][aria-pressed=true]) {--active-sort-color:#efc851}
+html body main#main-content #tools .card-choice-sort:has([data-choice-metric=upgraded][aria-pressed=true]) {--active-sort-color:lab(78.503% -64.9265 39.7492)}
+

@@ -65,7 +65,6 @@
   const upgradedPanel = imageDialog?.querySelector('#card-image-upgraded-panel');
   const previewRandomButtons = [...(imageDialog?.querySelectorAll('#card-image-random,#card-image-random-bottom') || [])];
 
-  const globalUpgrade = document.getElementById('card-upgrades-toggle');
   const previewRatings = imageDialog?.querySelector('#card-image-ratings');
   const previewChoiceStats=imageDialog?.querySelector('#card-image-choice-stats');
   function renderPreviewChoiceStats(id,name) {
@@ -92,6 +91,7 @@
     previewRatings.replaceChildren();
     const ratings=ratingsData[id]||['Jorbs','Baalorlord'].map(author=>({author}));
     for (const rating of [...ratings].sort((a,b)=>['Jorbs','Baalorlord'].indexOf(a.author)-['Jorbs','Baalorlord'].indexOf(b.author))) {
+      if ((!rating.tier || rating.tier==='—') && !rating.comment) continue;
       const article=document.createElement('article');
       article.className='card-image-rating';
       article.dataset.author=rating.author;
@@ -101,19 +101,42 @@
       const stackedHeading=document.createElement('h3');
       stackedHeading.className='preview-stacked-heading';
       stackedHeading.id='preview-heading-'+rating.author.toLowerCase();
-      stackedHeading.textContent=rating.author;
+      if(rating.source){
+        const authorLink=document.createElement('a');
+        authorLink.textContent=rating.author;
+        authorLink.href=rating.source;
+        authorLink.target='_blank';
+        authorLink.rel='noopener noreferrer';
+        authorLink.title=rating.sourceName||rating.author+' Tier List';
+        stackedHeading.append(authorLink);
+      }else stackedHeading.textContent=rating.author;
+      if(rating.tier && rating.tier!=='—'){
+        const badge=document.createElement(rating.source?'a':'span');
+        badge.className='preview-tier creator-tier-badge';
+        badge.dataset.tier=rating.tier;
+        badge.textContent=rating.tier;
+        badge.setAttribute('aria-label',rating.author+' Tier '+rating.tier);
+        if(rating.source){badge.href=rating.source;badge.target='_blank';badge.rel='noopener noreferrer';}
+        stackedHeading.append(badge);
+      }
       article.append(stackedHeading);
       const comment=document.createElement('p');
       comment.className='preview-review-original';
       comment.lang=rating.comment?'en':'zh-Hant';
-      comment.textContent=rating.comment||(rating.tier?'此卡尚未提供說明。':'此卡尚未列入此作者的 Tier 清單。');
+      comment.textContent=rating.comment||'此卡尚未提供說明。';
       article.append(comment);
       if (rating.comment && rating.translation) {
         const translation=document.createElement('p');
         translation.className='preview-review-translation';
         translation.lang='zh-Hant';
 
-        translation.textContent=rating.translation;
+        for(const part of rating.translationParts||[{text:rating.translation}]){
+          if(part.strong){
+            const strong=document.createElement('strong');
+            strong.textContent=part.text;
+            translation.append(strong);
+          }else translation.append(document.createTextNode(part.text));
+        }
         translation.id='preview-translation-'+rating.author.toLowerCase();
         article.append(translation);
       }
@@ -123,7 +146,6 @@
 
   }
   let previewCard, previewImage;
-  let allCardsUpgraded = false;
   const previewArrows = [...(imageDialog?.querySelectorAll('[data-card-image-step]') || [])];
   function galleryImages() {
     return [...document.querySelectorAll('.downloaded-card-image:not([hidden]), .related-card-details .detail-art > img')]
@@ -162,8 +184,11 @@
     preview.alt = image.alt;
     preview.src = image.currentSrc || image.src;
     const nameSource = previewCard || image.closest('.card-detail,.related-card-detail');
-    const titleText = nameSource?.dataset.previewName || nameSource?.querySelector('.downloaded-card-primary-name')?.textContent.trim() || nameSource?.querySelector('.detail-name-zh')?.textContent.trim() || image.alt.split(' — ')[0];
-    const titleName = document.createElement('span');
+    const titleText = nameSource?.dataset.previewName || (nameSource?.querySelector('.downloaded-card-primary-name')?.textContent.trim() || nameSource?.querySelector('.detail-name-zh')?.textContent.trim() || image.alt.split(' — ')[0]).replace(/[\p{P}\p{S}]/gu,'').trim();
+    const sourceLink=nameSource?.querySelector('.downloaded-card-source,.detail-name-zh');
+    const sourceUrl=sourceLink?.dataset.sourceUrl || sourceLink?.href;
+    const titleName = document.createElement(sourceUrl?'a':'span');
+    if(sourceUrl){titleName.href=sourceUrl;titleName.target='_blank';titleName.rel='noopener noreferrer';titleName.title='開啟卡牌網站';}
     titleName.className = 'preview-title-name';
     titleName.textContent = titleText;
     previewTitle.replaceChildren(titleName);
@@ -190,7 +215,10 @@
 
   const imageTrigger = 'img[aria-haspopup="dialog"]';
   document.addEventListener('click', event => {
-    const image = event.target.closest(imageTrigger);
+    const name = event.target.closest('.downloaded-card-title .detail-name-zh');
+    const image = name
+      ? name.closest('[data-catalog-layout]')?.querySelector('.downloaded-card-image:not([hidden])')
+      : event.target.closest(imageTrigger);
     if (!image) return;
     const {width, height} = image.getBoundingClientRect();
     if (!height) return;
@@ -221,7 +249,6 @@
       imageDialog.scrollTop = scrollTop;
     }
   });
-  globalUpgrade?.addEventListener('click', () => setAllCardsUpgraded(!allCardsUpgraded));
   for (const arrow of previewArrows) arrow.addEventListener('click', () => {
     navigatePreview(Number(arrow.dataset.cardImageStep));
     scrollPreviewToTop(arrow);
@@ -296,9 +323,10 @@
     const variant = variants[index];
     card.dataset.cardVariant = variant.slug;
     updateCardImages(card);
-    for (const source of card.querySelectorAll('.card-name-link, .detail-untapped-link')) {
-      source.href = variant.source;
-      source.title = card.dataset.cardNameEn + ' (' + variant.label + ') · Untapped.gg';
+    for (const source of card.querySelectorAll('.card-name-link, .detail-untapped-link, .downloaded-card-source')) {
+      if(source.matches('button'))source.dataset.sourceUrl=variant.source;
+      else source.href = variant.source;
+      source.title = card.dataset.cardNameEn + ' (' + variant.label + ') · ' + (source.matches('.detail-name-zh') ? '放大卡片' : 'Untapped.gg');
     }
     const status = card.querySelector('[data-card-variant-status]');
     if (status) status.textContent = (index + 1) + ' / ' + variants.length + ' · ' + variant.label;
@@ -310,6 +338,11 @@
       setUpgradeButtonState(button, upgraded);
     }
     card.dataset.effectVersion = version;
+    const name=card.querySelector('.downloaded-card-primary-name');
+    if(name){
+      name.dataset.baseName ??= name.textContent;
+      name.textContent=name.dataset.baseName;
+    }
     updateCardImages(card);
     for (const panel of card.querySelectorAll('.detail-effect-panel')) {
       panel.hidden = panel.getAttribute('aria-label').toLowerCase() !== version;
@@ -318,15 +351,21 @@
       cost.hidden = cost.dataset.costVersion !== version;
     }
   }
+  const upgradeableCards = [...document.querySelectorAll('[data-catalog-layout]')]
+    .filter(card=>card.querySelector('[data-card-image-version="upgraded"]'));
+  let allCardsUpgraded = false;
   function setAllCardsUpgraded(upgraded) {
-    allCardsUpgraded = upgraded;
-    if (globalUpgrade) setUpgradeButtonState(globalUpgrade, upgraded);
-    for (const card of document.querySelectorAll('[data-catalog-layout]')) {
-      if (card.querySelector('[data-card-image-version=upgraded]')) setCardUpgraded(card, upgraded);
-    }
-    syncImagePreview();
+    allCardsUpgraded=upgraded;
+    for(const button of document.querySelectorAll('[data-all-card-upgrades]'))button.setAttribute('aria-pressed',String(upgraded));
+    for(const card of upgradeableCards)setCardUpgraded(card,upgraded);
   }
-
+  document.addEventListener('click', event => {
+    const link=event.target.closest('[data-all-card-upgrades]');
+    if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    if(event.detail>1)return;
+    setAllCardsUpgraded(!allCardsUpgraded);
+  });
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-effect-search]');
     const search = document.getElementById('search');

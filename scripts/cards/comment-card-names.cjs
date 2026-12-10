@@ -1,0 +1,52 @@
+const {createHash}=require('node:crypto');
+const chinese=new Map(require('../../data/cards/cards-zh-TW.json').cards.map(card=>[card.id,card.name]));
+const glossary=new Map(require('../../data/cards/cards-source.json').map(card=>[card.name,chinese.get(card.id)]).filter(([,name])=>name));
+const escape=text=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+// Match full, capitalized card titles, longest first; ordinary lowercase words remain prose.
+const pattern=new RegExp('(?<![A-Za-z])(?:'+[...glossary.keys()].sort((a,b)=>b.length-a.length).map(escape).join('|')+')(?![A-Za-z])','g');
+const version=createHash('sha256').update(JSON.stringify([...glossary])).digest('hex');
+const terms=require('./comment-game-terms.cjs');
+const termMap=new Map(terms.flatMap(([english,chinese,forms=[]])=>[english,...forms].map(form=>[form.toLowerCase(),chinese])));
+const termPattern=new RegExp('(?<![A-Za-z])(?:'+[...termMap.keys()].sort((a,b)=>b.length-a.length).map(escape).join('|')+')(?![A-Za-z])','gi');
+const terminologyVersion=createHash('sha256').update(version+JSON.stringify(terms)).digest('hex');
+function prepare(text){
+ const names=[];
+ const protect=name=>{const token='ZXQCARD'+String(names.length).padStart(3,'0')+'QXZ';names.push({token,name});return token;};
+ // Card titles take priority: e.g. Feel No Pain, Dark Embrace and Exhaust Pile.
+ const protectedText=text.replace(pattern,name=>protect(glossary.get(name))).replace(termPattern,(term,index,source)=>{
+  const lower=term.toLowerCase(),before=source.slice(Math.max(0,index-20),index),after=source.slice(index+term.length);
+  if(lower==='weak'&&(term==='weak'||/^\s+cards?\b/i.test(after)))return term;
+  if(term==='power')return term;
+  if(lower.startsWith('replay')&&term!=='Replay')return term;
+  if(lower==='skill'&&/\buser\s+$/i.test(before))return term;
+  if(/^(?:block|blocks)$/.test(lower)&&/^\s+you\s+(?:from|out)/i.test(after))return term;
+  if(lower==='block'&&/^\s+direct\s+HP/i.test(after))return term;
+  if(lower==='focus'&&/^\s+on\b/i.test(after))return term;
+  if(lower==='strength'&&(/^\s+of\b/i.test(after)||/\b(?:its|their|card's)\s+$/i.test(before)))return term;
+  if(lower==='hand'&&/on the (?:other|one)\s+$/i.test(before))return term;
+  if(lower==='hand'&&/helping\s+$/i.test(before))return term;
+  if(lower==='power'&&/^\s+Potion\b/.test(after))return term;
+  return protect(termMap.get(lower));
+ });
+ return {text:protectedText,names,restore(translated){
+  for(const {token,name} of names){
+   if(!translated.includes(token))throw Error('Translation lost card-name token: '+token);
+   translated=translated.replaceAll(token,name);
+  }
+  if(/ZXQCARD\d+QXZ/.test(translated))throw Error('Unresolved card-name token');
+  return translated;
+ }};
+}
+function translationParts(text,source){
+ const names=[...new Set(prepare(source).names.map(item=>item.name))].sort((a,b)=>b.length-a.length);
+ if(!names.length)return [{text,strong:false}];
+ const match=new RegExp('(?:'+names.map(escape).join('|')+')(?:[+＋])?','g');
+ const parts=[];let end=0;
+ for(const item of text.matchAll(match)){
+  if(item.index>end)parts.push({text:text.slice(end,item.index),strong:false});
+  parts.push({text:item[0],strong:true});end=item.index+item[0].length;
+ }
+ if(end<text.length)parts.push({text:text.slice(end),strong:false});
+ return parts;
+}
+module.exports={prepare,version,terminologyVersion,translationParts};

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T04:41:09.813Z",
+  "checkedAt": "2026-12-10T06:21:59.024Z",
   "characters": {
     "Ironclad": {
       "Jorbs": {
@@ -100,7 +100,7 @@
         }
       },
       "Baalorlord": {
-        "url": "https://sts2.untapped.gg/en/tier-list/004de170-026a-4dd4-a280-3b904be0b5d6",
+        "url": "https://sts2.untapped.gg/en/tier-list/004de170-026a-4dd4-a280-3b904be0b5d6/beta",
         "name": "Baalorlord Ironclad Tier List",
         "version": "v0.107.1",
         "ratings": {
@@ -290,7 +290,7 @@
         }
       },
       "Baalorlord": {
-        "url": "https://sts2.untapped.gg/en/tier-list/6d61ea21-0552-4c49-8bb5-a5c15530fc00",
+        "url": "https://sts2.untapped.gg/en/tier-list/6d61ea21-0552-4c49-8bb5-a5c15530fc00/beta",
         "name": "Baalorlord Silent Tier List",
         "version": "v0.107.1",
         "ratings": {
@@ -484,7 +484,7 @@
         }
       },
       "Baalorlord": {
-        "url": "https://sts2.untapped.gg/en/tier-list/0e6c1e23-bec6-4887-a9e0-dbf49ede974d",
+        "url": "https://sts2.untapped.gg/en/tier-list/0e6c1e23-bec6-4887-a9e0-dbf49ede974d/beta",
         "name": "Baalorlord Regent Tierlist",
         "version": "v0.107.1",
         "ratings": {
@@ -676,7 +676,7 @@
         }
       },
       "Baalorlord": {
-        "url": "https://sts2.untapped.gg/en/tier-list/43d0b41f-7d6d-4ce9-928e-c1310a413983",
+        "url": "https://sts2.untapped.gg/en/tier-list/43d0b41f-7d6d-4ce9-928e-c1310a413983/beta",
         "name": "Baalorlord Necrobinder Tier List",
         "version": "v0.107.1",
         "ratings": {
@@ -868,7 +868,7 @@
         }
       },
       "Baalorlord": {
-        "url": "https://sts2.untapped.gg/en/tier-list/5a512e04-4583-4a16-9271-d46864c6cb4c",
+        "url": "https://sts2.untapped.gg/en/tier-list/5a512e04-4583-4a16-9271-d46864c6cb4c/beta",
         "name": "Baalorlord Defect Tier List",
         "version": "v0.107.1",
         "ratings": {
@@ -1034,6 +1034,77 @@
           "IMPATIENCE": "D",
           "MIND_BLAST": "D",
           "RESTLESSNESS": "D"
+        }
+      },
+      "Baalorlord": {
+        "url": "https://sts2.untapped.gg/en/tier-list/0a626c22-dc49-433e-ac6e-76cc9abf5684",
+        "name": "Baalorlord Colorless Tier List",
+        "version": "v0.111.1",
+        "ratings": {
+          "HIDDEN_GEM": "S",
+          "SCRAWL": "S",
+          "RALLY": "S",
+          "JACKPOT": "S",
+          "ALCHEMIZE": "S",
+          "SHOCKWAVE": "S",
+          "SPLASH": "S",
+          "FASTEN": "S",
+          "DARK_SHACKLES": "S",
+          "HUDDLE_UP": "S",
+          "MASTER_OF_STRATEGY": "A",
+          "SECRET_TECHNIQUE": "A",
+          "CALAMITY": "A",
+          "HAND_OF_GREED": "A",
+          "KNOCKDOWN": "A",
+          "NOSTALGIA": "A",
+          "PANIC_BUTTON": "A",
+          "PROWESS": "A",
+          "FISTICUFFS": "A",
+          "LIFT": "A",
+          "ULTIMATE_DEFEND": "A",
+          "EQUILIBRIUM": "A",
+          "ULTIMATE_STRIKE": "A",
+          "DISCOVERY": "A",
+          "PRODUCTION": "A",
+          "BELIEVE_IN_YOU": "A",
+          "PROLONG": "A",
+          "GANG_UP": "A",
+          "TAG_TEAM": "A",
+          "FINESSE": "B",
+          "FLASH_OF_STEEL": "B",
+          "OMNISLICE": "B",
+          "DRAMATIC_ENTRANCE": "B",
+          "AUTOMATION": "B",
+          "STRATAGEM": "B",
+          "PANACHE": "B",
+          "ENTROPY": "B",
+          "MAYHEM": "B",
+          "REND": "B",
+          "SALVO": "B",
+          "ROLLING_BOULDER": "B",
+          "GOLD_AXE": "B",
+          "BEACON_OF_HOPE": "B",
+          "THRUMMING_HATCHET": "B",
+          "MIND_BLAST": "B",
+          "SEEKER_STRIKE": "B",
+          "ETERNAL_ARMOR": "C",
+          "BOLAS": "C",
+          "ANOINTED": "C",
+          "SECRET_WEAPON": "C",
+          "MIMIC": "C",
+          "RESTLESSNESS": "C",
+          "PURITY": "C",
+          "PREP_TIME": "C",
+          "VOLLEY": "C",
+          "IMPATIENCE": "C",
+          "INTERCEPT": "C",
+          "JACK_OF_ALL_TRADES": "C",
+          "THE_BOMB": "C",
+          "CATASTROPHE": "C",
+          "THE_GAMBIT": "D",
+          "BEAT_DOWN": "D",
+          "THINKING_AHEAD": "D",
+          "COORDINATE": "D"
         }
       }
     }

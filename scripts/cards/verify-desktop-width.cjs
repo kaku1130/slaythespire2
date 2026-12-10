@@ -21,15 +21,15 @@ const pages=require('./site-navigation.cjs').items;
       const rect=main.getBoundingClientRect(),parent=main.parentElement;
       return {width:rect.width,available:parent.clientWidth,left:rect.left,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth};
      });
-     assert.ok(Math.abs(box.width-box.available*.5)<1,JSON.stringify({file,embedded,viewport:width,...box}));
+     assert.ok(Math.abs(box.width-box.available*.6)<1,JSON.stringify({file,embedded,viewport:width,...box}));
      assert.ok(Math.abs(box.left-(box.available-box.width)/2)<1,file+' centered');
      assert.equal(box.overflow,false,file+' no horizontal document overflow');
     }
-    console.log('PASS '+(embedded?'embedded ':'')+file+': centered 50% desktop content at 1280/1440/1920px');
+    console.log('PASS '+(embedded?'embedded ':'')+file+': centered 60% desktop content at 1280/1440/1920px');
     if(!embedded&&key==='cards'){
      await page.setViewportSize({width:1440,height:1100});
      fs.mkdirSync('assets/cards/previews',{recursive:true});
-     await page.screenshot({path:'assets/cards/previews/cards-desktop-50-percent.png'});
+     await page.screenshot({path:'assets/cards/previews/cards-desktop-60-percent.png'});
     }
    }
    await context.close();

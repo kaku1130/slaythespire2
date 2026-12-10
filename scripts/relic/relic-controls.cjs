@@ -28,6 +28,16 @@ main#main-content>.relic-filters {
 const script = `const entries = [...document.querySelectorAll('.entry')];
 const search = document.getElementById('search');
 const buttons = [...document.querySelectorAll('[data-catalog-filter]')];
+const relicPoolStorageKey='sts2.relics.pool';
+let rememberedRelicPool=[{key:'pool',value:'Ironclad'}];
+try {
+ const saved=JSON.parse(localStorage.getItem(relicPoolStorageKey));
+ if(Array.isArray(saved)&&saved.length&&saved.every(item=>item&&['pool','ancient'].includes(item.key)&&buttons.some(button=>button.dataset.catalogFilter===item.key&&button.value===item.value)))rememberedRelicPool=saved;
+} catch {}
+function restoreRelicPool(){
+ for(const button of buttons)button.setAttribute('aria-pressed',String(rememberedRelicPool.some(item=>item.key===button.dataset.catalogFilter&&item.value===button.value)));
+}
+restoreRelicPool();
 function filter() {
   const query = search.value.trim().toLowerCase();
   const queries = [...new Set(query.split(/[\\s、，,+]+/).filter(Boolean))];
@@ -61,11 +71,14 @@ function filter() {
 }
 const cancelSearch=window.bindSearchInput(search,()=>{
   const useDefault=!search.value.trim();
-  for(const button of buttons)button.setAttribute('aria-pressed',String(useDefault&&button.dataset.catalogFilter==='pool'&&button.value==='Ironclad'));
+  if(useDefault)restoreRelicPool();
+  else for(const button of buttons)button.setAttribute('aria-pressed','false');
   filter();
 });
 for (const button of buttons) button.addEventListener('click', () => {
   for(const other of buttons)other.setAttribute('aria-pressed',String(other===button||(button.dataset.catalogFilter==='ancient'&&other.dataset.catalogFilter==='pool'&&other.value==='Ancient')));
+  rememberedRelicPool=buttons.filter(other=>other.getAttribute('aria-pressed')==='true').map(other=>({key:other.dataset.catalogFilter,value:other.value}));
+  try {localStorage.setItem(relicPoolStorageKey,JSON.stringify(rememberedRelicPool));} catch {}
   search.value='';
   search.dispatchEvent(new Event('input',{bubbles:true}));
   cancelSearch();

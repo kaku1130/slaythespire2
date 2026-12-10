@@ -9,7 +9,7 @@ html body:not([data-detail-kind]) main#main-content#main-content#main-content {
 }
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
   html body:not([data-detail-kind]) main#main-content#main-content#main-content {
-    width:50%!important;
+    width:60%!important;
   }
   html body:not([data-detail-kind]) main#main-content:has(>.relic-filters,>.potion-filters)>.catalog-scroll {
     width:100%!important;

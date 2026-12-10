@@ -7,11 +7,11 @@ const references={
  Regent:{Jorbs:'c47dbfda-4983-4107-8c9c-c33d5ae32b23',Baalorlord:'0e6c1e23-bec6-4887-a9e0-dbf49ede974d'},
  Necrobinder:{Jorbs:'3ae661e6-6190-4a45-b00e-63e8400fff94',Baalorlord:'43d0b41f-7d6d-4ce9-928e-c1310a413983'},
  Defect:{Jorbs:'5f8d3e04-1f50-4b56-b51a-d8650b000ce3',Baalorlord:'5a512e04-4583-4a16-9271-d46864c6cb4c'},
- Colorless:{Jorbs:'81684acf-26a7-4e44-a649-84f4c2824ec0'}
+ Colorless:{Jorbs:'81684acf-26a7-4e44-a649-84f4c2824ec0',Baalorlord:'0a626c22-dc49-433e-ac6e-76cc9abf5684'}
 };
 async function main(){
  const beta=process.argv.includes('--beta');
- const lists=Object.entries(references).flatMap(([character,authors])=>Object.entries(authors).filter(([author])=>!beta||author==='Jorbs').map(([author,id])=>({character,author,id,url:'https://sts2.untapped.gg/en/tier-list/'+id+(beta?'/beta':'')})));
+ const lists=Object.entries(references).flatMap(([character,authors])=>Object.entries(authors).filter(([author])=>!beta||author==='Jorbs').map(([author,id])=>({character,author,id,url:'https://sts2.untapped.gg/en/tier-list/'+id+(beta||(author==='Baalorlord'&&character!=='Colorless')?'/beta':'')})));
  const refreshed=await Promise.all(lists.map(async reference=>{
   const response=await fetch(reference.url,{signal:AbortSignal.timeout(30000)});assert(response.ok,reference.author+' '+reference.character+' HTTP '+response.status);
   const text=payload(await response.text()),marker='"tierList":',index=text.indexOf(marker);assert(index>=0,'Missing tier list '+reference.url);
