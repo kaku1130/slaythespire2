@@ -33,7 +33,7 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    if(config.split){
     assert.equal(layout.display,'grid',config.name);
     assert(Math.abs(layout.tools-.3)<.01&&Math.abs(layout.cards-.7)<.01,JSON.stringify(layout));
-    assert.equal(layout.columns,4,config.name);
+    assert.equal(layout.columns,3,config.name);
     assert(layout.menu,config.name+' expands desktop filters');
     const rightScroll=await root.locator('#card-scroll').evaluate(el=>{el.scrollTop=180;const moved=el.scrollTop;el.scrollTop=0;return moved});
     assert(rightScroll>100,config.name+' independent card scrolling');
@@ -55,7 +55,7 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    await dialog.locator('#card-image-preview').click();
    await dialog.waitFor({state:'hidden'});
    assert.deepEqual(errors,[],config.name);
-   console.log('PASS index.html '+config.name+' '+config.width+'x'+config.height+': '+(config.split?'desktop 30/70 panels, four cards, live filters and nonmodal preview':'compact layout and modal preview preserved'));
+   console.log('PASS index.html '+config.name+' '+config.width+'x'+config.height+': '+(config.split?'desktop 30/70 panels, three cards, live filters and nonmodal preview':'compact layout and modal preview preserved'));
    await context.close();
   }
   const context=await browser.newContext({viewport:{width:820,height:1180},hasTouch:true,isMobile:true});
