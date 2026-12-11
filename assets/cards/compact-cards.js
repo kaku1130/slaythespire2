@@ -1,7 +1,7 @@
 (() => {
-  const desktop = matchMedia('(min-width: 1441px), (width > 1024px) and (hover: hover) and (pointer: fine)');
+  const desktop = matchMedia('(min-width: 1441px), (width > 1024px) and (hover: hover) and (pointer: fine), (min-width:1025px) and (min-height:600px) and (orientation:landscape)');
   const imageDialog = document.getElementById('card-image-dialog');
-  const splitPreview=matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine)');
+  const splitPreview=matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine), (min-width:1025px) and (min-height:600px) and (orientation:landscape)');
   splitPreview.addEventListener('change',()=>{if(imageDialog?.open)imageDialog.close();});
   const preview = imageDialog?.querySelector('img');
   const previewTitle = imageDialog?.querySelector('.card-image-title');

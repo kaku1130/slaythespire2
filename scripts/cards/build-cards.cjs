@@ -348,7 +348,7 @@ function setCardMenuExpanded(expanded){
   filtersToggle.setAttribute('aria-label',expanded?'隱藏選單':'顯示選單');
   filtersToggle.title=expanded?'隱藏選單':'顯示選單';
 }
-const desktopCardMenu=window.matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine)');
+const desktopCardMenu=window.matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine), (min-width:1025px) and (min-height:600px) and (orientation:landscape)');
 setCardMenuExpanded(desktopCardMenu.matches);
 desktopCardMenu.addEventListener('change',event=>setCardMenuExpanded(event.matches));
 filtersToggle.addEventListener('click',()=>setCardMenuExpanded(filtersToggle.getAttribute('aria-expanded')!=='true'));

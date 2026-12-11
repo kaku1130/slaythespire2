@@ -2281,15 +2281,15 @@ html body main#main-content #tools #card-filter-character button[value=Fool]{--s
 html body #card-image-dialog .card-beta-details img.energy-resource-icon{display:inline-block!important;width:1.05em!important;height:1.05em!important;max-width:none!important;aspect-ratio:auto;vertical-align:-.15em;object-fit:contain}
 html body main#main-content #tools #card-filter-beta button[value=added]{--selection-color:#3a9100;--selection-color:lab(53.2111% -43.8224 54.8529);border-color:var(--selection-color)}
 html body main#main-content #tools #card-filter-beta button[value=modified]{--selection-color:#0088a9;--selection-color:lab(51.9245% -34.6722 -42.3448);border-color:var(--selection-color)}
-/* Desktop: all catalog controls on the left, cards on the right. */
-@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine){
+/* Desktop and wide landscape tablets: controls left, cards right. */
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){
  html body main#main-content#main-content#main-content#main-content#main-content:has(>#tools #card-filter-character){display:grid!important;width:100%!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important;grid-template-columns:30vw 70vw;align-items:start;column-gap:0}
  html body main#main-content#main-content#main-content>#tools{grid-column:1;grid-row:1;min-width:0;margin:0;padding:0 16px 24px;border-bottom:0}
  html body main#main-content#main-content#main-content>#card-scroll{grid-column:2;grid-row:1;min-width:0;margin:0;padding-inline:16px}
  html body[data-view=grid] main#main-content#main-content#main-content#main-content #card-scroll tbody{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .card-preview-close{display:none}
-@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine){
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){
  html:has(#card-filter-character),html body:has(#card-filter-character){height:100dvh!important;min-height:0!important;overflow:hidden!important}
  html body main#main-content#main-content#main-content#main-content#main-content:has(>#tools #card-filter-character){height:calc(100dvh - var(--site-header-height,0px))!important;min-height:0;max-height:calc(100dvh - var(--site-header-height,0px))!important;padding-block:0!important;overflow:hidden!important;align-items:stretch}
  html body main#main-content#main-content#main-content#main-content#main-content:has(#card-filter-character)>:is(#tools,#card-scroll){height:100%!important;min-height:0;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;padding-block:16px;box-sizing:border-box}
@@ -2303,7 +2303,7 @@ html body main#main-content #tools #card-filter-beta button[value=modified]{--se
  html body #card-image-dialog#card-image-dialog .card-image-rating{overflow:visible}
  html body:has(#card-image-dialog[open]) #card-scroll{visibility:hidden}
 }
-@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine){
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){
  html body #card-image-dialog#card-image-dialog:has(#card-image-ratings){animation:none!important;transform:none!important;transition:none!important}
 }
 /* Arrows flank the card artwork, centered on the first card on narrow screens. */
@@ -2345,16 +2345,16 @@ html body main#main-content #tools #card-choice-sort .choice-sort-default{color:
 html body main#main-content #tools #card-choice-sort [data-stat=picked]{--selection-color:#88bcec}
 html body main#main-content #tools #card-choice-sort [data-stat=bought]{--selection-color:#efc851}
 html body main#main-content #tools #card-choice-sort [data-stat=upgraded]{--selection-color:lab(78.503% -64.9265 39.7492)}
-@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine){
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){
  html body main#main-content#main-content#main-content#main-content#main-content:has(#card-filter-character)>#tools{padding-top:20px!important}
 }
-@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine){
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){
  html body main#main-content#main-content#main-content#main-content #tools{row-gap:16px!important}
  html body main#main-content#main-content#main-content#main-content #tools #card-extra-filters{row-gap:16px!important}
 }
 
 /* Each panel has viewport-relative gutters inside its own scroll boundary. */
-@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine){
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){
  html body main#main-content#main-content#main-content#main-content#main-content>:is(#tools,#card-scroll){padding-inline:1vw!important}
  html body #card-image-dialog#card-image-dialog:has(#card-image-ratings){padding-inline:1vw}
 }

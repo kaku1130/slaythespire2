@@ -13,6 +13,8 @@ function writeDesktopPage(page, html, {searchControls = true, attribution = true
   if (searchControls && !html.includes('src="assets/cards/search-controls.js"')) html = html.replace('</body>', '<script src="assets/cards/search-controls.js"></script></body>');
   const basename = path.basename(page, '.html');
   const name = basename;
+  const stickyMenu = ['relics','potions','enchantments','monsters'].includes(basename) ? require('./catalog-sticky-menu.cjs') : null;
+  if (stickyMenu) html = html.replace('</body>', '<script>' + stickyMenu.script + '</script></body>');
   const stylesheet = path.posix.join('assets', name, name + '.css');
   const styleTags = /<style>([\s\S]*?)<\/style>|<link\b(?=[^>]*\brel="stylesheet")[^>]*\bhref="([^"]+)"[^>]*>/g;
   const styles = [];
@@ -36,7 +38,7 @@ function writeDesktopPage(page, html, {searchControls = true, attribution = true
   styles.push(require('./filter-selection-style.cjs'));
   const itemCards=['relics','potions','enchantments'].includes(basename)?require('./item-card-layout.cjs'):'';
   const mobileSources=['cards','relics','potions'].includes(basename)?'\n@media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {html body main#main-content #card-scroll .card-detail[data-catalog-layout] :is(.detail-card-sources,.downloaded-card-links),html body main#main-content .entry>.catalog-source-links {display:none!important}}\n':'';
-  fs.writeFileSync(stylesheet, styles.join('\n\n') + '\n' + require('./page-frame.cjs') + '\n' + require('./navigation-icons.cjs').styles + require('./page-scroll.cjs') + itemCards + mobileSources);
+  fs.writeFileSync(stylesheet, styles.join('\n\n') + '\n' + require('./page-frame.cjs') + '\n' + require('./navigation-icons.cjs').styles + require('./page-scroll.cjs') + itemCards + mobileSources + (stickyMenu?.styles || ''));
   if (!attribution) {
     fs.writeFileSync(page, updated);
     require('./version-stylesheet.cjs')(page,stylesheet);
