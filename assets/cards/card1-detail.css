@@ -38,6 +38,7 @@ html body #card-scroll .card-detail-row > .card-detail-cell::before {display:non
 }
 .card-detail[data-character=Ironclad] {--character-color:#dc6c68}
 .card-detail[data-character=Silent] {--character-color:#70bf8b}
+.card-detail[data-character=Fool] {--character-color:#edc65d}
 .card-detail[data-character=Defect] {--character-color:#6faeee}
 .card-detail[data-character=Necrobinder] {--character-color:#b595dd}
 .card-detail[data-character=Regent] {--character-color:#e3bf72}
@@ -273,7 +274,7 @@ html body main#main-content .card-results-footer .card-source {margin:8px 0 0;co
 
 /* Keep the five professions above the three shared card pools at every width. */
 html body main#main-content #tools #card-filter-character {display:grid;grid-template-columns:repeat(30,minmax(0,1fr))}
-html body main#main-content #tools #card-filter-character button {grid-column:span 6;width:100%}
+html body main#main-content #tools #card-filter-character button {grid-column:span 5;width:100%}
 html body main#main-content #tools #card-filter-character button:is([value=Colorless],[value=Ancient],[value=Curse]) {grid-column:span 10}
 
 /* Power, Rare and tier A share the reference Block gold on the card page. */

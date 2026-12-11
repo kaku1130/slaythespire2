@@ -1,51 +1,14 @@
 (() => {
   const desktop = matchMedia('(min-width: 1441px), (width > 1024px) and (hover: hover) and (pointer: fine)');
   const imageDialog = document.getElementById('card-image-dialog');
+  const splitPreview=matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine)');
+  splitPreview.addEventListener('change',()=>{if(imageDialog?.open)imageDialog.close();});
   const preview = imageDialog?.querySelector('img');
   const previewTitle = imageDialog?.querySelector('.card-image-title');
   const pageSearch = document.getElementById('search');
   const clearLabel = '清除搜尋關鍵字與 Pool 以外的篩選';
   const listClear = pageSearch?.closest('.search-control').querySelector('.search-clear');
   if(listClear){listClear.title=clearLabel;listClear.setAttribute('aria-label',clearLabel);}
-  let previewSearch;
-  if (imageDialog && pageSearch) {
-    const searchBar = document.createElement('div');
-    searchBar.className = 'preview-search search-control';
-    previewSearch = pageSearch.cloneNode();
-    previewSearch.id = 'card-preview-search';
-    previewSearch.setAttribute('aria-label', '搜尋關鍵字');
-    const clear = pageSearch.closest('.search-control').querySelector('.search-clear').cloneNode(true);
-    clear.type = 'button';
-    clear.className = 'search-clear';
-    clear.setAttribute('aria-label', clearLabel);
-    clear.title = clearLabel;
-    const status = document.createElement('span');
-    status.className = 'preview-search-status';
-    status.setAttribute('role', 'status');
-    function searchPreviewCards() {
-      pageSearch.value = previewSearch.value;
-      window.searchAllCards?.();
-      const images = galleryImages();
-      status.textContent = images.length ? '' : '沒有符合的卡片';
-      if (!images.length) return;
-      previewImage = images[0];
-      previewCard = previewImage.closest('[data-catalog-layout]');
-      syncImagePreview();
-    }
-    const cancelPreviewSearch = window.bindSearchInput(previewSearch, searchPreviewCards);
-    clear.addEventListener('click', () => {
-      cancelPreviewSearch();
-      previewSearch.value = '';
-      window.clearCardSearchFilters?.();
-      const images = galleryImages();
-      status.textContent = images.length ? '' : '沒有符合的卡片';
-      if(images.length){previewImage=images[0];previewCard=previewImage.closest('[data-catalog-layout]');syncImagePreview();}
-      previewSearch.focus({preventScroll:true});
-    });
-    imageDialog.addEventListener('close', cancelPreviewSearch);
-    searchBar.append(previewSearch, clear, status);
-    imageDialog.prepend(searchBar);
-  }
   // Align controls with visible card frames for any viewport and one or two cards.
   if (preview) {
     const frameObserver = new ResizeObserver(() => {
@@ -55,6 +18,11 @@
       const left = Math.min(...frames.map(rect => rect.left + rect.width * .11));
       const right = Math.max(...frames.map(rect => rect.right - rect.width * .11));
       const scale = imageDialog.getBoundingClientRect().width / imageDialog.offsetWidth;
+      const stage=imageDialog.querySelector('.card-image-stage');
+      const stageBounds=stage.getBoundingClientRect();
+      stage.style.setProperty('--preview-arrow-left',Math.max(0,(left-stageBounds.left)/scale-48)+'px');
+      stage.style.setProperty('--preview-arrow-right',Math.max(0,(stageBounds.right-right)/scale-48)+'px');
+      stage.style.setProperty('--preview-arrow-top',((frames[0].top-stage.getBoundingClientRect().top+frames[0].height/2)/scale)+'px');
       imageDialog.style.setProperty('--preview-visible-width', (right - left) / scale + 'px');
       imageDialog.style.setProperty('--preview-frame-offset', '0px');
       imageDialog.style.setProperty('--preview-frame-height', frames[0].height + 'px');
@@ -63,7 +31,6 @@
   }
   const upgradedPreview = imageDialog?.querySelector('#card-image-preview-upgraded');
   const upgradedPanel = imageDialog?.querySelector('#card-image-upgraded-panel');
-  const previewRandomButtons = [...(imageDialog?.querySelectorAll('#card-image-random,#card-image-random-bottom') || [])];
 
   const previewRatings = imageDialog?.querySelector('#card-image-ratings');
   const previewChoiceStats=imageDialog?.querySelector('#card-image-choice-stats');
@@ -86,6 +53,34 @@
   }
   const ratingsData = JSON.parse(document.getElementById('card-preview-ratings-data')?.textContent || '{}');
 
+  const reviewText=text=>text.replace(/[「」]/g,'');
+  function reviewTermLink(part){
+    const button=document.createElement('button');button.type='button';
+    button.className='preview-term-search';button.dataset.reviewSearch=part.searchTerm;
+    const emphasis=document.createElement('em');emphasis.textContent=reviewText(part.text);button.append(emphasis);
+    button.title='搜尋：'+part.searchTerm;return button;
+  }
+  function reviewCardLink(part,text){
+    const link=document.createElement('a');
+    link.className='preview-card-reference';
+    link.href='#card-'+part.cardId;
+    link.dataset.previewCardId=part.cardId;
+    link.textContent=reviewText(text);
+    link.title='放大卡片';
+    return link;
+  }
+  document.addEventListener('click',event=>{
+    const term=event.target.closest('[data-review-search]');
+    if(term&&previewRatings?.contains(term)){event.preventDefault();event.stopPropagation();pageSearch.value=term.dataset.reviewSearch;previewReturnScroll=null;imageDialog.close();window.searchAllCards?.();pageSearch.focus({preventScroll:true});return;}
+    const link=event.target.closest('[data-preview-card-id]');if(!link||!previewRatings?.contains(link))return;
+    event.preventDefault();event.stopPropagation();
+    const card=document.getElementById('card-'+link.dataset.previewCardId)?.querySelector('[data-catalog-layout]');
+    const image=card?.querySelector('.downloaded-card-image:not([hidden])');
+    if(!image)return;
+    previewCard=card;previewImage=image;syncImagePreview();imageDialog.scrollTop=0;
+    previewTitle.focus({preventScroll:true});
+  },true);
+  previewTitle?.setAttribute('tabindex','-1');
   function renderPreviewRatings(id) {
     if (!previewRatings) return;
     previewRatings.replaceChildren();
@@ -123,7 +118,7 @@
       const comment=document.createElement('p');
       comment.className='preview-review-original';
       comment.lang=rating.comment?'en':'zh-Hant';
-      comment.textContent=rating.comment||'此卡尚未提供說明。';
+      for(const part of rating.originalParts?.length?rating.originalParts:[{text:rating.comment||'此卡尚未提供說明。'}]){comment.append(part.cardId?reviewCardLink(part,part.text):part.searchTerm?reviewTermLink(part):document.createTextNode(reviewText(part.text)));}
       article.append(comment);
       if (rating.comment && rating.translation) {
         const translation=document.createElement('p');
@@ -131,11 +126,13 @@
         translation.lang='zh-Hant';
 
         for(const part of rating.translationParts||[{text:rating.translation}]){
-          if(part.strong){
+          if(part.searchTerm&&!part.cardId){translation.append(reviewTermLink(part));}
+          else if(part.strong){
             const strong=document.createElement('strong');
-            strong.textContent=part.text;
+            const text=reviewText(part.text);
+            if(part.cardId)strong.append(reviewCardLink(part,text));else strong.textContent=text;
             translation.append(strong);
-          }else translation.append(document.createTextNode(part.text));
+          }else translation.append(part.cardId?reviewCardLink(part,part.text):document.createTextNode(part.text));
         }
         translation.id='preview-translation-'+rating.author.toLowerCase();
         article.append(translation);
@@ -145,8 +142,14 @@
 
 
   }
-  let previewCard, previewImage;
+  let previewCard, previewImage, previewReturnScroll;
+  function rememberListScroll(){
+    const area=document.getElementById('card-scroll');
+    return {area,top:area.scrollTop,left:area.scrollLeft,x:window.scrollX,y:window.scrollY};
+  }
   const previewArrows = [...(imageDialog?.querySelectorAll('[data-card-image-step]') || [])];
+  const previewStage=imageDialog?.querySelector('.card-image-stage');
+  if(previewStage)previewStage.append(...previewArrows);
   function galleryImages() {
     return [...document.querySelectorAll('.downloaded-card-image:not([hidden]), .related-card-details .detail-art > img')]
       .filter(image => image.getClientRects().length && getComputedStyle(image).display !== 'none');
@@ -167,7 +170,6 @@
   }
   function syncImagePreview() {
     if (!previewImage) return;
-    if (previewSearch) previewSearch.value = pageSearch.value;
     const versionImages = [...(previewCard?.querySelectorAll('[data-card-image-version]') || [])]
       .filter(image => !image.dataset.cardVariant || image.dataset.cardVariant === previewCard.dataset.cardVariant);
     const image = versionImages.find(image=>image.dataset.cardImageVersion==='base') || previewImage;
@@ -177,8 +179,6 @@
     else upgradedPreview.removeAttribute('src');
     imageDialog.dataset.cardId = previewImage.closest('tr')?.id || '';
     renderPreviewRatings((imageDialog.dataset.cardId || previewImage.closest('.related-card-detail')?.id || '').replace(/^card-/,''));
-    const hasChoices = !!window.randomCardChoices?.(imageDialog.dataset.cardId).length;
-    for (const button of previewRandomButtons) button.disabled = !hasChoices;
     const {width, height} = image.getBoundingClientRect();
     preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height);
     preview.alt = image.alt;
@@ -195,10 +195,21 @@
     previewTitle.setAttribute('aria-label', titleText);
     renderPreviewChoiceStats((imageDialog.dataset.cardId || previewImage.closest('.related-card-detail')?.id || '').replace(/^card-/,''),titleText);
 
+    const betaHost=document.getElementById('card-image-beta');
+    const betaLabel=nameSource?.querySelector('.card-beta-status');
+    if(betaHost){betaHost.replaceChildren();betaHost.hidden=!betaLabel;if(betaLabel)betaHost.append(betaLabel.cloneNode(true));}
     const hasNavigation = galleryImages().length > 1;
     imageDialog.classList.toggle('has-navigation', hasNavigation);
     for (const arrow of previewArrows) arrow.hidden = !hasNavigation;
   }
+  document.addEventListener('cardfilterschange',()=>{
+    if(!splitPreview.matches||!imageDialog?.open)return;
+    previewReturnScroll=rememberListScroll();
+    const images=galleryImages();
+    if(!images.length){imageDialog.close();return;}
+    if(!images.includes(previewImage)){previewImage=images[0];previewCard=previewImage.closest('[data-catalog-layout]');}
+    syncImagePreview();
+  });
   const cardImages = imageDialog ? document.querySelectorAll('.downloaded-card-image, .related-card-details .detail-art > img') : [];
 
   function update() {
@@ -222,10 +233,12 @@
     if (!image) return;
     const {width, height} = image.getBoundingClientRect();
     if (!height) return;
+    if(!imageDialog.open)previewReturnScroll=rememberListScroll();
     previewImage = image;
     previewCard = image.closest('[data-catalog-layout]');
     syncImagePreview();
-    imageDialog.showModal();
+    if(!imageDialog.open){if(splitPreview.matches)imageDialog.show();else imageDialog.showModal();}
+    imageDialog.scrollTop=0;
   });
 
   function scrollPreviewToTop(control) {
@@ -234,21 +247,6 @@
     }
   }
 
-  for (const button of previewRandomButtons) button.addEventListener('click', () => {
-    const scrollTop = imageDialog.scrollTop;
-    const controlTop = button.getBoundingClientRect().top;
-    const row = window.randomizeCardSearch?.(imageDialog.dataset.cardId);
-    const image = row?.querySelector('.downloaded-card-image:not([hidden])');
-    if (!image) return;
-    previewImage = image;
-    previewCard = image.closest('[data-catalog-layout]');
-    syncImagePreview();
-    if (button.closest('.preview-navigation-bottom')) {
-      imageDialog.scrollTop += button.getBoundingClientRect().top - controlTop;
-    } else {
-      imageDialog.scrollTop = scrollTop;
-    }
-  });
   for (const arrow of previewArrows) arrow.addEventListener('click', () => {
     navigatePreview(Number(arrow.dataset.cardImageStep));
     scrollPreviewToTop(arrow);
@@ -256,10 +254,13 @@
   imageDialog?.addEventListener('close', () => {
     delete imageDialog.dataset.cardId;
     previewCard = null;
-    window.filter?.();
+    window.filter?.({resetScroll:false});
     previewImage = null;
+    const position=previewReturnScroll;previewReturnScroll=null;
+    if(position){position.area.scrollTo({top:position.top,left:position.left,behavior:'instant'});window.scrollTo({top:position.y,left:position.x,behavior:'instant'});}
   });
   document.addEventListener('keydown', event => {
+    if(imageDialog?.open&&splitPreview.matches&&event.key==='Escape'){event.preventDefault();imageDialog.close();return;}
     if (imageDialog?.open && !event.target.matches('input,textarea') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
       event.preventDefault();
       navigatePreview(event.key === 'ArrowLeft' ? -1 : 1);
@@ -271,9 +272,8 @@
   });
   for (const image of [preview,upgradedPreview]) image?.addEventListener('click', () => imageDialog.close());
   imageDialog?.addEventListener('click', event => {
-    if (event.target !== imageDialog) return;
-    const bounds = imageDialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) imageDialog.close();
+    // Only empty surfaces close the preview; content and controls retain their actions.
+    if (event.target === imageDialog || event.target.matches('.card-image-stage,.card-image-versions')) imageDialog.close();
   });
 
   const titleWidths = new WeakMap();

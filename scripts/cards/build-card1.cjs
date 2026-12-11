@@ -74,7 +74,7 @@ html = html.replace(/<footer class="site-attribution"[^>]*>[\s\S]*?<\/footer>/g,
 const resultCount = html.match(/<p\b[^>]*id="card-filter-result"[^>]*>[\s\S]*?<\/p>/);
 assert.ok(resultCount, 'Missing card filter count');
 const sourceCredit = '<p class="card-source">'+require('./source-credit.cjs')+'</p>';
-html = html.replace(resultCount[0], '').replace('</main>', '<footer class="card-results-footer">' + sourceCredit + resultCount[0] + '</footer></main>');
+html = html.replace(resultCount[0], '').replace(/(<\/div>\s*<\/main>)/, '<footer class="card-results-footer">' + sourceCredit + resultCount[0] + '</footer>$1');
 html = html.replace(/href="assets\/cards\/cards\.css(?:\?[^" ]*)?"/, 'href="assets/cards/' + output + '.css"');
 html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + (output === 'cards' ? 'Slay the Spire 2' : 'Card 1') + '｜' + count + ' 張卡牌詳細資料</title>');
 html = html.replace(/href="(?:cards|card1)\.html#card-/g, 'href="' + (output === 'cards' ? 'cards' : output) + '.html#card-');

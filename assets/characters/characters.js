@@ -16,6 +16,7 @@
   if(selected!==current){
    current=selected;
    window.scrollTo({top:0,behavior:'instant'});
+   document.querySelector('.site-page-scroll')?.scrollTo({top:0,behavior:'instant'});
   }
   if(target&&target!==panel&&panel)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
  }
@@ -28,6 +29,7 @@
   location.hash='characters';
   applyRoute();
   window.scrollTo({top:0,behavior:'instant'});
+   document.querySelector('.site-page-scroll')?.scrollTo({top:0,behavior:'instant'});
  },true);
  window.restoreCharacterRoute=hash=>{if(!location.hash)applyRoute(hash);};
  applyRoute();

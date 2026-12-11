@@ -8,5 +8,5 @@ module.exports=Object.fromEntries(cards.map(card=>[card.id,['Jorbs','Baalorlord'
  const rating=list?.ratings[card.id];
  const translation=translations[author+':'+card.character+':'+card.id];
  if(rating?.comment&&(!translation||translation.sourceHash!==createHash('sha256').update(rating.comment).digest('hex')))throw Error('Missing current translation: '+author+' '+card.id);
- return {translation:translation?.text||'',translationParts:translationParts(translation?.text||'',rating?.comment||''),author,tier:rating?.tier||null,comment:rating?.comment||'',source:list?.url||'',sourceName:list?.name||''};
+ return {translation:translation?.text||'',...require('./review-card-links.cjs')(rating?.comment||'',translationParts(translation?.text||'',rating?.comment||''),card.character),author,tier:rating?.tier||null,comment:rating?.comment||'',source:list?.url||'',sourceName:list?.name||''};
 })]));

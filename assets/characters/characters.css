@@ -1060,10 +1060,10 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 /* All content sharing a row is vertically centered. */
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] :is(.detail-name-tier,.detail-type-metadata,.detail-meta-item,.detail-type-metadata dd,.detail-card-sources) {align-items:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-card-sources {align-self:center}
-/* Sources and live card count share a row when space permits. */
-html body main#main-content#main-content#main-content .card-results-footer {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-html body main#main-content#main-content#main-content .card-results-footer>.card-source {order:0;flex:0 1 auto;max-width:100%;min-width:0;margin:0;text-align:left;overflow-wrap:anywhere}
-html body main#main-content#main-content#main-content .card-results-footer>#card-filter-result {order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0 0 0 auto;padding:0;color:#9aabbf;text-align:right;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+/* Sources and live card count occupy centered separate rows. */
+html body main#main-content#main-content#main-content .card-results-footer {display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;text-align:center}
+html body main#main-content#main-content#main-content .card-results-footer>.card-source {order:0;flex:0 1 auto;max-width:100%;min-width:0;margin:0;text-align:center;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content .card-results-footer>#card-filter-result {order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:0;color:#9aabbf;text-align:center;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
 html body main#main-content#main-content#main-content>#tools {margin-bottom:0!important}
 html body main#main-content#main-content#main-content>#tools+#card-scroll {margin-top:0;padding-top:0}
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll>section[data-pool]:nth-child(1 of section[data-pool]:not([hidden]))>.grid-pool-heading {padding-block:var(--group-gap,24px)}
@@ -1124,7 +1124,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:minmax(clamp(62px,44cqw,76px),1.35fr) repeat(3,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#aab6c4;font-size:clamp(13px,9cqw,16px)}
@@ -2234,10 +2234,10 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 /* All content sharing a row is vertically centered. */
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] :is(.detail-name-tier,.detail-type-metadata,.detail-meta-item,.detail-type-metadata dd,.detail-card-sources) {align-items:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-card-sources {align-self:center}
-/* Sources and live card count share a row when space permits. */
-html body main#main-content#main-content#main-content .card-results-footer {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-html body main#main-content#main-content#main-content .card-results-footer>.card-source {order:0;flex:0 1 auto;max-width:100%;min-width:0;margin:0;text-align:left;overflow-wrap:anywhere}
-html body main#main-content#main-content#main-content .card-results-footer>#card-filter-result {order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0 0 0 auto;padding:0;color:#9aabbf;text-align:right;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+/* Sources and live card count occupy centered separate rows. */
+html body main#main-content#main-content#main-content .card-results-footer {display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;text-align:center}
+html body main#main-content#main-content#main-content .card-results-footer>.card-source {order:0;flex:0 1 auto;max-width:100%;min-width:0;margin:0;text-align:center;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content .card-results-footer>#card-filter-result {order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:0;color:#9aabbf;text-align:center;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
 html body main#main-content#main-content#main-content>#tools {margin-bottom:0!important}
 html body main#main-content#main-content#main-content>#tools+#card-scroll {margin-top:0;padding-top:0}
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll>section[data-pool]:nth-child(1 of section[data-pool]:not([hidden]))>.grid-pool-heading {padding-block:var(--group-gap,24px)}
@@ -2298,7 +2298,7 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:minmax(clamp(62px,44cqw,76px),1.35fr) repeat(3,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#aab6c4;font-size:clamp(13px,9cqw,16px)}

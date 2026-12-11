@@ -1,6 +1,9 @@
 const {createHash}=require('node:crypto');
 const chinese=new Map(require('../../data/cards/cards-zh-TW.json').cards.map(card=>[card.id,card.name]));
 const glossary=new Map(require('../../data/cards/cards-source.json').map(card=>[card.name,chinese.get(card.id)]).filter(([,name])=>name));
+// Capitalized character names and plural starter-card references in reviews.
+glossary.set('Defect','故障機器人');
+glossary.set('Defends',chinese.get('DEFEND_DEFECT'));
 const escape=text=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // Match full, capitalized card titles, longest first; ordinary lowercase words remain prose.
 const pattern=new RegExp('(?<![A-Za-z])(?:'+[...glossary.keys()].sort((a,b)=>b.length-a.length).map(escape).join('|')+')(?![A-Za-z])','g');
@@ -37,6 +40,7 @@ function prepare(text){
   return translated;
  }};
 }
+const emphasizedNames=new Set([...terms.map(([,name])=>name),...chinese.values()]);
 function translationParts(text,source){
  const names=[...new Set(prepare(source).names.map(item=>item.name))].sort((a,b)=>b.length-a.length);
  if(!names.length)return [{text,strong:false}];
@@ -44,7 +48,11 @@ function translationParts(text,source){
  const parts=[];let end=0;
  for(const item of text.matchAll(match)){
   if(item.index>end)parts.push({text:text.slice(end,item.index),strong:false});
-  parts.push({text:item[0],strong:true});end=item.index+item[0].length;
+  const term=item[0].replace(/[+＋]$/,'');
+  const before=text.slice(0,item.index),after=text.slice(item.index+item[0].length);
+  const alreadyQuoted=(before.lastIndexOf('「')>before.lastIndexOf('」')&&after.includes('」'))
+    ||(before.lastIndexOf('『')>before.lastIndexOf('』')&&after.includes('』'));
+  parts.push({text:item[0],strong:true,...(emphasizedNames.has(term)&&!alreadyQuoted?{quoted:true}:{})});end=item.index+item[0].length;
  }
  if(end<text.length)parts.push({text:text.slice(end),strong:false});
  return parts;

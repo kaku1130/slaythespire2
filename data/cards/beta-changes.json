@@ -1,0 +1,3365 @@
+{
+  "source": "https://sts2.untapped.gg/en/cards",
+  "checkedAt": "2026-12-11T04:13:23.929Z",
+  "cards": {
+    "EXPECT_A_FIGHT": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Gain 15 ",
+          "version": false
+        },
+        {
+          "text": "Block",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Attacks in your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " cost 1 less ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": " until played.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Gain ",
+          "version": false
+        },
+        {
+          "text": "20",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Block",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Attacks in your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " cost 1 less ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": " until played.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/ironclad/expect-a-fight",
+      "character": "Ironclad"
+    },
+    "FORGOTTEN_RITUAL": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "If you ",
+          "version": false
+        },
+        {
+          "text": "Exhausted",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " a card this turn, gain ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Exhaust",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "If you ",
+          "version": false
+        },
+        {
+          "text": "Exhausted",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " a card this turn, gain ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Exhaust",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/ironclad/forgotten-ritual",
+      "character": "Ironclad"
+    },
+    "EXPERTISE": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Draw 2 cards.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Retain",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " this turn.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Draw ",
+          "version": false
+        },
+        {
+          "text": "3",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " cards.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Retain",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " this turn.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/silent/expertise",
+      "character": "Silent"
+    },
+    "MEMENTO_MORI": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Sly",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal 19 damage to the enemy with the lowest HP.",
+          "version": false
+        },
+        {
+          "text": "Cost changes from 1 to 3",
+          "version": false
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Sly",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal ",
+          "version": false
+        },
+        {
+          "text": "23",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " damage to the enemy with the lowest HP.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Cost changes from 1 to 3",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/silent/memento-mori",
+      "character": "Silent"
+    },
+    "PHANTOM_BLADES": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Shivs",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " gain ",
+          "version": false
+        },
+        {
+          "text": "Retain",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "The first ",
+          "version": false
+        },
+        {
+          "text": "Shiv",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " you play each turn deals 8 additional damage.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Shivs",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " gain ",
+          "version": false
+        },
+        {
+          "text": "Retain",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "The first ",
+          "version": false
+        },
+        {
+          "text": "Shiv",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " you play each turn deals ",
+          "version": false
+        },
+        {
+          "text": "11",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " additional damage.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/silent/phantom-blades",
+      "character": "Silent"
+    },
+    "SPEEDSTER": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Whenever you draw a card during your turn, deal 3 damage to ALL enemies.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Innate",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Whenever you draw a card during your turn, deal 3 damage to ALL enemies.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/silent/speedster",
+      "character": "Silent"
+    },
+    "TRACKING": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Weak",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " enemies take 50% more damage from your Attacks.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Weak",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " enemies take 50% more damage from your Attacks.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/silent/tracking",
+      "character": "Silent"
+    },
+    "KNOCKOUT_BLOW": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Deal 30 damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "If this kills an enemy, gain",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "5",
+          "version": false
+        },
+        {
+          "resource": "star"
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal ",
+          "version": false
+        },
+        {
+          "text": "38",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "If this kills an enemy, gain",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "5",
+          "version": false
+        },
+        {
+          "resource": "star"
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/regent/knockout-blow",
+      "character": "Regent"
+    },
+    "ORBIT": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Every ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": " you spend,",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "gain ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Every ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": " you spend,",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "gain ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/regent/orbit",
+      "character": "Regent"
+    },
+    "PLOT": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Next turn, ALL players draw ",
+          "version": false
+        },
+        {
+          "text": "3",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " cards.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/regent/plot",
+      "character": "Regent"
+    },
+    "BLIGHT_STRIKE": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Deal 9 damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Apply ",
+          "version": false
+        },
+        {
+          "text": "Doom",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " equal to damage dealt.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal ",
+          "version": false
+        },
+        {
+          "text": "11",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Apply ",
+          "version": false
+        },
+        {
+          "text": "Doom",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " equal to damage dealt.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/necrobinder/blight-strike",
+      "character": "Necrobinder"
+    },
+    "BORROWED_TIME": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Gain ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Cards cost an additional ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": " this turn.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/necrobinder/borrowed-time",
+      "character": "Necrobinder"
+    },
+    "DEATH_MARCH": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Deal 4 damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deals 4 additional damage for each card drawn during your turn.",
+          "version": false
+        },
+        {
+          "text": "Cost changes from 1 to 0",
+          "version": false
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal ",
+          "version": false
+        },
+        {
+          "text": "6",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deals ",
+          "version": false
+        },
+        {
+          "text": "6",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " additional damage for each card drawn during your turn.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Cost changes from 1 to 0",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/necrobinder/death-march",
+      "character": "Necrobinder"
+    },
+    "FEAR": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Ethereal",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Apply 2 ",
+          "version": false
+        },
+        {
+          "text": "Vulnerable",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": "Type changes from Attack to Skill",
+          "version": false
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Ethereal",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Apply ",
+          "version": false
+        },
+        {
+          "text": "3",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Vulnerable",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/necrobinder/fear",
+      "character": "Necrobinder"
+    },
+    "NEUROSURGE": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Gain ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Draw 2 cards.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "At the start of your turn, apply 3 ",
+          "version": false
+        },
+        {
+          "text": "Doom",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " to yourself.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/necrobinder/neurosurge",
+      "character": "Necrobinder"
+    },
+    "SCULPTING_STRIKE": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Deal 9 damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Add ",
+          "version": false
+        },
+        {
+          "text": "Ethereal",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " to 1 card in your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal ",
+          "version": false
+        },
+        {
+          "text": "12",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Add ",
+          "version": false
+        },
+        {
+          "text": "Ethereal",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " to ",
+          "version": false
+        },
+        {
+          "text": "2",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " cards in your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/necrobinder/sculpting-strike",
+      "character": "Necrobinder"
+    },
+    "SOW": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Retain",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal 12 damage to ALL enemies.",
+          "version": false
+        },
+        {
+          "text": "Cost changes from 1 to 2",
+          "version": false
+        },
+        {
+          "text": "\n"
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Retain",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal ",
+          "version": false
+        },
+        {
+          "text": "16",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " damage to ALL enemies.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Cost changes from 1 to 2",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/necrobinder/sow",
+      "character": "Necrobinder"
+    },
+    "SUPERCRITICAL": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Gain ",
+          "version": false
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "resource": "energy"
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Exhaust",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/defect/supercritical",
+      "character": "Defect"
+    },
+    "SALVO": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Deal 10 damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Retain",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " this turn.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal ",
+          "version": false
+        },
+        {
+          "text": "14",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Retain",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " this turn.",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/colorless/salvo",
+      "character": "Colorless"
+    },
+    "ENLIGHTENMENT": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Reduce the cost of ALL cards in your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " to 1 this turn.",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Reduce the cost of ALL cards in your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " to 1 this ",
+          "version": false
+        },
+        {
+          "text": "combat",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/event/enlightenment",
+      "character": "Event"
+    },
+    "DOWSING": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Unplayable",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "After entering 4 more ",
+          "version": false
+        },
+        {
+          "text": "?",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " rooms, transforms into an ",
+          "version": false
+        },
+        {
+          "text": "Abundance",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Unplayable",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "After entering 4 more ",
+          "version": false
+        },
+        {
+          "text": "?",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " rooms, transforms into an ",
+          "version": false
+        },
+        {
+          "text": "Abundance",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/quest/dowsing",
+      "character": "Quest"
+    },
+    "MINION_DIVE_BOMB": {
+      "kind": "modified",
+      "label": "Beta changes",
+      "parts": [
+        {
+          "text": "Deal 11 damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Exhaust",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        },
+        {
+          "text": "UPGRADED",
+          "version": true
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Deal ",
+          "version": false
+        },
+        {
+          "text": "13",
+          "color": "#7fff00",
+          "version": false
+        },
+        {
+          "text": " damage.",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Exhaust",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/minion-dive-bomb",
+      "character": "Token"
+    },
+    "ALL_IS_WELL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/all-is-well",
+      "character": "Fool"
+    },
+    "ANGUISH": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/anguish",
+      "character": "Fool"
+    },
+    "ARCHERY": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/archery",
+      "character": "Fool"
+    },
+    "ARROW_STAB": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/arrow-stab",
+      "character": "Fool"
+    },
+    "BLOSSOM_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/blossom-shot",
+      "character": "Fool"
+    },
+    "BLOT_OUT_THE_SKY": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/blot-out-the-sky",
+      "character": "Fool"
+    },
+    "BOUNCE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/bounce",
+      "character": "Fool"
+    },
+    "BOW_SMACK": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/bow-smack",
+      "character": "Fool"
+    },
+    "BRACE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/brace",
+      "character": "Fool"
+    },
+    "BRIGHTEN_UP": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/brighten-up",
+      "character": "Fool"
+    },
+    "CHO_BARBS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-barbs",
+      "character": "Fool"
+    },
+    "CHO_CHORUS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-chorus",
+      "character": "Fool"
+    },
+    "CHO_FIRM": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-firm",
+      "character": "Fool"
+    },
+    "CHO_KI": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-ki",
+      "character": "Fool"
+    },
+    "CHO_LIMBS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-limbs",
+      "character": "Fool"
+    },
+    "CHO_READY": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-ready",
+      "character": "Fool"
+    },
+    "CODA": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/coda",
+      "character": "Fool"
+    },
+    "COMPOST": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/compost",
+      "character": "Fool"
+    },
+    "COVERING_FIRE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/covering-fire",
+      "character": "Fool"
+    },
+    "DEEP_STRETCH": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/deep-stretch",
+      "character": "Fool"
+    },
+    "DEFEND_FOOL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/defend-fool",
+      "character": "Fool"
+    },
+    "DISLIKE_YOU": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/dislike-you",
+      "character": "Fool"
+    },
+    "DIVINE_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/divine-shot",
+      "character": "Fool"
+    },
+    "ECSTASY": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/ecstasy",
+      "character": "Fool"
+    },
+    "ENCORE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/encore",
+      "character": "Fool"
+    },
+    "ENNUI": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/ennui",
+      "character": "Fool"
+    },
+    "ENRAPTURE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/enrapture",
+      "character": "Fool"
+    },
+    "ENSEMBLE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/ensemble",
+      "character": "Fool"
+    },
+    "EPIC_RETRIEVAL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/epic-retrieval",
+      "character": "Fool"
+    },
+    "EXPLOSIVE_ARROWS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/explosive-arrows",
+      "character": "Fool"
+    },
+    "FLORESCENCE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/florescence",
+      "character": "Fool"
+    },
+    "GROWTH": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/growth",
+      "character": "Fool"
+    },
+    "HARMONIC_SHIELD": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/harmonic-shield",
+      "character": "Fool"
+    },
+    "HEAVY_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/heavy-shot",
+      "character": "Fool"
+    },
+    "HIDDEN_ROOTS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/hidden-roots",
+      "character": "Fool"
+    },
+    "HOBBLING_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/hobbling-shot",
+      "character": "Fool"
+    },
+    "HONING": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/honing",
+      "character": "Fool"
+    },
+    "JEST": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/jest",
+      "character": "Fool"
+    },
+    "KI_CHANT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-chant",
+      "character": "Fool"
+    },
+    "KI_HOP": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-hop",
+      "character": "Fool"
+    },
+    "KI_REST": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-rest",
+      "character": "Fool"
+    },
+    "KI_VERSE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-verse",
+      "character": "Fool"
+    },
+    "KI_WHIP": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-whip",
+      "character": "Fool"
+    },
+    "LOCKED_IN": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/locked-in",
+      "character": "Fool"
+    },
+    "FOOLISH_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/foolish-shot",
+      "character": "Fool"
+    },
+    "LOST_LUTE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/lost-lute",
+      "character": "Fool"
+    },
+    "LULLABY": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/lullaby",
+      "character": "Fool"
+    },
+    "MELODIC_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/melodic-shot",
+      "character": "Fool"
+    },
+    "MOTIF": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/motif",
+      "character": "Fool"
+    },
+    "MOURNING_BLOW": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/mourning-blow",
+      "character": "Fool"
+    },
+    "MYTHIC_FORM": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/mythic-form",
+      "character": "Fool"
+    },
+    "NAIL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/nail",
+      "character": "Fool"
+    },
+    "NOCK": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/nock",
+      "character": "Fool"
+    },
+    "OPTIMISM": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/optimism",
+      "character": "Fool"
+    },
+    "PUNCH_OF_JOY": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/punch-of-joy",
+      "character": "Fool"
+    },
+    "QUICK_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/quick-shot",
+      "character": "Fool"
+    },
+    "QUIETUS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/quietus",
+      "character": "Fool"
+    },
+    "QUIVER": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/quiver",
+      "character": "Fool"
+    },
+    "RAIN_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/rain-shot",
+      "character": "Fool"
+    },
+    "TWIN_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/twin-shot",
+      "character": "Fool"
+    },
+    "RECALL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/recall",
+      "character": "Fool"
+    },
+    "REPEAT_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/repeat-shot",
+      "character": "Fool"
+    },
+    "RHYTHM_STRIKE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/rhythm-strike",
+      "character": "Fool"
+    },
+    "RUMMAGE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/rummage",
+      "character": "Fool"
+    },
+    "SELF_DEPRECATE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/self-deprecate",
+      "character": "Fool"
+    },
+    "SERRATED_ARROWS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/serrated-arrows",
+      "character": "Fool"
+    },
+    "SHOW_OFF": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/show-off",
+      "character": "Fool"
+    },
+    "SIMPLETON": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/simpleton",
+      "character": "Fool"
+    },
+    "SKY_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/sky-shot",
+      "character": "Fool"
+    },
+    "SONG_PATH": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/song-path",
+      "character": "Fool"
+    },
+    "SORROWFUL_STRIKE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/sorrowful-strike",
+      "character": "Fool"
+    },
+    "STEADY_CADENCE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/steady-cadence",
+      "character": "Fool"
+    },
+    "STRIKE_FOOL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/strike-fool",
+      "character": "Fool"
+    },
+    "TIMBER": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/timber",
+      "character": "Fool"
+    },
+    "TRICK_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/trick-shot",
+      "character": "Fool"
+    },
+    "TUNE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/tune",
+      "character": "Fool"
+    },
+    "UPROOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/uproot",
+      "character": "Fool"
+    },
+    "VIOLENT_CHORD": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/violent-chord",
+      "character": "Fool"
+    },
+    "VITRIOL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/vitriol",
+      "character": "Fool"
+    },
+    "WAH_BLAST": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-blast",
+      "character": "Fool"
+    },
+    "WAH_CHO": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-cho",
+      "character": "Fool"
+    },
+    "WAH_CHO_KI": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-cho-ki",
+      "character": "Fool"
+    },
+    "WAH_HAMMER": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-hammer",
+      "character": "Fool"
+    },
+    "WAH_KI": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-ki",
+      "character": "Fool"
+    },
+    "WAH_SYMPHONY": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-symphony",
+      "character": "Fool"
+    },
+    "WAH_SWEEP": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-sweep",
+      "character": "Fool"
+    },
+    "WAH_TOUCH": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-touch",
+      "character": "Fool"
+    },
+    "WHISTLING_ARROWS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/whistling-arrows",
+      "character": "Fool"
+    },
+    "WREST": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/wrest",
+      "character": "Fool"
+    },
+    "YAH": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/yah",
+      "character": "Fool"
+    },
+    "YOGA": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/fool/yoga",
+      "character": "Fool"
+    },
+    "MY_SHINIES": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/colorless/my-shinies",
+      "character": "Colorless"
+    },
+    "DINGY_DAGGER": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/event/dingy-dagger",
+      "character": "Event"
+    },
+    "GOD_BYRD": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/event/god-byrd",
+      "character": "Event"
+    },
+    "MIGHTY_SHIELD": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/event/mighty-shield",
+      "character": "Event"
+    },
+    "MIGHTY_WEAPON": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/event/mighty-weapon",
+      "character": "Event"
+    },
+    "SADNESS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/status/sadness",
+      "character": "Status"
+    },
+    "AMNESIA": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/amnesia",
+      "character": "Token"
+    },
+    "DEATH": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/death",
+      "character": "Token"
+    },
+    "JOY": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/joy",
+      "character": "Token"
+    },
+    "JUDGEMENT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/judgement",
+      "character": "Token"
+    },
+    "JUSTICE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/justice",
+      "character": "Token"
+    },
+    "STRENGTH": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/strength",
+      "character": "Token"
+    },
+    "TEMPERANCE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/temperance",
+      "character": "Token"
+    },
+    "THE_CHARIOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-chariot",
+      "character": "Token"
+    },
+    "THE_DEVIL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-devil",
+      "character": "Token"
+    },
+    "THE_FOOL": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-fool",
+      "character": "Token"
+    },
+    "THE_LOVERS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-lovers",
+      "character": "Token"
+    },
+    "THE_EMPEROR": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-emperor",
+      "character": "Token"
+    },
+    "THE_EMPRESS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-empress",
+      "character": "Token"
+    },
+    "THE_HANGED_MAN": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-hanged-man",
+      "character": "Token"
+    },
+    "THE_HERMIT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-hermit",
+      "character": "Token"
+    },
+    "THE_HIEROPHANT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-hierophant",
+      "character": "Token"
+    },
+    "THE_HIGH_PRIESTESS": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-high-priestess",
+      "character": "Token"
+    },
+    "THE_MAGICIAN": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-magician",
+      "character": "Token"
+    },
+    "THE_MOON": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-moon",
+      "character": "Token"
+    },
+    "THE_SHOT": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-shot",
+      "character": "Token"
+    },
+    "THE_STAR": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-star",
+      "character": "Token"
+    },
+    "THE_SUN": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-sun",
+      "character": "Token"
+    },
+    "THE_TOWER": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-tower",
+      "character": "Token"
+    },
+    "THE_WORLD": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/the-world",
+      "character": "Token"
+    },
+    "WHEEL_OF_FORTUNE": {
+      "kind": "added",
+      "label": "New in beta",
+      "parts": [
+        {
+          "text": "This card was added in the Beta and is not yet available in the Main version.",
+          "version": false
+        },
+        {
+          "text": "\n"
+        }
+      ],
+      "source": "https://sts2.untapped.gg/en/cards/token/wheel-of-fortune",
+      "character": "Token"
+    }
+  }
+}

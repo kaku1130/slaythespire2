@@ -15,7 +15,7 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  const picture=(src,version,id,variant=null,index=0)=>{
   const name=card.name+(variant?' ('+variant.label+')':'')+(version==='upgraded'?'+':'');
   const effect=(variant?.effect||card.effect)[version]||card.effect.base;
-  return '<img class="downloaded-card-image" data-card-image-version="'+version+'"'+(variant?' data-card-variant="'+esc(variant.slug)+'"':'')+' id="'+id+'" src="'+esc(src)+'" alt="'+esc(name+' — '+effect.replace(/<[^>]*>/g,''))+'" width="512" height="654" loading="lazy" decoding="async"'+(version==='upgraded'||index>0?' hidden':'')+'>';
+  return '<img class="downloaded-card-image" data-card-image-version="'+version+'"'+(variant?' data-card-variant="'+esc(variant.slug)+'"':'')+' id="'+id+'" src="'+esc(src+(image[version+'Revision']?'?v='+image[version+'Revision'].slice(0,12):''))+'" alt="'+esc(name+' — '+effect.replace(/<[^>]*>/g,''))+'" width="512" height="654" loading="lazy" decoding="async"'+(version==='upgraded'||index>0?' hidden':'')+'>';
  };
  const art=hasVariants?variants.map((variant,index)=>picture(variant.base,'base',baseId+'-'+index,variant,index)+picture(variant.upgraded,'upgraded',upgradedId+'-'+index,variant,index)).join(''):
   (image.unavailable?'<span class="downloaded-card-unavailable" lang="zh-Hant">來源網站尚無此卡的完整卡圖</span>':picture(image.base,'base',baseId))+(hasUpgrade?picture(image.upgraded,'upgraded',upgradedId):'');
@@ -29,5 +29,6 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  '</header>'+
  '<figure class="downloaded-card-art" id="'+prefix+'-images"'+variantData+'>'+art+variantArrows+'</figure>'+
  require('./render-choice-stats.cjs')(card)+
+ require('./render-beta-changes.cjs')(card)+
  '</article>';
 };

@@ -71,724 +71,823 @@
       "background": "assets/characters/images/61238b9054-fool.webp",
       "cards": [
         {
-          "name": "Wah Cho Ki",
-          "rarity": "rare",
-          "type": "attack",
-          "cost": "1",
-          "description": "Gain 9 Block.Deal 9 damage.Draw 1 card.",
-          "image": "assets/characters/images/c402b4fff4-wah_cho_ki.png"
-        },
-        {
-          "name": "Mythic Form",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/9d36bf1126-mythic_form.png"
-        },
-        {
-          "name": "Wah Symphony",
-          "rarity": "rare",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/63310acc99-wah_symphony.png"
-        },
-        {
-          "name": "Repeat Shot",
-          "rarity": "rare",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/d0f4b337e1-repeat_shot.png"
-        },
-        {
-          "name": "Wah Cho",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/ee2628ae29-wah_cho.png"
-        },
-        {
-          "name": "Encore",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "0",
-          "description": "",
-          "image": "assets/characters/images/f9936fc9cd-encore.png"
-        },
-        {
-          "name": "Melodic Shot",
-          "rarity": "rare",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/af303df80c-melodic_shot.png"
-        },
-        {
-          "name": "Brighten Up",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/2eb3c4a1d8-brighten_up.png"
-        },
-        {
-          "name": "Wah Ki",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/b23fe5b41b-wah_ki.png"
-        },
-        {
-          "name": "Sky Shot",
-          "rarity": "rare",
-          "type": "attack",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/bec897620d-sky_shot.png"
-        },
-        {
-          "name": "Bounce",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/91548b3ae6-bounce.png"
-        },
-        {
-          "name": "Wah Blast",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/9ef2363322-wah_blast.png"
-        },
-        {
-          "name": "Self Deprecate",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/361a6f9cb8-self_deprecate.png"
-        },
-        {
-          "name": "Nail",
-          "rarity": "rare",
-          "type": "attack",
-          "cost": "2",
-          "description": "",
-          "image": "assets/characters/images/de3eda90d8-nail.png"
-        },
-        {
-          "name": "Cho Firm",
-          "rarity": "common",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/a8577b14f2-cho_firm.png"
-        },
-        {
-          "name": "Hobbling Shot",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/73213092b2-hobbling_shot.png"
-        },
-        {
-          "name": "Yah!",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/885a5306ab-yah.png"
-        },
-        {
-          "name": "Cho Ready",
-          "rarity": "common",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/bb3a5b53d8-cho_ready.png"
-        },
-        {
-          "name": "Quiver",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/53035b7681-quiver.png"
-        },
-        {
-          "name": "Cho Ki",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/0616f18dd0-cho_ki.png"
-        },
-        {
-          "name": "Covering Fire",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/44931a8e73-covering_fire.png"
-        },
-        {
-          "name": "Cho Barbs",
-          "rarity": "common",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/9d3b4a8d50-cho_barbs.png"
-        },
-        {
-          "name": "Rapid Shot",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/18916f28cc-rapid_shot.png"
-        },
-        {
-          "name": "Cho Limbs",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/e6e51b6dc8-cho_limbs.png"
-        },
-        {
-          "name": "Wah Touch",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/49eceecc08-wah_touch.png"
-        },
-        {
-          "name": "Wah Hammer",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/fbbcda6477-wah_hammer.png"
-        },
-        {
-          "name": "Lullaby",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "0",
-          "description": "",
-          "image": "assets/characters/images/e49d653b6b-lullaby.png"
-        },
-        {
-          "name": "Yoga",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/776230a870-yoga.png"
-        },
-        {
-          "name": "Vitriol",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "0",
-          "description": "",
-          "image": "assets/characters/images/3f1fdaf6c6-vitriol.png"
-        },
-        {
-          "name": "Hidden Roots",
-          "rarity": "uncommon",
-          "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/a16bbc634d-hidden_roots.png"
-        },
-        {
-          "name": "Violent Chord",
-          "rarity": "uncommon",
-          "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/dac12ae5c3-violent_chord.png"
-        },
-        {
-          "name": "Ecstasy",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "2",
-          "description": "",
-          "image": "assets/characters/images/b3429934e6-ecstasy.png"
-        },
-        {
-          "name": "Song Path",
-          "rarity": "uncommon",
-          "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/0a88381b66-song_path.png"
-        },
-        {
-          "name": "Ki Whip",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/e4eb2fbc93-ki_whip.png"
-        },
-        {
-          "name": "Coda",
-          "rarity": "rare",
-          "type": "attack",
-          "cost": "6",
-          "description": "",
-          "image": "assets/characters/images/59a69d2ad4-coda.png"
-        },
-        {
-          "name": "Ki Verse",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/d5e418ed3c-ki_verse.png"
-        },
-        {
-          "name": "Archery",
+          "id": "ALL_IS_WELL",
+          "name": "All Is Well",
           "rarity": "uncommon",
           "type": "power",
           "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/3c70086c0d-archery.png"
+          "description": "Whenever you create a Sadness, gain 4 Block.",
+          "image": "assets/cards/images/downloaded/all_is_well.png"
         },
         {
-          "name": "Motif",
-          "rarity": "uncommon",
-          "type": "power",
-          "cost": "2",
-          "description": "",
-          "image": "assets/characters/images/845014476f-motif.png"
-        },
-        {
-          "name": "Rhythm Strike",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/3fb367c8e3-rhythm_strike.png"
-        },
-        {
-          "name": "Ensemble",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "3",
-          "description": "",
-          "image": "assets/characters/images/1b227aa19f-ensemble.png"
-        },
-        {
-          "name": "Wrest",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "0",
-          "description": "",
-          "image": "assets/characters/images/c3bd729759-wrest.png"
-        },
-        {
-          "name": "Simpleton",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "2",
-          "description": "",
-          "image": "assets/characters/images/d031beb288-simpleton.png"
-        },
-        {
-          "name": "Explosive Arrows",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/c03f9a35c9-explosive_arrows.png"
-        },
-        {
-          "name": "Compost",
-          "rarity": "uncommon",
-          "type": "power",
-          "cost": "0",
-          "description": "",
-          "image": "assets/characters/images/4a8613902f-compost.png"
-        },
-        {
-          "name": "Ennui",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/1215aa8b5a-ennui.png"
-        },
-        {
-          "name": "Honing",
-          "rarity": "rare",
-          "type": "power",
-          "cost": "3",
-          "description": "",
-          "image": "assets/characters/images/c900dcf80a-honing.png"
-        },
-        {
-          "name": "Cho Chorus",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "3",
-          "description": "",
-          "image": "assets/characters/images/5ff75764a8-cho_chorus.png"
-        },
-        {
-          "name": "Show Off",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/a8c5096463-show_off.png"
-        },
-        {
-          "name": "Ki Rest",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "2",
-          "description": "",
-          "image": "assets/characters/images/2ad1483372-ki_rest.png"
-        },
-        {
-          "name": "Rain Shot",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/1a9ede5890-rain_shot.png"
-        },
-        {
-          "name": "Wah Sweep",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/e6bcf3dcf9-wah_sweep.png"
-        },
-        {
-          "name": "Brace",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "X",
-          "description": "",
-          "image": "assets/characters/images/838e455fa0-brace.png"
-        },
-        {
-          "name": "Florescence",
-          "rarity": "rare",
-          "type": "skill",
-          "cost": "0",
-          "description": "",
-          "image": "assets/characters/images/01e22ea630-florescence.png"
-        },
-        {
-          "name": "Mourning Blow",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/794b35427e-mourning_blow.png"
-        },
-        {
-          "name": "Serrated Arrows",
-          "rarity": "uncommon",
-          "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/58432c4b10-serrated_arrows.png"
-        },
-        {
-          "name": "Uproot",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/61d2a05f9f-uproot.png"
-        },
-        {
-          "name": "Epic Retrieval",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/eed98330df-epic_retrieval.png"
-        },
-        {
-          "name": "Enrapture",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/b8452b82c3-enrapture.png"
-        },
-        {
-          "name": "Ki Hop",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/0ddb609485-ki_hop.png"
-        },
-        {
-          "name": "Blossom Shot",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/c13aa710b3-blossom_shot.png"
-        },
-        {
+          "id": "ANGUISH",
           "name": "Anguish",
           "rarity": "uncommon",
           "type": "attack",
           "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/c2a8155cf0-anguish.png"
+          "description": "Deal 6 damage. Deals 6 additional damage for each Sadness you have created this combat.",
+          "image": "assets/cards/images/downloaded/anguish.png"
         },
         {
-          "name": "Timber",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "3",
-          "description": "",
-          "image": "assets/characters/images/ec9a4fbf0c-timber.png"
+          "id": "ARCHERY",
+          "name": "Archery",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "1",
+          "description": "At the start of your turn, gain 6 Aim.",
+          "image": "assets/cards/images/downloaded/archery.png"
         },
         {
-          "name": "Whistling Arrows",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/ca7a587413-whistling_arrows.png"
-        },
-        {
-          "name": "Deep Stretch",
+          "id": "ARROW_STAB",
+          "name": "Arrow Stab",
           "rarity": "common",
-          "type": "skill",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/ed241c6f12-deep_stretch.png"
+          "type": "attack",
+          "cost": "2",
+          "description": "Deal 14 damage. Gain 6 Aim.",
+          "image": "assets/cards/images/downloaded/arrow_stab.png"
         },
         {
-          "name": "Punch of Joy",
+          "id": "BLOSSOM_SHOT",
+          "name": "Blossom Shot",
           "rarity": "uncommon",
           "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/fd08122c5d-punch_of_joy.png"
+          "cost": "2",
+          "description": "Shoot an Arrow to deal 14 damage and gain Stretch equal to the damage dealt.",
+          "image": "assets/cards/images/downloaded/blossom_shot.png"
         },
         {
+          "id": "BLOT_OUT_THE_SKY",
+          "name": "Blot out the Sky",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "1",
+          "description": "Add a random card that can Shoot into your Hand. It's free to play this turn. Exhaust.",
+          "image": "assets/cards/images/downloaded/blot_out_the_sky.png"
+        },
+        {
+          "id": "BOUNCE",
+          "name": "Bounce",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "1",
+          "description": "Gain 8 Stretch. At the start of your next turn, return this to your Hand.",
+          "image": "assets/cards/images/downloaded/bounce.png"
+        },
+        {
+          "id": "BOW_SMACK",
           "name": "Bow Smack",
           "rarity": "common",
           "type": "attack",
           "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/4cd424eabe-bow_smack.png"
+          "description": "Deal 8 damage. If the enemy is Impaled, gain [E].",
+          "image": "assets/cards/images/downloaded/bow_smack.png"
         },
         {
-          "name": "Steady Cadence",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/b0ff84825a-steady_cadence.png"
-        },
-        {
-          "name": "Dislike You",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/f4c7714c63-dislike_you.png"
-        },
-        {
-          "name": "Blot out the Sky",
+          "id": "BRACE",
+          "name": "Brace",
           "rarity": "uncommon",
           "type": "skill",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/98206ae61e-blot_out_the_sky.png"
+          "cost": "X",
+          "description": "Gain 8 Aim X times.",
+          "image": "assets/cards/images/downloaded/brace.png"
         },
         {
-          "name": "Quietus",
+          "id": "BRIGHTEN_UP",
+          "name": "Brighten Up",
           "rarity": "rare",
           "type": "skill",
           "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/a35f6074e9-quietus.png"
+          "description": "Add 2 Sadness to your Hand. Add 2 Joy to your Hand. Exhaust.",
+          "image": "assets/cards/images/downloaded/brighten_up.png"
         },
         {
-          "name": "Nock",
+          "id": "CHO_BARBS",
+          "name": "Cho Barbs",
           "rarity": "common",
           "type": "skill",
+          "cost": "1",
+          "description": "Gain 8 Block. Gain 2 Thorns this turn.",
+          "image": "assets/cards/images/downloaded/cho_barbs.png"
+        },
+        {
+          "id": "CHO_CHORUS",
+          "name": "Cho Chorus",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "2",
+          "description": "Gain 10 Block. Play ALL “Wah” and “Ki” cards in your Hand.",
+          "image": "assets/cards/images/downloaded/cho_chorus.png"
+        },
+        {
+          "id": "CHO_FIRM",
+          "name": "Cho Firm",
+          "rarity": "common",
+          "type": "skill",
+          "cost": "1",
+          "description": "Gain 5 Block. If you have an Arrow, gain Block an additional time.",
+          "image": "assets/cards/images/downloaded/cho_firm.png"
+        },
+        {
+          "id": "CHO_KI",
+          "name": "Cho Ki",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "1",
+          "description": "Gain 8 Block. Regain any spent Stretch.",
+          "image": "assets/cards/images/downloaded/cho_ki.png"
+        },
+        {
+          "id": "CHO_LIMBS",
+          "name": "Cho Limbs",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "2",
+          "description": "Gain 5 Block twice. Costs 2 less [E] if you have a “Wah” or “Ki” Melody.",
+          "image": "assets/cards/images/downloaded/cho_limbs.png"
+        },
+        {
+          "id": "CHO_READY",
+          "name": "Cho Ready",
+          "rarity": "common",
+          "type": "skill",
+          "cost": "1",
+          "description": "Gain 7 Block.  Gain 3 Aim.",
+          "image": "assets/cards/images/downloaded/cho_ready.png"
+        },
+        {
+          "id": "CODA",
+          "name": "Coda",
+          "rarity": "rare",
+          "type": "attack",
+          "cost": "6",
+          "description": "Deal 45 damage. Costs 2 less [E] for each Melody you have.",
+          "image": "assets/cards/images/downloaded/coda.png"
+        },
+        {
+          "id": "COMPOST",
+          "name": "Compost",
+          "rarity": "uncommon",
+          "type": "power",
           "cost": "0",
-          "description": "",
-          "image": "assets/characters/images/23a03d2f91-nock.png"
+          "description": "Whenever ANYONE dies, ALL players gain [E].",
+          "image": "assets/cards/images/downloaded/compost.png"
         },
         {
-          "name": "Jest",
-          "rarity": "common",
-          "type": "skill",
-          "cost": "2",
-          "description": "",
-          "image": "assets/characters/images/08e4482fe1-jest.png"
-        },
-        {
-          "name": "Ki Chant",
-          "rarity": "common",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/9f62c5a0cd-ki_chant.png"
-        },
-        {
-          "name": "Growth",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/324c6737ce-growth.png"
-        },
-        {
-          "name": "Sorrowful Strike",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/b33afb2db1-sorrowful_strike.png"
-        },
-        {
-          "name": "Rummage",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/b6e0493b30-rummage.png"
-        },
-        {
-          "name": "All Is Well",
-          "rarity": "uncommon",
+          "id": "COVERING_FIRE",
+          "name": "Covering Fire",
+          "rarity": "rare",
           "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/c7833aeefb-all_is_well.png"
+          "cost": "1",
+          "description": "Whenever you Shoot, allies gain 8 Block.",
+          "image": "assets/cards/images/downloaded/covering_fire.png"
         },
         {
-          "name": "Tune",
-          "rarity": "uncommon",
-          "type": "power",
-          "cost": "2",
-          "description": "",
-          "image": "assets/characters/images/1586dc5c6a-tune.png"
-        },
-        {
-          "name": "Heavy Shot",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/17a19cb9c1-heavy_shot.png"
-        },
-        {
-          "name": "Quick Shot",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/8b5c196984-quick_shot.png"
-        },
-        {
-          "name": "Harmonic Shield",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/59317b5ee1-harmonic_shield.png"
-        },
-        {
-          "name": "Trick Shot",
-          "rarity": "uncommon",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/9e30cf50fa-trick_shot.png"
-        },
-        {
-          "name": "Recall",
+          "id": "DEEP_STRETCH",
+          "name": "Deep Stretch",
           "rarity": "common",
           "type": "skill",
           "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/15e308cbd5-recall.png"
+          "description": "Gain 7 Stretch. Draw 1 card.",
+          "image": "assets/cards/images/downloaded/deep_stretch.png"
         },
         {
-          "name": "Arrow Stab",
-          "rarity": "common",
-          "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/8d1e522d77-arrow_stab.png"
-        },
-        {
-          "name": "Locked In",
-          "rarity": "uncommon",
-          "type": "skill",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/a513e4255d-locked_in.png"
-        },
-        {
+          "id": "DEFEND_FOOL",
           "name": "Defend",
           "rarity": "basic",
           "type": "skill",
           "cost": "1",
-          "description": "",
-          "image": "assets/characters/images/1852abc3da-defend_fool.png"
+          "description": "Gain 5 Block.",
+          "image": "assets/cards/images/downloaded/defend_fool.png"
         },
         {
+          "id": "DISLIKE_YOU",
+          "name": "Dislike You",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "1",
+          "description": "Deal 8 damage. The enemy takes 50% additional damage from the next Shot.",
+          "image": "assets/cards/images/downloaded/dislike_you.png"
+        },
+        {
+          "id": "DIVINE_SHOT",
           "name": "Divine Shot",
           "rarity": "ancient",
           "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/2c1b2d1d99-divine_shot.png"
+          "cost": "0",
+          "description": "Retain. Shoot an Arrow to deal 40 damage.",
+          "image": "assets/cards/images/downloaded/divine_shot.png"
         },
         {
+          "id": "ECSTASY",
+          "name": "Ecstasy",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "2",
+          "description": "At the start of your turn, Transform 1 random Sadness in your Hand into Joy.",
+          "image": "assets/cards/images/downloaded/ecstasy.png"
+        },
+        {
+          "id": "ENCORE",
+          "name": "Encore",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "0",
+          "description": "Gain [E]. Draw 2 cards. You can only play 1 more card this turn.",
+          "image": "assets/cards/images/downloaded/encore.png"
+        },
+        {
+          "id": "ENNUI",
+          "name": "Ennui",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "1",
+          "description": "At the start of your turn, add 1 Sadness to your Hand and draw 2 additional cards.",
+          "image": "assets/cards/images/downloaded/ennui.png"
+        },
+        {
+          "id": "ENRAPTURE",
+          "name": "Enrapture",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "1",
+          "description": "Give another player 6 Vigor and 6 Stretch.",
+          "image": "assets/cards/images/downloaded/enrapture.png"
+        },
+        {
+          "id": "ENSEMBLE",
+          "name": "Ensemble",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "3",
+          "description": "The next 4 cards played by other players cost 0 [E]. Exhaust.",
+          "image": "assets/cards/images/downloaded/ensemble.png"
+        },
+        {
+          "id": "EPIC_RETRIEVAL",
+          "name": "Epic Retrieval",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "2",
+          "description": "Deal 16 damage. If this Dislodges an Arrow, gain [E][E][E].",
+          "image": "assets/cards/images/downloaded/epic_retrieval.png"
+        },
+        {
+          "id": "EXPLOSIVE_ARROWS",
+          "name": "Explosive Arrows",
+          "rarity": "uncommon",
+          "type": "power",
+          "cost": "1",
+          "description": "Whenever you Impale an enemy, deal 8 damage to ALL enemies.",
+          "image": "assets/cards/images/downloaded/explosive_arrows.png"
+        },
+        {
+          "id": "FLORESCENCE",
+          "name": "Florescence",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "1",
+          "description": "Choose a card in your Hand to Transform into The Shot.",
+          "image": "assets/cards/images/downloaded/florescence.png"
+        },
+        {
+          "id": "GROWTH",
+          "name": "Growth",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "1",
+          "description": "Gain 9 Block. Transform 1 random Sadness in your Hand into a copy of this card.",
+          "image": "assets/cards/images/downloaded/growth.png"
+        },
+        {
+          "id": "HARMONIC_SHIELD",
+          "name": "Harmonic Shield",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "1",
+          "description": "Gain 5 Block. Gain Block an additional time for each Melody you have.",
+          "image": "assets/cards/images/downloaded/harmonic_shield.png"
+        },
+        {
+          "id": "HEAVY_SHOT",
+          "name": "Heavy Shot",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "2",
+          "description": "Shoot an Arrow to deal 16 damage. Aim affects this card 3 times.",
+          "image": "assets/cards/images/downloaded/heavy_shot.png"
+        },
+        {
+          "id": "HIDDEN_ROOTS",
+          "name": "Hidden Roots",
+          "rarity": "uncommon",
+          "type": "power",
+          "cost": "1",
+          "description": "At the start of your turn, gain 3 Stretch.",
+          "image": "assets/cards/images/downloaded/hidden_roots.png"
+        },
+        {
+          "id": "HOBBLING_SHOT",
+          "name": "Hobbling Shot",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "1",
+          "description": "Shoot an Arrow to deal 12 damage and apply 1 Weak and Vulnerable.",
+          "image": "assets/cards/images/downloaded/hobbling_shot.png"
+        },
+        {
+          "id": "HONING",
+          "name": "Honing",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "3",
+          "description": "Arrows deal double damage.",
+          "image": "assets/cards/images/downloaded/honing.png"
+        },
+        {
+          "id": "JEST",
+          "name": "Jest",
+          "rarity": "common",
+          "type": "skill",
+          "cost": "2",
+          "description": "Gain 15 Block. Add 1 Sadness into your Hand.",
+          "image": "assets/cards/images/downloaded/jest.png"
+        },
+        {
+          "id": "KI_CHANT",
+          "name": "Ki Chant",
+          "rarity": "common",
+          "type": "skill",
+          "cost": "1",
+          "description": "Look at the top 3 cards of your Draw Pile. Choose 1 to add to your Hand and discard the rest.",
+          "image": "assets/cards/images/downloaded/ki_chant.png"
+        },
+        {
+          "id": "KI_HOP",
+          "name": "Ki Hop",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "1",
+          "description": "Deal 7 damage. If the enemy is Impaled, draw 2 cards.",
+          "image": "assets/cards/images/downloaded/ki_hop.png"
+        },
+        {
+          "id": "KI_REST",
+          "name": "Ki Rest",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "2",
+          "description": "Next turn, gain [E][E][E][E]. If you have a “Wah” or “Cho” Melody, Retain your Hand this turn.",
+          "image": "assets/cards/images/downloaded/ki_rest.png"
+        },
+        {
+          "id": "KI_VERSE",
+          "name": "Ki Verse",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "1",
+          "description": "The next “Wah” or “Cho” card you play is played an additional time.",
+          "image": "assets/cards/images/downloaded/ki_verse.png"
+        },
+        {
+          "id": "KI_WHIP",
+          "name": "Ki Whip",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "1",
+          "description": "Deal 5 damage. Next turn, gain [E][E].",
+          "image": "assets/cards/images/downloaded/ki_whip.png"
+        },
+        {
+          "id": "LOCKED_IN",
+          "name": "Locked In",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "0",
+          "description": "Put a card that can Shoot from your Draw Pile into your Hand. Exhaust.",
+          "image": "assets/cards/images/downloaded/locked_in.png"
+        },
+        {
+          "id": "FOOLISH_SHOT",
           "name": "Foolish Shot",
           "rarity": "basic",
           "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/00c8e681f9-foolish_shot.png"
+          "cost": "1",
+          "description": "Shoot an Arrow to deal 15 damage.",
+          "image": "assets/cards/images/downloaded/foolish_shot.png"
         },
         {
+          "id": "LOST_LUTE",
           "name": "Lost Lute",
           "rarity": "ancient",
           "type": "power",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/81a49d4ff2-lost_lute.png"
+          "cost": "3",
+          "description": "Whenever you gain a Melody, play the top card of your Draw Pile.",
+          "image": "assets/cards/images/downloaded/lost_lute.png"
         },
         {
+          "id": "LULLABY",
+          "name": "Lullaby",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "1",
+          "description": "When you gain every Melody, gain 16 Block.",
+          "image": "assets/cards/images/downloaded/lullaby.png"
+        },
+        {
+          "id": "MELODIC_SHOT",
+          "name": "Melodic Shot",
+          "rarity": "rare",
+          "type": "attack",
+          "cost": "1",
+          "description": "Shoot an Arrow to deal 12 damage. Hits an additional time for each Melody you have.",
+          "image": "assets/cards/images/downloaded/melodic_shot.png"
+        },
+        {
+          "id": "MOTIF",
+          "name": "Motif",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "2",
+          "description": "Whenever you gain a Melody, draw 1 card.",
+          "image": "assets/cards/images/downloaded/motif.png"
+        },
+        {
+          "id": "MOURNING_BLOW",
+          "name": "Mourning Blow",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "0",
+          "description": "Deal 10 damage. Transform this into Sadness and return it to your Hand.",
+          "image": "assets/cards/images/downloaded/mourning_blow.png"
+        },
+        {
+          "id": "MYTHIC_FORM",
+          "name": "Mythic Form",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "3",
+          "description": "Ethereal. At the start of your turn, add a random Tarot card into your Hand.",
+          "image": "assets/cards/images/downloaded/mythic_form.png"
+        },
+        {
+          "id": "NAIL",
+          "name": "Nail",
+          "rarity": "rare",
+          "type": "attack",
+          "cost": "2",
+          "description": "If the enemy is Impaled, deal 25 damage and apply 2 Weak and Vulnerable.",
+          "image": "assets/cards/images/downloaded/nail.png"
+        },
+        {
+          "id": "NOCK",
+          "name": "Nock",
+          "rarity": "common",
+          "type": "skill",
+          "cost": "0",
+          "description": "Gain 5 Aim.",
+          "image": "assets/cards/images/downloaded/nock.png"
+        },
+        {
+          "id": "OPTIMISM",
+          "name": "Optimism",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "1",
+          "description": "Exhaust ALL Sadness in your Hand. Draw 1 card for each card Exhausted.",
+          "image": "assets/cards/images/downloaded/optimism.png"
+        },
+        {
+          "id": "PUNCH_OF_JOY",
+          "name": "Punch of Joy",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "2",
+          "description": "Deal 14 damage. Transform 1 random Sadness in your Hand into Joy.",
+          "image": "assets/cards/images/downloaded/punch_of_joy.png"
+        },
+        {
+          "id": "QUICK_SHOT",
+          "name": "Quick Shot",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "0",
+          "description": "Shoot an Arrow to deal 10 damage.",
+          "image": "assets/cards/images/downloaded/quick_shot.png"
+        },
+        {
+          "id": "QUIETUS",
+          "name": "Quietus",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "1",
+          "description": "This turn, your next Shot deals double damage. Exhaust.",
+          "image": "assets/cards/images/downloaded/quietus.png"
+        },
+        {
+          "id": "QUIVER",
+          "name": "Quiver",
+          "rarity": "uncommon",
+          "type": "power",
+          "cost": "1",
+          "description": "Gain 1 additional Arrow.",
+          "image": "assets/cards/images/downloaded/quiver.png"
+        },
+        {
+          "id": "RAIN_SHOT",
+          "name": "Rain Shot",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "1",
+          "description": "Shoot an Arrow to deal 12 damage. Damage ALL other enemies equal to the damage dealt.",
+          "image": "assets/cards/images/downloaded/rain_shot.png"
+        },
+        {
+          "id": "TWIN_SHOT",
+          "name": "Twin Shot",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "1",
+          "description": "Shoot an Arrow to deal 8 damage twice.",
+          "image": "assets/cards/images/downloaded/twin_shot.png"
+        },
+        {
+          "id": "RECALL",
+          "name": "Recall",
+          "rarity": "common",
+          "type": "skill",
+          "cost": "0",
+          "description": "Retain. If the enemy is Impaled, Dislodge. Exhaust.",
+          "image": "assets/cards/images/downloaded/recall.png"
+        },
+        {
+          "id": "REPEAT_SHOT",
+          "name": "Repeat Shot",
+          "rarity": "rare",
+          "type": "attack",
+          "cost": "X",
+          "description": "Shoot an Arrow to deal 13 damage X times.",
+          "image": "assets/cards/images/downloaded/repeat_shot.png"
+        },
+        {
+          "id": "RHYTHM_STRIKE",
+          "name": "Rhythm Strike",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "0",
+          "description": "Deal 4 damage. Hits an additional time for each Melody you have.",
+          "image": "assets/cards/images/downloaded/rhythm_strike.png"
+        },
+        {
+          "id": "RUMMAGE",
+          "name": "Rummage",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "1",
+          "description": "Draw 3 cards. Add a Sadness into your Hand.",
+          "image": "assets/cards/images/downloaded/rummage.png"
+        },
+        {
+          "id": "SELF_DEPRECATE",
+          "name": "Self Deprecate",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "1",
+          "description": "Add a Sadness to your Hand. Add 1 Joy to all allies' Hands.",
+          "image": "assets/cards/images/downloaded/self_deprecate.png"
+        },
+        {
+          "id": "SERRATED_ARROWS",
+          "name": "Serrated Arrows",
+          "rarity": "uncommon",
+          "type": "power",
+          "cost": "1",
+          "description": "Impaled enemies take 50% more damage from your Attacks.",
+          "image": "assets/cards/images/downloaded/serrated_arrows.png"
+        },
+        {
+          "id": "SHOW_OFF",
+          "name": "Show Off",
+          "rarity": "rare",
+          "type": "skill",
+          "cost": "0",
+          "description": "Gain 5 Aim. If your next Shot kills an enemy, permanently increase this card's Aim by 3. Exhaust.",
+          "image": "assets/cards/images/downloaded/show_off.png"
+        },
+        {
+          "id": "SIMPLETON",
+          "name": "Simpleton",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "1",
+          "description": "At the end of your turn, play the least expensive card in your Hand.",
+          "image": "assets/cards/images/downloaded/simpleton.png"
+        },
+        {
+          "id": "SKY_SHOT",
+          "name": "Sky Shot",
+          "rarity": "rare",
+          "type": "attack",
+          "cost": "1",
+          "description": "Innate. Shoot an Arrow to deal 30 damage. Exhaust.",
+          "image": "assets/cards/images/downloaded/sky_shot.png"
+        },
+        {
+          "id": "SONG_PATH",
+          "name": "Song Path",
+          "rarity": "uncommon",
+          "type": "power",
+          "cost": "1",
+          "description": "Whenever you gain a “Cho” Melody, gain 4 Block.",
+          "image": "assets/cards/images/downloaded/song_path.png"
+        },
+        {
+          "id": "SORROWFUL_STRIKE",
+          "name": "Sorrowful Strike",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "1",
+          "description": "Deal 13 damage. Add 1 Sadness into your Hand.",
+          "image": "assets/cards/images/downloaded/sorrowful_strike.png"
+        },
+        {
+          "id": "STEADY_CADENCE",
+          "name": "Steady Cadence",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "0",
+          "description": "Draw 1 card for each Melody you have. Lose all Melodies. Exhaust.",
+          "image": "assets/cards/images/downloaded/steady_cadence.png"
+        },
+        {
+          "id": "STRIKE_FOOL",
           "name": "Strike",
           "rarity": "basic",
           "type": "attack",
-          "cost": "",
-          "description": "",
-          "image": "assets/characters/images/3b15420710-strike_fool.png"
+          "cost": "1",
+          "description": "Deal 6 damage.",
+          "image": "assets/cards/images/downloaded/strike_fool.png"
+        },
+        {
+          "id": "TIMBER",
+          "name": "Timber",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "3",
+          "description": "Deal 22 damage. If this kills an enemy, deal 30 damage to ALL enemies.",
+          "image": "assets/cards/images/downloaded/timber.png"
+        },
+        {
+          "id": "TRICK_SHOT",
+          "name": "Trick Shot",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "1",
+          "description": "Shoot an Arrow to deal 13 damage and draw 2 cards.",
+          "image": "assets/cards/images/downloaded/trick_shot.png"
+        },
+        {
+          "id": "TUNE",
+          "name": "Tune",
+          "rarity": "uncommon",
+          "type": "power",
+          "cost": "2",
+          "description": "Whenever you gain a “Ki” Melody, gain 8 Aim.",
+          "image": "assets/cards/images/downloaded/tune.png"
+        },
+        {
+          "id": "UPROOT",
+          "name": "Uproot",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "0",
+          "description": "If the enemy is Impaled, Dislodge and apply 3 Vulnerable.",
+          "image": "assets/cards/images/downloaded/uproot.png"
+        },
+        {
+          "id": "VIOLENT_CHORD",
+          "name": "Violent Chord",
+          "rarity": "uncommon",
+          "type": "power",
+          "cost": "0",
+          "description": "Whenever you gain a “Wah” Melody, deal 7 damage to a random enemy.",
+          "image": "assets/cards/images/downloaded/violent_chord.png"
+        },
+        {
+          "id": "VITRIOL",
+          "name": "Vitriol",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "0",
+          "description": "Apply 2 Weak. Add 2 Sadness into your Hand.",
+          "image": "assets/cards/images/downloaded/vitriol.png"
+        },
+        {
+          "id": "WAH_BLAST",
+          "name": "Wah Blast",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "2",
+          "description": "Deal 14 damage to ALL enemies. If you have a “Cho” or “Ki” Melody, hits twice.",
+          "image": "assets/cards/images/downloaded/wah_blast.png"
+        },
+        {
+          "id": "WAH_CHO",
+          "name": "Wah Cho",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "0",
+          "description": "Gain 3 Block. Deal 3 damage.",
+          "image": "assets/cards/images/downloaded/wah_cho.png"
+        },
+        {
+          "id": "WAH_CHO_KI",
+          "name": "Wah Cho Ki",
+          "rarity": "rare",
+          "type": "attack",
+          "cost": "2",
+          "description": "Deal 8 damage. Gain 8 Block. Draw 1 card.",
+          "image": "assets/cards/images/downloaded/wah_cho_ki.png"
+        },
+        {
+          "id": "WAH_HAMMER",
+          "name": "Wah Hammer",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "1",
+          "description": "Deal 9 damage. Deals double damage to Impaled enemies.",
+          "image": "assets/cards/images/downloaded/wah_hammer.png"
+        },
+        {
+          "id": "WAH_KI",
+          "name": "Wah Ki",
+          "rarity": "uncommon",
+          "type": "attack",
+          "cost": "1",
+          "description": "Deal 3 damage 2 times. Put a card from your Discard Pile on top of your Draw Pile.",
+          "image": "assets/cards/images/downloaded/wah_ki.png"
+        },
+        {
+          "id": "WAH_SYMPHONY",
+          "name": "Wah Symphony",
+          "rarity": "rare",
+          "type": "attack",
+          "cost": "2",
+          "description": "Deal 6 damage to ALL enemies. Deals 4 additional damage for ALL your “Cho” or “Ki” cards.",
+          "image": "assets/cards/images/downloaded/wah_symphony.png"
+        },
+        {
+          "id": "WAH_SWEEP",
+          "name": "Wah Sweep",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "1",
+          "description": "Deal 8 damage to ALL enemies.",
+          "image": "assets/cards/images/downloaded/wah_sweep.png"
+        },
+        {
+          "id": "WAH_TOUCH",
+          "name": "Wah Touch",
+          "rarity": "common",
+          "type": "attack",
+          "cost": "1",
+          "description": "Deal 6 damage. Apply 1 Vulnerable.",
+          "image": "assets/cards/images/downloaded/wah_touch.png"
+        },
+        {
+          "id": "WHISTLING_ARROWS",
+          "name": "Whistling Arrows",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "0",
+          "description": "Gain 3 Block. Whenever you Shoot an Arrow, return this to your Hand from the Discard Pile.",
+          "image": "assets/cards/images/downloaded/whistling_arrows.png"
+        },
+        {
+          "id": "WREST",
+          "name": "Wrest",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "0",
+          "description": "If the enemy is Impaled, Dislodge and draw 2 cards.",
+          "image": "assets/cards/images/downloaded/wrest.png"
+        },
+        {
+          "id": "YAH",
+          "name": "Yah!",
+          "rarity": "rare",
+          "type": "power",
+          "cost": "1",
+          "description": "Whenever you Dislodge an Arrow, gain [E].",
+          "image": "assets/cards/images/downloaded/yah.png"
+        },
+        {
+          "id": "YOGA",
+          "name": "Yoga",
+          "rarity": "uncommon",
+          "type": "skill",
+          "cost": "1",
+          "description": "ALL players gain 6 Stretch.",
+          "image": "assets/cards/images/downloaded/yoga.png"
         }
       ]
     }

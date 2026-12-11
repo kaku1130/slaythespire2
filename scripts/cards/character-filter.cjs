@@ -1,5 +1,5 @@
 const fs = require('node:fs');
-const names = {Ironclad:'ironclad', Silent:'silent', Defect:'defect', Necrobinder:'necrobinder', Regent:'regent'};
+const names = {Ironclad:'ironclad', Silent:'silent', Defect:'defect', Necrobinder:'necrobinder', Regent:'regent', Fool:'fool'};
 module.exports = function characterFilters(html, {iconPaths = {}, labels = {}} = {}) {
   const values = [...new Set([...Object.keys(names), ...Object.keys(iconPaths)])].join('|');
   const buttons = new RegExp('<button\\b([^>]*\\bvalue="(' + values + ')"[^>]*)>[^<]*<\\/button>', 'g');

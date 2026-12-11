@@ -209,7 +209,9 @@
     "BLACK_HOLE": {
       "source": "https://sts2.untapped.gg/en/cards/regent/black-hole",
       "base": "assets/cards/images/downloaded/black_hole.png",
-      "upgraded": "assets/cards/images/downloaded/black_hole-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/black_hole-upgraded.png",
+      "baseRevision": "6974624a6791a0532a60fe0ca1e628e264051e2d4a2c568b04e44900c29d5263",
+      "upgradedRevision": "6974624a6791a0532a60fe0ca1e628e264051e2d4a2c568b04e44900c29d5263"
     },
     "BLADE_DANCE": {
       "source": "https://sts2.untapped.gg/en/cards/silent/blade-dance",
@@ -219,7 +221,9 @@
     "BIG_BANG": {
       "source": "https://sts2.untapped.gg/en/cards/regent/big-bang",
       "base": "assets/cards/images/downloaded/big_bang.png",
-      "upgraded": "assets/cards/images/downloaded/big_bang-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/big_bang-upgraded.png",
+      "baseRevision": "93a7a8c53225316b73858ec4ef789fc6b0a634eef98b0122dddeb99df263685a",
+      "upgradedRevision": "93a7a8c53225316b73858ec4ef789fc6b0a634eef98b0122dddeb99df263685a"
     },
     "BEGONE": {
       "source": "https://sts2.untapped.gg/en/cards/regent/begone",
@@ -239,7 +243,9 @@
     "BLIGHT_STRIKE": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/blight-strike",
       "base": "assets/cards/images/downloaded/blight_strike.png",
-      "upgraded": "assets/cards/images/downloaded/blight_strike-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/blight_strike-upgraded.png",
+      "baseRevision": "695bb02886b9c800506a4b587e9e094f3fe68f9b4c2c8d3dffaa836c1a7bba48",
+      "upgradedRevision": "695bb02886b9c800506a4b587e9e094f3fe68f9b4c2c8d3dffaa836c1a7bba48"
     },
     "BODYGUARD": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/bodyguard",
@@ -289,7 +295,9 @@
     "BORROWED_TIME": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/borrowed-time",
       "base": "assets/cards/images/downloaded/borrowed_time.png",
-      "upgraded": "assets/cards/images/downloaded/borrowed_time-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/borrowed_time-upgraded.png",
+      "baseRevision": "4bd8f12ca4eae6b4371b253da16bb8fd63935119559460b354fe043669f97b1f",
+      "upgradedRevision": "4bd8f12ca4eae6b4371b253da16bb8fd63935119559460b354fe043669f97b1f"
     },
     "BREAK": {
       "source": "https://sts2.untapped.gg/en/cards/ironclad/break",
@@ -552,7 +560,9 @@
     "CONVERGENCE": {
       "source": "https://sts2.untapped.gg/en/cards/regent/convergence",
       "base": "assets/cards/images/downloaded/convergence.png",
-      "upgraded": "assets/cards/images/downloaded/convergence-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/convergence-upgraded.png",
+      "baseRevision": "4be81813c9a5c599479e73981633de8ede26d1245e0bae82e9cb72d481d097e7",
+      "upgradedRevision": "4be81813c9a5c599479e73981633de8ede26d1245e0bae82e9cb72d481d097e7"
     },
     "CONSTELLATION": {
       "source": "https://sts2.untapped.gg/en/cards/regent/constellation",
@@ -587,7 +597,9 @@
     "CRESCENT_SPEAR": {
       "source": "https://sts2.untapped.gg/en/cards/regent/crescent-spear",
       "base": "assets/cards/images/downloaded/crescent_spear.png",
-      "upgraded": "assets/cards/images/downloaded/crescent_spear-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/crescent_spear-upgraded.png",
+      "baseRevision": "5d965e637df2fad34d9fc566c5198a6db8a8cc01879f311c43c62605d1e78c6b",
+      "upgradedRevision": "5d965e637df2fad34d9fc566c5198a6db8a8cc01879f311c43c62605d1e78c6b"
     },
     "CRUELTY": {
       "source": "https://sts2.untapped.gg/en/cards/ironclad/cruelty",
@@ -684,7 +696,9 @@
     "DEATH_MARCH": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/death-march",
       "base": "assets/cards/images/downloaded/death_march.png",
-      "upgraded": "assets/cards/images/downloaded/death_march-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/death_march-upgraded.png",
+      "baseRevision": "2414a4df726480b10e182dff14260700fbd41b099c20a45f911c4c185a857cd3",
+      "upgradedRevision": "2414a4df726480b10e182dff14260700fbd41b099c20a45f911c4c185a857cd3"
     },
     "DEATHBRINGER": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/deathbringer",
@@ -792,7 +806,8 @@
     },
     "DOWSING": {
       "source": "https://sts2.untapped.gg/en/cards/quest/dowsing",
-      "base": "assets/cards/images/downloaded/dowsing.png"
+      "base": "assets/cards/images/downloaded/dowsing.png",
+      "baseRevision": "26016373f54f4c18ebccad5a092d0dffae1948ec5f9a2101eba9fd656836a831"
     },
     "DISMANTLE": {
       "source": "https://sts2.untapped.gg/en/cards/ironclad/dismantle",
@@ -886,7 +901,9 @@
     "ENLIGHTENMENT": {
       "source": "https://sts2.untapped.gg/en/cards/event/enlightenment",
       "base": "assets/cards/images/downloaded/enlightenment.png",
-      "upgraded": "assets/cards/images/downloaded/enlightenment-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/enlightenment-upgraded.png",
+      "baseRevision": "d9bd8fa7a544880ba403726d88a5267c86933b0e502286f1eecc69920a071093",
+      "upgradedRevision": "d9bd8fa7a544880ba403726d88a5267c86933b0e502286f1eecc69920a071093"
     },
     "ENFEEBLING_TOUCH": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/enfeebling-touch",
@@ -936,12 +953,16 @@
     "EXPECT_A_FIGHT": {
       "source": "https://sts2.untapped.gg/en/cards/ironclad/expect-a-fight",
       "base": "assets/cards/images/downloaded/expect_a_fight.png",
-      "upgraded": "assets/cards/images/downloaded/expect_a_fight-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/expect_a_fight-upgraded.png",
+      "baseRevision": "06c89bf91d75fe7dce4104b97b8958c201c31b42a0d28e68abac839818e95056",
+      "upgradedRevision": "06c89bf91d75fe7dce4104b97b8958c201c31b42a0d28e68abac839818e95056"
     },
     "EXPERTISE": {
       "source": "https://sts2.untapped.gg/en/cards/silent/expertise",
       "base": "assets/cards/images/downloaded/expertise.png",
-      "upgraded": "assets/cards/images/downloaded/expertise-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/expertise-upgraded.png",
+      "baseRevision": "0bd9a01e63bbca30a06431431b092e3ed9bffa87ec4363eb037997685ae0f598",
+      "upgradedRevision": "0bd9a01e63bbca30a06431431b092e3ed9bffa87ec4363eb037997685ae0f598"
     },
     "EXPOSE": {
       "source": "https://sts2.untapped.gg/en/cards/silent/expose",
@@ -981,7 +1002,9 @@
     "FEAR": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/fear",
       "base": "assets/cards/images/downloaded/fear.png",
-      "upgraded": "assets/cards/images/downloaded/fear-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/fear-upgraded.png",
+      "baseRevision": "f689a5ecaa6844df91ee95765dab5a31f90a1361d3d1c6b5db17de508647f4d0",
+      "upgradedRevision": "f689a5ecaa6844df91ee95765dab5a31f90a1361d3d1c6b5db17de508647f4d0"
     },
     "FEED": {
       "source": "https://sts2.untapped.gg/en/cards/ironclad/feed",
@@ -1095,7 +1118,9 @@
     "FORGOTTEN_RITUAL": {
       "source": "https://sts2.untapped.gg/en/cards/ironclad/forgotten-ritual",
       "base": "assets/cards/images/downloaded/forgotten_ritual.png",
-      "upgraded": "assets/cards/images/downloaded/forgotten_ritual-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/forgotten_ritual-upgraded.png",
+      "baseRevision": "da8b6047402c7a4d1ea2a324dd5918855dcba486f0d79b727d7d2d1edecaba55",
+      "upgradedRevision": "da8b6047402c7a4d1ea2a324dd5918855dcba486f0d79b727d7d2d1edecaba55"
     },
     "FRIENDSHIP": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/friendship",
@@ -1130,7 +1155,9 @@
     "GATHER_LIGHT": {
       "source": "https://sts2.untapped.gg/en/cards/regent/gather-light",
       "base": "assets/cards/images/downloaded/gather_light.png",
-      "upgraded": "assets/cards/images/downloaded/gather_light-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/gather_light-upgraded.png",
+      "baseRevision": "851a64eeab54afa315342c41833db87eccdabaa4c4b0a9cb2559d291b3b73260",
+      "upgradedRevision": "851a64eeab54afa315342c41833db87eccdabaa4c4b0a9cb2559d291b3b73260"
     },
     "GLIMPSE_BEYOND": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/glimpse-beyond",
@@ -1476,7 +1503,9 @@
     "KNOCKOUT_BLOW": {
       "source": "https://sts2.untapped.gg/en/cards/regent/knockout-blow",
       "base": "assets/cards/images/downloaded/knockout_blow.png",
-      "upgraded": "assets/cards/images/downloaded/knockout_blow-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/knockout_blow-upgraded.png",
+      "baseRevision": "8a941fd450f1c8809a5d1f8ca82f12a241f9b1ddcafac2c17d7f6ef99384c666",
+      "upgradedRevision": "8a941fd450f1c8809a5d1f8ca82f12a241f9b1ddcafac2c17d7f6ef99384c666"
     },
     "KNOW_THY_PLACE": {
       "source": "https://sts2.untapped.gg/en/cards/regent/know-thy-place",
@@ -1531,8 +1560,8 @@
             "base": "Deal 12 damage. Apply 2 Weak. Apply 2 Vulnerable.",
             "upgraded": "Innate. Deal 12 damage. Apply 2 Weak. Apply 2 Vulnerable."
           },
-          "base": "assets/cards/images/downloaded/mad-science-sapping.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-sapping-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-sapping.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-sapping-upgraded.png"
         },
         {
           "slug": "mad-science-violence",
@@ -1542,8 +1571,8 @@
             "base": "Deal 12 damage 3 times.",
             "upgraded": "Innate. Deal 12 damage 3 times."
           },
-          "base": "assets/cards/images/downloaded/mad-science-violence.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-violence-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-violence.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-violence-upgraded.png"
         },
         {
           "slug": "mad-science-choking",
@@ -1553,8 +1582,8 @@
             "base": "Deal 12 damage. Whenever you play a card this turn, the enemy loses 6 HP.",
             "upgraded": "Innate. Deal 12 damage. Whenever you play a card this turn, the enemy loses 6 HP."
           },
-          "base": "assets/cards/images/downloaded/mad-science-choking.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-choking-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-choking.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-choking-upgraded.png"
         },
         {
           "slug": "mad-science-energized",
@@ -1564,8 +1593,8 @@
             "base": "Gain 8 Block. Gain <e/><e/>.",
             "upgraded": "Innate. Gain 8 Block. Gain <e/><e/>."
           },
-          "base": "assets/cards/images/downloaded/mad-science-energized.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-energized-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-energized.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-energized-upgraded.png"
         },
         {
           "slug": "mad-science-wisdom",
@@ -1575,8 +1604,8 @@
             "base": "Gain 8 Block. Draw 3 cards.",
             "upgraded": "Innate. Gain 8 Block. Draw 3 cards."
           },
-          "base": "assets/cards/images/downloaded/mad-science-wisdom.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-wisdom-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-wisdom.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-wisdom-upgraded.png"
         },
         {
           "slug": "mad-science-chaos",
@@ -1586,8 +1615,8 @@
             "base": "Gain 8 Block. Add a random card into your Hand. It's free to play this turn.",
             "upgraded": "Innate. Gain 8 Block. Add a random card into your Hand. It's free to play this turn."
           },
-          "base": "assets/cards/images/downloaded/mad-science-chaos.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-chaos-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-chaos.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-chaos-upgraded.png"
         },
         {
           "slug": "mad-science-expertise",
@@ -1597,8 +1626,8 @@
             "base": "Gain 2 Strength. Gain 2 Dexterity.",
             "upgraded": "Innate. Gain 2 Strength. Gain 2 Dexterity."
           },
-          "base": "assets/cards/images/downloaded/mad-science-expertise.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-expertise-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-expertise.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-expertise-upgraded.png"
         },
         {
           "slug": "mad-science-curious",
@@ -1608,8 +1637,8 @@
             "base": "Powers cost 1 <e/> less.",
             "upgraded": "Innate. Powers cost 1 <e/> less."
           },
-          "base": "assets/cards/images/downloaded/mad-science-curious.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-curious-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-curious.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-curious-upgraded.png"
         },
         {
           "slug": "mad-science-improvement",
@@ -1619,8 +1648,8 @@
             "base": "At the end of combat, Upgrade a random card.",
             "upgraded": "Innate. At the end of combat, Upgrade a random card."
           },
-          "base": "assets/cards/images/downloaded/mad-science-improvement.png",
-          "upgraded": "assets/cards/images/downloaded/mad-science-improvement-upgraded.png"
+          "base": "assets/cards/images/downloaded/mad_science-improvement.png",
+          "upgraded": "assets/cards/images/downloaded/mad_science-improvement-upgraded.png"
         }
       ]
     },
@@ -1692,7 +1721,9 @@
     "MEMENTO_MORI": {
       "source": "https://sts2.untapped.gg/en/cards/silent/memento-mori",
       "base": "assets/cards/images/downloaded/memento_mori.png",
-      "upgraded": "assets/cards/images/downloaded/memento_mori-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/memento_mori-upgraded.png",
+      "baseRevision": "0afc21d9c27e0b5763f462c114cffdb4ddcd575bbfa95b1c19a7373f3966281e",
+      "upgradedRevision": "0afc21d9c27e0b5763f462c114cffdb4ddcd575bbfa95b1c19a7373f3966281e"
     },
     "METAMORPHOSIS": {
       "source": "https://sts2.untapped.gg/en/cards/event/metamorphosis",
@@ -1757,7 +1788,9 @@
     "NEUROSURGE": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/neurosurge",
       "base": "assets/cards/images/downloaded/neurosurge.png",
-      "upgraded": "assets/cards/images/downloaded/neurosurge-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/neurosurge-upgraded.png",
+      "baseRevision": "c0d5f8213ef57221d36b9a9caa028067a28a3cd8851d44b5acb1447387962480",
+      "upgradedRevision": "c0d5f8213ef57221d36b9a9caa028067a28a3cd8851d44b5acb1447387962480"
     },
     "MULTI_CAST": {
       "source": "https://sts2.untapped.gg/en/cards/defect/multi-cast",
@@ -1836,7 +1869,9 @@
     "ORBIT": {
       "source": "https://sts2.untapped.gg/en/cards/regent/orbit",
       "base": "assets/cards/images/downloaded/orbit.png",
-      "upgraded": "assets/cards/images/downloaded/orbit-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/orbit-upgraded.png",
+      "baseRevision": "fb3935f6e1229a0a717cbc7660d4baea1d7950494f443a03ca703b067545afc4",
+      "upgradedRevision": "fb3935f6e1229a0a717cbc7660d4baea1d7950494f443a03ca703b067545afc4"
     },
     "NULL": {
       "source": "https://sts2.untapped.gg/en/cards/defect/null",
@@ -1941,7 +1976,9 @@
     "PHANTOM_BLADES": {
       "source": "https://sts2.untapped.gg/en/cards/silent/phantom-blades",
       "base": "assets/cards/images/downloaded/phantom_blades.png",
-      "upgraded": "assets/cards/images/downloaded/phantom_blades-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/phantom_blades-upgraded.png",
+      "baseRevision": "6e490891782e262aac5bfdacc61bc996167de29443466b2422081d887a3fb0dc",
+      "upgradedRevision": "6e490891782e262aac5bfdacc61bc996167de29443466b2422081d887a3fb0dc"
     },
     "PIERCING_WAIL": {
       "source": "https://sts2.untapped.gg/en/cards/silent/piercing-wail",
@@ -1970,7 +2007,9 @@
     "PLOT": {
       "source": "https://sts2.untapped.gg/en/cards/regent/plot",
       "base": "assets/cards/images/downloaded/plot.png",
-      "upgraded": "assets/cards/images/downloaded/plot-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/plot-upgraded.png",
+      "baseRevision": "ecee632f5fc2640d6864c7220c9758e7b97a3f0795cda739de9f264e2967efc1",
+      "upgradedRevision": "ecee632f5fc2640d6864c7220c9758e7b97a3f0795cda739de9f264e2967efc1"
     },
     "POKE": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/poke",
@@ -2040,7 +2079,9 @@
     "PROTECTOR": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/protector",
       "base": "assets/cards/images/downloaded/protector.png",
-      "upgraded": "assets/cards/images/downloaded/protector-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/protector-upgraded.png",
+      "baseRevision": "4f122d42eb8336711a0d856d686ab059f523b985976cd137e7b3719e76f1e239",
+      "upgradedRevision": "4f122d42eb8336711a0d856d686ab059f523b985976cd137e7b3719e76f1e239"
     },
     "QUADCAST": {
       "source": "https://sts2.untapped.gg/en/cards/defect/quadcast",
@@ -2229,7 +2270,9 @@
     "SALVO": {
       "source": "https://sts2.untapped.gg/en/cards/colorless/salvo",
       "base": "assets/cards/images/downloaded/salvo.png",
-      "upgraded": "assets/cards/images/downloaded/salvo-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/salvo-upgraded.png",
+      "baseRevision": "9b1e03112e8dbd31f0f1a3a98de28dcc29a72b00b79626894677bcd69a948ff9",
+      "upgradedRevision": "9b1e03112e8dbd31f0f1a3a98de28dcc29a72b00b79626894677bcd69a948ff9"
     },
     "SCAVENGE": {
       "source": "https://sts2.untapped.gg/en/cards/defect/scavenge",
@@ -2249,7 +2292,9 @@
     "SCULPTING_STRIKE": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/sculpting-strike",
       "base": "assets/cards/images/downloaded/sculpting_strike.png",
-      "upgraded": "assets/cards/images/downloaded/sculpting_strike-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/sculpting_strike-upgraded.png",
+      "baseRevision": "73c2e37ba6657c9bed88cb808bce77134a5d943a02dca5c53814b00f55b37e9c",
+      "upgradedRevision": "73c2e37ba6657c9bed88cb808bce77134a5d943a02dca5c53814b00f55b37e9c"
     },
     "SCRAWL": {
       "source": "https://sts2.untapped.gg/en/cards/colorless/scrawl",
@@ -2348,7 +2393,9 @@
     "SHINING_STRIKE": {
       "source": "https://sts2.untapped.gg/en/cards/regent/shining-strike",
       "base": "assets/cards/images/downloaded/shining_strike.png",
-      "upgraded": "assets/cards/images/downloaded/shining_strike-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/shining_strike-upgraded.png",
+      "baseRevision": "0ee196622ffdd24400215eafbf26c6dc796df4c53d41890ced4c4b5b0720afc0",
+      "upgradedRevision": "0ee196622ffdd24400215eafbf26c6dc796df4c53d41890ced4c4b5b0720afc0"
     },
     "SHRUG_IT_OFF": {
       "source": "https://sts2.untapped.gg/en/cards/ironclad/shrug-it-off",
@@ -2433,12 +2480,16 @@
     "SOLAR_STRIKE": {
       "source": "https://sts2.untapped.gg/en/cards/regent/solar-strike",
       "base": "assets/cards/images/downloaded/solar_strike.png",
-      "upgraded": "assets/cards/images/downloaded/solar_strike-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/solar_strike-upgraded.png",
+      "baseRevision": "4f683ba8f52e461ebeb3be515e486cbeacbdd72b9abebdde275fb38903ba1d8d",
+      "upgradedRevision": "4f683ba8f52e461ebeb3be515e486cbeacbdd72b9abebdde275fb38903ba1d8d"
     },
     "SOW": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/sow",
       "base": "assets/cards/images/downloaded/sow.png",
-      "upgraded": "assets/cards/images/downloaded/sow-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/sow-upgraded.png",
+      "baseRevision": "02a2484b1d5bde8e3254dde27778c99e06646b361a873d74a590f64db03784be",
+      "upgradedRevision": "02a2484b1d5bde8e3254dde27778c99e06646b361a873d74a590f64db03784be"
     },
     "SPOILS_MAP": {
       "source": "https://sts2.untapped.gg/en/cards/quest/spoils-map",
@@ -2456,7 +2507,9 @@
     "SPEEDSTER": {
       "source": "https://sts2.untapped.gg/en/cards/silent/speedster",
       "base": "assets/cards/images/downloaded/speedster.png",
-      "upgraded": "assets/cards/images/downloaded/speedster-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/speedster-upgraded.png",
+      "baseRevision": "f18a7f037dde418e3f3cda7a017dfba5745ef8a8ba04f6f41ee148945ba70423",
+      "upgradedRevision": "f18a7f037dde418e3f3cda7a017dfba5745ef8a8ba04f6f41ee148945ba70423"
     },
     "SPINNER": {
       "source": "https://sts2.untapped.gg/en/cards/defect/spinner",
@@ -2571,7 +2624,9 @@
     "SUPERCRITICAL": {
       "source": "https://sts2.untapped.gg/en/cards/defect/supercritical",
       "base": "assets/cards/images/downloaded/supercritical.png",
-      "upgraded": "assets/cards/images/downloaded/supercritical-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/supercritical-upgraded.png",
+      "baseRevision": "9d77da49cc91d6919d72b026905cc981fe39e2949baff8a7a1b1ed23b10beea6",
+      "upgradedRevision": "9d77da49cc91d6919d72b026905cc981fe39e2949baff8a7a1b1ed23b10beea6"
     },
     "SUCKER_PUNCH": {
       "source": "https://sts2.untapped.gg/en/cards/silent/sucker-punch",
@@ -2711,7 +2766,9 @@
     "THE_SEALED_THRONE": {
       "source": "https://sts2.untapped.gg/en/cards/regent/the-sealed-throne",
       "base": "assets/cards/images/downloaded/the_sealed_throne.png",
-      "upgraded": "assets/cards/images/downloaded/the_sealed_throne-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/the_sealed_throne-upgraded.png",
+      "baseRevision": "b59f56e8ec66cfa08ed19d30c3ecc33f0a37b0740f81b77a22f22a8afecc5c15",
+      "upgradedRevision": "b59f56e8ec66cfa08ed19d30c3ecc33f0a37b0740f81b77a22f22a8afecc5c15"
     },
     "THRASH": {
       "source": "https://sts2.untapped.gg/en/cards/ironclad/thrash",
@@ -2751,7 +2808,9 @@
     "TRACKING": {
       "source": "https://sts2.untapped.gg/en/cards/silent/tracking",
       "base": "assets/cards/images/downloaded/tracking.png",
-      "upgraded": "assets/cards/images/downloaded/tracking-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/tracking-upgraded.png",
+      "baseRevision": "7b055e360963525da26dbcc236aab8969081abcab69e77b3b702d0fa84a913e3",
+      "upgradedRevision": "7b055e360963525da26dbcc236aab8969081abcab69e77b3b702d0fa84a913e3"
     },
     "TORIC_TOUGHNESS": {
       "source": "https://sts2.untapped.gg/en/cards/event/toric-toughness",
@@ -2861,7 +2920,9 @@
     "VENERATE": {
       "source": "https://sts2.untapped.gg/en/cards/regent/venerate",
       "base": "assets/cards/images/downloaded/venerate.png",
-      "upgraded": "assets/cards/images/downloaded/venerate-upgraded.png"
+      "upgraded": "assets/cards/images/downloaded/venerate-upgraded.png",
+      "baseRevision": "42305e669da6ea9b80615640fbf46c87d73f6f0e80566311e8a0261f7ed316db",
+      "upgradedRevision": "42305e669da6ea9b80615640fbf46c87d73f6f0e80566311e8a0261f7ed316db"
     },
     "VEILPIERCER": {
       "source": "https://sts2.untapped.gg/en/cards/necrobinder/veilpiercer",
@@ -2926,7 +2987,1071 @@
       "source": "https://sts2.untapped.gg/en/cards/regent/wrought-in-war",
       "base": "assets/cards/images/downloaded/wrought_in_war.png",
       "upgraded": "assets/cards/images/downloaded/wrought_in_war-upgraded.png"
+    },
+    "BECKON": {
+      "source": "https://sts2.untapped.gg/en/cards/status/beckon",
+      "base": "assets/cards/images/downloaded/beckon.png",
+      "baseRevision": "f1d3b3d036c7a0c6bc99762b3ff930f6a6ae7a3c9f1fa97803299e6ddc30e520"
+    },
+    "BURN": {
+      "source": "https://sts2.untapped.gg/en/cards/status/burn",
+      "base": "assets/cards/images/downloaded/burn.png",
+      "baseRevision": "242e0700dd26a3896e4e8f54975dcbf3c3c94aa94332a5a7c701f5ddf779ddf6"
+    },
+    "DAZED": {
+      "source": "https://sts2.untapped.gg/en/cards/status/dazed",
+      "base": "assets/cards/images/downloaded/dazed.png",
+      "baseRevision": "1c1458da798db094b3113976769f28499574125606faf115a84fef5c5c984abe"
+    },
+    "DEBRIS": {
+      "source": "https://sts2.untapped.gg/en/cards/status/debris",
+      "base": "assets/cards/images/downloaded/debris.png",
+      "baseRevision": "34b17bbbe163b7e9b1e5d25f7c72819dc3260e2a5a5a693acf2baa8a7094a38d"
+    },
+    "FRANTIC_ESCAPE": {
+      "source": "https://sts2.untapped.gg/en/cards/status/frantic-escape",
+      "base": "assets/cards/images/downloaded/frantic_escape.png",
+      "baseRevision": "cc4634b8086970a66a2e47db35770e558bc13b71d411cb4c61b447542b143935"
+    },
+    "INFECTION": {
+      "source": "https://sts2.untapped.gg/en/cards/status/infection",
+      "base": "assets/cards/images/downloaded/infection.png",
+      "baseRevision": "ed0a638c67530ef0f4979229ce3a3503b32300da7acac2fec814ebfaa3996490"
+    },
+    "WITHER": {
+      "source": "https://sts2.untapped.gg/en/cards/status/wither",
+      "base": "assets/cards/images/downloaded/wither.png",
+      "baseRevision": "ed0a638c67530ef0f4979229ce3a3503b32300da7acac2fec814ebfaa3996490"
+    },
+    "SLIMED": {
+      "source": "https://sts2.untapped.gg/en/cards/status/slimed",
+      "base": "assets/cards/images/downloaded/slimed.png",
+      "baseRevision": "907ebb21b9844a442c1b206a48cc166e0cdc7d6bcf15d6245c59e691c6e060d8"
+    },
+    "SOOT": {
+      "source": "https://sts2.untapped.gg/en/cards/status/soot",
+      "base": "assets/cards/images/downloaded/soot.png",
+      "baseRevision": "c6cc226353aa36a1feb5008882b3e2868716d599f0b6fd1a44f3e00cb87d6888"
+    },
+    "VOID": {
+      "source": "https://sts2.untapped.gg/en/cards/status/void",
+      "base": "assets/cards/images/downloaded/void.png",
+      "baseRevision": "10af8a71620517b58794f8b0fa01a0a8e6f78338ce6bb458ece646fee5ef14c7"
+    },
+    "TOXIC": {
+      "source": "https://sts2.untapped.gg/en/cards/status/toxic",
+      "base": "assets/cards/images/downloaded/toxic.png",
+      "baseRevision": "2df3b7f3eb655d05c83e2b78de5f3542f2848d8120c21561a4872cd74a2502a8"
+    },
+    "WOUND": {
+      "source": "https://sts2.untapped.gg/en/cards/status/wound",
+      "base": "assets/cards/images/downloaded/wound.png",
+      "baseRevision": "c6cc226353aa36a1feb5008882b3e2868716d599f0b6fd1a44f3e00cb87d6888"
+    },
+    "DISINTEGRATION": {
+      "source": "https://sts2.untapped.gg/en/cards/token/disintegration",
+      "base": "assets/cards/images/downloaded/disintegration.png",
+      "baseRevision": "3560d0a0075badcf4788c2549dc29d66a3842250f0e566da45406a6ec6e14a33"
+    },
+    "MIND_ROT": {
+      "source": "https://sts2.untapped.gg/en/cards/token/mind-rot",
+      "base": "assets/cards/images/downloaded/mind_rot.png",
+      "baseRevision": "f4a7f87782bfe627fe02b1a4adeca8f65746a9ac62439e22864a9bf368aa529a"
+    },
+    "LUMINESCE": {
+      "source": "https://sts2.untapped.gg/en/cards/token/luminesce",
+      "base": "assets/cards/images/downloaded/luminesce.png",
+      "baseRevision": "e08f041e45d027e34453fadc0aad41862cdd851145219ef29cdaa05d1e0c90b8",
+      "upgraded": "assets/cards/images/downloaded/luminesce-upgraded.png",
+      "upgradedRevision": "e08f041e45d027e34453fadc0aad41862cdd851145219ef29cdaa05d1e0c90b8"
+    },
+    "GIANT_ROCK": {
+      "source": "https://sts2.untapped.gg/en/cards/token/giant-rock",
+      "base": "assets/cards/images/downloaded/giant_rock.png",
+      "baseRevision": "ddac0e544aaaf1148e44ef05c1058171956863cb39b35f83767a94cb27cefcfd",
+      "upgraded": "assets/cards/images/downloaded/giant_rock-upgraded.png",
+      "upgradedRevision": "ddac0e544aaaf1148e44ef05c1058171956863cb39b35f83767a94cb27cefcfd"
+    },
+    "FUEL": {
+      "source": "https://sts2.untapped.gg/en/cards/token/fuel",
+      "base": "assets/cards/images/downloaded/fuel.png",
+      "baseRevision": "4e0f930b3f6a9d123a71c049cb810698202d1c0c89092245cb8e913f08f55ad1",
+      "upgraded": "assets/cards/images/downloaded/fuel-upgraded.png",
+      "upgradedRevision": "4e0f930b3f6a9d123a71c049cb810698202d1c0c89092245cb8e913f08f55ad1"
+    },
+    "SLOTH": {
+      "source": "https://sts2.untapped.gg/en/cards/token/sloth",
+      "base": "assets/cards/images/downloaded/sloth.png",
+      "baseRevision": "cbdf2bfdc5192667f62fe64ce8e2ac32f23b3e8c58b1cce4c5006286eab0be7a"
+    },
+    "MINION_SACRIFICE": {
+      "source": "https://sts2.untapped.gg/en/cards/token/minion-sacrifice",
+      "base": "assets/cards/images/downloaded/minion_sacrifice.png",
+      "baseRevision": "1fb0c9e785552c55868960b6923c25a86934cececdae5972c948a088146f1328",
+      "upgraded": "assets/cards/images/downloaded/minion_sacrifice-upgraded.png",
+      "upgradedRevision": "1fb0c9e785552c55868960b6923c25a86934cececdae5972c948a088146f1328"
+    },
+    "MINION_STRIKE": {
+      "source": "https://sts2.untapped.gg/en/cards/token/minion-strike",
+      "base": "assets/cards/images/downloaded/minion_strike.png",
+      "baseRevision": "1343f20133805b81bffc92ce043a6fc2019e18d455ec7091252f07e237fb5275",
+      "upgraded": "assets/cards/images/downloaded/minion_strike-upgraded.png",
+      "upgradedRevision": "1343f20133805b81bffc92ce043a6fc2019e18d455ec7091252f07e237fb5275"
+    },
+    "MINION_DIVE_BOMB": {
+      "source": "https://sts2.untapped.gg/en/cards/token/minion-dive-bomb",
+      "base": "assets/cards/images/downloaded/minion_dive_bomb.png",
+      "baseRevision": "a30de5556558c984c2afaf456d276f661c5bb5198593ebb161208b060c1edc5e",
+      "upgraded": "assets/cards/images/downloaded/minion_dive_bomb-upgraded.png",
+      "upgradedRevision": "a30de5556558c984c2afaf456d276f661c5bb5198593ebb161208b060c1edc5e"
+    },
+    "WASTE_AWAY": {
+      "source": "https://sts2.untapped.gg/en/cards/token/waste-away",
+      "base": "assets/cards/images/downloaded/waste_away.png",
+      "baseRevision": "c555b79bc0b3c254a599818db51f07ee2a0c577d2f8233694cf1f782000f9a23"
+    },
+    "SOUL": {
+      "source": "https://sts2.untapped.gg/en/cards/token/soul",
+      "base": "assets/cards/images/downloaded/soul.png",
+      "baseRevision": "de2904d3fc6197a9d55cada73c8b9221ad51e6a70734207f719382d2936b54b6",
+      "upgraded": "assets/cards/images/downloaded/soul-upgraded.png",
+      "upgradedRevision": "de2904d3fc6197a9d55cada73c8b9221ad51e6a70734207f719382d2936b54b6"
+    },
+    "SHIV": {
+      "source": "https://sts2.untapped.gg/en/cards/token/shiv",
+      "base": "assets/cards/images/downloaded/shiv.png",
+      "baseRevision": "a89b534e0c2180bd5f5d02fea7cdf79a9fa5ad274ab04f9083b424804533d73b",
+      "upgraded": "assets/cards/images/downloaded/shiv-upgraded.png",
+      "upgradedRevision": "a89b534e0c2180bd5f5d02fea7cdf79a9fa5ad274ab04f9083b424804533d73b"
+    },
+    "MAD_SCIENCE-Violence": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-violence",
+      "base": "assets/cards/images/downloaded/mad_science-violence.png",
+      "baseRevision": "29bbb4d8573bb228a4a2fd13fafc2176f0f593236145097e2c6a510cc410983c",
+      "upgraded": "assets/cards/images/downloaded/mad_science-violence-upgraded.png",
+      "upgradedRevision": "29bbb4d8573bb228a4a2fd13fafc2176f0f593236145097e2c6a510cc410983c"
+    },
+    "SWEEPING_GAZE": {
+      "source": "https://sts2.untapped.gg/en/cards/token/sweeping-gaze",
+      "base": "assets/cards/images/downloaded/sweeping_gaze.png",
+      "baseRevision": "4b41b8dcac21476254379cf49e47d7e051351c05b4d8ad087152b67631582c0f",
+      "upgraded": "assets/cards/images/downloaded/sweeping_gaze-upgraded.png",
+      "upgradedRevision": "4b41b8dcac21476254379cf49e47d7e051351c05b4d8ad087152b67631582c0f"
+    },
+    "SOVEREIGN_BLADE": {
+      "source": "https://sts2.untapped.gg/en/cards/token/sovereign-blade",
+      "base": "assets/cards/images/downloaded/sovereign_blade.png",
+      "baseRevision": "7769d3b4ad62c5830b31da22bf9e69e0bd5f4df8200cfd8c7d22170a116708a8",
+      "upgraded": "assets/cards/images/downloaded/sovereign_blade-upgraded.png",
+      "upgradedRevision": "7769d3b4ad62c5830b31da22bf9e69e0bd5f4df8200cfd8c7d22170a116708a8"
+    },
+    "MAD_SCIENCE-Sapping": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-sapping",
+      "base": "assets/cards/images/downloaded/mad_science-sapping.png",
+      "baseRevision": "13acef9b94d1dfc2644a43fba8e2504e172d67f56a502aa731355a784eeb6369",
+      "upgraded": "assets/cards/images/downloaded/mad_science-sapping-upgraded.png",
+      "upgradedRevision": "13acef9b94d1dfc2644a43fba8e2504e172d67f56a502aa731355a784eeb6369"
+    },
+    "MAD_SCIENCE-Choking": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-choking",
+      "base": "assets/cards/images/downloaded/mad_science-choking.png",
+      "baseRevision": "a351320eed26a65455dce82691fab241f4bc0ede811c54f45c35d742fe7cdefb",
+      "upgraded": "assets/cards/images/downloaded/mad_science-choking-upgraded.png",
+      "upgradedRevision": "a351320eed26a65455dce82691fab241f4bc0ede811c54f45c35d742fe7cdefb"
+    },
+    "MAD_SCIENCE-Energized": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-energized",
+      "base": "assets/cards/images/downloaded/mad_science-energized.png",
+      "baseRevision": "c92fd5e052a23ff3bb51d85a52d185f816c5cc33f0108edb44b59c0df20b5ce0",
+      "upgraded": "assets/cards/images/downloaded/mad_science-energized-upgraded.png",
+      "upgradedRevision": "c92fd5e052a23ff3bb51d85a52d185f816c5cc33f0108edb44b59c0df20b5ce0"
+    },
+    "MAD_SCIENCE-Expertise": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-expertise",
+      "base": "assets/cards/images/downloaded/mad_science-expertise.png",
+      "baseRevision": "aa2dccf0139ef29f340e70436cb93f79075116b7c0521053d6526d8b1a0c6da6",
+      "upgraded": "assets/cards/images/downloaded/mad_science-expertise-upgraded.png",
+      "upgradedRevision": "aa2dccf0139ef29f340e70436cb93f79075116b7c0521053d6526d8b1a0c6da6"
+    },
+    "MAD_SCIENCE-Chaos": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-chaos",
+      "base": "assets/cards/images/downloaded/mad_science-chaos.png",
+      "baseRevision": "13297150f596c20ef4395c30fcb3d28f1c403085da00899fdfbed6318f9ad561",
+      "upgraded": "assets/cards/images/downloaded/mad_science-chaos-upgraded.png",
+      "upgradedRevision": "13297150f596c20ef4395c30fcb3d28f1c403085da00899fdfbed6318f9ad561"
+    },
+    "MAD_SCIENCE-Wisdom": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-wisdom",
+      "base": "assets/cards/images/downloaded/mad_science-wisdom.png",
+      "baseRevision": "18c77b0afd3f11129a75f0e4177fa5404e9a3cee7596b837bc170447c7fdd96c",
+      "upgraded": "assets/cards/images/downloaded/mad_science-wisdom-upgraded.png",
+      "upgradedRevision": "18c77b0afd3f11129a75f0e4177fa5404e9a3cee7596b837bc170447c7fdd96c"
+    },
+    "ANGUISH": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/anguish",
+      "base": "assets/cards/images/downloaded/anguish.png",
+      "baseRevision": "b00f2cf8e3454c21cf95f3ff9d9e8e906e2a5dd557cfcbd6e9e17ce690b9eda1",
+      "upgraded": "assets/cards/images/downloaded/anguish-upgraded.png",
+      "upgradedRevision": "b00f2cf8e3454c21cf95f3ff9d9e8e906e2a5dd557cfcbd6e9e17ce690b9eda1"
+    },
+    "ARCHERY": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/archery",
+      "base": "assets/cards/images/downloaded/archery.png",
+      "baseRevision": "f02808739ed5c9d166fe7b4d5d5500519ec9322f3b4fff171cd447c97787ac36",
+      "upgraded": "assets/cards/images/downloaded/archery-upgraded.png",
+      "upgradedRevision": "f02808739ed5c9d166fe7b4d5d5500519ec9322f3b4fff171cd447c97787ac36"
+    },
+    "BLOSSOM_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/blossom-shot",
+      "base": "assets/cards/images/downloaded/blossom_shot.png",
+      "baseRevision": "f2e834b6fb5e2a1bc45d20f3e9bee3a930ea62e90e917fe1f1c3a3e839821188",
+      "upgraded": "assets/cards/images/downloaded/blossom_shot-upgraded.png",
+      "upgradedRevision": "f2e834b6fb5e2a1bc45d20f3e9bee3a930ea62e90e917fe1f1c3a3e839821188"
+    },
+    "MAD_SCIENCE-Improvement": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-improvement",
+      "base": "assets/cards/images/downloaded/mad_science-improvement.png",
+      "baseRevision": "efd992374b914b4301a688ccb8794902961f64c479a6654ea9a08ab11cf6c36f",
+      "upgraded": "assets/cards/images/downloaded/mad_science-improvement-upgraded.png",
+      "upgradedRevision": "efd992374b914b4301a688ccb8794902961f64c479a6654ea9a08ab11cf6c36f"
+    },
+    "ALL_IS_WELL": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/all-is-well",
+      "base": "assets/cards/images/downloaded/all_is_well.png",
+      "baseRevision": "fd94cc14bb40eef48bf2a38db0eae9826f46bca0f96afc44356f02f4423f1149",
+      "upgraded": "assets/cards/images/downloaded/all_is_well-upgraded.png",
+      "upgradedRevision": "fd94cc14bb40eef48bf2a38db0eae9826f46bca0f96afc44356f02f4423f1149"
+    },
+    "MAD_SCIENCE-Curious": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mad-science-curious",
+      "base": "assets/cards/images/downloaded/mad_science-curious.png",
+      "baseRevision": "781b53945bc5bda3a00abb9d60afedbd1bbcdbda769f7ba99ad08d904ae482a2",
+      "upgraded": "assets/cards/images/downloaded/mad_science-curious-upgraded.png",
+      "upgradedRevision": "781b53945bc5bda3a00abb9d60afedbd1bbcdbda769f7ba99ad08d904ae482a2"
+    },
+    "ARROW_STAB": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/arrow-stab",
+      "base": "assets/cards/images/downloaded/arrow_stab.png",
+      "baseRevision": "e1c3db964a0f3c42dfb2245058d47d601fb8f9cd9c1e27a3504ab06309034984",
+      "upgraded": "assets/cards/images/downloaded/arrow_stab-upgraded.png",
+      "upgradedRevision": "e1c3db964a0f3c42dfb2245058d47d601fb8f9cd9c1e27a3504ab06309034984"
+    },
+    "BLOT_OUT_THE_SKY": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/blot-out-the-sky",
+      "base": "assets/cards/images/downloaded/blot_out_the_sky.png",
+      "baseRevision": "755b08b8d4b7619537e01c3edec810403b195fed3bc6d7d63ea4923d40d65040",
+      "upgraded": "assets/cards/images/downloaded/blot_out_the_sky-upgraded.png",
+      "upgradedRevision": "755b08b8d4b7619537e01c3edec810403b195fed3bc6d7d63ea4923d40d65040"
+    },
+    "BOW_SMACK": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/bow-smack",
+      "base": "assets/cards/images/downloaded/bow_smack.png",
+      "baseRevision": "d9510d204c6df17547fb3c29cae0b77f00e4d92abe4ebc829a2893a632c32dec",
+      "upgraded": "assets/cards/images/downloaded/bow_smack-upgraded.png",
+      "upgradedRevision": "d9510d204c6df17547fb3c29cae0b77f00e4d92abe4ebc829a2893a632c32dec"
+    },
+    "BOUNCE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/bounce",
+      "base": "assets/cards/images/downloaded/bounce.png",
+      "baseRevision": "536687af412421428b5c8dca56a7628596b42897ccded8595d6863fe52fe8e16",
+      "upgraded": "assets/cards/images/downloaded/bounce-upgraded.png",
+      "upgradedRevision": "536687af412421428b5c8dca56a7628596b42897ccded8595d6863fe52fe8e16"
+    },
+    "BRACE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/brace",
+      "base": "assets/cards/images/downloaded/brace.png",
+      "baseRevision": "cf79be0bc4d4202a0b574fc28a7986dd31f5aeabfc2b06a918f01230f68c2447",
+      "upgraded": "assets/cards/images/downloaded/brace-upgraded.png",
+      "upgradedRevision": "cf79be0bc4d4202a0b574fc28a7986dd31f5aeabfc2b06a918f01230f68c2447"
+    },
+    "BRIGHTEN_UP": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/brighten-up",
+      "base": "assets/cards/images/downloaded/brighten_up.png",
+      "baseRevision": "b1bc05705b730fe265f0118b80a3daeb38882831cb8cd838d45222b38a6ee149",
+      "upgraded": "assets/cards/images/downloaded/brighten_up-upgraded.png",
+      "upgradedRevision": "b1bc05705b730fe265f0118b80a3daeb38882831cb8cd838d45222b38a6ee149"
+    },
+    "CHO_BARBS": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-barbs",
+      "base": "assets/cards/images/downloaded/cho_barbs.png",
+      "baseRevision": "04cc57cb0435a3939f8a4742243c1cad9cdbcfb752a13aefae8130bf843350c1",
+      "upgraded": "assets/cards/images/downloaded/cho_barbs-upgraded.png",
+      "upgradedRevision": "04cc57cb0435a3939f8a4742243c1cad9cdbcfb752a13aefae8130bf843350c1"
+    },
+    "CHO_CHORUS": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-chorus",
+      "base": "assets/cards/images/downloaded/cho_chorus.png",
+      "baseRevision": "1bd7820ca03e72bb7be5b27e885491cb89710819e0cb3431a991cec3f9ffdbb2",
+      "upgraded": "assets/cards/images/downloaded/cho_chorus-upgraded.png",
+      "upgradedRevision": "1bd7820ca03e72bb7be5b27e885491cb89710819e0cb3431a991cec3f9ffdbb2"
+    },
+    "CHO_FIRM": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-firm",
+      "base": "assets/cards/images/downloaded/cho_firm.png",
+      "baseRevision": "f9b6ebaa44b7efb5830815b13348c8acf5335f2e3fcb52e1fb30243c783c8694",
+      "upgraded": "assets/cards/images/downloaded/cho_firm-upgraded.png",
+      "upgradedRevision": "f9b6ebaa44b7efb5830815b13348c8acf5335f2e3fcb52e1fb30243c783c8694"
+    },
+    "CHO_LIMBS": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-limbs",
+      "base": "assets/cards/images/downloaded/cho_limbs.png",
+      "baseRevision": "955bd713360bbeb1d37c692a9cd9f2cd3b2bc2bc5ccf041d3b1ba561d866b547",
+      "upgraded": "assets/cards/images/downloaded/cho_limbs-upgraded.png",
+      "upgradedRevision": "955bd713360bbeb1d37c692a9cd9f2cd3b2bc2bc5ccf041d3b1ba561d866b547"
+    },
+    "CODA": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/coda",
+      "base": "assets/cards/images/downloaded/coda.png",
+      "baseRevision": "7abde63015a26b868bc0cda2873e8e7c4ee557d55312fdea00ffaffa97e76fe3",
+      "upgraded": "assets/cards/images/downloaded/coda-upgraded.png",
+      "upgradedRevision": "7abde63015a26b868bc0cda2873e8e7c4ee557d55312fdea00ffaffa97e76fe3"
+    },
+    "COMPOST": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/compost",
+      "base": "assets/cards/images/downloaded/compost.png",
+      "baseRevision": "fdc1c9f74baf71e49c8d88259cb6e2120898895fda539f8d9d5a440278ec4ccf",
+      "upgraded": "assets/cards/images/downloaded/compost-upgraded.png",
+      "upgradedRevision": "fdc1c9f74baf71e49c8d88259cb6e2120898895fda539f8d9d5a440278ec4ccf"
+    },
+    "CHO_READY": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-ready",
+      "base": "assets/cards/images/downloaded/cho_ready.png",
+      "baseRevision": "ce0c13971c7376f26df9c950d5d28fea7fc8704eb9b3485578f2556aa928d208",
+      "upgraded": "assets/cards/images/downloaded/cho_ready-upgraded.png",
+      "upgradedRevision": "ce0c13971c7376f26df9c950d5d28fea7fc8704eb9b3485578f2556aa928d208"
+    },
+    "CHO_KI": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/cho-ki",
+      "base": "assets/cards/images/downloaded/cho_ki.png",
+      "baseRevision": "039ba9df27a2a42a0c225f538da603ea6c320bf715dd88facbda37e26464ba95",
+      "upgraded": "assets/cards/images/downloaded/cho_ki-upgraded.png",
+      "upgradedRevision": "039ba9df27a2a42a0c225f538da603ea6c320bf715dd88facbda37e26464ba95"
+    },
+    "COVERING_FIRE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/covering-fire",
+      "base": "assets/cards/images/downloaded/covering_fire.png",
+      "baseRevision": "08ef4ac5276921c2b3c934a8384508191f1997f0df14836e767c055f49749f8e",
+      "upgraded": "assets/cards/images/downloaded/covering_fire-upgraded.png",
+      "upgradedRevision": "08ef4ac5276921c2b3c934a8384508191f1997f0df14836e767c055f49749f8e"
+    },
+    "DEEP_STRETCH": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/deep-stretch",
+      "base": "assets/cards/images/downloaded/deep_stretch.png",
+      "baseRevision": "7e1d4edd3c6f92edeb2f3cdcf85e114f1438e756545a859dc9526071ec3ebd18",
+      "upgraded": "assets/cards/images/downloaded/deep_stretch-upgraded.png",
+      "upgradedRevision": "7e1d4edd3c6f92edeb2f3cdcf85e114f1438e756545a859dc9526071ec3ebd18"
+    },
+    "DEFEND_FOOL": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/defend-fool",
+      "base": "assets/cards/images/downloaded/defend_fool.png",
+      "baseRevision": "2ed46d3243408d398ffae4a05d052d7f21c00ee7f572756edc5d0668ed39f82c",
+      "upgraded": "assets/cards/images/downloaded/defend_fool-upgraded.png",
+      "upgradedRevision": "2ed46d3243408d398ffae4a05d052d7f21c00ee7f572756edc5d0668ed39f82c"
+    },
+    "ECSTASY": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/ecstasy",
+      "base": "assets/cards/images/downloaded/ecstasy.png",
+      "baseRevision": "ba6969fe0367ab66b8298e490ec4830efc6ccc1d06a52529355792df8cb85611",
+      "upgraded": "assets/cards/images/downloaded/ecstasy-upgraded.png",
+      "upgradedRevision": "ba6969fe0367ab66b8298e490ec4830efc6ccc1d06a52529355792df8cb85611"
+    },
+    "DIVINE_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/divine-shot",
+      "base": "assets/cards/images/downloaded/divine_shot.png",
+      "baseRevision": "13d904e281bf9c68e6b8f7be09d3a8d9deeeec5c98ff6a215ff0d2117284735a",
+      "upgraded": "assets/cards/images/downloaded/divine_shot-upgraded.png",
+      "upgradedRevision": "13d904e281bf9c68e6b8f7be09d3a8d9deeeec5c98ff6a215ff0d2117284735a"
+    },
+    "DISLIKE_YOU": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/dislike-you",
+      "base": "assets/cards/images/downloaded/dislike_you.png",
+      "baseRevision": "629fc491c5c13e5ce8e61ea68b1c9a188d83f62851b824c35141013e46e55abe",
+      "upgraded": "assets/cards/images/downloaded/dislike_you-upgraded.png",
+      "upgradedRevision": "629fc491c5c13e5ce8e61ea68b1c9a188d83f62851b824c35141013e46e55abe"
+    },
+    "ENCORE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/encore",
+      "base": "assets/cards/images/downloaded/encore.png",
+      "baseRevision": "3ac27b515a3f5c04949b288e3bedab0e1d75927ab9e762e7ed95a9942457cfb6",
+      "upgraded": "assets/cards/images/downloaded/encore-upgraded.png",
+      "upgradedRevision": "3ac27b515a3f5c04949b288e3bedab0e1d75927ab9e762e7ed95a9942457cfb6"
+    },
+    "ENNUI": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/ennui",
+      "base": "assets/cards/images/downloaded/ennui.png",
+      "baseRevision": "615c0e6dce6aa9e0f0220409369815a5e73b5dcea88d050dd633cb97f5cfd678",
+      "upgraded": "assets/cards/images/downloaded/ennui-upgraded.png",
+      "upgradedRevision": "615c0e6dce6aa9e0f0220409369815a5e73b5dcea88d050dd633cb97f5cfd678"
+    },
+    "ENRAPTURE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/enrapture",
+      "base": "assets/cards/images/downloaded/enrapture.png",
+      "baseRevision": "f0fe6c6150c8f80d01eaeefbd7481649650668f5d77a42eb9b4e50bfa92344c7",
+      "upgraded": "assets/cards/images/downloaded/enrapture-upgraded.png",
+      "upgradedRevision": "f0fe6c6150c8f80d01eaeefbd7481649650668f5d77a42eb9b4e50bfa92344c7"
+    },
+    "ENSEMBLE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/ensemble",
+      "base": "assets/cards/images/downloaded/ensemble.png",
+      "baseRevision": "c741985a0e3be8051311a262920fd6382279ad1fd84fe274566a420cf40430cc",
+      "upgraded": "assets/cards/images/downloaded/ensemble-upgraded.png",
+      "upgradedRevision": "c741985a0e3be8051311a262920fd6382279ad1fd84fe274566a420cf40430cc"
+    },
+    "EXPLOSIVE_ARROWS": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/explosive-arrows",
+      "base": "assets/cards/images/downloaded/explosive_arrows.png",
+      "baseRevision": "696b123c15becde391ab2caa0d932b6d9bf3da9656c1208d76b1fbafd6f6ca96",
+      "upgraded": "assets/cards/images/downloaded/explosive_arrows-upgraded.png",
+      "upgradedRevision": "696b123c15becde391ab2caa0d932b6d9bf3da9656c1208d76b1fbafd6f6ca96"
+    },
+    "GROWTH": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/growth",
+      "base": "assets/cards/images/downloaded/growth.png",
+      "baseRevision": "3d7146b81c5da6356fd38ffd743c6106d5bdbcefa127aa7067b6f1bc7f75ffe8",
+      "upgraded": "assets/cards/images/downloaded/growth-upgraded.png",
+      "upgradedRevision": "3d7146b81c5da6356fd38ffd743c6106d5bdbcefa127aa7067b6f1bc7f75ffe8"
+    },
+    "HEAVY_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/heavy-shot",
+      "base": "assets/cards/images/downloaded/heavy_shot.png",
+      "baseRevision": "995282277f36dfdfd619dee17b2dd5585e54b55d6ce5f2251867690ae4a13b6d",
+      "upgraded": "assets/cards/images/downloaded/heavy_shot-upgraded.png",
+      "upgradedRevision": "995282277f36dfdfd619dee17b2dd5585e54b55d6ce5f2251867690ae4a13b6d"
+    },
+    "EPIC_RETRIEVAL": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/epic-retrieval",
+      "base": "assets/cards/images/downloaded/epic_retrieval.png",
+      "baseRevision": "50fa88a0452d870382fbf4a08c71acc253ed0f58934e3e07b4e1eb6405181f1a",
+      "upgraded": "assets/cards/images/downloaded/epic_retrieval-upgraded.png",
+      "upgradedRevision": "50fa88a0452d870382fbf4a08c71acc253ed0f58934e3e07b4e1eb6405181f1a"
+    },
+    "FLORESCENCE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/florescence",
+      "base": "assets/cards/images/downloaded/florescence.png",
+      "baseRevision": "e3ebc6304d131f92b7dc3d18f47bea9c0d47a757236b9bd2327f85543ca94968",
+      "upgraded": "assets/cards/images/downloaded/florescence-upgraded.png",
+      "upgradedRevision": "e3ebc6304d131f92b7dc3d18f47bea9c0d47a757236b9bd2327f85543ca94968"
+    },
+    "HOBBLING_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/hobbling-shot",
+      "base": "assets/cards/images/downloaded/hobbling_shot.png",
+      "baseRevision": "60c251dc6bb702b4387edaa42ba5ecf9b3f06d3457d8b949c2bd0878a5ce3ec6",
+      "upgraded": "assets/cards/images/downloaded/hobbling_shot-upgraded.png",
+      "upgradedRevision": "60c251dc6bb702b4387edaa42ba5ecf9b3f06d3457d8b949c2bd0878a5ce3ec6"
+    },
+    "HARMONIC_SHIELD": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/harmonic-shield",
+      "base": "assets/cards/images/downloaded/harmonic_shield.png",
+      "baseRevision": "2a96f5cfee33e1b3a2e120d2633e9838ba9bd36269b5ee341dece40034782709",
+      "upgraded": "assets/cards/images/downloaded/harmonic_shield-upgraded.png",
+      "upgradedRevision": "2a96f5cfee33e1b3a2e120d2633e9838ba9bd36269b5ee341dece40034782709"
+    },
+    "HONING": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/honing",
+      "base": "assets/cards/images/downloaded/honing.png",
+      "baseRevision": "e090fca66e46119f421b642fc678d06187eb033d6f8fcb538038ae61374fb02b",
+      "upgraded": "assets/cards/images/downloaded/honing-upgraded.png",
+      "upgradedRevision": "e090fca66e46119f421b642fc678d06187eb033d6f8fcb538038ae61374fb02b"
+    },
+    "HIDDEN_ROOTS": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/hidden-roots",
+      "base": "assets/cards/images/downloaded/hidden_roots.png",
+      "baseRevision": "8165284b42e045c8f667fa04a9630ff541fef0257ef0d55c9bade16944e7c8c5",
+      "upgraded": "assets/cards/images/downloaded/hidden_roots-upgraded.png",
+      "upgradedRevision": "8165284b42e045c8f667fa04a9630ff541fef0257ef0d55c9bade16944e7c8c5"
+    },
+    "JEST": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/jest",
+      "base": "assets/cards/images/downloaded/jest.png",
+      "baseRevision": "1d53b74ebc05b9af28cca38716665f3d373818a098d0effe39dff7e7521f48e8",
+      "upgraded": "assets/cards/images/downloaded/jest-upgraded.png",
+      "upgradedRevision": "1d53b74ebc05b9af28cca38716665f3d373818a098d0effe39dff7e7521f48e8"
+    },
+    "KI_CHANT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-chant",
+      "base": "assets/cards/images/downloaded/ki_chant.png",
+      "baseRevision": "284a5e8d0f5740680a17231300503480e842308f8d98077584a9f09212ba3bb7",
+      "upgraded": "assets/cards/images/downloaded/ki_chant-upgraded.png",
+      "upgradedRevision": "284a5e8d0f5740680a17231300503480e842308f8d98077584a9f09212ba3bb7"
+    },
+    "LOCKED_IN": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/locked-in",
+      "base": "assets/cards/images/downloaded/locked_in.png",
+      "baseRevision": "4ba6427bf8b397d39f5a2ba3a170d9b7992c05ffd6f26cb9bf6a6b14b88f81c3",
+      "upgraded": "assets/cards/images/downloaded/locked_in-upgraded.png",
+      "upgradedRevision": "4ba6427bf8b397d39f5a2ba3a170d9b7992c05ffd6f26cb9bf6a6b14b88f81c3"
+    },
+    "KI_HOP": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-hop",
+      "base": "assets/cards/images/downloaded/ki_hop.png",
+      "baseRevision": "42981302dbee0e23dddaa8a953e8f530fa96effa5268ee2bf1d14ab55b71f530",
+      "upgraded": "assets/cards/images/downloaded/ki_hop-upgraded.png",
+      "upgradedRevision": "42981302dbee0e23dddaa8a953e8f530fa96effa5268ee2bf1d14ab55b71f530"
+    },
+    "KI_WHIP": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-whip",
+      "base": "assets/cards/images/downloaded/ki_whip.png",
+      "baseRevision": "3e8ad99268d34fc2e0b3577c979e64ddcc228117e32d5eb667bb425be393fa22",
+      "upgraded": "assets/cards/images/downloaded/ki_whip-upgraded.png",
+      "upgradedRevision": "3e8ad99268d34fc2e0b3577c979e64ddcc228117e32d5eb667bb425be393fa22"
+    },
+    "MELODIC_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/melodic-shot",
+      "base": "assets/cards/images/downloaded/melodic_shot.png",
+      "baseRevision": "cadc9c8b9f43529d63ef218bb42afa9c69e736137cc390617fe4291b235262db",
+      "upgraded": "assets/cards/images/downloaded/melodic_shot-upgraded.png",
+      "upgradedRevision": "cadc9c8b9f43529d63ef218bb42afa9c69e736137cc390617fe4291b235262db"
+    },
+    "KI_REST": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-rest",
+      "base": "assets/cards/images/downloaded/ki_rest.png",
+      "baseRevision": "8af8fd59af881297da6e3f7614fd65a132675a7b640bd02585ee29a03fb32246",
+      "upgraded": "assets/cards/images/downloaded/ki_rest-upgraded.png",
+      "upgradedRevision": "8af8fd59af881297da6e3f7614fd65a132675a7b640bd02585ee29a03fb32246"
+    },
+    "MOTIF": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/motif",
+      "base": "assets/cards/images/downloaded/motif.png",
+      "baseRevision": "a18b0a34765225adf843431a927b025f39d5d2eb940b917e609f77f57b7b9e1a",
+      "upgraded": "assets/cards/images/downloaded/motif-upgraded.png",
+      "upgradedRevision": "a18b0a34765225adf843431a927b025f39d5d2eb940b917e609f77f57b7b9e1a"
+    },
+    "MYTHIC_FORM": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/mythic-form",
+      "base": "assets/cards/images/downloaded/mythic_form.png",
+      "baseRevision": "0e21e4d237eeaefca086ad1d5f2db3404d90058828c27295c56e17c8873b17d2",
+      "upgraded": "assets/cards/images/downloaded/mythic_form-upgraded.png",
+      "upgradedRevision": "0e21e4d237eeaefca086ad1d5f2db3404d90058828c27295c56e17c8873b17d2"
+    },
+    "KI_VERSE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/ki-verse",
+      "base": "assets/cards/images/downloaded/ki_verse.png",
+      "baseRevision": "2ed24ebe5bf014d8ccdf580bfddd8fc9f913d0d45530c8a689b275964afbb4e5",
+      "upgraded": "assets/cards/images/downloaded/ki_verse-upgraded.png",
+      "upgradedRevision": "2ed24ebe5bf014d8ccdf580bfddd8fc9f913d0d45530c8a689b275964afbb4e5"
+    },
+    "FOOLISH_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/foolish-shot",
+      "base": "assets/cards/images/downloaded/foolish_shot.png",
+      "baseRevision": "cc2c2f119b78dd50b1e088cc80abe6c29cf503d55151d159008195062c38da79",
+      "upgraded": "assets/cards/images/downloaded/foolish_shot-upgraded.png",
+      "upgradedRevision": "cc2c2f119b78dd50b1e088cc80abe6c29cf503d55151d159008195062c38da79"
+    },
+    "LOST_LUTE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/lost-lute",
+      "base": "assets/cards/images/downloaded/lost_lute.png",
+      "baseRevision": "4af794df4922c14867dfd6f49c13de3f93cb847a1ce305acccbe3fa3f8840f5c",
+      "upgraded": "assets/cards/images/downloaded/lost_lute-upgraded.png",
+      "upgradedRevision": "4af794df4922c14867dfd6f49c13de3f93cb847a1ce305acccbe3fa3f8840f5c"
+    },
+    "LULLABY": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/lullaby",
+      "base": "assets/cards/images/downloaded/lullaby.png",
+      "baseRevision": "27b3fc726402849d1b61b4abc472c5022ee4047cf51650269dee653240001468",
+      "upgraded": "assets/cards/images/downloaded/lullaby-upgraded.png",
+      "upgradedRevision": "27b3fc726402849d1b61b4abc472c5022ee4047cf51650269dee653240001468"
+    },
+    "PUNCH_OF_JOY": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/punch-of-joy",
+      "base": "assets/cards/images/downloaded/punch_of_joy.png",
+      "baseRevision": "12475646fe801ac26fde25243a980ecd69a260b12377857cecd7c96b004c4629",
+      "upgraded": "assets/cards/images/downloaded/punch_of_joy-upgraded.png",
+      "upgradedRevision": "12475646fe801ac26fde25243a980ecd69a260b12377857cecd7c96b004c4629"
+    },
+    "MOURNING_BLOW": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/mourning-blow",
+      "base": "assets/cards/images/downloaded/mourning_blow.png",
+      "baseRevision": "1eecd4ae7bd49294184f754008b97923f8fe415195853bc8bce6a1db51f864ae",
+      "upgraded": "assets/cards/images/downloaded/mourning_blow-upgraded.png",
+      "upgradedRevision": "1eecd4ae7bd49294184f754008b97923f8fe415195853bc8bce6a1db51f864ae"
+    },
+    "NAIL": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/nail",
+      "base": "assets/cards/images/downloaded/nail.png",
+      "baseRevision": "1bf60f4678918f61d22bcfb15969c0cb57f8ded67166cbc03e301bee89fc4383",
+      "upgraded": "assets/cards/images/downloaded/nail-upgraded.png",
+      "upgradedRevision": "1bf60f4678918f61d22bcfb15969c0cb57f8ded67166cbc03e301bee89fc4383"
+    },
+    "NOCK": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/nock",
+      "base": "assets/cards/images/downloaded/nock.png",
+      "baseRevision": "e05d52f05a203dafd67a15d5d2dd4900989376efd114dbbb3b4b5be78fb62cab",
+      "upgraded": "assets/cards/images/downloaded/nock-upgraded.png",
+      "upgradedRevision": "e05d52f05a203dafd67a15d5d2dd4900989376efd114dbbb3b4b5be78fb62cab"
+    },
+    "OPTIMISM": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/optimism",
+      "base": "assets/cards/images/downloaded/optimism.png",
+      "baseRevision": "ea4604e031ee3312df0ac611adb8533b2abd9471bfd810adf25ffd5b8bc0f79f",
+      "upgraded": "assets/cards/images/downloaded/optimism-upgraded.png",
+      "upgradedRevision": "ea4604e031ee3312df0ac611adb8533b2abd9471bfd810adf25ffd5b8bc0f79f"
+    },
+    "QUICK_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/quick-shot",
+      "base": "assets/cards/images/downloaded/quick_shot.png",
+      "baseRevision": "61f7c83c612e4615fb6a68ec864dadfff9817afdd2251eed53cdb2e6f52ae018",
+      "upgraded": "assets/cards/images/downloaded/quick_shot-upgraded.png",
+      "upgradedRevision": "61f7c83c612e4615fb6a68ec864dadfff9817afdd2251eed53cdb2e6f52ae018"
+    },
+    "QUIETUS": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/quietus",
+      "base": "assets/cards/images/downloaded/quietus.png",
+      "baseRevision": "40bd91b43742da6dcd119b84b4d851a7225dade934cbcac3f5f6831042ac19ed",
+      "upgraded": "assets/cards/images/downloaded/quietus-upgraded.png",
+      "upgradedRevision": "40bd91b43742da6dcd119b84b4d851a7225dade934cbcac3f5f6831042ac19ed"
+    },
+    "QUIVER": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/quiver",
+      "base": "assets/cards/images/downloaded/quiver.png",
+      "baseRevision": "8a04316a389ae525d359c5bd48244d03f7aaeb72baf13fe3a7e390655f5d8c29",
+      "upgraded": "assets/cards/images/downloaded/quiver-upgraded.png",
+      "upgradedRevision": "8a04316a389ae525d359c5bd48244d03f7aaeb72baf13fe3a7e390655f5d8c29"
+    },
+    "RAIN_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/rain-shot",
+      "base": "assets/cards/images/downloaded/rain_shot.png",
+      "baseRevision": "fbb5d15e72ec8a8b94c70a1b292042e4bafd99b5e2e8c8f902f917698b5aaa51",
+      "upgraded": "assets/cards/images/downloaded/rain_shot-upgraded.png",
+      "upgradedRevision": "fbb5d15e72ec8a8b94c70a1b292042e4bafd99b5e2e8c8f902f917698b5aaa51"
+    },
+    "TWIN_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/twin-shot",
+      "base": "assets/cards/images/downloaded/twin_shot.png",
+      "baseRevision": "b0fece39bab234e16625e029370a2d94fb364b12179057269b738aeb402ac7b4",
+      "upgraded": "assets/cards/images/downloaded/twin_shot-upgraded.png",
+      "upgradedRevision": "b0fece39bab234e16625e029370a2d94fb364b12179057269b738aeb402ac7b4"
+    },
+    "RECALL": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/recall",
+      "base": "assets/cards/images/downloaded/recall.png",
+      "baseRevision": "4ed1e61a2b8c8e101dbb4c490b1e6b1bc90f90e565040e9a546ef4c435febf44",
+      "upgraded": "assets/cards/images/downloaded/recall-upgraded.png",
+      "upgradedRevision": "4ed1e61a2b8c8e101dbb4c490b1e6b1bc90f90e565040e9a546ef4c435febf44"
+    },
+    "RHYTHM_STRIKE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/rhythm-strike",
+      "base": "assets/cards/images/downloaded/rhythm_strike.png",
+      "baseRevision": "64f34056ff4e5e501efa51808af12d87ebff959cec9ae5b670656f43d6eb3f48",
+      "upgraded": "assets/cards/images/downloaded/rhythm_strike-upgraded.png",
+      "upgradedRevision": "64f34056ff4e5e501efa51808af12d87ebff959cec9ae5b670656f43d6eb3f48"
+    },
+    "REPEAT_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/repeat-shot",
+      "base": "assets/cards/images/downloaded/repeat_shot.png",
+      "baseRevision": "c534d02c46030f1d9ae9700253ef9350406df441160bd8e0a66be5e46af035d3",
+      "upgraded": "assets/cards/images/downloaded/repeat_shot-upgraded.png",
+      "upgradedRevision": "c534d02c46030f1d9ae9700253ef9350406df441160bd8e0a66be5e46af035d3"
+    },
+    "RUMMAGE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/rummage",
+      "base": "assets/cards/images/downloaded/rummage.png",
+      "baseRevision": "2cbcf69c9e1fa97f4f6f4b3971e4ad2ced89720609ec47296cef681a9e607d22",
+      "upgraded": "assets/cards/images/downloaded/rummage-upgraded.png",
+      "upgradedRevision": "2cbcf69c9e1fa97f4f6f4b3971e4ad2ced89720609ec47296cef681a9e607d22"
+    },
+    "SHOW_OFF": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/show-off",
+      "base": "assets/cards/images/downloaded/show_off.png",
+      "baseRevision": "ed2d77df8173863d120a8da54a762301e1d796623aae444145dd0abb3998e441",
+      "upgraded": "assets/cards/images/downloaded/show_off-upgraded.png",
+      "upgradedRevision": "ed2d77df8173863d120a8da54a762301e1d796623aae444145dd0abb3998e441"
+    },
+    "SERRATED_ARROWS": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/serrated-arrows",
+      "base": "assets/cards/images/downloaded/serrated_arrows.png",
+      "baseRevision": "b287acb1ea752c92ff7cdc41c8a39e0045b103f54447b503ea6fedad96589b4f",
+      "upgraded": "assets/cards/images/downloaded/serrated_arrows-upgraded.png",
+      "upgradedRevision": "b287acb1ea752c92ff7cdc41c8a39e0045b103f54447b503ea6fedad96589b4f"
+    },
+    "SELF_DEPRECATE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/self-deprecate",
+      "base": "assets/cards/images/downloaded/self_deprecate.png",
+      "baseRevision": "6bca048b7f180b30793cda7346b69012bfa7d59537b854e839c240fcf0e838c6",
+      "upgraded": "assets/cards/images/downloaded/self_deprecate-upgraded.png",
+      "upgradedRevision": "6bca048b7f180b30793cda7346b69012bfa7d59537b854e839c240fcf0e838c6"
+    },
+    "SIMPLETON": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/simpleton",
+      "base": "assets/cards/images/downloaded/simpleton.png",
+      "baseRevision": "206540ad99f4d3bad5e88339c952f33dc45256f62c7238c53785735d27e1c65f",
+      "upgraded": "assets/cards/images/downloaded/simpleton-upgraded.png",
+      "upgradedRevision": "206540ad99f4d3bad5e88339c952f33dc45256f62c7238c53785735d27e1c65f"
+    },
+    "SKY_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/sky-shot",
+      "base": "assets/cards/images/downloaded/sky_shot.png",
+      "baseRevision": "a68291198d412d9995a7dff69ee0ef236e96fef2965193be4f037fbd4773d611",
+      "upgraded": "assets/cards/images/downloaded/sky_shot-upgraded.png",
+      "upgradedRevision": "a68291198d412d9995a7dff69ee0ef236e96fef2965193be4f037fbd4773d611"
+    },
+    "STEADY_CADENCE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/steady-cadence",
+      "base": "assets/cards/images/downloaded/steady_cadence.png",
+      "baseRevision": "728d5deceea1549544fe1f0f39dbf93f88658112f477784dbe7910b488cf9032",
+      "upgraded": "assets/cards/images/downloaded/steady_cadence-upgraded.png",
+      "upgradedRevision": "728d5deceea1549544fe1f0f39dbf93f88658112f477784dbe7910b488cf9032"
+    },
+    "SONG_PATH": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/song-path",
+      "base": "assets/cards/images/downloaded/song_path.png",
+      "baseRevision": "b264feb050a12ea1a6346792a222b0562a980e79ee3b4e17e5d9cb7245832dbc",
+      "upgraded": "assets/cards/images/downloaded/song_path-upgraded.png",
+      "upgradedRevision": "b264feb050a12ea1a6346792a222b0562a980e79ee3b4e17e5d9cb7245832dbc"
+    },
+    "SORROWFUL_STRIKE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/sorrowful-strike",
+      "base": "assets/cards/images/downloaded/sorrowful_strike.png",
+      "baseRevision": "808cbea8510991d8fe74b3911244d402aec9a7d74f8d2cea16e1bc0c1c26d9cf",
+      "upgraded": "assets/cards/images/downloaded/sorrowful_strike-upgraded.png",
+      "upgradedRevision": "808cbea8510991d8fe74b3911244d402aec9a7d74f8d2cea16e1bc0c1c26d9cf"
+    },
+    "TIMBER": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/timber",
+      "base": "assets/cards/images/downloaded/timber.png",
+      "baseRevision": "2e01576ab11f5af27c7ee80f6bc7d90a798424c2a9b0693870ebb25c7fd25029",
+      "upgraded": "assets/cards/images/downloaded/timber-upgraded.png",
+      "upgradedRevision": "2e01576ab11f5af27c7ee80f6bc7d90a798424c2a9b0693870ebb25c7fd25029"
+    },
+    "TRICK_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/trick-shot",
+      "base": "assets/cards/images/downloaded/trick_shot.png",
+      "baseRevision": "a541b223f5c125d94b20cff4d86679e77b5bc36570adc9ee27b802b1a1e43405",
+      "upgraded": "assets/cards/images/downloaded/trick_shot-upgraded.png",
+      "upgradedRevision": "a541b223f5c125d94b20cff4d86679e77b5bc36570adc9ee27b802b1a1e43405"
+    },
+    "STRIKE_FOOL": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/strike-fool",
+      "base": "assets/cards/images/downloaded/strike_fool.png",
+      "baseRevision": "cf45d8d464228b4f5a6547ccdd9a9af556cb801a381d3e9d1256c15fed7fc872",
+      "upgraded": "assets/cards/images/downloaded/strike_fool-upgraded.png",
+      "upgradedRevision": "cf45d8d464228b4f5a6547ccdd9a9af556cb801a381d3e9d1256c15fed7fc872"
+    },
+    "TUNE": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/tune",
+      "base": "assets/cards/images/downloaded/tune.png",
+      "baseRevision": "e4be9ce319090312469dbf5e4690c98bd56d19165832cb164552bcc85dd7df26",
+      "upgraded": "assets/cards/images/downloaded/tune-upgraded.png",
+      "upgradedRevision": "e4be9ce319090312469dbf5e4690c98bd56d19165832cb164552bcc85dd7df26"
+    },
+    "WAH_CHO_KI": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-cho-ki",
+      "base": "assets/cards/images/downloaded/wah_cho_ki.png",
+      "baseRevision": "f64850f0af6148d6e3b1dccb54ffd7f19fbb37992ff101900672f3d65ad9d7f7",
+      "upgraded": "assets/cards/images/downloaded/wah_cho_ki-upgraded.png",
+      "upgradedRevision": "f64850f0af6148d6e3b1dccb54ffd7f19fbb37992ff101900672f3d65ad9d7f7"
+    },
+    "UPROOT": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/uproot",
+      "base": "assets/cards/images/downloaded/uproot.png",
+      "baseRevision": "9ff1db8103efaaa872d65dc40092be9d9d5fa4511025aabd5820288ac2863e20",
+      "upgraded": "assets/cards/images/downloaded/uproot-upgraded.png",
+      "upgradedRevision": "9ff1db8103efaaa872d65dc40092be9d9d5fa4511025aabd5820288ac2863e20"
+    },
+    "VIOLENT_CHORD": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/violent-chord",
+      "base": "assets/cards/images/downloaded/violent_chord.png",
+      "baseRevision": "c20830ecf86cb3df824f2c5f1f30d299b835d22a5bb568d7bed64f9f73f723e0",
+      "upgraded": "assets/cards/images/downloaded/violent_chord-upgraded.png",
+      "upgradedRevision": "c20830ecf86cb3df824f2c5f1f30d299b835d22a5bb568d7bed64f9f73f723e0"
+    },
+    "VITRIOL": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/vitriol",
+      "base": "assets/cards/images/downloaded/vitriol.png",
+      "baseRevision": "66e85b6abcd6feefea301fef74f2c25edd4d2c9bb2d8374074a4defc6182cd66",
+      "upgraded": "assets/cards/images/downloaded/vitriol-upgraded.png",
+      "upgradedRevision": "66e85b6abcd6feefea301fef74f2c25edd4d2c9bb2d8374074a4defc6182cd66"
+    },
+    "WAH_BLAST": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-blast",
+      "base": "assets/cards/images/downloaded/wah_blast.png",
+      "baseRevision": "f9ef10386250f4c57f33bcf3bcd466706ac18812e7fc1dbc39980c75458407b8",
+      "upgraded": "assets/cards/images/downloaded/wah_blast-upgraded.png",
+      "upgradedRevision": "f9ef10386250f4c57f33bcf3bcd466706ac18812e7fc1dbc39980c75458407b8"
+    },
+    "WAH_SYMPHONY": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-symphony",
+      "base": "assets/cards/images/downloaded/wah_symphony.png",
+      "baseRevision": "2a72746a25c248566a61578831979005ae6bde51f8ccf7bd407aa1824c332dce",
+      "upgraded": "assets/cards/images/downloaded/wah_symphony-upgraded.png",
+      "upgradedRevision": "2a72746a25c248566a61578831979005ae6bde51f8ccf7bd407aa1824c332dce"
+    },
+    "WAH_CHO": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-cho",
+      "base": "assets/cards/images/downloaded/wah_cho.png",
+      "baseRevision": "c4e1691dedcf07a341e6bbf6725350e23ec96bd364d2dbdd2344f36b85f6f620",
+      "upgraded": "assets/cards/images/downloaded/wah_cho-upgraded.png",
+      "upgradedRevision": "c4e1691dedcf07a341e6bbf6725350e23ec96bd364d2dbdd2344f36b85f6f620"
+    },
+    "WAH_HAMMER": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-hammer",
+      "base": "assets/cards/images/downloaded/wah_hammer.png",
+      "baseRevision": "646cbf1b828367b6fbf1d86c73e1848737a50d2cc17d3c500d8215846c5ef1a2",
+      "upgraded": "assets/cards/images/downloaded/wah_hammer-upgraded.png",
+      "upgradedRevision": "646cbf1b828367b6fbf1d86c73e1848737a50d2cc17d3c500d8215846c5ef1a2"
+    },
+    "WAH_KI": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-ki",
+      "base": "assets/cards/images/downloaded/wah_ki.png",
+      "baseRevision": "2c8144c9c287c4b9caa90527629245e32146e2e633df1057bf1b32e1764b9f3f",
+      "upgraded": "assets/cards/images/downloaded/wah_ki-upgraded.png",
+      "upgradedRevision": "2c8144c9c287c4b9caa90527629245e32146e2e633df1057bf1b32e1764b9f3f"
+    },
+    "WAH_TOUCH": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-touch",
+      "base": "assets/cards/images/downloaded/wah_touch.png",
+      "baseRevision": "c5d289087c9fe6309f692e9e8d4b8710a04d80a6f66a8ce8a59a64f61c04fc6c",
+      "upgraded": "assets/cards/images/downloaded/wah_touch-upgraded.png",
+      "upgradedRevision": "c5d289087c9fe6309f692e9e8d4b8710a04d80a6f66a8ce8a59a64f61c04fc6c"
+    },
+    "WAH_SWEEP": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wah-sweep",
+      "base": "assets/cards/images/downloaded/wah_sweep.png",
+      "baseRevision": "a8e2994d87edc8cc462054dad65a7e50789d437ec41671261c7263e4442a0692",
+      "upgraded": "assets/cards/images/downloaded/wah_sweep-upgraded.png",
+      "upgradedRevision": "a8e2994d87edc8cc462054dad65a7e50789d437ec41671261c7263e4442a0692"
+    },
+    "WHISTLING_ARROWS": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/whistling-arrows",
+      "base": "assets/cards/images/downloaded/whistling_arrows.png",
+      "baseRevision": "08c3643dee73a05797276bdad2da14c93e25589d04383f3d4312c3523d7a52a7",
+      "upgraded": "assets/cards/images/downloaded/whistling_arrows-upgraded.png",
+      "upgradedRevision": "08c3643dee73a05797276bdad2da14c93e25589d04383f3d4312c3523d7a52a7"
+    },
+    "DINGY_DAGGER": {
+      "source": "https://sts2.untapped.gg/en/cards/event/dingy-dagger",
+      "base": "assets/cards/images/downloaded/dingy_dagger.png",
+      "baseRevision": "b0c98659effc160ef945a7232084170e7ac7c53bf4c5b9a924194e300902dd6b",
+      "upgraded": "assets/cards/images/downloaded/dingy_dagger-upgraded.png",
+      "upgradedRevision": "b0c98659effc160ef945a7232084170e7ac7c53bf4c5b9a924194e300902dd6b"
+    },
+    "WREST": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/wrest",
+      "base": "assets/cards/images/downloaded/wrest.png",
+      "baseRevision": "ee4bfdb3f29cd756e01c0496b889355cc3c73c13108e27a9cde7d7e1df11cda5",
+      "upgraded": "assets/cards/images/downloaded/wrest-upgraded.png",
+      "upgradedRevision": "ee4bfdb3f29cd756e01c0496b889355cc3c73c13108e27a9cde7d7e1df11cda5"
+    },
+    "MIGHTY_SHIELD": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mighty-shield",
+      "base": "assets/cards/images/downloaded/mighty_shield.png",
+      "baseRevision": "260683c958a4f08de8b48eee934abf19cd59c4ccfa0bcf178ceb572600466908",
+      "upgraded": "assets/cards/images/downloaded/mighty_shield-upgraded.png",
+      "upgradedRevision": "260683c958a4f08de8b48eee934abf19cd59c4ccfa0bcf178ceb572600466908"
+    },
+    "YOGA": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/yoga",
+      "base": "assets/cards/images/downloaded/yoga.png",
+      "baseRevision": "1a157c5b9e04d1f3f4dd300b39490348c92284dc7c374be2c4e5e520c0ecbc5c",
+      "upgraded": "assets/cards/images/downloaded/yoga-upgraded.png",
+      "upgradedRevision": "1a157c5b9e04d1f3f4dd300b39490348c92284dc7c374be2c4e5e520c0ecbc5c"
+    },
+    "YAH": {
+      "source": "https://sts2.untapped.gg/en/cards/fool/yah",
+      "base": "assets/cards/images/downloaded/yah.png",
+      "baseRevision": "2adc265ddf615181a5f1fe4da64608a233a7287be5885dae2734e33adfd0b889",
+      "upgraded": "assets/cards/images/downloaded/yah-upgraded.png",
+      "upgradedRevision": "2adc265ddf615181a5f1fe4da64608a233a7287be5885dae2734e33adfd0b889"
+    },
+    "SADNESS": {
+      "source": "https://sts2.untapped.gg/en/cards/status/sadness",
+      "base": "assets/cards/images/downloaded/sadness.png",
+      "baseRevision": "ca784715a1e94be0f3e7095eb89b39ca5de84976e61527488139eb384016945e"
+    },
+    "AMNESIA": {
+      "source": "https://sts2.untapped.gg/en/cards/token/amnesia",
+      "base": "assets/cards/images/downloaded/amnesia.png",
+      "baseRevision": "8b642ad84966827bd0a3dfe406cb2cc21e7cc8c19b073565a963d6d3c2f9f08e"
+    },
+    "MY_SHINIES": {
+      "source": "https://sts2.untapped.gg/en/cards/colorless/my-shinies",
+      "base": "assets/cards/images/downloaded/my_shinies.png",
+      "baseRevision": "9728803c19f9feaa033d8ca0200ab595fb613afde0b2548324a3263b7f1efbc1",
+      "upgraded": "assets/cards/images/downloaded/my_shinies-upgraded.png",
+      "upgradedRevision": "9728803c19f9feaa033d8ca0200ab595fb613afde0b2548324a3263b7f1efbc1"
+    },
+    "GOD_BYRD": {
+      "source": "https://sts2.untapped.gg/en/cards/event/god-byrd",
+      "base": "assets/cards/images/downloaded/god_byrd.png",
+      "baseRevision": "6f60f8efd0b52244996b57f3164c0f2a0dbd5bfbb95bb0ebe1a9fcacba471418",
+      "upgraded": "assets/cards/images/downloaded/god_byrd-upgraded.png",
+      "upgradedRevision": "6f60f8efd0b52244996b57f3164c0f2a0dbd5bfbb95bb0ebe1a9fcacba471418"
+    },
+    "MIGHTY_WEAPON": {
+      "source": "https://sts2.untapped.gg/en/cards/event/mighty-weapon",
+      "base": "assets/cards/images/downloaded/mighty_weapon.png",
+      "baseRevision": "590308c5e49ec2ca32ecdadbbba16facf95658e52a7fa6072626f8891338a9d5",
+      "upgraded": "assets/cards/images/downloaded/mighty_weapon-upgraded.png",
+      "upgradedRevision": "590308c5e49ec2ca32ecdadbbba16facf95658e52a7fa6072626f8891338a9d5"
+    },
+    "JOY": {
+      "source": "https://sts2.untapped.gg/en/cards/token/joy",
+      "base": "assets/cards/images/downloaded/joy.png",
+      "baseRevision": "a0fd84d0367612171ea7ca7d4c65358d2299367e991d79365a1e19ea677f00d4",
+      "upgraded": "assets/cards/images/downloaded/joy-upgraded.png",
+      "upgradedRevision": "a0fd84d0367612171ea7ca7d4c65358d2299367e991d79365a1e19ea677f00d4"
+    },
+    "DEATH": {
+      "source": "https://sts2.untapped.gg/en/cards/token/death",
+      "base": "assets/cards/images/downloaded/death.png",
+      "baseRevision": "ee23438763ec4c452f3c4de0362a4231c7d72c27c15fcf1f4beaafcc7dc30b7f",
+      "upgraded": "assets/cards/images/downloaded/death-upgraded.png",
+      "upgradedRevision": "ee23438763ec4c452f3c4de0362a4231c7d72c27c15fcf1f4beaafcc7dc30b7f"
+    },
+    "JUDGEMENT": {
+      "source": "https://sts2.untapped.gg/en/cards/token/judgement",
+      "base": "assets/cards/images/downloaded/judgement.png",
+      "baseRevision": "3b2f2ead3f78823b5d1f5a25fb52662e9782673f797059842be83260335e2065",
+      "upgraded": "assets/cards/images/downloaded/judgement-upgraded.png",
+      "upgradedRevision": "3b2f2ead3f78823b5d1f5a25fb52662e9782673f797059842be83260335e2065"
+    },
+    "STRENGTH": {
+      "source": "https://sts2.untapped.gg/en/cards/token/strength",
+      "base": "assets/cards/images/downloaded/strength.png",
+      "baseRevision": "35c9af24a2d5fcc3053eb3ac221c4176082539bb89773d8678f2ac46e496f912",
+      "upgraded": "assets/cards/images/downloaded/strength-upgraded.png",
+      "upgradedRevision": "35c9af24a2d5fcc3053eb3ac221c4176082539bb89773d8678f2ac46e496f912"
+    },
+    "JUSTICE": {
+      "source": "https://sts2.untapped.gg/en/cards/token/justice",
+      "base": "assets/cards/images/downloaded/justice.png",
+      "baseRevision": "360ca46c97b3c2785f1abf3049b4adc75e8400691a8def9b48d1eec13a336072",
+      "upgraded": "assets/cards/images/downloaded/justice-upgraded.png",
+      "upgradedRevision": "360ca46c97b3c2785f1abf3049b4adc75e8400691a8def9b48d1eec13a336072"
+    },
+    "THE_CHARIOT": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-chariot",
+      "base": "assets/cards/images/downloaded/the_chariot.png",
+      "baseRevision": "4bbfee641f0b9ba49164586d3a6834ab5c51eb88e4b92d98cd87d2262c9c58c6",
+      "upgraded": "assets/cards/images/downloaded/the_chariot-upgraded.png",
+      "upgradedRevision": "4bbfee641f0b9ba49164586d3a6834ab5c51eb88e4b92d98cd87d2262c9c58c6"
+    },
+    "THE_DEVIL": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-devil",
+      "base": "assets/cards/images/downloaded/the_devil.png",
+      "baseRevision": "4fa164b50248a843ecacd23ca37f4d0a15de4849d7a09b9fb8de35785e664ca1",
+      "upgraded": "assets/cards/images/downloaded/the_devil-upgraded.png",
+      "upgradedRevision": "4fa164b50248a843ecacd23ca37f4d0a15de4849d7a09b9fb8de35785e664ca1"
+    },
+    "THE_LOVERS": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-lovers",
+      "base": "assets/cards/images/downloaded/the_lovers.png",
+      "baseRevision": "0f9a207d012838de18a41c6e9e53f899c6e0439037e437d135f0120e0612b173",
+      "upgraded": "assets/cards/images/downloaded/the_lovers-upgraded.png",
+      "upgradedRevision": "0f9a207d012838de18a41c6e9e53f899c6e0439037e437d135f0120e0612b173"
+    },
+    "THE_FOOL": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-fool",
+      "base": "assets/cards/images/downloaded/the_fool.png",
+      "baseRevision": "4bb8f55d2916f5926ee65c245d39fe66cf59f436a322f2177ac583ee219dfdd1",
+      "upgraded": "assets/cards/images/downloaded/the_fool-upgraded.png",
+      "upgradedRevision": "4bb8f55d2916f5926ee65c245d39fe66cf59f436a322f2177ac583ee219dfdd1"
+    },
+    "THE_EMPEROR": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-emperor",
+      "base": "assets/cards/images/downloaded/the_emperor.png",
+      "baseRevision": "56d35bda5c1c1266e9b5e6ad6cdd929341d1112c9176037db4c5d8cd1c44554a",
+      "upgraded": "assets/cards/images/downloaded/the_emperor-upgraded.png",
+      "upgradedRevision": "56d35bda5c1c1266e9b5e6ad6cdd929341d1112c9176037db4c5d8cd1c44554a"
+    },
+    "TEMPERANCE": {
+      "source": "https://sts2.untapped.gg/en/cards/token/temperance",
+      "base": "assets/cards/images/downloaded/temperance.png",
+      "baseRevision": "f9900a2140b7d74d38d7ec962ce6094bc0132c1cd519ec563e360a448628f858",
+      "upgraded": "assets/cards/images/downloaded/temperance-upgraded.png",
+      "upgradedRevision": "f9900a2140b7d74d38d7ec962ce6094bc0132c1cd519ec563e360a448628f858"
+    },
+    "THE_EMPRESS": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-empress",
+      "base": "assets/cards/images/downloaded/the_empress.png",
+      "baseRevision": "b9f5303820adb02ed0893f21b1ddc8434862829e090e8849f51c2417cffeab78",
+      "upgraded": "assets/cards/images/downloaded/the_empress-upgraded.png",
+      "upgradedRevision": "b9f5303820adb02ed0893f21b1ddc8434862829e090e8849f51c2417cffeab78"
+    },
+    "THE_HANGED_MAN": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-hanged-man",
+      "base": "assets/cards/images/downloaded/the_hanged_man.png",
+      "baseRevision": "8d7aac848ed0e190fa18cc671574c7da38b03d1e57966fe2477781042216c00a",
+      "upgraded": "assets/cards/images/downloaded/the_hanged_man-upgraded.png",
+      "upgradedRevision": "8d7aac848ed0e190fa18cc671574c7da38b03d1e57966fe2477781042216c00a"
+    },
+    "THE_HERMIT": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-hermit",
+      "base": "assets/cards/images/downloaded/the_hermit.png",
+      "baseRevision": "7fee573c584be3655ed3cfa81323ef6d1f4473fc085fb744736ab6593fdcebdc",
+      "upgraded": "assets/cards/images/downloaded/the_hermit-upgraded.png",
+      "upgradedRevision": "7fee573c584be3655ed3cfa81323ef6d1f4473fc085fb744736ab6593fdcebdc"
+    },
+    "THE_HIEROPHANT": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-hierophant",
+      "base": "assets/cards/images/downloaded/the_hierophant.png",
+      "baseRevision": "f1f1f09115a640407b79a8f638f266f26fb186b95a5b369d8f92e31463909d2d",
+      "upgraded": "assets/cards/images/downloaded/the_hierophant-upgraded.png",
+      "upgradedRevision": "f1f1f09115a640407b79a8f638f266f26fb186b95a5b369d8f92e31463909d2d"
+    },
+    "THE_MAGICIAN": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-magician",
+      "base": "assets/cards/images/downloaded/the_magician.png",
+      "baseRevision": "8a93a47b21180c6025a9b6f2e11f88791930249e0f5b44f06c131ffb94876f78",
+      "upgraded": "assets/cards/images/downloaded/the_magician-upgraded.png",
+      "upgradedRevision": "8a93a47b21180c6025a9b6f2e11f88791930249e0f5b44f06c131ffb94876f78"
+    },
+    "THE_HIGH_PRIESTESS": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-high-priestess",
+      "base": "assets/cards/images/downloaded/the_high_priestess.png",
+      "baseRevision": "1bc9b21d7cf11ca86cdad2f31e5a24fde4e47b8c8f479dfb881a5c958f14e46b",
+      "upgraded": "assets/cards/images/downloaded/the_high_priestess-upgraded.png",
+      "upgradedRevision": "1bc9b21d7cf11ca86cdad2f31e5a24fde4e47b8c8f479dfb881a5c958f14e46b"
+    },
+    "THE_MOON": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-moon",
+      "base": "assets/cards/images/downloaded/the_moon.png",
+      "baseRevision": "8edafed5ede8529e71cb94b08d941546ff36638bf765e0ecaa9b39e901111727",
+      "upgraded": "assets/cards/images/downloaded/the_moon-upgraded.png",
+      "upgradedRevision": "8edafed5ede8529e71cb94b08d941546ff36638bf765e0ecaa9b39e901111727"
+    },
+    "THE_SHOT": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-shot",
+      "base": "assets/cards/images/downloaded/the_shot.png",
+      "baseRevision": "804f7d96704b2169b4f3f81576af0bbbe1d9d941b5eb028193a67d03e7ab63fd",
+      "upgraded": "assets/cards/images/downloaded/the_shot-upgraded.png",
+      "upgradedRevision": "804f7d96704b2169b4f3f81576af0bbbe1d9d941b5eb028193a67d03e7ab63fd"
+    },
+    "THE_SUN": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-sun",
+      "base": "assets/cards/images/downloaded/the_sun.png",
+      "baseRevision": "3124e7cf489f8fac1225fe71894c6dd5f9efde711f86493a8ca54800d0d1642e",
+      "upgraded": "assets/cards/images/downloaded/the_sun-upgraded.png",
+      "upgradedRevision": "3124e7cf489f8fac1225fe71894c6dd5f9efde711f86493a8ca54800d0d1642e"
+    },
+    "THE_TOWER": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-tower",
+      "base": "assets/cards/images/downloaded/the_tower.png",
+      "baseRevision": "8e7769a23a48f6ebb2a0022e22a9732b36e27334839aa2db358c23beb85c4496",
+      "upgraded": "assets/cards/images/downloaded/the_tower-upgraded.png",
+      "upgradedRevision": "8e7769a23a48f6ebb2a0022e22a9732b36e27334839aa2db358c23beb85c4496"
+    },
+    "THE_WORLD": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-world",
+      "base": "assets/cards/images/downloaded/the_world.png",
+      "baseRevision": "055ee53be7c16801beb3df465f257fe4415b534bbcf909bb1a06e15a9e23c5e9",
+      "upgraded": "assets/cards/images/downloaded/the_world-upgraded.png",
+      "upgradedRevision": "055ee53be7c16801beb3df465f257fe4415b534bbcf909bb1a06e15a9e23c5e9"
+    },
+    "THE_STAR": {
+      "source": "https://sts2.untapped.gg/en/cards/token/the-star",
+      "base": "assets/cards/images/downloaded/the_star.png",
+      "baseRevision": "695b8663ba2d89ecc3c06262a862969372c79968256fff3c6364e4a09372a082",
+      "upgraded": "assets/cards/images/downloaded/the_star-upgraded.png",
+      "upgradedRevision": "695b8663ba2d89ecc3c06262a862969372c79968256fff3c6364e4a09372a082"
+    },
+    "WHEEL_OF_FORTUNE": {
+      "source": "https://sts2.untapped.gg/en/cards/token/wheel-of-fortune",
+      "base": "assets/cards/images/downloaded/wheel_of_fortune.png",
+      "baseRevision": "31cff8b46f40639ffaa740e23e1b190588fa0f7f348d56f8748aee0271c6839f",
+      "upgraded": "assets/cards/images/downloaded/wheel_of_fortune-upgraded.png",
+      "upgradedRevision": "31cff8b46f40639ffaa740e23e1b190588fa0f7f348d56f8748aee0271c6839f"
     }
   },
-  "errors": []
+  "errors": [],
+  "checkedAt": "2026-12-11T04:13:23.929Z"
 }

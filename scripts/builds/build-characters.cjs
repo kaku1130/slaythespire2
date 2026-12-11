@@ -26,7 +26,7 @@ function annotateNames(html){
   return '<span class="guide-resource-name" data-rarity="'+esc(rarity)+'" style="color:'+(rarityColors[rarity]||rarityColors.Common)+'">'+name+plural+'('+esc(item.nameZh)+')</span>';
  })).join('');
 }
-const colors={ironclad:'#dc6c68',silent:'#70bf8b',regent:'#e3bf72',necrobinder:'#b595dd',defect:'#6faeee',fool:'#ef9acc'};
+const colors={ironclad:'#dc6c68',silent:'#70bf8b',regent:'#e3bf72',necrobinder:'#b595dd',defect:'#6faeee',fool:'#edc65d'};
 const buildHeadingAliases={ironclad:{Strength:'Vulnerable Builds'},necrobinder:{Souls:'Soul Builds'},defect:{Orbs:'Orb and Focus Builds'}};
 const effect=require('../event/untapped-effect.cjs');
 const icons=require('../cards/resource-icons.cjs');
@@ -79,4 +79,4 @@ const tiles=data.characters.map(character=>'<article class="character-tile" data
 const scriptVersion=require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/characters/characters.js')).digest('hex').slice(0,12);
 const html='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="icon" type="image/x-icon" href="assets/cards/icons/site-favicon.ico?v=4"><title>Characters｜殺戮尖塔2</title><style>'+navigation.styles+navigation.layoutStyles+icons.styles+fs.readFileSync('assets/characters/characters-layout.css','utf8')+'</style></head><body class="characters-page">'+navigation.renderHeader('builds')+'<main id="main-content"><div id="character-index"><div class="character-grid">'+tiles+'</div></div><div id="character-detail" hidden><div class="character-toolbar"><a class="character-back" href="#characters">← All Characters</a></div>'+panels+'</div></main><script src="assets/characters/characters.js?v='+scriptVersion+'"></script></body></html>';
 require('../cards/desktop-page-css.cjs').writeDesktopPage('characters.html',navigation.openPageLinksInNewTab(html),{searchControls:false,attribution:false});
-console.log('Created local Characters page: '+data.characters.length+' characters, five guides and 90 Fool cards.');
+console.log('Created local Characters page: '+data.characters.length+' characters, five guides and '+data.characters.find(c=>c.id==='fool').cards.length+' Fool cards.');

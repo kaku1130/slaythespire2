@@ -271,10 +271,10 @@ ${textCard} .detail-heading-metadata :is(.detail-meta-item,dd) {justify-content:
 /* All content sharing a row is vertically centered. */
 ${textCard} :is(.detail-name-tier,.detail-type-metadata,.detail-meta-item,.detail-type-metadata dd,.detail-card-sources) {align-items:center}
 ${textCard} .detail-card-sources {align-self:center}
-/* Sources and live card count share a row when space permits. */
-html body main#main-content#main-content#main-content .card-results-footer {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-html body main#main-content#main-content#main-content .card-results-footer>.card-source {order:0;flex:0 1 auto;max-width:100%;min-width:0;margin:0;text-align:left;overflow-wrap:anywhere}
-html body main#main-content#main-content#main-content .card-results-footer>#card-filter-result {order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0 0 0 auto;padding:0;color:#9aabbf;text-align:right;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+/* Sources and live card count occupy centered separate rows. */
+html body main#main-content#main-content#main-content .card-results-footer {display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;text-align:center}
+html body main#main-content#main-content#main-content .card-results-footer>.card-source {order:0;flex:0 1 auto;max-width:100%;min-width:0;margin:0;text-align:center;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content .card-results-footer>#card-filter-result {order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:0;color:#9aabbf;text-align:center;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
 html body main#main-content#main-content#main-content>#tools {margin-bottom:0!important}
 html body main#main-content#main-content#main-content>#tools+#card-scroll {margin-top:0;padding-top:0}
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll>section[data-pool]:nth-child(1 of section[data-pool]:not([hidden]))>.grid-pool-heading {padding-block:var(--group-gap,24px)}

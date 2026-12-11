@@ -8,7 +8,8 @@ function writeDesktopPage(page, html, {searchControls = true, attribution = true
   const referenceVersion=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../../assets/cards/resource-target.js'))).digest('hex').slice(0,12);
   if(!html.includes('src="assets/cards/resource-target.js'))html=html.replace('</body>','<script src="assets/cards/resource-target.js?v='+referenceVersion+'"></script></body>');
   html=require('./page-load-progress.cjs')(html);
-  if (!/src="assets\/cards\/page-scroll\.js(?:\?[^" ]*)?"/.test(html)) html = html.replace('</body>', '<script src="assets/cards/page-scroll.js?v=2"></script></body>');
+  const scrollVersion=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../../assets/cards/page-scroll.js'))).digest('hex').slice(0,12);
+  if (!/src="assets\/cards\/page-scroll\.js(?:\?[^" ]*)?"/.test(html)) html = html.replace('</body>', '<script src="assets/cards/page-scroll.js?v='+scrollVersion+'"></script></body>');
   if (searchControls && !html.includes('src="assets/cards/search-controls.js"')) html = html.replace('</body>', '<script src="assets/cards/search-controls.js"></script></body>');
   const basename = path.basename(page, '.html');
   const name = basename;

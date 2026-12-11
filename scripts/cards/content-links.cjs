@@ -65,7 +65,7 @@ function linkProse(html){
 function normalize(html){
  // Script bodies include serialized documents and must be handled by their own generators.
  const normalized=html.split(/(<script\b[^>]*>[\s\S]*?<\/script>)/gi).map(part=>/^<script/i.test(part)?part:part.replace(/<a\b([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g,(original,before,href,after,body)=>{
-  if(/data-same-tab|site-brand|site-nav|catalog-untapped-link|catalog-spirebird-link|downloaded-card-source/.test(before+after)||/^(?:untapped\.gg|spirebird\.com|Untapped\.gg)/.test(clean(body.replace(/<[^>]+>/g,''))))return original;
+  if(/data-same-tab|site-brand|site-nav|catalog-untapped-link|catalog-spirebird-link|downloaded-card-source|card-beta-label/.test(before+after)||/^(?:untapped\.gg|spirebird\.com|Untapped\.gg)/.test(clean(body.replace(/<[^>]+>/g,''))))return original;
   const plain=decode(href),text=clean(body.replace(/<[^>]+>/g,''));
   if(unlinkedMention(text))return body;
   let url=byUrl.get(plain);

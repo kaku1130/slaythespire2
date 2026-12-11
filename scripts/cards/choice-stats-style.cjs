@@ -1,6 +1,6 @@
 module.exports=card=>`
 ${card}>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-${card} .choice-stats-row {display:grid;grid-template-columns:minmax(clamp(62px,44cqw,76px),1.35fr) repeat(3,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
+${card} .choice-stats-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
 ${card} .choice-stats-row>[role=rowheader] {text-align:center}
 ${card} .choice-stats-row>* {min-width:0;white-space:nowrap}
 ${card} .choice-stats-header {color:#aab6c4;font-size:clamp(13px,9cqw,16px)}
