@@ -41,13 +41,14 @@
     previewChoiceStats.replaceChildren();
     if(!template)return;
     const table=template.cloneNode(true);
-    table.setAttribute('aria-label',name+' · Untapped.gg Singleplayer statistics');
+    table.setAttribute('aria-label',name+' · Spirenet · '+(table.dataset.statsRole||''));
     if(!source)for(const cell of table.querySelectorAll('[role=cell]')){
-      cell.textContent='—';
+      cell.textContent='';
       cell.removeAttribute('data-rate');
+      cell.removeAttribute('data-row-max');
       cell.removeAttribute('aria-label');
       cell.dataset.missing='true';
-      cell.title='來源尚無統計資料';
+      cell.title='尚無資料';
     }
     previewChoiceStats.append(table);
   }
@@ -240,6 +241,20 @@
     if(!imageDialog.open){if(splitPreview.matches)imageDialog.show();else imageDialog.showModal();}
     imageDialog.scrollTop=0;
   });
+
+  function openLinkedPreview() {
+    if (new URLSearchParams(location.search).get('preview') !== '1') return;
+    requestAnimationFrame(() => {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      if (!id.startsWith('card-')) return;
+      const image = document.getElementById(id)?.querySelector('img[aria-haspopup="dialog"]:not([hidden])');
+      image?.click();
+    });
+  }
+  window.addEventListener('hashchange', openLinkedPreview);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openLinkedPreview, {once:true});
+  else openLinkedPreview();
 
   function scrollPreviewToTop(control) {
     if (control.closest('.preview-navigation-bottom')) {

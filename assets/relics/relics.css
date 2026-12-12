@@ -1234,26 +1234,20 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(11px,5.5cqw,18px);font-variant-numeric:tabular-nums}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#aab6c4;font-size:clamp(13px,9cqw,16px)}
-
-/* Segmented, dark-metal statistics inspired by the source game's badges. */
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {margin:4px 0 8px;padding:4px 0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {padding-block:4px;font-variant-numeric:tabular-nums}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row:not(.choice-stats-header) {border-top:1px solid #41535d66}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#a8bac5;letter-spacing:.02em}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {color:#b9cbd5;font-weight:600;white-space:nowrap;line-height:1.25}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader]:first-child {text-align:center;padding:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=picked] {--choice-accent:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=bought] {--choice-accent:#efc851}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>:is([role=rowheader],[role=cell]) {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {padding-inline:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong {border-radius:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong[data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values {border-top:1px solid #41535d66}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=picked] {--choice-accent:#88bcec}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=bought] {--choice-accent:#efc851}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=bought] {font-size:min(.95em,4.8cqw)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+/* Compare only the three Act pick rates; purchases and upgrades are overall values. */
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-row-max=true] {font-weight:800;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--choice-accent) 22%,transparent),color-mix(in srgb,var(--choice-accent) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--choice-accent) 45%,transparent),0 0 9px color-mix(in srgb,var(--choice-accent) 15%,transparent);text-shadow:0 0 7px color-mix(in srgb,var(--choice-accent) 65%,transparent)}
 
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
@@ -1710,6 +1704,46 @@ html body main#main-content#main-content .catalog-relic-card .relic-pool-name {d
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
  html body main#main-content#main-content .catalog-relic-card .relic-pool-name {display:block}
 }
+
+/* Character-specific ancient choice rates sit at the bottom of each relic card. */
+html body main#main-content#main-content#main-content#main-content#main-content#main-content .catalog-relic-card:has(>.relic-ancient-rates){grid-template-rows:auto auto minmax(0,1fr) auto}
+html body main#main-content#main-content#main-content#main-content#main-content#main-content .catalog-relic-card:has(>.relic-ancient-rates):has(>.catalog-source-links){grid-template-rows:auto auto minmax(0,1fr) auto auto}
+html body main#main-content .catalog-relic-card>.relic-ancient-rates{grid-area:4 / 1 / 5 / 2;align-self:end;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:10px 0 0;border-top:1px solid #354454;container:relic-rates / inline-size}
+html body main#main-content .catalog-relic-card:has(>.catalog-source-links)>.relic-ancient-rates{grid-row:5 / 6}
+html body main#main-content .relic-rate-metric>h3{margin:0 0 8px;color:#aab6c4;font:600 14px/1.4 Arial,"Microsoft JhengHei",sans-serif;text-align:center}
+html body main#main-content .relic-rate-metric>dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;margin:0;padding:0}
+html body main#main-content .relic-role-rate{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+html body main#main-content .relic-role-rate>dt{display:flex;align-items:center;justify-content:center;margin:0;padding:0}
+html body main#main-content .relic-role-rate img{display:block;width:28px;height:28px;object-fit:contain;margin:0}
+html body main#main-content .relic-role-rate>dd{width:100%;min-width:0;min-height:22px;margin:0;padding:0;color:var(--role-color);font:700 clamp(11px,4.4cqw,16px)/1.4 Arial,sans-serif;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+@container relic-rates (max-width:260px){html body main#main-content .relic-rate-metric>dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+html body main#main-content .relic-rate-metric+.relic-rate-metric{margin-top:12px;padding-top:10px;border-top:1px solid #35445488}
+html body main#main-content .relic-rate-sort,html body main#main-content .relic-rate-icon{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:34px;height:50px;min-height:50px;margin:0;padding:2px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--role-color)}
+html body main#main-content .relic-rate-sort{cursor:pointer}
+html body main#main-content .relic-rate-sort:is(:hover,[aria-pressed=true]){border-color:var(--role-color);background:color-mix(in srgb,var(--role-color) 18%,transparent);box-shadow:0 0 7px color-mix(in srgb,var(--role-color) 35%,transparent)}
+html body main#main-content .relic-rate-sort:focus-visible{outline:2px solid var(--role-color);outline-offset:2px}
+html body main#main-content[data-relic-sort] .relic-section{display:none!important}
+html body main#main-content .relic-sorted-catalog:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;width:100%;min-width:0;margin:0 0 28px}
+html body main#main-content .relic-rate-sort-status{margin:0 0 12px;color:#c5a2e8;font:600 16px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+
+/* Four mutually exclusive acquisition categories replace character Pool filters. */
+html body main#main-content#main-content#main-content .relic-filters>.catalog-filter-rows{display:grid;grid-template-columns:minmax(0,1fr)}
+html body main#main-content #relic-filter-category{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;min-width:0}
+html body main#main-content#main-content#main-content #relic-filter-category>button{border-color:var(--selection-color);font-weight:700;padding-inline:4px;font-size:clamp(12px,4.5cqw,16px)}
+html body main#main-content#main-content#main-content .relic-ancient-subfilters .relic-ancient-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;--selection-color:#c5a2e8;--button-accent:#c5a2e8}
+
+html body main#main-content .relic-category-block{container-type:inline-size}
+
+/* Make the remembered character sort visible on every matching card icon. */
+html body main#main-content .relic-rate-sort{position:relative}
+html body main#main-content .relic-rate-sort[aria-pressed=true]::after{content:'✓';position:absolute;right:1px;top:1px;color:var(--role-color);font:700 11px/1 Arial,sans-serif;pointer-events:none}
+
+/* Acquisition categories use their supplied icons. */
+html body main#main-content #relic-filter-category>button{display:flex;align-items:center;justify-content:center}
+html body main#main-content #relic-filter-category .relic-category-icon{display:block;width:32px;height:32px;object-fit:contain;margin:0}
+html body main#main-content .relic-ancient-subfilters{container-type:inline-size}
+@container (min-width:456px){html body main#main-content#main-content#main-content .relic-ancient-subfilters .relic-ancient-menu{grid-template-columns:repeat(8,minmax(0,1fr))}}
 
 html body main#main-content#main-content .entry:has(>.catalog-source-links){padding-bottom:12px}
 html body main#main-content#main-content .catalog-relic-card:has(>.catalog-source-links){grid-template-rows:minmax(0,1fr) auto}
@@ -2604,26 +2638,20 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(11px,5.5cqw,18px);font-variant-numeric:tabular-nums}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#aab6c4;font-size:clamp(13px,9cqw,16px)}
-
-/* Segmented, dark-metal statistics inspired by the source game's badges. */
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {margin:4px 0 8px;padding:4px 0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {padding-block:4px;font-variant-numeric:tabular-nums}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row:not(.choice-stats-header) {border-top:1px solid #41535d66}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#a8bac5;letter-spacing:.02em}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {color:#b9cbd5;font-weight:600;white-space:nowrap;line-height:1.25}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader]:first-child {text-align:center;padding:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=picked] {--choice-accent:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=bought] {--choice-accent:#efc851}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>:is([role=rowheader],[role=cell]) {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {padding-inline:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong {border-radius:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong[data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values {border-top:1px solid #41535d66}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=picked] {--choice-accent:#88bcec}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=bought] {--choice-accent:#efc851}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=bought] {font-size:min(.95em,4.8cqw)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+/* Compare only the three Act pick rates; purchases and upgrades are overall values. */
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-row-max=true] {font-weight:800;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--choice-accent) 22%,transparent),color-mix(in srgb,var(--choice-accent) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--choice-accent) 45%,transparent),0 0 9px color-mix(in srgb,var(--choice-accent) 15%,transparent);text-shadow:0 0 7px color-mix(in srgb,var(--choice-accent) 65%,transparent)}
 
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}

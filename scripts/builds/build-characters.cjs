@@ -7,7 +7,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const names={ironclad:'鐵甲戰士',silent:'靜默獵手',regent:'儲君',necrobinder:'縛亡者',defect:'故障機器人',fool:'Fool'};
 const rarityColors=require('../cards/rarity-text-colors.cjs');
 const specialCards=JSON.parse(fs.readFileSync('data/cards/special-cards.json','utf8')).cards.map(item=>item.detail);
-const proseNames=new Map([...cards.values(),...specialCards].map(card=>[card.name,{nameZh:card.nameZh,rarity:card.rarity}]));
+const proseNames=new Map([...cards.values(),...specialCards].map(card=>[card.name,{id:card.id,nameZh:card.nameZh,rarity:card.rarity}]));
 for(const category of ['relic','potion']){
  for(const item of JSON.parse(fs.readFileSync('data/'+category+'/catalog.json','utf8')).items){
   proseNames.set(item.nameEn,{nameZh:item.name,rarity:item.rarity});
@@ -17,18 +17,28 @@ for(const character of data.characters)proseNames.set(character.name,{nameZh:nam
 const translatedNames=[...proseNames].filter(([en,item])=>en&&item.nameZh&&en!==item.nameZh);
 const proseNamePattern=new RegExp('\\b('+translatedNames.map(([en])=>esc(en).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(s)?(?![A-Za-z0-9_])(?![（\\(])','g');
 const escapedProseNames=new Map(translatedNames.map(([en,item])=>[esc(en),item]));
-function annotateNames(html){
+function resolveCharacterCard(id,characterId){
+ const card=cards.get(id);
+ if(!card)return;
+ return [...cards.values()].find(candidate=>candidate.name===card.name&&candidate.character.toLowerCase()===characterId)||card;
+}
+function annotateNames(html,characterId){
+ const scopedNames=new Map(escapedProseNames);
+ for(const card of cards.values())if(card.character.toLowerCase()===characterId){
+  scopedNames.set(esc(card.name),{id:card.id,nameZh:card.nameZh,rarity:card.rarity});
+ }
  // Only annotate visible text; leave URLs, image paths and attributes intact.
  return html.split(/(<[^>]*>)/g).map(part=>part.startsWith('<')?part:part.replace(/&(?:#x0*27|#0*39|apos);|[’‘]/gi,'&#39;').replace(proseNamePattern,(_,name,plural='')=>{
-  const item=escapedProseNames.get(name);
+  const item=scopedNames.get(name);
   if(item.character)return name+plural;
   const rarity=item.rarity.charAt(0).toUpperCase()+item.rarity.slice(1).toLowerCase();
-  return '<span class="guide-resource-name" data-rarity="'+esc(rarity)+'" style="color:'+(rarityColors[rarity]||rarityColors.Common)+'">'+name+plural+'('+esc(item.nameZh)+')</span>';
+  const preview=cardImages[item.id]?.base;
+  return '<span class="guide-resource-name"'+(preview?' data-card-preview="'+esc(preview)+'"':'')+' data-rarity="'+esc(rarity)+'" style="color:'+(rarityColors[rarity]||rarityColors.Common)+'">'+name+plural+'('+esc(item.nameZh)+')</span>';
  })).join('');
 }
 const colors={ironclad:'#dc6c68',silent:'#70bf8b',regent:'#e3bf72',necrobinder:'#b595dd',defect:'#6faeee',fool:'#edc65d'};
 const buildHeadingAliases={ironclad:{Strength:'Vulnerable Builds'},necrobinder:{Souls:'Soul Builds'},defect:{Orbs:'Orb and Focus Builds'}};
-const effect=require('../event/untapped-effect.cjs');
+const cardImages=require('../../data/cards/downloaded-card-images.json').cards;
 const icons=require('../cards/resource-icons.cjs');
 function rarityAttributes(rarity){
  const name=rarity.charAt(0).toUpperCase()+rarity.slice(1).toLowerCase();
@@ -38,10 +48,10 @@ function rarityAttributes(rarity){
 function cardPreview(id){
  const card=cards.get(id);
  if(!card)throw Error('Missing character guide card: '+id);
- const description=(card.effectParts?effect({descEnParts:card.effectParts.base}):esc(card.effect.base)
-  .replaceAll('&lt;e/&gt;',icons.energy).replaceAll('&lt;s/&gt;',icons.star))
-  .replaceAll(icons.energy,icons.energyFor(card.character));
- return '<figure class="guide-card" data-card-id="'+esc(id)+'"'+rarityAttributes(card.rarity)+'><a class="guide-card-art" href="cards.html#card-'+esc(id)+'"><img src="'+esc(card.image)+'" alt="'+esc(card.name)+'" loading="lazy"></a><figcaption><span class="guide-card-zh">'+esc(card.nameZh)+'</span><span class="guide-card-name">'+esc(card.name)+'</span><span class="guide-card-meta">'+esc(card.rarity)+' · '+esc(card.type)+'</span><p>'+description+'</p></figcaption></figure>';
+ id=card.id;
+ const image=cardImages[id]?.base;
+ if(!image||!fs.existsSync(image))throw Error('Missing character guide card image: '+id);
+ return '<figure class="guide-card" data-card-id="'+esc(id)+'"><a class="guide-card-art" href="cards.html?preview=1#card-'+esc(id)+'" aria-label="'+esc(card.nameZh+' · '+card.name)+'"><img src="'+esc(image)+'" alt="'+esc(card.nameZh+' · '+card.name)+'" width="512" height="654" loading="lazy"></a></figure>';
 }
 
 const buildTagsByCharacter=new Map();
@@ -58,8 +68,10 @@ const panels=data.characters.map(character=>{
   buildHeadings.set(title.replace(/<[^>]+>/g,'').trim(),id);
   return '<h'+level+' id="'+id+'">'+title+'</h'+level+'>';
  });
- body=annotateNames(body);
- body=body.replace(/<div class="character-card-reference" data-card-id="([^"]+)"><\/div>/g,(_,id)=>cardPreview(id));
+ // Shared names such as Strike and Defend belong to the current character.
+ body=body.replace(/(href="cards\.html(?:\?[^"#]*)?#card-)([^"#]+)(")/g,(_,prefix,id,suffix)=>prefix+(resolveCharacterCard(id,character.id)?.id||id)+suffix);
+ body=annotateNames(body,character.id);
+ body=body.replace(/<div class="character-card-reference" data-card-id="([^"]+)"><\/div>/g,(_,id)=>cardPreview(id,character.id));
  if(character.cards){
   body='<p class="beta-description">Fool is available on the beta branch. '+character.cards.length+' cards from the source catalog.</p><div class="fool-cards">'+character.cards.map(card=>'<article class="guide-card fool-card"'+rarityAttributes(card.rarity)+'><img class="fool-card-art" src="'+esc(card.image)+'" alt="" loading="lazy"><div><h2>'+esc(card.name)+'</h2><p class="guide-card-meta">'+esc(card.rarity)+' · '+esc(card.type)+' · '+esc(card.cost)+' Energy</p><p>'+esc(card.description)+'</p></div></article>').join('')+'</div>';
  }

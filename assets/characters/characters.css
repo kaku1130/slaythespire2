@@ -1123,26 +1123,20 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(11px,5.5cqw,18px);font-variant-numeric:tabular-nums}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#aab6c4;font-size:clamp(13px,9cqw,16px)}
-
-/* Segmented, dark-metal statistics inspired by the source game's badges. */
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {margin:4px 0 8px;padding:4px 0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {padding-block:4px;font-variant-numeric:tabular-nums}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row:not(.choice-stats-header) {border-top:1px solid #41535d66}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#a8bac5;letter-spacing:.02em}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {color:#b9cbd5;font-weight:600;white-space:nowrap;line-height:1.25}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader]:first-child {text-align:center;padding:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=picked] {--choice-accent:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=bought] {--choice-accent:#efc851}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>:is([role=rowheader],[role=cell]) {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {padding-inline:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong {border-radius:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong[data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values {border-top:1px solid #41535d66}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=picked] {--choice-accent:#88bcec}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=bought] {--choice-accent:#efc851}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=bought] {font-size:min(.95em,4.8cqw)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+/* Compare only the three Act pick rates; purchases and upgrades are overall values. */
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-row-max=true] {font-weight:800;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--choice-accent) 22%,transparent),color-mix(in srgb,var(--choice-accent) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--choice-accent) 45%,transparent),0 0 9px color-mix(in srgb,var(--choice-accent) 15%,transparent);text-shadow:0 0 7px color-mix(in srgb,var(--choice-accent) 65%,transparent)}
 
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
@@ -1399,10 +1393,14 @@ body.characters-page{margin:0;background:#040609;color:#e3e8ee;font:16px/1.7 Ari
 .character-prose hr+:is(h2,h3,h4){margin-top:16px}
 .character-prose .guide-image{display:block;max-width:100%;max-height:280px;width:auto;height:auto;margin:20px auto;object-fit:contain}
 .character-prose .inline-resource{display:inline-block;max-width:39px;max-height:39px;width:auto;height:auto;vertical-align:middle;margin-right:4px}
-.character-card-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin:20px 0 28px}
+.character-card-group{container:guide-cards / inline-size;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:20px 0 28px}
+.character-card-group>.guide-card{flex:0 0 calc((100% - 28px)/3)}
+@container guide-cards (max-width:717px){.character-card-group>.guide-card{flex-basis:calc((100% - 14px)/2)}}
+@container guide-cards (max-width:473px){.character-card-group>.guide-card{flex-basis:100%}}
 .guide-card{margin:0;background:#0c131b;border:1px solid #2a3543;border-radius:8px;overflow:hidden;color:#cbd5df;min-width:0;font-size:21px;line-height:1.65}
-.guide-card-art{display:block;background:#111922;height:148px;overflow:hidden}
-.guide-card-art img{display:block;width:100%;height:100%;object-fit:cover}
+.guide-card[data-card-id]{background:transparent;border:0;border-radius:0}
+.guide-card-art{display:block;background:transparent;height:auto}
+.guide-card-art img{display:block;width:100%;height:auto;object-fit:contain}
 .guide-card figcaption{padding:14px}
 .guide-card-zh,.guide-card-name,.guide-card-meta{display:block}
 .guide-card-zh{font-weight:700;font-size:25.5px}
@@ -1444,6 +1442,12 @@ body.characters-page{margin:0;background:#040609;color:#e3e8ee;font:16px/1.7 Ari
 
 /* Keep inline card-name links free of underlines, including on hover. */
 .character-prose a:has(.guide-resource-name),.character-prose a[href*="/cards/"],.character-prose a[href*="cards.html#card-"]{text-decoration:none}
+
+/* A full card image floats above the guide without a tooltip frame. */
+.character-card-tooltip{position:fixed;z-index:250;pointer-events:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;line-height:0}
+.character-card-tooltip[hidden]{display:none!important}
+.character-card-tooltip img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+@media print{.character-card-tooltip{display:none!important}}
 
 
 /* Rarity uses the same filled label in filters and entry details. */
@@ -2297,26 +2301,20 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:0 0 6px;padding:0;border:0;background:transparent;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;align-items:center;text-align:center;font-size:clamp(14px,10cqw,18px)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {text-align:center}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(11px,5.5cqw,18px);font-variant-numeric:tabular-nums}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#aab6c4;font-size:clamp(13px,9cqw,16px)}
-
-/* Segmented, dark-metal statistics inspired by the source game's badges. */
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {margin:4px 0 8px;padding:4px 0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {padding-block:4px;font-variant-numeric:tabular-nums}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row:not(.choice-stats-header) {border-top:1px solid #41535d66}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header {color:#a8bac5;letter-spacing:.02em}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {color:#b9cbd5;font-weight:600;white-space:nowrap;line-height:1.25}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader]:first-child {text-align:center;padding:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=picked] {--choice-accent:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=bought] {--choice-accent:#efc851}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row[data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>:is([role=rowheader],[role=cell]) {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>[role=rowheader] {padding-inline:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong {border-radius:0}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row strong[data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values {border-top:1px solid #41535d66}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=picked] {--choice-accent:#88bcec}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=bought] {--choice-accent:#efc851}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=bought] {font-size:min(.95em,4.8cqw)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+/* Compare only the three Act pick rates; purchases and upgrades are overall values. */
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-row-max=true] {font-weight:800;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--choice-accent) 22%,transparent),color-mix(in srgb,var(--choice-accent) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--choice-accent) 45%,transparent),0 0 9px color-mix(in srgb,var(--choice-accent) 15%,transparent);text-shadow:0 0 7px color-mix(in srgb,var(--choice-accent) 65%,transparent)}
 
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}

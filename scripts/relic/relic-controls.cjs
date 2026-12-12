@@ -1,9 +1,8 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
-const pools=['Ironclad','Silent','Regent','Necrobinder','Defect','Shared'];
-const poolColors={Ironclad:'#dc6c68',Silent:'#70bf8b',Defect:'#6faeee',Regent:'#e3bf72',Necrobinder:'#b595dd',Shared:'#aab6c4'};
-const ancientMenu=require('./ancient-relics.cjs').renderFilterMenu();
-const poolButtons=pools.map(value=>'<button type="button" data-catalog-filter="pool" value="'+value+'" aria-pressed="'+(value==='Ironclad')+'" style="--selection-color:'+poolColors[value]+';--button-accent:'+poolColors[value]+'">'+(value==='Shared'?'Colorless':value)+'</button>').join('');
-const controls='<div class="catalog-filter-rows" lang="en"><div class="catalog-filter-row relic-pool-block"><div class="catalog-filter-buttons" id="relic-filter-pool" role="group" aria-label="Pool">'+poolButtons+'</div></div><div class="catalog-filter-row relic-ancient-block" role="group" aria-label="遠古之民遺物"><div class="catalog-filter-buttons relic-ancient-buttons"><button type="button" data-catalog-filter="pool" value="Ancient" aria-pressed="false" style="--selection-color:#c5a2e8;--button-accent:#c5a2e8">Ancient</button>'+ancientMenu+'</div></div></div>';
+const categoryColors={Ancient:'#c5a2e8',Shop:'#00d3bd',Event:'#f472b6',Starter:'#aab6c4'};
+const categoryIcons={Ancient:'assets/relics/icons/ancients/neow.webp',Shop:'assets/relics/icons/categories/shop.png',Event:'assets/relics/icons/categories/event.png',Starter:'assets/relics/images/burning_blood.webp'};
+const categoryButtons=Object.entries(categoryColors).map(([value,color])=>'<button type="button" data-catalog-filter="relicCategory" value="'+value+'" aria-pressed="'+(value==='Ancient')+'" style="--selection-color:'+color+';--button-accent:'+color+'" aria-label="'+value+'" title="'+value+'">'+(categoryIcons[value]?'<img class="relic-category-icon" src="'+categoryIcons[value]+'" alt="" width="32" height="32">':value)+'</button>').join('');
+const controls='<div class="catalog-filter-rows" lang="en"><div class="catalog-filter-row relic-category-block"><div class="catalog-filter-buttons" id="relic-filter-category" role="group" aria-label="遺物分類">'+categoryButtons+'</div></div><div class="relic-ancient-subfilters" aria-label="遠古之民">'+require('./ancient-relics.cjs').renderFilterMenu()+'</div></div>';
 const styles = `
 main#main-content>.relic-filters {
   --control-height: 40px;
@@ -25,67 +24,56 @@ main#main-content>.relic-filters {
 .relic-card-text p {margin: 0; color: var(--muted); line-height: 1.5}
 .relic-card-ranking {margin-top: 4px}
 `;
-const script = `const entries = [...document.querySelectorAll('.entry')];
-const search = document.getElementById('search');
-const buttons = [...document.querySelectorAll('[data-catalog-filter]')];
-const relicPoolStorageKey='sts2.relics.pool';
-let rememberedRelicPool=[{key:'pool',value:'Ironclad'}];
-try {
- const saved=JSON.parse(localStorage.getItem(relicPoolStorageKey));
- if(Array.isArray(saved)&&saved.length&&saved.every(item=>item&&['pool','ancient'].includes(item.key)&&buttons.some(button=>button.dataset.catalogFilter===item.key&&button.value===item.value)))rememberedRelicPool=saved;
-} catch {}
-function restoreRelicPool(){
- for(const button of buttons)button.setAttribute('aria-pressed',String(rememberedRelicPool.some(item=>item.key===button.dataset.catalogFilter&&item.value===button.value)));
+const script = `const entries=[...document.querySelectorAll('.entry')];
+const search=document.getElementById('search');
+const buttons=[...document.querySelectorAll('[data-catalog-filter]')];
+const categoryButtons=buttons.filter(button=>button.dataset.catalogFilter==='relicCategory');
+const ancientButtons=buttons.filter(button=>button.dataset.catalogFilter==='ancient');
+const relicGroupMembers=new Map([...document.querySelectorAll('.relic-ancient-group,.relic-section')].map(group=>[group,[...group.querySelectorAll('.entry')]]));
+const relicCategoryStorageKey='sts2.relics.category';
+let rememberedCategory={category:'Ancient',ancient:''};
+try{const saved=JSON.parse(localStorage.getItem(relicCategoryStorageKey));if(categoryButtons.some(button=>button.value===saved?.category))rememberedCategory={category:saved.category,ancient:ancientButtons.some(button=>button.value===saved.ancient)?saved.ancient:''};}catch{}
+function restoreRelicCategory(){
+ for(const button of categoryButtons)button.setAttribute('aria-pressed',String(button.value===rememberedCategory.category));
+ for(const button of ancientButtons)button.setAttribute('aria-pressed',String(rememberedCategory.category==='Ancient'&&button.value===rememberedCategory.ancient));
 }
-restoreRelicPool();
-function filter() {
-  const query = search.value.trim().toLowerCase();
-  const queries = [...new Set(query.split(/[\\s、，,+]+/).filter(Boolean))];
-  const selected = {};
-  for (const button of buttons) {
-    const key = button.dataset.catalogFilter;
-    selected[key] ??= new Set();
-    if (button.getAttribute('aria-pressed') === 'true') selected[key].add(button.value);
-  }
-  let count = 0;
-  for (const entry of entries) {
-    const matches = Object.entries(selected).every(([key, values]) => !values.size || values.has(entry.dataset[key]));
-    const exact = query.length >= 2 && query.startsWith('"') && query.endsWith('"');
-    const matchesSearch = exact
-      ? [...entry.querySelectorAll('.relic-name-en,.relic-name-zh,.catalog-name-en,.potion-name-zh')].some(node => node.textContent.trim().toLowerCase() === query.slice(1, -1))
-      : !queries.length || queries.some(value => entry.textContent.toLowerCase().includes(value));
-    entry.hidden = !matches || !matchesSearch;
-    if (!entry.hidden) count++;
-  }
-  for (const group of document.querySelectorAll('.relic-ancient-group')) {
-    const visible=group.querySelectorAll('.entry:not([hidden])').length;
-    group.hidden=visible===0;
-    group.querySelector('.relic-ancient-group-count').textContent='('+visible+')';
-  }
-  for (const section of document.querySelectorAll('.relic-section')) {
-    const visible = section.querySelectorAll('.entry:not([hidden])').length;
-    section.hidden = visible === 0;
-    section.querySelector('.relic-section-count').textContent = '(' + visible + ')';
-  }
-  document.getElementById('empty').hidden = count > 0;
+restoreRelicCategory();
+function filter(){
+ const query=search.value.trim().toLowerCase();
+ const queries=[...new Set(query.split(/[\\s、，,+]+/).filter(Boolean))];
+ const selected={};
+ for(const button of buttons){const key=button.dataset.catalogFilter;selected[key]??=new Set();if(button.getAttribute('aria-pressed')==='true')selected[key].add(button.value);}
+ const selectedCategory=[...(selected.relicCategory||[])][0];
+ document.querySelector('.relic-ancient-subfilters').hidden=selectedCategory!=='Ancient';
+ let count=0;
+ for(const entry of entries){
+  const starterRole=document.getElementById('main-content').dataset.relicSortRole;
+  const includeStarter=entry.dataset.relicCategory==='Starter'&&entry.dataset.pool?.toLowerCase()===starterRole;
+  const matches=includeStarter||Object.entries(selected).every(([key,values])=>!values.size||values.has(entry.dataset[key]));
+  const exact=query.length>=2&&query.startsWith('"')&&query.endsWith('"');
+  const matchesSearch=exact?[...entry.querySelectorAll('.relic-name-en,.relic-name-zh,.catalog-name-en')].some(node=>node.textContent.trim().toLowerCase()===query.slice(1,-1)):!queries.length||queries.some(value=>entry.textContent.toLowerCase().includes(value));
+  const exclusiveRole=entry.dataset.pool?.toLowerCase();
+  const matchesRole=!['ironclad','silent','regent','necrobinder','defect','fool'].includes(exclusiveRole)||exclusiveRole===starterRole;
+  entry.hidden=!matchesRole||!matches||!matchesSearch;if(!entry.hidden)count++;
+ }
+ for(const group of document.querySelectorAll('.relic-ancient-group')){const count=relicGroupMembers.get(group).filter(entry=>!entry.hidden).length;group.hidden=!count;group.querySelector('.relic-ancient-group-count').textContent='('+count+')';}
+ for(const section of document.querySelectorAll('.relic-section')){const count=relicGroupMembers.get(section).filter(entry=>!entry.hidden).length;section.hidden=!count;section.querySelector('.relic-section-count').textContent='('+count+')';}
+ document.getElementById('empty').hidden=count>0;
+ document.dispatchEvent(new Event('relicfilterschange'));
 }
 const cancelSearch=window.bindSearchInput(search,()=>{
-  const useDefault=!search.value.trim();
-  if(useDefault)restoreRelicPool();
-  else for(const button of buttons)button.setAttribute('aria-pressed','false');
-  filter();
+ if(!search.value.trim())restoreRelicCategory();else for(const button of buttons)button.setAttribute('aria-pressed','false');
+ filter();
 });
-for (const button of buttons) button.addEventListener('click', () => {
-  for(const other of buttons)other.setAttribute('aria-pressed',String(other===button||(button.dataset.catalogFilter==='ancient'&&other.dataset.catalogFilter==='pool'&&other.value==='Ancient')));
-  rememberedRelicPool=buttons.filter(other=>other.getAttribute('aria-pressed')==='true').map(other=>({key:other.dataset.catalogFilter,value:other.value}));
-  try {localStorage.setItem(relicPoolStorageKey,JSON.stringify(rememberedRelicPool));} catch {}
-  search.value='';
-  search.dispatchEvent(new Event('input',{bubbles:true}));
-  cancelSearch();
-  filter();
+for(const button of buttons)button.addEventListener('click',()=>{
+ if(button.dataset.catalogFilter==='relicCategory')rememberedCategory={category:button.value,ancient:''};
+ else rememberedCategory={category:'Ancient',ancient:rememberedCategory.ancient===button.value?'':button.value};
+ restoreRelicCategory();
+ try{localStorage.setItem(relicCategoryStorageKey,JSON.stringify(rememberedCategory));}catch{}
+ search.value='';cancelSearch();filter();
 });
 filter();`;
-module.exports = {controls:require('../cards/character-filter.cjs')(controls,{iconPaths:{Shared:'assets/cards/icons/colorless.webp'},labels:{Shared:'Colorless'}}), styles, script};
+module.exports = {controls, styles, script};
 
 module.exports.styles += `
 html body main#main-content .relic-filters > .catalog-filter-rows {

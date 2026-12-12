@@ -34,3 +34,49 @@
  window.restoreCharacterRoute=hash=>{if(!location.hash)applyRoute(hash);};
  applyRoute();
 })();
+
+// Preview full card images without interrupting the guide or its links.
+(()=>{
+ const hover=matchMedia('(any-hover:hover) and (any-pointer:fine)');
+ const tooltip=document.createElement('div');
+ tooltip.className='character-card-tooltip';
+ tooltip.hidden=true;
+ tooltip.setAttribute('aria-hidden','true');
+ const image=document.createElement('img');
+ image.alt='';
+ image.width=512;
+ image.height=654;
+ tooltip.append(image);
+ document.body.append(tooltip);
+ let active;
+ function hide(){active=null;tooltip.hidden=true;}
+ function position(event){
+  const width=Math.min(320,innerWidth-24,(innerHeight-24)*512/654);
+  const height=width*654/512;
+  let left=event.clientX+20;
+  if(left+width>innerWidth-12)left=event.clientX-width-20;
+  tooltip.style.width=width+'px';
+  tooltip.style.left=Math.max(12,Math.min(left,innerWidth-width-12))+'px';
+  tooltip.style.top=Math.max(12,Math.min(event.clientY-height/2,innerHeight-height-12))+'px';
+ }
+ document.addEventListener('pointerover',event=>{
+  const target=event.target.closest('.character-prose .guide-resource-name[data-card-preview]');
+  if(!target||!hover.matches||event.pointerType==='touch')return;
+  active=target;
+  const src=target.dataset.cardPreview;
+  if(image.getAttribute('src')!==src)image.src=src;
+  position(event);
+  tooltip.hidden=false;
+ });
+ document.addEventListener('pointermove',event=>{if(active)position(event);});
+ document.addEventListener('pointerout',event=>{
+  if(active&&active.contains(event.target)&&!active.contains(event.relatedTarget))hide();
+ });
+ image.addEventListener('error',hide);
+ document.addEventListener('scroll',hide,true);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')hide();});
+ window.addEventListener('blur',hide);
+ window.addEventListener('hashchange',hide);
+ window.addEventListener('resize',hide);
+ hover.addEventListener('change',hide);
+})();

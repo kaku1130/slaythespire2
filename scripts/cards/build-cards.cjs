@@ -23,7 +23,9 @@ const tiers = new Map(tierSource.rankings.map(c=>[c.id,c.tier]));
 const {categories, category, groups, group, filterCategory} = require('./card-categories.cjs');
 const betaChanges = require('../../data/cards/beta-changes.json').cards;
 const filterLabels = {added:'New in beta',modified:'Beta changes',Basic:'Starter', Event:'Event', Curse:'Curse', Other:'Other'};
-const choiceSortOptions = [['picked','Most Picked'],['bought','Most Bought'],['upgraded','Most Upgraded']].map(([key,label])=>'<div class="choice-sort-column" data-stat="'+key+'" role="group" aria-label="'+label+'"><span class="choice-sort-heading sr-only">'+label+'</span>'+[1,2,3].map(act=>'<button type="button" value="'+key+'-'+act+'" aria-label="'+label+' in Act '+act+'" aria-pressed="false"><span class="choice-sort-label"><span aria-hidden="true">'+({picked:'🃏',bought:'🛒',upgraded:'⚒️'}[key])+'</span> Act '+act+'</span></button>').join('')+'</div>').join('');
+const choiceSortOptions = [['picked','Most Picked'],['bought','Most Bought'],['upgraded','Most Upgraded']].map(([key,label])=>'<div class="choice-sort-column" data-stat="'+key+'" role="group" aria-label="'+label+'"><span class="choice-sort-heading sr-only">'+label+'</span>'+(key==='picked'?[1,2,3]:[null]).map(act=>'<button type="button" value="'+key+(act?'-'+act:'')+'" aria-label="'+label+(act?' in Act '+act:'')+'" aria-pressed="false"><span class="choice-sort-label"><span aria-hidden="true">'+({picked:'🃏',bought:'🛒',upgraded:'⚒️'}[key])+'</span> '+(act?'A'+act:'')+'</span></button>').join('')+'</div>').join('');
+
+const driftSortOptions='<div class="choice-sort-drift-row" role="group" aria-label="前後期選取率差值排序">'+[['early','前期過渡牌'],['late','後期成型牌']].map(([value,label])=>'<button class="choice-sort-drift" type="button" value="'+value+'" aria-label="'+label+'" aria-pressed="false"><span class="choice-sort-label">'+label+'</span></button>').join('')+'</div>';
 
 function renderCardFilters(groups) {
   return '<div class="card-filter-rows" lang="en">' + groups.map(([label,key,values]) => {
@@ -107,7 +109,7 @@ const sections = groups.map(pool => {
   const list = cards.filter(c => group(c) === pool).sort((a,b) => compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)}));
   const rows = list.map(c => {
     const values={english:'<a class="name-en" href="'+esc(require('./wiki-card-link.cjs')(c))+'" target="_blank" rel="noopener noreferrer">'+esc(c.name)+'</a>',name:'<span class="name-zh" lang="zh-Hant" data-rarity="'+esc(c.rarity)+'">'+esc(chineseCards.get(c.id).name)+'</span>',type:'<span class="type" data-type="'+esc(c.type)+'">'+esc(typeLabels[c.type])+'</span>',energy:renderEnergy(c),effect:renderEffect(chineseCards.get(c.id).descBase)+(chineseCards.get(c.id).notes?'<br><small>'+renderEffect(chineseCards.get(c.id).notes)+'</small>':''),upgraded:renderUpgraded(c),rarity:'<span class="rarity" data-rarity="'+esc(c.rarity)+'">'+esc(displayedRarities.includes(c.rarity)?rarityLabels[c.rarity]:'—')+'</span>',tier:'<span class="tier" data-tier="'+(tiers.get(c.id)||'unranked')+'"'+(tiers.has(c.id)?'':' title="Not ranked by source"')+'>'+(tiers.get(c.id)||'—')+'</span>',builds:renderBuilds(c),pool:esc(pool)};
-    return '<tr id="card-'+esc(c.id)+'" role="row" data-name="'+esc((c.name+' '+chineseCards.get(c.id).name).toLowerCase())+'" data-id="'+esc(c.id)+'" data-beta="'+(betaChanges[c.id]?.kind||'')+'" data-search="'+esc([c.id,c.name,chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases||[]),chineseCards.get(c.id).notes||'',chineseCards.get(c.id).descBase,canUpgrade(c)?chineseCards.get(c.id).descUpgraded:''].join(' ').replace(/<[^>]*>/g,'').toLowerCase())+'" data-type="'+esc(c.type)+'" data-rarity="'+esc(c.rarity)+'">'+columns.map(([key,label])=>'<td role="cell" data-field="'+key+'" data-label="'+label+'"'+(key==='energy'?' data-sort-value="'+esc(costLabel(c.energy))+'"':key==='name'?' data-sort-value="'+esc(c.name)+'"':key==='rarity'?' data-sort-value="'+esc(c.rarity)+'"':key==='type'?' data-sort-value="'+esc(c.type)+'"':'')+' class="'+({english:'english-name',name:'name',pool:'category',effect:'effect',upgraded:'effect upgraded',builds:'builds',energy:'energy'}[key]||key)+'">'+values[key]+'</td>').join('')+'</tr>';
+    return '<tr id="card-'+esc(c.id)+'" role="row" data-name="'+esc((c.name+' '+chineseCards.get(c.id).name).toLowerCase())+'" data-id="'+esc(c.id)+'" data-character-pool="'+esc(c.pool)+'" data-beta="'+(betaChanges[c.id]?.kind||'')+'" data-search="'+esc([c.id,c.name,chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases||[]),chineseCards.get(c.id).notes||'',chineseCards.get(c.id).descBase,canUpgrade(c)?chineseCards.get(c.id).descUpgraded:''].join(' ').replace(/<[^>]*>/g,'').toLowerCase())+'" data-type="'+esc(c.type)+'" data-rarity="'+esc(c.rarity)+'">'+columns.map(([key,label])=>'<td role="cell" data-field="'+key+'" data-label="'+label+'"'+(key==='energy'?' data-sort-value="'+esc(costLabel(c.energy))+'"':key==='name'?' data-sort-value="'+esc(c.name)+'"':key==='rarity'?' data-sort-value="'+esc(c.rarity)+'"':key==='type'?' data-sort-value="'+esc(c.type)+'"':'')+' class="'+({english:'english-name',name:'name',pool:'category',effect:'effect',upgraded:'effect upgraded',builds:'builds',energy:'energy'}[key]||key)+'">'+values[key]+'</td>').join('')+'</tr>';
   }).join('\n');
   return `<section data-pool="${pool}" data-filter-category="${filterCategory(pool)}"${pool === 'Ironclad' ? '' : ' hidden'} style="--accent:${poolColors[pool]}"><h2 class="grid-pool-heading"><img src="${poolIcons[pool]}" alt="" width="28" height="28">${pool} <span class="grid-pool-count">(${list.length})</span></h2><div class="mobile-sort"><label for="sort-${pool}">⇅</label><select id="sort-${pool}" class="mobile-sort-key">${columns.filter(([key])=>visibleColumns.has(key)).map(([key,label])=>`<option value="${key}"${key==='pool'?' hidden disabled':''}${key==='rarity'?' selected':''}>${label}</option>`).join('')}</select><button type="button" class="mobile-sort-direction" aria-label="Ascending; click to sort descending">↑ Asc</button></div><div class="table-wrap"><table role="table"><caption class="sr-only">${pool} 卡片名稱，共 ${list.length} 張</caption>${columnGroup}${tableHead}<tbody role="rowgroup">${rows}</tbody></table></div></section>`;
 }).join('\n');
@@ -333,7 +335,7 @@ ${require('./search-theme.cjs').split('html body main#main-content .tools .inlin
 ${fs.readFileSync('assets/cards/search-control.css','utf8').split('/* Show filter menus')[0].replaceAll('main#main-content','#card-image-dialog').replaceAll('input#search','input#card-preview-search')}
 ${fs.readFileSync('assets/cards/search-control.css','utf8')}
 </style></head><body data-view="grid">${navigation.renderHeader('cards')}<main id="main-content">
-<div class="tools" id="tools"><div class="inline-search card-search"><label class="sr-only" for="search">搜尋關鍵字</label><button type="button" id="card-filters-toggle" aria-expanded="false" aria-controls="card-extra-filters" aria-label="顯示選單" title="顯示選單"><span aria-hidden="true">☰</span></button><button type="button" id="card-random" aria-label="依篩選條件隨機選卡" title="依篩選條件隨機選卡"><span aria-hidden="true">🎲</span></button><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍︎</span></button></div></div>${renderCardFilters([['Character','character',["Ironclad","Silent","Regent","Necrobinder","Defect","Fool","Colorless","Ancient","Curse"]]])}<div id="card-extra-filters" hidden>${renderCardFilters([['Rarity','rarity',["Common","Uncommon","Rare"]],['Type','type',["Attack","Skill","Power"]]])}${renderCardFilters([['Energy','energy',['0','1','2','3+','X','gain']]])}<div class="card-choice-sort"><div id="card-choice-sort" class="card-filter-buttons" role="group" aria-label="卡牌統計排序">${choiceSortOptions}</div></div>${renderCardFilters([['Beta','beta',['added','modified']]])}</div><p id="card-filter-result" class="card-filter-result" role="status" aria-live="polite" aria-atomic="true">符合張數 / 總卡片數：0 / ${cards.length}</p></div>
+<div class="tools" id="tools"><div class="inline-search card-search"><label class="sr-only" for="search">搜尋關鍵字</label><button type="button" id="card-filters-toggle" aria-expanded="false" aria-controls="card-extra-filters" aria-label="顯示選單" title="顯示選單"><span aria-hidden="true">☰</span></button><button type="button" id="card-random" aria-label="依篩選條件隨機選卡" title="依篩選條件隨機選卡"><span aria-hidden="true">🎲</span></button><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍︎</span></button></div></div>${renderCardFilters([['Character','character',["Ironclad","Silent","Regent","Necrobinder","Defect","Fool"]]])}<div id="card-extra-filters" hidden>${renderCardFilters([['Rarity','rarity',["Common","Uncommon","Rare"]],['Type','type',["Attack","Skill","Power"]]])}${renderCardFilters([['Energy','energy',['0','1','2','3+','X','gain']]])}<div class="card-choice-sort"><div id="card-choice-sort" class="card-filter-buttons" role="group" aria-label="卡牌統計排序">${choiceSortOptions}${driftSortOptions}</div></div>${renderCardFilters([['Beta','beta',['added','modified']]])}</div><p id="card-filter-result" class="card-filter-result" role="status" aria-live="polite" aria-atomic="true">符合張數 / 總卡片數：0 / ${cards.length}</p></div>
 <div id="card-scroll" class="card-scroll" role="region" aria-label="卡牌表格" tabindex="0">${sections}<p id="empty" hidden>找不到符合條件的卡片，請調整搜尋文字、分類或稀有度。</p>
 </div>
 </main>
@@ -402,7 +404,7 @@ function cardMatchesFilters(row, section, selected) {
   const baseEnergy=row.dataset.baseEnergy;
   const energyGroup=Number(baseEnergy)>=3?'3+':baseEnergy;
   const energyCosts=[...energies].filter(value=>value!=='gain');
-  return row.dataset.multiplayer!=='true' && (!characters.size||characters.has(section.dataset.filterCategory)||(characters.has('Ancient')&&row.dataset.rarity==='Ancient'))
+  return row.dataset.multiplayer!=='true' && (!characters.size||characters.has(row.dataset.characterPool)||(['Colorless','Ancient','Curse'].includes(section.dataset.filterCategory)&&!['Ironclad','Silent','Regent','Necrobinder','Defect','Fool'].includes(row.dataset.characterPool)))
     && (!rarities.size||rarities.has(row.dataset.rarity)||(rarities.has('Common')&&row.dataset.rarity==='Basic'))
     && (!types.size||types.has(row.dataset.type))
     && (!betas.size||betas.has(row.dataset.beta))
@@ -423,6 +425,7 @@ function randomCardChoices(excludedId=currentRandomCardId()) {
   return randomCardCandidates().filter(row=>row.id!==excludedId);
 }
 function filter({resetScroll=true}={}) {
+  window.updateCardChoiceStats?.([...selectedValues(characterFilter)][0]||rememberedCardPool);
   const queries=cardSearchQueries(),selected=selectedCardFilters();let count=0;
   for(const section of sections){
     let found=0;
@@ -528,8 +531,8 @@ function applyChoiceSort(){
   choiceSortControl.dataset.stat=choiceSortValue.split('-')[0];
   document.body.dataset.choiceSortStat=choiceSortControl.dataset.stat;
   const selectedAct=choiceSortValue.split('-')[1];
-  for(const cell of document.querySelectorAll('.choice-stats-row[data-stat] [data-act]')){
-    cell.classList.toggle('choice-sort-selected-cell',cell.parentElement.dataset.stat===choiceSortControl.dataset.stat&&cell.dataset.act===selectedAct);
+  for(const cell of document.querySelectorAll('.card-choice-stats [role=cell][data-stat]')){
+    cell.classList.toggle('choice-sort-selected-cell',cell.dataset.stat===choiceSortControl.dataset.stat&&(!selectedAct||cell.dataset.act===selectedAct));
   }
   if(choiceSortValue==='default'){
     for(const [section,rows] of originalChoiceRows)section.querySelector('tbody').append(...rows);
@@ -537,7 +540,14 @@ function applyChoiceSort(){
   }
   const [metric,act]=choiceSortValue.split('-');
   const value=row=>{
-    const cell=row.querySelector('.choice-stats-row[data-stat="'+metric+'"] [data-act="'+act+'"]');
+    if(metric==='early'||metric==='late'){
+      const rate=act=>row.querySelector('.card-choice-stats [data-stat="picked"][data-act="'+act+'"]')?.getAttribute('data-rate');
+      const first=rate(1),last=rate(3);
+      if(first===null||first===undefined||last===null||last===undefined)return null;
+      const difference=Number(first)-Number(last);
+      return Number((metric==='early'?difference:-difference).toFixed(1));
+    }
+    const cell=row.querySelector('.card-choice-stats [role=cell][data-stat="'+metric+'"]'+(act?'[data-act="'+act+'"]':''));
     const raw=cell?.getAttribute('data-rate');
     return raw===null||raw===undefined?null:Number(raw);
   };
@@ -568,15 +578,17 @@ compactView.addEventListener('change',updateSortFocus);updateSortFocus();
 function selectCardRow(row){for(const current of document.querySelectorAll('.card-scroll tbody tr.is-selected'))current.classList.remove('is-selected');row.classList.add('is-selected');}
 function scrollToCard(row){const area=document.getElementById('card-scroll'),head=row.closest('table').querySelector('thead'),pageScroll=getComputedStyle(area).overflowY==='visible';const headerHeight=pageScroll?document.querySelector('.site-header').getBoundingClientRect().height+(compactView.matches?0:head.getBoundingClientRect().height):compactView.matches?0:head.getBoundingClientRect().height;row.style.scrollMarginTop=(headerHeight+12)+'px';if(pageScroll){row.scrollIntoView({block:'start',behavior:'instant'});return;}const top=area.scrollTop+row.getBoundingClientRect().top-area.getBoundingClientRect().top-headerHeight-12;area.scrollTo({top:Math.max(0,top),behavior:'instant'});}
 document.getElementById('card-scroll').addEventListener('click',event=>{const row=event.target.closest('tbody tr[data-id]');if(row)selectCardRow(row);});
-function revealLinkedCard(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(!id.startsWith('card-'))return;const row=document.getElementById(id);if(!row)return;const section=row.closest('section[data-pool]');if(!section)return;setFilterValues(characterFilter,[section.dataset.filterCategory]);search.value='';setFilterValues(rarityFilter,[]);setFilterValues(typeFilter,[]);setFilterValues(energyFilter,[]);setFilterValues(betaFilter,[]);filter();selectCardRow(row);requestAnimationFrame(()=>scrollToCard(row));}
+function revealLinkedCard(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(!id.startsWith('card-'))return;const row=document.getElementById(id);if(!row)return;const section=row.closest('section[data-pool]');if(!section)return;setFilterValues(characterFilter,[[...characterFilter.querySelectorAll('button')].some(button=>button.value===row.dataset.characterPool)?row.dataset.characterPool:rememberedCardPool]);search.value='';setFilterValues(rarityFilter,[]);setFilterValues(typeFilter,[]);setFilterValues(energyFilter,[]);setFilterValues(betaFilter,[]);filter();selectCardRow(row);requestAnimationFrame(()=>scrollToCard(row));}
 window.addEventListener('hashchange',revealLinkedCard);revealLinkedCard();
 
 
 
 
 </script></body></html>`;
+const {setupStats,formatStats}=require('./spirenet-choice-stats.cjs');
+const choiceStatsRuntime='<script>('+setupStats.toString()+')('+JSON.stringify(require('../../data/cards/spirenet-choice-stats.json')).replace(/</g,'\\u003c')+','+formatStats.toString()+');</script>';
 const compactScriptVersion=require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/cards/compact-cards.js')).digest('hex').slice(0,12);
-require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>','<script src="assets/cards/search-controls.js"></script><script src="assets/cards/compact-cards.js?v='+compactScriptVersion+'"></script></body>'));
+require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>',choiceStatsRuntime+'<script src="assets/cards/search-controls.js"></script><script src="assets/cards/compact-cards.js?v='+compactScriptVersion+'"></script></body>'));
 const manifest={source:'https://slaythespire2.net/card',chineseSource:chineseSource.source,retrievedDate:chineseSource.retrievedDate,version:chineseSource.version,balanceUpdate:chineseSource.balanceUpdate,tierSource:tierSource.source,tierRetrievedDate:tierSource.retrievedDate,total:cards.length,categories:Object.fromEntries(categories.map((p,i)=>[p,expected[i]])),cards:groups.flatMap(pool=>cards.filter(c=>group(c)===pool).sort((a,b)=>compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)})).map(c=>({id:c.id,name:c.name,nameZh:chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases?{aliases:chineseCards.get(c.id).aliases}:{}),...(chineseCards.get(c.id).notes?{notes:chineseCards.get(c.id).notes}:{}),...(c.availability?{availability:c.availability}:{}),...(require('./multiplayer-card.cjs')(c)?{multiplayerOnly:true,multiplayerLabel:'多人遊戲卡牌'}:{}),...(c.canGenerateInCombat!==undefined?{canGenerateInCombat:c.canGenerateInCombat}:{}),category:category(c),originalPool:c.pool,type:c.type,rarity:c.rarity,rarityZh:rarityLabels[c.rarity],tier:tiers.get(c.id)||null,effect:{base:chineseCards.get(c.id).descBase,upgraded:canUpgrade(c)?chineseCards.get(c.id).descUpgraded:null},energy:c.energy??null,starCost:c.starCost??null,upgrade:c.upgrade??null,builds:(buildsByCard[c.id]||[]).map(b=>({...b,sourceUrl:b.url,url:localBuildUrl(b)})),url:c.sourceZh||'https://slaythespire2.net/zh-TW/card/'+c.slug})))};
 fs.writeFileSync('data/cards/cards.json',JSON.stringify(manifest,null,2));
 assert.equal((html.match(/<tr id="card-[^"]+" role="row" data-name=/g)||[]).length,cards.length);

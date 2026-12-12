@@ -1,0 +1,7685 @@
+{
+  "source": "https://spirenet.dev/data/",
+  "checkedAt": "2026-12-12T04:03:54.136Z",
+  "version": "20261202-w3ult-h3",
+  "gameVersion": "v0.114.0",
+  "sourceGeneratedAt": "2026-12-06T06:47:09Z",
+  "sourceBuild": "ffe5408914",
+  "roles": {
+    "ironclad": {
+      "source": "https://spirenet.dev/data/#ironclad/cards",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/ironclad.json",
+      "cards": {
+        "BLOOD_WALL": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0752,
+            0.156
+          ],
+          "upgradeRate": 0.451,
+          "shopBought": 5,
+          "shopOffered": 662
+        },
+        "SETUP_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.117,
+            0.0093,
+            0.0456
+          ],
+          "upgradeRate": 0.2951,
+          "shopBought": 6,
+          "shopOffered": 389
+        },
+        "PERFECTED_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.171,
+            0.0517,
+            0.0711
+          ],
+          "upgradeRate": 0.3866,
+          "shopBought": 7,
+          "shopOffered": 332
+        },
+        "THUNDERCLAP": {
+          "pool": "class",
+          "actPickRate": [
+            0.0723,
+            0.061,
+            0.1788
+          ],
+          "upgradeRate": 0.356,
+          "shopBought": 1,
+          "shopOffered": 346
+        },
+        "SWORD_BOOMERANG": {
+          "pool": "class",
+          "actPickRate": [
+            0.057,
+            0.0959,
+            0.1925
+          ],
+          "upgradeRate": 0.5305,
+          "shopBought": 1,
+          "shopOffered": 329
+        },
+        "TRUE_GRIT": {
+          "pool": "class",
+          "actPickRate": [
+            0.0104,
+            0.1128,
+            0.1618
+          ],
+          "upgradeRate": 0.7486,
+          "shopBought": 5,
+          "shopOffered": 609
+        },
+        "IRON_WAVE": {
+          "pool": "class",
+          "actPickRate": [
+            0.3584,
+            0.1784,
+            0.2008
+          ],
+          "upgradeRate": 0.4593,
+          "shopBought": 16,
+          "shopOffered": 397
+        },
+        "TREMBLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.221,
+            0.1658,
+            0.2196
+          ],
+          "upgradeRate": 0.237,
+          "shopBought": 39,
+          "shopOffered": 645
+        },
+        "ARMAMENTS": {
+          "pool": "class",
+          "actPickRate": [
+            0.0498,
+            0.0424,
+            0.0353
+          ],
+          "upgradeRate": 0.6923,
+          "shopBought": 1,
+          "shopOffered": 642
+        },
+        "BREAKTHROUGH": {
+          "pool": "class",
+          "actPickRate": [
+            0.0046,
+            0,
+            0.0039
+          ],
+          "upgradeRate": 0.2353,
+          "shopBought": 0,
+          "shopOffered": 337
+        },
+        "ANGER": {
+          "pool": "class",
+          "actPickRate": [
+            0.4519,
+            0.0545,
+            0.0672
+          ],
+          "upgradeRate": 0.214,
+          "shopBought": 34,
+          "shopOffered": 334
+        },
+        "SHRUG_IT_OFF": {
+          "pool": "class",
+          "actPickRate": [
+            0.6628,
+            0.6182,
+            0.5872
+          ],
+          "upgradeRate": 0.3232,
+          "shopBought": 206,
+          "shopOffered": 673
+        },
+        "HAVOC": {
+          "pool": "class",
+          "actPickRate": [
+            0.3259,
+            0.3417,
+            0.3785
+          ],
+          "upgradeRate": 0.8928,
+          "shopBought": 86,
+          "shopOffered": 662
+        },
+        "TAUNT": {
+          "pool": "class",
+          "actPickRate": [
+            0.6372,
+            0.4905,
+            0.5661
+          ],
+          "upgradeRate": 0.5862,
+          "shopBought": 134,
+          "shopOffered": 616
+        },
+        "HEADBUTT": {
+          "pool": "class",
+          "actPickRate": [
+            0.4136,
+            0.1052,
+            0.1189
+          ],
+          "upgradeRate": 0.2723,
+          "shopBought": 17,
+          "shopOffered": 329
+        },
+        "MOLTEN_FIST": {
+          "pool": "class",
+          "actPickRate": [
+            0.2169,
+            0.0497,
+            0.0539
+          ],
+          "upgradeRate": 0.2465,
+          "shopBought": 7,
+          "shopOffered": 339
+        },
+        "CINDER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0399,
+            0.0284,
+            0.0242
+          ],
+          "upgradeRate": 0.3226,
+          "shopBought": 0,
+          "shopOffered": 333
+        },
+        "TWIN_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2297,
+            0.086,
+            0.1071
+          ],
+          "upgradeRate": 0.3736,
+          "shopBought": 11,
+          "shopOffered": 386
+        },
+        "POMMEL_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6305,
+            0.3931,
+            0.3667
+          ],
+          "upgradeRate": 0.5597,
+          "shopBought": 42,
+          "shopOffered": 308
+        },
+        "BODY_SLAM": {
+          "pool": "class",
+          "actPickRate": [
+            0.0256,
+            0.2016,
+            0.2553
+          ],
+          "upgradeRate": 0.7452,
+          "shopBought": 2,
+          "shopOffered": 359
+        },
+        "RUPTURE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0043,
+            0.0798,
+            0.1378
+          ],
+          "upgradeRate": 0.6023,
+          "shopBought": 16,
+          "shopOffered": 369
+        },
+        "CRUELTY": {
+          "pool": "class",
+          "actPickRate": [
+            0.0913,
+            0.3382,
+            0.3836
+          ],
+          "upgradeRate": 0.8455,
+          "shopBought": 36,
+          "shopOffered": 384
+        },
+        "INFLAME": {
+          "pool": "class",
+          "actPickRate": [
+            0.6653,
+            0.326,
+            0.4555
+          ],
+          "upgradeRate": 0.6241,
+          "shopBought": 78,
+          "shopOffered": 429
+        },
+        "STONE_ARMOR": {
+          "pool": "class",
+          "actPickRate": [
+            0.8182,
+            0.7659,
+            0.7573
+          ],
+          "upgradeRate": 0.8644,
+          "shopBought": 215,
+          "shopOffered": 410
+        },
+        "INFERNO": {
+          "pool": "class",
+          "actPickRate": [
+            0.0082,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1154,
+          "shopBought": 0,
+          "shopOffered": 437
+        },
+        "RAMPAGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.1758,
+            0.0045,
+            0.0057
+          ],
+          "upgradeRate": 0.2157,
+          "shopBought": 1,
+          "shopOffered": 186
+        },
+        "VICIOUS": {
+          "pool": "class",
+          "actPickRate": [
+            0.0167,
+            0.2091,
+            0.3141
+          ],
+          "upgradeRate": 0.7885,
+          "shopBought": 20,
+          "shopOffered": 394
+        },
+        "STAMPEDE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2366,
+            0.2523,
+            0.2488
+          ],
+          "upgradeRate": 0.6507,
+          "shopBought": 20,
+          "shopOffered": 364
+        },
+        "JUGGLING": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0089,
+            0.0825
+          ],
+          "upgradeRate": 0.1951,
+          "shopBought": 0,
+          "shopOffered": 422
+        },
+        "FLAME_BARRIER": {
+          "pool": "class",
+          "actPickRate": [
+            0.254,
+            0.2426,
+            0.2472
+          ],
+          "upgradeRate": 0.4682,
+          "shopBought": 10,
+          "shopOffered": 212
+        },
+        "BLUDGEON": {
+          "pool": "class",
+          "actPickRate": [
+            0.2746,
+            0.0427,
+            0.0862
+          ],
+          "upgradeRate": 0.35,
+          "shopBought": 8,
+          "shopOffered": 191
+        },
+        "FIGHT_ME": {
+          "pool": "class",
+          "actPickRate": [
+            0.7419,
+            0.399,
+            0.4444
+          ],
+          "upgradeRate": 0.6354,
+          "shopBought": 42,
+          "shopOffered": 178
+        },
+        "WHIRLWIND": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0047,
+            0.0055
+          ],
+          "upgradeRate": 0.4,
+          "shopBought": 0,
+          "shopOffered": 218
+        },
+        "FEEL_NO_PAIN": {
+          "pool": "class",
+          "actPickRate": [
+            0.3662,
+            0.5708,
+            0.6414
+          ],
+          "upgradeRate": 0.4289,
+          "shopBought": 110,
+          "shopOffered": 399
+        },
+        "DISMANTLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5345,
+            0.0722,
+            0.0714
+          ],
+          "upgradeRate": 0.172,
+          "shopBought": 12,
+          "shopOffered": 186
+        },
+        "HOWL_FROM_BEYOND": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0802,
+            0.1123
+          ],
+          "upgradeRate": 0.2449,
+          "shopBought": 2,
+          "shopOffered": 212
+        },
+        "PILLAGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2814,
+            0.2732,
+            0.3859
+          ],
+          "upgradeRate": 0.2736,
+          "shopBought": 6,
+          "shopOffered": 166
+        },
+        "BATTLE_TRANCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.9353,
+            0.831,
+            0.6243
+          ],
+          "upgradeRate": 0.3907,
+          "shopBought": 102,
+          "shopOffered": 215
+        },
+        "BURNING_PACT": {
+          "pool": "class",
+          "actPickRate": [
+            0.0451,
+            0.378,
+            0.5875
+          ],
+          "upgradeRate": 0.5268,
+          "shopBought": 23,
+          "shopOffered": 217
+        },
+        "HEMOKINESIS": {
+          "pool": "class",
+          "actPickRate": [
+            0.0491,
+            0.0065,
+            0
+          ],
+          "upgradeRate": 0.3478,
+          "shopBought": 0,
+          "shopOffered": 209
+        },
+        "EVIL_EYE": {
+          "pool": "class",
+          "actPickRate": [
+            0.3389,
+            0.3158,
+            0.3497
+          ],
+          "upgradeRate": 0.3436,
+          "shopBought": 14,
+          "shopOffered": 243
+        },
+        "FORGOTTEN_RITUAL": {
+          "pool": "class",
+          "actPickRate": [
+            0.0042,
+            0.0725,
+            0.1257
+          ],
+          "upgradeRate": 0.3448,
+          "shopBought": 1,
+          "shopOffered": 236
+        },
+        "COLOSSUS": {
+          "pool": "class",
+          "actPickRate": [
+            0.5,
+            0.6923,
+            0.7951
+          ],
+          "upgradeRate": 0.2561,
+          "shopBought": 66,
+          "shopOffered": 222
+        },
+        "SECOND_WIND": {
+          "pool": "class",
+          "actPickRate": [
+            0.0273,
+            0.2827,
+            0.4569
+          ],
+          "upgradeRate": 0.375,
+          "shopBought": 11,
+          "shopOffered": 215
+        },
+        "INFERNAL_BLADE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5098,
+            0.2588,
+            0.2444
+          ],
+          "upgradeRate": 0.6939,
+          "shopBought": 15,
+          "shopOffered": 230
+        },
+        "UNRELENTING": {
+          "pool": "class",
+          "actPickRate": [
+            0.7805,
+            0.3131,
+            0.1459
+          ],
+          "upgradeRate": 0.4133,
+          "shopBought": 37,
+          "shopOffered": 197
+        },
+        "DRUM_OF_BATTLE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.1623,
+            0.2545
+          ],
+          "upgradeRate": 0.2796,
+          "shopBought": 0,
+          "shopOffered": 233
+        },
+        "RAGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.4167,
+            0.2333,
+            0.2486
+          ],
+          "upgradeRate": 0.4627,
+          "shopBought": 13,
+          "shopOffered": 215
+        },
+        "EXPECT_A_FIGHT": {
+          "pool": "class",
+          "actPickRate": [
+            0.6518,
+            0.4769,
+            0.494
+          ],
+          "upgradeRate": 0.2723,
+          "shopBought": 44,
+          "shopOffered": 242
+        },
+        "BULLY": {
+          "pool": "class",
+          "actPickRate": [
+            0.6532,
+            0.1955,
+            0.1436
+          ],
+          "upgradeRate": 0.1726,
+          "shopBought": 15,
+          "shopOffered": 197
+        },
+        "SPITE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2136,
+            0.0778,
+            0.1229
+          ],
+          "upgradeRate": 0.2069,
+          "shopBought": 0,
+          "shopOffered": 199
+        },
+        "ASHEN_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.4884,
+            0.4213,
+            0.3923
+          ],
+          "upgradeRate": 0.2117,
+          "shopBought": 34,
+          "shopOffered": 162
+        },
+        "BLOODLETTING": {
+          "pool": "class",
+          "actPickRate": [
+            0.0813,
+            0.2582,
+            0.1977
+          ],
+          "upgradeRate": 0.2742,
+          "shopBought": 7,
+          "shopOffered": 211
+        },
+        "UPPERCUT": {
+          "pool": "class",
+          "actPickRate": [
+            0.8889,
+            0.7459,
+            0.7485
+          ],
+          "upgradeRate": 0.7367,
+          "shopBought": 96,
+          "shopOffered": 183
+        },
+        "STOMP": {
+          "pool": "class",
+          "actPickRate": [
+            0.3738,
+            0.0581,
+            0.052
+          ],
+          "upgradeRate": 0.1759,
+          "shopBought": 8,
+          "shopOffered": 187
+        },
+        "PYRE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5714,
+            0.5649,
+            0.6304
+          ],
+          "upgradeRate": 0.943,
+          "shopBought": 6,
+          "shopOffered": 15
+        },
+        "JUGGERNAUT": {
+          "pool": "class",
+          "actPickRate": [
+            0.2449,
+            0.1988,
+            0.45
+          ],
+          "upgradeRate": 0.7653,
+          "shopBought": 0,
+          "shopOffered": 9
+        },
+        "CONFLAGRATION": {
+          "pool": "class",
+          "actPickRate": [
+            0.2683,
+            0.2185,
+            0.2812
+          ],
+          "upgradeRate": 0.1458,
+          "shopBought": 0,
+          "shopOffered": 23
+        },
+        "CRIMSON_MANTLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.8013,
+            0.7044,
+            0.6364
+          ],
+          "upgradeRate": 0.946,
+          "shopBought": 6,
+          "shopOffered": 10
+        },
+        "IMPERVIOUS": {
+          "pool": "class",
+          "actPickRate": [
+            0.485,
+            0.5035,
+            0.6667
+          ],
+          "upgradeRate": 0.1202,
+          "shopBought": 1,
+          "shopOffered": 22
+        },
+        "HELLRAISER": {
+          "pool": "class",
+          "actPickRate": [
+            0.014,
+            0.0844,
+            0.1026
+          ],
+          "upgradeRate": 0.4828,
+          "shopBought": 1,
+          "shopOffered": 14
+        },
+        "DEMON_FORM": {
+          "pool": "class",
+          "actPickRate": [
+            0.7517,
+            0.6014,
+            0.5128
+          ],
+          "upgradeRate": 0.7311,
+          "shopBought": 6,
+          "shopOffered": 13
+        },
+        "DOMINATE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5605,
+            0.4286,
+            0.4516
+          ],
+          "upgradeRate": 0.7333,
+          "shopBought": 7,
+          "shopOffered": 27
+        },
+        "BRAND": {
+          "pool": "class",
+          "actPickRate": [
+            0.331,
+            0.2148,
+            0.3171
+          ],
+          "upgradeRate": 0.6757,
+          "shopBought": 5,
+          "shopOffered": 22
+        },
+        "AGGRESSION": {
+          "pool": "class",
+          "actPickRate": [
+            0.8092,
+            0.716,
+            0.8333
+          ],
+          "upgradeRate": 0.7148,
+          "shopBought": 2,
+          "shopOffered": 7
+        },
+        "PRIMAL_FORCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.162,
+            0.0068,
+            0
+          ],
+          "upgradeRate": 0.2414,
+          "shopBought": 0,
+          "shopOffered": 30
+        },
+        "FEED": {
+          "pool": "class",
+          "actPickRate": [
+            0.0811,
+            0.0067,
+            0.0312
+          ],
+          "upgradeRate": 0.0455,
+          "shopBought": 0,
+          "shopOffered": 32
+        },
+        "FIEND_FIRE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0797,
+            0.0833,
+            0.1042
+          ],
+          "upgradeRate": 0.1579,
+          "shopBought": 0,
+          "shopOffered": 28
+        },
+        "CASCADE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5282,
+            0.4118,
+            0.5152
+          ],
+          "upgradeRate": 0.908,
+          "shopBought": 1,
+          "shopOffered": 21
+        },
+        "THRASH": {
+          "pool": "class",
+          "actPickRate": [
+            0.0942,
+            0.0323,
+            0.0588
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 29
+        },
+        "NOT_YET": {
+          "pool": "class",
+          "actPickRate": [
+            0.2222,
+            0.3237,
+            0.5952
+          ],
+          "upgradeRate": 0.1217,
+          "shopBought": 2,
+          "shopOffered": 14
+        },
+        "TEAR_ASUNDER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0986,
+            0.1975,
+            0.44
+          ],
+          "upgradeRate": 0.1618,
+          "shopBought": 0,
+          "shopOffered": 37
+        },
+        "BARRICADE": {
+          "pool": "class",
+          "actPickRate": [
+            0.3382,
+            0.6133,
+            0.4211
+          ],
+          "upgradeRate": 0.7069,
+          "shopBought": 5,
+          "shopOffered": 9
+        },
+        "OFFERING": {
+          "pool": "class",
+          "actPickRate": [
+            0.8356,
+            0.7222,
+            0.8182
+          ],
+          "upgradeRate": 0.1809,
+          "shopBought": 14,
+          "shopOffered": 24
+        },
+        "STOKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.879,
+            0.6689,
+            0.5814
+          ],
+          "upgradeRate": 0.9529,
+          "shopBought": 12,
+          "shopOffered": 23
+        },
+        "DARK_EMBRACE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0615,
+            0.2297,
+            0.2051
+          ],
+          "upgradeRate": 0.4688,
+          "shopBought": 2,
+          "shopOffered": 12
+        },
+        "PACTS_END": {
+          "pool": "class",
+          "actPickRate": [
+            0.1513,
+            0.1515,
+            0.1613
+          ],
+          "upgradeRate": 0.2069,
+          "shopBought": 0,
+          "shopOffered": 22
+        },
+        "ONE_TWO_PUNCH": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 0,
+          "shopOffered": 26
+        },
+        "UNMOVABLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.7643,
+            0.7014,
+            0.52
+          ],
+          "upgradeRate": 0.8782,
+          "shopBought": 6,
+          "shopOffered": 14
+        },
+        "MANGLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.3453,
+            0.2794,
+            0.5806
+          ],
+          "upgradeRate": 0.1765,
+          "shopBought": 5,
+          "shopOffered": 29
+        },
+        "ULTIMATE_DEFEND": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.3077,
+            0.1,
+            null
+          ],
+          "upgradeRate": 0.1463,
+          "shopBought": 9,
+          "shopOffered": 137
+        },
+        "SALVO": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.3,
+            0.0714,
+            null
+          ],
+          "upgradeRate": 0.2857,
+          "shopBought": 3,
+          "shopOffered": 112
+        },
+        "OMNISLICE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.5238,
+            0.0909,
+            null
+          ],
+          "upgradeRate": 0.2727,
+          "shopBought": 10,
+          "shopOffered": 108
+        },
+        "JACK_OF_ALL_TRADES": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.1579,
+            0.3846,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 4,
+          "shopOffered": 128
+        },
+        "CATASTROPHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.0476,
+            0.2,
+            null
+          ],
+          "upgradeRate": 0.75,
+          "shopBought": 11,
+          "shopOffered": 134
+        },
+        "FASTEN": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.0556,
+            0,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 115
+        },
+        "EQUILIBRIUM": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.2,
+            0.4286,
+            null
+          ],
+          "upgradeRate": 0.2222,
+          "shopBought": 21,
+          "shopOffered": 123
+        },
+        "VOLLEY": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.1667,
+            0,
+            null
+          ],
+          "upgradeRate": 0.6667,
+          "shopBought": 1,
+          "shopOffered": 109
+        },
+        "PREP_TIME": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.0476,
+            0,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 109
+        },
+        "PRODUCTION": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.4286,
+            0.4615,
+            null
+          ],
+          "upgradeRate": 0.12,
+          "shopBought": 35,
+          "shopOffered": 111
+        },
+        "PROWESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.7,
+            0.5,
+            null
+          ],
+          "upgradeRate": 0.8788,
+          "shopBought": 46,
+          "shopOffered": 104
+        },
+        "FLASH_OF_STEEL": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.8235,
+            0.8889,
+            null
+          ],
+          "upgradeRate": 0.0943,
+          "shopBought": 82,
+          "shopOffered": 133
+        },
+        "DRAMATIC_ENTRANCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.7222,
+            0.4286,
+            null
+          ],
+          "upgradeRate": 0.1129,
+          "shopBought": 41,
+          "shopOffered": 125
+        },
+        "THE_BOMB": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 113
+        },
+        "STRATAGEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0.0833,
+            null
+          ],
+          "upgradeRate": 0.4444,
+          "shopBought": 5,
+          "shopOffered": 109
+        },
+        "PANIC_BUTTON": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.5789,
+            0.8333,
+            null
+          ],
+          "upgradeRate": 0.0769,
+          "shopBought": 48,
+          "shopOffered": 123
+        },
+        "PANACHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0.125,
+            null
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 3,
+          "shopOffered": 123
+        },
+        "PROLONG": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0.1667,
+            null
+          ],
+          "upgradeRate": 0.0769,
+          "shopBought": 6,
+          "shopOffered": 121
+        },
+        "ULTIMATE_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.3333,
+            0,
+            null
+          ],
+          "upgradeRate": 0.1111,
+          "shopBought": 6,
+          "shopOffered": 126
+        },
+        "IMPATIENCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 118
+        },
+        "AUTOMATION": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.2143,
+            0.375,
+            null
+          ],
+          "upgradeRate": 0.2609,
+          "shopBought": 14,
+          "shopOffered": 105
+        },
+        "THINKING_AHEAD": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.0667,
+            0,
+            null
+          ],
+          "upgradeRate": 0.2222,
+          "shopBought": 1,
+          "shopOffered": 123
+        },
+        "MIND_BLAST": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.5385,
+            0.25,
+            null
+          ],
+          "upgradeRate": 0.8,
+          "shopBought": 10,
+          "shopOffered": 116
+        },
+        "SEEKER_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.3,
+            0.2727,
+            null
+          ],
+          "upgradeRate": 0.0556,
+          "shopBought": 8,
+          "shopOffered": 104
+        },
+        "RESTLESSNESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 122
+        },
+        "THRUMMING_HATCHET": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.8571,
+            0.4167,
+            null
+          ],
+          "upgradeRate": 0.6591,
+          "shopBought": 23,
+          "shopOffered": 103
+        },
+        "DISCOVERY": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.8333,
+            0.75,
+            null
+          ],
+          "upgradeRate": 0.163,
+          "shopBought": 69,
+          "shopOffered": 102
+        },
+        "SHOCKWAVE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.8667,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5354,
+          "shopBought": 105,
+          "shopOffered": 128
+        },
+        "FINESSE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.4375,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2353,
+          "shopBought": 51,
+          "shopOffered": 106
+        },
+        "FISTICUFFS": {
+          "pool": "colorless",
+          "actPickRate": [
+            1,
+            1,
+            null
+          ],
+          "upgradeRate": 0.1855,
+          "shopBought": 98,
+          "shopOffered": 112
+        },
+        "DARK_SHACKLES": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.5,
+            1,
+            null
+          ],
+          "upgradeRate": 0.0515,
+          "shopBought": 82,
+          "shopOffered": 119
+        },
+        "PURITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.1111,
+            0.5,
+            null
+          ],
+          "upgradeRate": 0.1053,
+          "shopBought": 13,
+          "shopOffered": 97
+        },
+        "HIDDEN_GEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 1,
+          "shopOffered": 193
+        },
+        "ENTROPY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3636,
+          "shopBought": 11,
+          "shopOffered": 179
+        },
+        "REND": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.4,
+          "shopBought": 0,
+          "shopOffered": 162
+        },
+        "SCRAWL": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 20,
+          "shopOffered": 145
+        },
+        "MY_SHINIES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.125,
+          "shopBought": 6,
+          "shopOffered": 191
+        },
+        "BOLAS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1136,
+          "shopBought": 41,
+          "shopOffered": 187
+        },
+        "JACKPOT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8,
+          "shopBought": 29,
+          "shopOffered": 183
+        },
+        "THE_GAMBIT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 180
+        },
+        "ALCHEMIZE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1538,
+          "shopBought": 9,
+          "shopOffered": 165
+        },
+        "BEAT_DOWN": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 1,
+          "shopOffered": 163
+        },
+        "CALAMITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.75,
+          "shopBought": 43,
+          "shopOffered": 160
+        },
+        "SPLASH": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.375,
+          "shopBought": 3,
+          "shopOffered": 143
+        },
+        "MAYHEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6235,
+          "shopBought": 81,
+          "shopOffered": 179
+        },
+        "ETERNAL_ARMOR": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8737,
+          "shopBought": 89,
+          "shopOffered": 171
+        },
+        "NOSTALGIA": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 171
+        },
+        "HAND_OF_GREED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 171
+        },
+        "SECRET_TECHNIQUE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 168
+        },
+        "GOLD_AXE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 165
+        },
+        "SECRET_WEAPON": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 165
+        },
+        "ANOINTED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 161
+        },
+        "MASTER_OF_STRATEGY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.069,
+          "shopBought": 23,
+          "shopOffered": 159
+        },
+        "ROLLING_BOULDER": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2857,
+          "shopBought": 1,
+          "shopOffered": 145
+        },
+        "DEFEND_IRONCLAD": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1568,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "STRIKE_IRONCLAD": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1746,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "BASH": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2094,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "BREAK": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.7753,
+          "shopBought": 0,
+          "shopOffered": 0
+        }
+      }
+    },
+    "silent": {
+      "source": "https://spirenet.dev/data/#silent/cards",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/silent.json",
+      "cards": {
+        "SNAKEBITE": {
+          "pool": "class",
+          "actPickRate": [
+            0.699,
+            0.4268,
+            0.4185
+          ],
+          "upgradeRate": 0.6799,
+          "shopBought": 130,
+          "shopOffered": 442
+        },
+        "FLICK_FLACK": {
+          "pool": "class",
+          "actPickRate": [
+            0.0242,
+            0,
+            0.0072
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 2,
+          "shopOffered": 544
+        },
+        "CLOAK_AND_DAGGER": {
+          "pool": "class",
+          "actPickRate": [
+            0.2666,
+            0.1199,
+            0.1297
+          ],
+          "upgradeRate": 0.2971,
+          "shopBought": 18,
+          "shopOffered": 468
+        },
+        "ANTICIPATE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0035,
+            0.0392,
+            0.0774
+          ],
+          "upgradeRate": 0.7143,
+          "shopBought": 0,
+          "shopOffered": 432
+        },
+        "SUCKER_PUNCH": {
+          "pool": "class",
+          "actPickRate": [
+            0.0876,
+            0.0578,
+            0.1584
+          ],
+          "upgradeRate": 0.5288,
+          "shopBought": 6,
+          "shopOffered": 588
+        },
+        "PREDATOR": {
+          "pool": "class",
+          "actPickRate": [
+            0.0938,
+            0.0035,
+            0.029
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 7,
+          "shopOffered": 530
+        },
+        "DAGGER_SPRAY": {
+          "pool": "class",
+          "actPickRate": [
+            0.0031,
+            0,
+            0.0059
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 0,
+          "shopOffered": 542
+        },
+        "DAGGER_THROW": {
+          "pool": "class",
+          "actPickRate": [
+            0.2385,
+            0.0548,
+            0.1756
+          ],
+          "upgradeRate": 0.2601,
+          "shopBought": 28,
+          "shopOffered": 569
+        },
+        "SLICE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0506,
+            0.0207,
+            0.0389
+          ],
+          "upgradeRate": 0.3871,
+          "shopBought": 1,
+          "shopOffered": 531
+        },
+        "DEFLECT": {
+          "pool": "class",
+          "actPickRate": [
+            0.4136,
+            0.5243,
+            0.5415
+          ],
+          "upgradeRate": 0.3581,
+          "shopBought": 68,
+          "shopOffered": 444
+        },
+        "BACKFLIP": {
+          "pool": "class",
+          "actPickRate": [
+            0.752,
+            0.7409,
+            0.6165
+          ],
+          "upgradeRate": 0.2447,
+          "shopBought": 220,
+          "shopOffered": 439
+        },
+        "DEADLY_POISON": {
+          "pool": "class",
+          "actPickRate": [
+            0.4605,
+            0.1761,
+            0.3198
+          ],
+          "upgradeRate": 0.5915,
+          "shopBought": 83,
+          "shopOffered": 490
+        },
+        "PREPARED": {
+          "pool": "class",
+          "actPickRate": [
+            0.4216,
+            0.5723,
+            0.6787
+          ],
+          "upgradeRate": 0.7743,
+          "shopBought": 100,
+          "shopOffered": 453
+        },
+        "DODGE_AND_ROLL": {
+          "pool": "class",
+          "actPickRate": [
+            0.3654,
+            0.5036,
+            0.4826
+          ],
+          "upgradeRate": 0.4315,
+          "shopBought": 91,
+          "shopOffered": 430
+        },
+        "BLADE_DANCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0132,
+            0.0165,
+            0.0287
+          ],
+          "upgradeRate": 0.4,
+          "shopBought": 0,
+          "shopOffered": 458
+        },
+        "LEADING_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0463,
+            0.0165,
+            0.046
+          ],
+          "upgradeRate": 0.2375,
+          "shopBought": 1,
+          "shopOffered": 582
+        },
+        "UNTOUCHABLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0098,
+            0.1431,
+            0.1958
+          ],
+          "upgradeRate": 0.385,
+          "shopBought": 6,
+          "shopOffered": 461
+        },
+        "POISONED_STAB": {
+          "pool": "class",
+          "actPickRate": [
+            0.3316,
+            0.0578,
+            0.2019
+          ],
+          "upgradeRate": 0.4523,
+          "shopBought": 56,
+          "shopOffered": 523
+        },
+        "RICOCHET": {
+          "pool": "class",
+          "actPickRate": [
+            0.0215,
+            0.0292,
+            0.0647
+          ],
+          "upgradeRate": 0.3867,
+          "shopBought": 0,
+          "shopOffered": 589
+        },
+        "PIERCING_WAIL": {
+          "pool": "class",
+          "actPickRate": [
+            0.099,
+            0.2946,
+            0.3045
+          ],
+          "upgradeRate": 0.3154,
+          "shopBought": 5,
+          "shopOffered": 465
+        },
+        "INFINITE_BLADES": {
+          "pool": "class",
+          "actPickRate": [
+            0.2387,
+            0.1066,
+            0.1126
+          ],
+          "upgradeRate": 0.1341,
+          "shopBought": 45,
+          "shopOffered": 593
+        },
+        "FOOTWORK": {
+          "pool": "class",
+          "actPickRate": [
+            0.9602,
+            0.913,
+            0.7956
+          ],
+          "upgradeRate": 0.8932,
+          "shopBought": 479,
+          "shopOffered": 601
+        },
+        "ACCURACY": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.0435,
+          "shopBought": 1,
+          "shopOffered": 593
+        },
+        "NOXIOUS_FUMES": {
+          "pool": "class",
+          "actPickRate": [
+            0.9202,
+            0.8194,
+            0.7265
+          ],
+          "upgradeRate": 0.8105,
+          "shopBought": 324,
+          "shopOffered": 543
+        },
+        "SPEEDSTER": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0043,
+            0.0345
+          ],
+          "upgradeRate": 0.2581,
+          "shopBought": 1,
+          "shopOffered": 585
+        },
+        "PHANTOM_BLADES": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0046,
+            0.0136
+          ],
+          "upgradeRate": 0.0909,
+          "shopBought": 1,
+          "shopOffered": 546
+        },
+        "ACCELERANT": {
+          "pool": "class",
+          "actPickRate": [
+            0.6009,
+            0.5882,
+            0.4609
+          ],
+          "upgradeRate": 0.8936,
+          "shopBought": 267,
+          "shopOffered": 528
+        },
+        "FLECHETTES": {
+          "pool": "class",
+          "actPickRate": [
+            0.0132,
+            0.024,
+            0.0291
+          ],
+          "upgradeRate": 0.4815,
+          "shopBought": 0,
+          "shopOffered": 298
+        },
+        "BUBBLE_BUBBLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5598,
+            0.5638,
+            0.5366
+          ],
+          "upgradeRate": 0.4573,
+          "shopBought": 56,
+          "shopOffered": 191
+        },
+        "SIDESTEP": {
+          "pool": "class",
+          "actPickRate": [
+            0.0431,
+            0.2312,
+            0.2423
+          ],
+          "upgradeRate": 0.7815,
+          "shopBought": 8,
+          "shopOffered": 171
+        },
+        "MEMENTO_MORI": {
+          "pool": "class",
+          "actPickRate": [
+            0.2895,
+            0.1364,
+            0.148
+          ],
+          "upgradeRate": 0.3125,
+          "shopBought": 5,
+          "shopOffered": 243
+        },
+        "ESCAPE_PLAN": {
+          "pool": "class",
+          "actPickRate": [
+            0.6385,
+            0.7302,
+            0.5365
+          ],
+          "upgradeRate": 0.209,
+          "shopBought": 49,
+          "shopOffered": 182
+        },
+        "BACKSTAB": {
+          "pool": "class",
+          "actPickRate": [
+            0.4952,
+            0.1574,
+            0.1639
+          ],
+          "upgradeRate": 0.2487,
+          "shopBought": 13,
+          "shopOffered": 239
+        },
+        "PINPOINT": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.0163
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 0,
+          "shopOffered": 250
+        },
+        "CALCULATED_GAMBLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.8414,
+            0.9239,
+            0.875
+          ],
+          "upgradeRate": 0.5388,
+          "shopBought": 120,
+          "shopOffered": 171
+        },
+        "ECHOING_SLASH": {
+          "pool": "class",
+          "actPickRate": [
+            0.1461,
+            0.0054,
+            0
+          ],
+          "upgradeRate": 0.3243,
+          "shopBought": 3,
+          "shopOffered": 280
+        },
+        "HAND_TRICK": {
+          "pool": "class",
+          "actPickRate": [
+            0.0179,
+            0.0443,
+            0.1321
+          ],
+          "upgradeRate": 0.5957,
+          "shopBought": 0,
+          "shopOffered": 200
+        },
+        "MIRAGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.3091,
+            0.5236,
+            0.5747
+          ],
+          "upgradeRate": 0.2572,
+          "shopBought": 20,
+          "shopOffered": 187
+        },
+        "HAZE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6,
+            0.2637,
+            0.2952
+          ],
+          "upgradeRate": 0.9263,
+          "shopBought": 32,
+          "shopOffered": 189
+        },
+        "UP_MY_SLEEVE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0092,
+            0,
+            0.0058
+          ],
+          "upgradeRate": 0.0909,
+          "shopBought": 0,
+          "shopOffered": 168
+        },
+        "BOUNCING_FLASK": {
+          "pool": "class",
+          "actPickRate": [
+            0.5405,
+            0.1868,
+            0.4828
+          ],
+          "upgradeRate": 0.7148,
+          "shopBought": 32,
+          "shopOffered": 168
+        },
+        "PRECISE_CUT": {
+          "pool": "class",
+          "actPickRate": [
+            0.2922,
+            0.0214,
+            0.0059
+          ],
+          "upgradeRate": 0.1818,
+          "shopBought": 6,
+          "shopOffered": 290
+        },
+        "LEG_SWEEP": {
+          "pool": "class",
+          "actPickRate": [
+            0.7419,
+            0.6158,
+            0.6611
+          ],
+          "upgradeRate": 0.2674,
+          "shopBought": 59,
+          "shopOffered": 160
+        },
+        "DASH": {
+          "pool": "class",
+          "actPickRate": [
+            0.6439,
+            0.2584,
+            0.1698
+          ],
+          "upgradeRate": 0.3392,
+          "shopBought": 18,
+          "shopOffered": 267
+        },
+        "POUNCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2167,
+            0,
+            0
+          ],
+          "upgradeRate": 0.32,
+          "shopBought": 2,
+          "shopOffered": 274
+        },
+        "FINISHER": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.2222,
+          "shopBought": 0,
+          "shopOffered": 233
+        },
+        "HIDDEN_DAGGERS": {
+          "pool": "class",
+          "actPickRate": [
+            0.4597,
+            0.2738,
+            0.3297
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 20,
+          "shopOffered": 161
+        },
+        "EXPOSE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2664,
+            0.1111,
+            0.2229
+          ],
+          "upgradeRate": 0.208,
+          "shopBought": 5,
+          "shopOffered": 203
+        },
+        "ACROBATICS": {
+          "pool": "class",
+          "actPickRate": [
+            0.3614,
+            0.5281,
+            0.435
+          ],
+          "upgradeRate": 0.2692,
+          "shopBought": 27,
+          "shopOffered": 184
+        },
+        "BLUR": {
+          "pool": "class",
+          "actPickRate": [
+            0.4619,
+            0.548,
+            0.645
+          ],
+          "upgradeRate": 0.4306,
+          "shopBought": 39,
+          "shopOffered": 146
+        },
+        "EXPERTISE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6098,
+            0.5698,
+            0.3977
+          ],
+          "upgradeRate": 0.2849,
+          "shopBought": 58,
+          "shopOffered": 188
+        },
+        "REFLEX": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0588,
+            0.1236
+          ],
+          "upgradeRate": 0.5122,
+          "shopBought": 1,
+          "shopOffered": 183
+        },
+        "SKEWER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0056,
+            0,
+            0
+          ],
+          "upgradeRate": 0.2727,
+          "shopBought": 1,
+          "shopOffered": 279
+        },
+        "STRANGLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.078,
+            0.0056,
+            0
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 2,
+          "shopOffered": 278
+        },
+        "TACTICIAN": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0518,
+            0.1503
+          ],
+          "upgradeRate": 0.6042,
+          "shopBought": 0,
+          "shopOffered": 140
+        },
+        "ABRASIVE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6993,
+            0.6556,
+            0.5833
+          ],
+          "upgradeRate": 0.1152,
+          "shopBought": 4,
+          "shopOffered": 13
+        },
+        "ENVENOM": {
+          "pool": "class",
+          "actPickRate": [
+            0.141,
+            0.0959,
+            0.1667
+          ],
+          "upgradeRate": 0.7451,
+          "shopBought": 1,
+          "shopOffered": 19
+        },
+        "WELL_LAID_PLANS": {
+          "pool": "class",
+          "actPickRate": [
+            0.9281,
+            0.8075,
+            0.697
+          ],
+          "upgradeRate": 0.6438,
+          "shopBought": 3,
+          "shopOffered": 13
+        },
+        "AFTERIMAGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.9085,
+            0.8255,
+            0.8462
+          ],
+          "upgradeRate": 0.6431,
+          "shopBought": 3,
+          "shopOffered": 10
+        },
+        "MALAISE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6687,
+            0.5448,
+            0.64
+          ],
+          "upgradeRate": 0.8512,
+          "shopBought": 3,
+          "shopOffered": 16
+        },
+        "FAN_OF_KNIVES": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.007,
+            0
+          ],
+          "upgradeRate": 0.1429,
+          "shopBought": 0,
+          "shopOffered": 13
+        },
+        "TRACKING": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1538,
+          "shopBought": 0,
+          "shopOffered": 14
+        },
+        "ADRENALINE": {
+          "pool": "class",
+          "actPickRate": [
+            0.9058,
+            0.8311,
+            0.7812
+          ],
+          "upgradeRate": 0.1356,
+          "shopBought": 12,
+          "shopOffered": 19
+        },
+        "TOOLS_OF_THE_TRADE": {
+          "pool": "class",
+          "actPickRate": [
+            0.7754,
+            0.8151,
+            0.8529
+          ],
+          "upgradeRate": 0.5612,
+          "shopBought": 11,
+          "shopOffered": 14
+        },
+        "KNIFE_TRAP": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 18
+        },
+        "SHADOWMELD": {
+          "pool": "class",
+          "actPickRate": [
+            0.3379,
+            0.469,
+            0.5417
+          ],
+          "upgradeRate": 0.8832,
+          "shopBought": 0,
+          "shopOffered": 22
+        },
+        "THE_HUNT": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.125,
+          "shopBought": 0,
+          "shopOffered": 57
+        },
+        "BLADE_OF_INK": {
+          "pool": "class",
+          "actPickRate": [
+            0.2956,
+            0.1618,
+            0.6667
+          ],
+          "upgradeRate": 0.3696,
+          "shopBought": 1,
+          "shopOffered": 13
+        },
+        "MURDER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0079,
+            0,
+            0.0345
+          ],
+          "upgradeRate": 0.2857,
+          "shopBought": 0,
+          "shopOffered": 60
+        },
+        "BURST": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1,
+          "shopBought": 0,
+          "shopOffered": 20
+        },
+        "NIGHTMARE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 0,
+          "shopOffered": 20
+        },
+        "ASSASSINATE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5583,
+            0.527,
+            0.6111
+          ],
+          "upgradeRate": 0.1722,
+          "shopBought": 7,
+          "shopOffered": 64
+        },
+        "SERPENT_FORM": {
+          "pool": "class",
+          "actPickRate": [
+            0.3525,
+            0.2426,
+            0.2759
+          ],
+          "upgradeRate": 0.8208,
+          "shopBought": 2,
+          "shopOffered": 13
+        },
+        "STORM_OF_STEEL": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.0312
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 17
+        },
+        "BULLET_TIME": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 0,
+          "shopOffered": 15
+        },
+        "CORROSIVE_WAVE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 0,
+          "shopOffered": 19
+        },
+        "OUTBREAK": {
+          "pool": "class",
+          "actPickRate": [
+            0.4891,
+            0.2126,
+            0.3529
+          ],
+          "upgradeRate": 0.3894,
+          "shopBought": 0,
+          "shopOffered": 20
+        },
+        "GRAND_FINALE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 39
+        },
+        "MASTER_PLANNER": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 8
+        },
+        "SHADOW_STEP": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 0,
+          "shopOffered": 20
+        },
+        "ULTIMATE_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 139
+        },
+        "VOLLEY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 121
+        },
+        "PROWESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.9649,
+          "shopBought": 52,
+          "shopOffered": 122
+        },
+        "MAYHEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6377,
+          "shopBought": 65,
+          "shopOffered": 205
+        },
+        "SECRET_TECHNIQUE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 175
+        },
+        "THE_BOMB": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 129
+        },
+        "DARK_SHACKLES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0533,
+          "shopBought": 73,
+          "shopOffered": 127
+        },
+        "MIND_BLAST": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 125
+        },
+        "BOLAS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 220
+        },
+        "REND": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 170
+        },
+        "ROLLING_BOULDER": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 8,
+          "shopOffered": 169
+        },
+        "JACK_OF_ALL_TRADES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 146
+        },
+        "CATASTROPHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 144
+        },
+        "RESTLESSNESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 140
+        },
+        "PRODUCTION": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 12,
+          "shopOffered": 128
+        },
+        "AUTOMATION": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.4048,
+          "shopBought": 39,
+          "shopOffered": 124
+        },
+        "FISTICUFFS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2174,
+          "shopBought": 22,
+          "shopOffered": 124
+        },
+        "STRATAGEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1111,
+          "shopBought": 6,
+          "shopOffered": 124
+        },
+        "THINKING_AHEAD": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 2,
+          "shopOffered": 124
+        },
+        "SEEKER_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 124
+        },
+        "PREP_TIME": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 123
+        },
+        "SALVO": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 121
+        },
+        "THRUMMING_HATCHET": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5714,
+          "shopBought": 9,
+          "shopOffered": 113
+        },
+        "DISCOVERY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 5,
+          "shopOffered": 112
+        },
+        "PURITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 109
+        },
+        "HIDDEN_GEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 221
+        },
+        "JACKPOT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6667,
+          "shopBought": 3,
+          "shopOffered": 200
+        },
+        "MY_SHINIES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 198
+        },
+        "THE_GAMBIT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 195
+        },
+        "ENTROPY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 3,
+          "shopOffered": 191
+        },
+        "ETERNAL_ARMOR": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.9038,
+          "shopBought": 47,
+          "shopOffered": 188
+        },
+        "HAND_OF_GREED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 188
+        },
+        "BEAT_DOWN": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 188
+        },
+        "SECRET_WEAPON": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 187
+        },
+        "MASTER_OF_STRATEGY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0833,
+          "shopBought": 9,
+          "shopOffered": 183
+        },
+        "NOSTALGIA": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 178
+        },
+        "ALCHEMIZE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 177
+        },
+        "ANOINTED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 174
+        },
+        "SCRAWL": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 4,
+          "shopOffered": 172
+        },
+        "SPLASH": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 1,
+          "shopOffered": 170
+        },
+        "GOLD_AXE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 167
+        },
+        "CALAMITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 162
+        },
+        "SHOCKWAVE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 151
+        },
+        "DRAMATIC_ENTRANCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1739,
+          "shopBought": 19,
+          "shopOffered": 140
+        },
+        "FLASH_OF_STEEL": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1026,
+          "shopBought": 37,
+          "shopOffered": 139
+        },
+        "PANACHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.05,
+          "shopBought": 20,
+          "shopOffered": 135
+        },
+        "ULTIMATE_DEFEND": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1947,
+          "shopBought": 23,
+          "shopOffered": 134
+        },
+        "PANIC_BUTTON": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 132
+        },
+        "IMPATIENCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 0,
+          "shopOffered": 128
+        },
+        "FASTEN": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.7955,
+          "shopBought": 42,
+          "shopOffered": 126
+        },
+        "OMNISLICE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 6,
+          "shopOffered": 126
+        },
+        "PROLONG": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0952,
+          "shopBought": 17,
+          "shopOffered": 125
+        },
+        "EQUILIBRIUM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1,
+          "shopBought": 7,
+          "shopOffered": 122
+        },
+        "FINESSE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1867,
+          "shopBought": 73,
+          "shopOffered": 111
+        },
+        "SURVIVOR": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1256,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "DEFEND_SILENT": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1511,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "NEUTRALIZE": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.9551,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "STRIKE_SILENT": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2413,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "SUPPRESS": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.9771,
+          "shopBought": 0,
+          "shopOffered": 0
+        }
+      }
+    },
+    "regent": {
+      "source": "https://spirenet.dev/data/#regent/cards",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/regent.json",
+      "cards": {
+        "REFINE_BLADE": {
+          "pool": "class",
+          "actPickRate": [
+            0.1222,
+            0.0108,
+            0.0395
+          ],
+          "upgradeRate": 0.2231,
+          "shopBought": 5,
+          "shopOffered": 412
+        },
+        "ASTRAL_PULSE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0102,
+            0.0035,
+            0
+          ],
+          "upgradeRate": 0.2143,
+          "shopBought": 0,
+          "shopOffered": 475
+        },
+        "GUIDING_STAR": {
+          "pool": "class",
+          "actPickRate": [
+            0.4299,
+            0.1545,
+            0.13
+          ],
+          "upgradeRate": 0.249,
+          "shopBought": 38,
+          "shopOffered": 504
+        },
+        "WROUGHT_IN_WAR": {
+          "pool": "class",
+          "actPickRate": [
+            0.1861,
+            0,
+            0.0182
+          ],
+          "upgradeRate": 0.1938,
+          "shopBought": 15,
+          "shopOffered": 526
+        },
+        "PATTER": {
+          "pool": "class",
+          "actPickRate": [
+            0.1715,
+            0.0754,
+            0.1113
+          ],
+          "upgradeRate": 0.3802,
+          "shopBought": 13,
+          "shopOffered": 414
+        },
+        "COLLISION_COURSE": {
+          "pool": "class",
+          "actPickRate": [
+            0.577,
+            0.2755,
+            0.2143
+          ],
+          "upgradeRate": 0.2964,
+          "shopBought": 78,
+          "shopOffered": 519
+        },
+        "BEGONE": {
+          "pool": "class",
+          "actPickRate": [
+            0.325,
+            0.3309,
+            0.5122
+          ],
+          "upgradeRate": 0.2413,
+          "shopBought": 66,
+          "shopOffered": 387
+        },
+        "HIDDEN_CACHE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0947,
+            0.1511,
+            0.1735
+          ],
+          "upgradeRate": 0.3656,
+          "shopBought": 22,
+          "shopOffered": 430
+        },
+        "CLOAK_OF_STARS": {
+          "pool": "class",
+          "actPickRate": [
+            0.2152,
+            0.2226,
+            0.2656
+          ],
+          "upgradeRate": 0.318,
+          "shopBought": 10,
+          "shopOffered": 410
+        },
+        "COSMIC_INDIFFERENCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.4585,
+            0.365,
+            0.4741
+          ],
+          "upgradeRate": 0.304,
+          "shopBought": 16,
+          "shopOffered": 426
+        },
+        "SPOILS_OF_BATTLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.4392,
+            0.2233,
+            0.2782
+          ],
+          "upgradeRate": 0.2045,
+          "shopBought": 42,
+          "shopOffered": 404
+        },
+        "GLITTERSTREAM": {
+          "pool": "class",
+          "actPickRate": [
+            0.3944,
+            0.3107,
+            0.3627
+          ],
+          "upgradeRate": 0.4214,
+          "shopBought": 43,
+          "shopOffered": 429
+        },
+        "KNOW_THY_PLACE": {
+          "pool": "class",
+          "actPickRate": [
+            0.7837,
+            0.7396,
+            0.612
+          ],
+          "upgradeRate": 0.1806,
+          "shopBought": 210,
+          "shopOffered": 397
+        },
+        "CRESCENT_SPEAR": {
+          "pool": "class",
+          "actPickRate": [
+            0.0033,
+            0,
+            0.0022
+          ],
+          "upgradeRate": 0.1053,
+          "shopBought": 0,
+          "shopOffered": 518
+        },
+        "SOLAR_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.1503,
+            0.0745,
+            0.0751
+          ],
+          "upgradeRate": 0.5442,
+          "shopBought": 15,
+          "shopOffered": 539
+        },
+        "CELESTIAL_MIGHT": {
+          "pool": "class",
+          "actPickRate": [
+            0.0335,
+            0.0039,
+            0.0366
+          ],
+          "upgradeRate": 0.3571,
+          "shopBought": 5,
+          "shopOffered": 496
+        },
+        "CRUSH_UNDER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0462,
+            0.0155,
+            0.0113
+          ],
+          "upgradeRate": 0.2394,
+          "shopBought": 4,
+          "shopOffered": 495
+        },
+        "GATHER_LIGHT": {
+          "pool": "class",
+          "actPickRate": [
+            0.7467,
+            0.6118,
+            0.485
+          ],
+          "upgradeRate": 0.3268,
+          "shopBought": 131,
+          "shopOffered": 432
+        },
+        "GLOW": {
+          "pool": "class",
+          "actPickRate": [
+            0.2557,
+            0.4582,
+            0.5104
+          ],
+          "upgradeRate": 0.4793,
+          "shopBought": 72,
+          "shopOffered": 428
+        },
+        "PHOTON_CUT": {
+          "pool": "class",
+          "actPickRate": [
+            0.5911,
+            0.1725,
+            0.2722
+          ],
+          "upgradeRate": 0.8844,
+          "shopBought": 63,
+          "shopOffered": 501
+        },
+        "BLACK_HOLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.062,
+            0.0746,
+            0.1058
+          ],
+          "upgradeRate": 0.2676,
+          "shopBought": 3,
+          "shopOffered": 463
+        },
+        "PILLAR_OF_CREATION": {
+          "pool": "class",
+          "actPickRate": [
+            0.3217,
+            0.5369,
+            0.6205
+          ],
+          "upgradeRate": 0.7461,
+          "shopBought": 149,
+          "shopOffered": 451
+        },
+        "FURNACE": {
+          "pool": "class",
+          "actPickRate": [
+            0.1711,
+            0.032,
+            0.1029
+          ],
+          "upgradeRate": 0.1818,
+          "shopBought": 7,
+          "shopOffered": 467
+        },
+        "CHILD_OF_THE_STARS": {
+          "pool": "class",
+          "actPickRate": [
+            0.2035,
+            0.4491,
+            0.4279
+          ],
+          "upgradeRate": 0.5876,
+          "shopBought": 101,
+          "shopOffered": 471
+        },
+        "PARRY": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0149,
+            0.0417
+          ],
+          "upgradeRate": 0.3421,
+          "shopBought": 2,
+          "shopOffered": 446
+        },
+        "HEGEMONY": {
+          "pool": "class",
+          "actPickRate": [
+            0.3197,
+            0.165,
+            0.266
+          ],
+          "upgradeRate": 0.5198,
+          "shopBought": 6,
+          "shopOffered": 261
+        },
+        "PALE_BLUE_DOT": {
+          "pool": "class",
+          "actPickRate": [
+            0.0544,
+            0.3951,
+            0.4821
+          ],
+          "upgradeRate": 0.8487,
+          "shopBought": 90,
+          "shopOffered": 463
+        },
+        "ORBIT": {
+          "pool": "class",
+          "actPickRate": [
+            0.5043,
+            0.6,
+            0.5833
+          ],
+          "upgradeRate": 0.7945,
+          "shopBought": 166,
+          "shopOffered": 467
+        },
+        "CONVERGENCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.4569,
+            0.5516,
+            0.3943
+          ],
+          "upgradeRate": 0.4092,
+          "shopBought": 17,
+          "shopOffered": 196
+        },
+        "ALIGNMENT": {
+          "pool": "class",
+          "actPickRate": [
+            0.0041,
+            0.1554,
+            0.2099
+          ],
+          "upgradeRate": 0.4217,
+          "shopBought": 1,
+          "shopOffered": 201
+        },
+        "MONOLOGUE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.125,
+          "shopBought": 0,
+          "shopOffered": 199
+        },
+        "GLIMMER": {
+          "pool": "class",
+          "actPickRate": [
+            0.1964,
+            0.3902,
+            0.5189
+          ],
+          "upgradeRate": 0.3824,
+          "shopBought": 6,
+          "shopOffered": 152
+        },
+        "QUASAR": {
+          "pool": "class",
+          "actPickRate": [
+            0.5451,
+            0.4896,
+            0.6862
+          ],
+          "upgradeRate": 0.6601,
+          "shopBought": 41,
+          "shopOffered": 164
+        },
+        "DEVASTATE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0255,
+            0.0111,
+            0.0765
+          ],
+          "upgradeRate": 0.2609,
+          "shopBought": 0,
+          "shopOffered": 246
+        },
+        "CONQUEROR": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1111,
+          "shopBought": 0,
+          "shopOffered": 191
+        },
+        "SUMMON_FORTH": {
+          "pool": "class",
+          "actPickRate": [
+            0.0083,
+            0,
+            0
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 0,
+          "shopOffered": 178
+        },
+        "RESONANCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0085,
+            0.0443,
+            0.1361
+          ],
+          "upgradeRate": 0.5435,
+          "shopBought": 0,
+          "shopOffered": 164
+        },
+        "KINGLY_KICK": {
+          "pool": "class",
+          "actPickRate": [
+            0.2368,
+            0.019,
+            0.0311
+          ],
+          "upgradeRate": 0.3421,
+          "shopBought": 4,
+          "shopOffered": 243
+        },
+        "ROYAL_GAMBLE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0582,
+            0.1117
+          ],
+          "upgradeRate": 0.4091,
+          "shopBought": 0,
+          "shopOffered": 172
+        },
+        "SPECTRUM_SHIFT": {
+          "pool": "class",
+          "actPickRate": [
+            0.885,
+            0.8144,
+            0.7778
+          ],
+          "upgradeRate": 0.6995,
+          "shopBought": 247,
+          "shopOffered": 484
+        },
+        "STARDUST": {
+          "pool": "class",
+          "actPickRate": [
+            0.0216,
+            0.0492,
+            0.0847
+          ],
+          "upgradeRate": 0.3191,
+          "shopBought": 3,
+          "shopOffered": 253
+        },
+        "KNOCKOUT_BLOW": {
+          "pool": "class",
+          "actPickRate": [
+            0.0283,
+            0.0108,
+            0.0217
+          ],
+          "upgradeRate": 0.2273,
+          "shopBought": 0,
+          "shopOffered": 227
+        },
+        "TERRAFORMING": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 171
+        },
+        "MANIFEST_AUTHORITY": {
+          "pool": "class",
+          "actPickRate": [
+            0.9149,
+            0.8415,
+            0.774
+          ],
+          "upgradeRate": 0.5593,
+          "shopBought": 101,
+          "shopOffered": 188
+        },
+        "KINGLY_PUNCH": {
+          "pool": "class",
+          "actPickRate": [
+            0.1956,
+            0.0108,
+            0.0424
+          ],
+          "upgradeRate": 0.5342,
+          "shopBought": 12,
+          "shopOffered": 259
+        },
+        "SHINING_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6,
+            0.3218,
+            0.1676
+          ],
+          "upgradeRate": 0.5299,
+          "shopBought": 36,
+          "shopOffered": 249
+        },
+        "CHARGE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 153
+        },
+        "GAMMA_BLAST": {
+          "pool": "class",
+          "actPickRate": [
+            0.8744,
+            0.7382,
+            0.6044
+          ],
+          "upgradeRate": 0.2121,
+          "shopBought": 143,
+          "shopOffered": 278
+        },
+        "SUPERMASSIVE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2112,
+            0.2982,
+            0.355
+          ],
+          "upgradeRate": 0.3564,
+          "shopBought": 15,
+          "shopOffered": 251
+        },
+        "REFLECT": {
+          "pool": "class",
+          "actPickRate": [
+            0.5364,
+            0.3989,
+            0.3476
+          ],
+          "upgradeRate": 0.244,
+          "shopBought": 25,
+          "shopOffered": 170
+        },
+        "BULWARK": {
+          "pool": "class",
+          "actPickRate": [
+            0.8073,
+            0.4309,
+            0.4211
+          ],
+          "upgradeRate": 0.4099,
+          "shopBought": 37,
+          "shopOffered": 178
+        },
+        "RADIATE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0324,
+            0.0562
+          ],
+          "upgradeRate": 0.5455,
+          "shopBought": 0,
+          "shopOffered": 258
+        },
+        "LUNAR_BLAST": {
+          "pool": "class",
+          "actPickRate": [
+            0.5182,
+            0.4593,
+            0.3563
+          ],
+          "upgradeRate": 0.2425,
+          "shopBought": 29,
+          "shopOffered": 258
+        },
+        "PARTICLE_WALL": {
+          "pool": "class",
+          "actPickRate": [
+            0.4649,
+            0.6491,
+            0.5749
+          ],
+          "upgradeRate": 0.2287,
+          "shopBought": 47,
+          "shopOffered": 180
+        },
+        "PROPHESIZE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0179,
+            0.1638,
+            0.2209
+          ],
+          "upgradeRate": 0.1905,
+          "shopBought": 3,
+          "shopOffered": 163
+        },
+        "NEUTRON_AEGIS": {
+          "pool": "class",
+          "actPickRate": [
+            0.0667,
+            0.1893,
+            0.3684
+          ],
+          "upgradeRate": 0.7581,
+          "shopBought": 0,
+          "shopOffered": 16
+        },
+        "ROYALTIES": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 9
+        },
+        "THE_SMITH": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.2222,
+          "shopBought": 0,
+          "shopOffered": 19
+        },
+        "ARSENAL": {
+          "pool": "class",
+          "actPickRate": [
+            0.6735,
+            0.6129,
+            0.3636
+          ],
+          "upgradeRate": 0.9409,
+          "shopBought": 3,
+          "shopOffered": 7
+        },
+        "BUNDLE_OF_JOY": {
+          "pool": "class",
+          "actPickRate": [
+            0.528,
+            0.5263,
+            0.5938
+          ],
+          "upgradeRate": 0.3463,
+          "shopBought": 11,
+          "shopOffered": 40
+        },
+        "SWORD_SAGE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0065,
+            0.0435
+          ],
+          "upgradeRate": 0.4,
+          "shopBought": 0,
+          "shopOffered": 11
+        },
+        "GUARDS": {
+          "pool": "class",
+          "actPickRate": [
+            0.6306,
+            0.5882,
+            0.5484
+          ],
+          "upgradeRate": 0.113,
+          "shopBought": 10,
+          "shopOffered": 37
+        },
+        "DYING_STAR": {
+          "pool": "class",
+          "actPickRate": [
+            0.0196,
+            0.0395,
+            0
+          ],
+          "upgradeRate": 0.375,
+          "shopBought": 0,
+          "shopOffered": 16
+        },
+        "VOID_FORM": {
+          "pool": "class",
+          "actPickRate": [
+            0.6849,
+            0.6133,
+            0.5946
+          ],
+          "upgradeRate": 0.0485,
+          "shopBought": 3,
+          "shopOffered": 11
+        },
+        "COMET": {
+          "pool": "class",
+          "actPickRate": [
+            0.5586,
+            0.375,
+            0.3953
+          ],
+          "upgradeRate": 0.1445,
+          "shopBought": 4,
+          "shopOffered": 25
+        },
+        "GENESIS": {
+          "pool": "class",
+          "actPickRate": [
+            0.1408,
+            0.2759,
+            0.1778
+          ],
+          "upgradeRate": 0.3012,
+          "shopBought": 1,
+          "shopOffered": 10
+        },
+        "TYRANNY": {
+          "pool": "class",
+          "actPickRate": [
+            0.9618,
+            0.8214,
+            0.8065
+          ],
+          "upgradeRate": 0.9489,
+          "shopBought": 11,
+          "shopOffered": 16
+        },
+        "MAKE_IT_SO": {
+          "pool": "class",
+          "actPickRate": [
+            0.8169,
+            0.7792,
+            0.7
+          ],
+          "upgradeRate": 0.5298,
+          "shopBought": 12,
+          "shopOffered": 23
+        },
+        "BEAT_INTO_SHAPE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 20
+        },
+        "FOREGONE_CONCLUSION": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0844,
+            0.2188
+          ],
+          "upgradeRate": 0.4483,
+          "shopBought": 0,
+          "shopOffered": 25
+        },
+        "HEAVENLY_DRILL": {
+          "pool": "class",
+          "actPickRate": [
+            0.0972,
+            0.0616,
+            0.1852
+          ],
+          "upgradeRate": 0.2571,
+          "shopBought": 1,
+          "shopOffered": 38
+        },
+        "SEVEN_STARS": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1111,
+          "shopBought": 0,
+          "shopOffered": 25
+        },
+        "MONARCHS_GAZE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2574,
+            0.5646,
+            0.7576
+          ],
+          "upgradeRate": 0.5833,
+          "shopBought": 1,
+          "shopOffered": 10
+        },
+        "BOMBARDMENT": {
+          "pool": "class",
+          "actPickRate": [
+            0.7432,
+            0.6378,
+            0.7143
+          ],
+          "upgradeRate": 0.7386,
+          "shopBought": 15,
+          "shopOffered": 30
+        },
+        "SEEKING_EDGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0149,
+            0,
+            0
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 0,
+          "shopOffered": 7
+        },
+        "CRASH_LANDING": {
+          "pool": "class",
+          "actPickRate": [
+            0.3431,
+            0.1119,
+            0.069
+          ],
+          "upgradeRate": 0.125,
+          "shopBought": 0,
+          "shopOffered": 24
+        },
+        "I_AM_INVINCIBLE": {
+          "pool": "class",
+          "actPickRate": [
+            0.3279,
+            0.3613,
+            0.3
+          ],
+          "upgradeRate": 0.1371,
+          "shopBought": 1,
+          "shopOffered": 35
+        },
+        "HEIRLOOM_HAMMER": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.0667
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 0,
+          "shopOffered": 21
+        },
+        "BIG_BANG": {
+          "pool": "class",
+          "actPickRate": [
+            0.854,
+            0.8134,
+            0.8214
+          ],
+          "upgradeRate": 0.1449,
+          "shopBought": 15,
+          "shopOffered": 28
+        },
+        "DECISIONS_DECISIONS": {
+          "pool": "class",
+          "actPickRate": [
+            0.084,
+            0.168,
+            0.1471
+          ],
+          "upgradeRate": 0.1538,
+          "shopBought": 1,
+          "shopOffered": 28
+        },
+        "ULTIMATE_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.1,
+            0,
+            null
+          ],
+          "upgradeRate": 0.125,
+          "shopBought": 0,
+          "shopOffered": 122
+        },
+        "THINKING_AHEAD": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.0909,
+            0.6,
+            null
+          ],
+          "upgradeRate": 0.2143,
+          "shopBought": 3,
+          "shopOffered": 128
+        },
+        "DARK_SHACKLES": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.6923,
+            null,
+            null
+          ],
+          "upgradeRate": 0.046,
+          "shopBought": 73,
+          "shopOffered": 113
+        },
+        "DISCOVERY": {
+          "pool": "colorless",
+          "actPickRate": [
+            1,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5304,
+          "shopBought": 97,
+          "shopOffered": 118
+        },
+        "ULTIMATE_DEFEND": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.4,
+            0.6,
+            null
+          ],
+          "upgradeRate": 0.2475,
+          "shopBought": 12,
+          "shopOffered": 118
+        },
+        "SEEKER_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.2222,
+            0.1667,
+            null
+          ],
+          "upgradeRate": 0.2857,
+          "shopBought": 3,
+          "shopOffered": 113
+        },
+        "PROWESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.8,
+            0.8,
+            null
+          ],
+          "upgradeRate": 0.9474,
+          "shopBought": 62,
+          "shopOffered": 110
+        },
+        "STRATAGEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0.125,
+            null
+          ],
+          "upgradeRate": 0.3636,
+          "shopBought": 9,
+          "shopOffered": 137
+        },
+        "CATASTROPHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.1111,
+            0.4,
+            null
+          ],
+          "upgradeRate": 0.8889,
+          "shopBought": 31,
+          "shopOffered": 132
+        },
+        "PRODUCTION": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0.6667,
+            null
+          ],
+          "upgradeRate": 0.12,
+          "shopBought": 18,
+          "shopOffered": 116
+        },
+        "PURITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.1429,
+            0.1667,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 110
+        },
+        "EQUILIBRIUM": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            0.2,
+            null
+          ],
+          "upgradeRate": 0.75,
+          "shopBought": 3,
+          "shopOffered": 104
+        },
+        "FASTEN": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 3,
+          "shopOffered": 123
+        },
+        "SALVO": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 123
+        },
+        "PREP_TIME": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 113
+        },
+        "FINESSE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.8333,
+            1,
+            null
+          ],
+          "upgradeRate": 0.3614,
+          "shopBought": 68,
+          "shopOffered": 94
+        },
+        "RESTLESSNESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 128
+        },
+        "PROLONG": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.375,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1875,
+          "shopBought": 8,
+          "shopOffered": 116
+        },
+        "MIND_BLAST": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.2,
+            0,
+            null
+          ],
+          "upgradeRate": 0.8,
+          "shopBought": 2,
+          "shopOffered": 116
+        },
+        "THE_BOMB": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 109
+        },
+        "OMNISLICE": {
+          "pool": "colorless",
+          "actPickRate": [
+            1,
+            0,
+            null
+          ],
+          "upgradeRate": 0.2381,
+          "shopBought": 15,
+          "shopOffered": 133
+        },
+        "SHOCKWAVE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.625,
+            null,
+            null
+          ],
+          "upgradeRate": 0.4545,
+          "shopBought": 24,
+          "shopOffered": 130
+        },
+        "DRAMATIC_ENTRANCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            0.1667,
+            null
+          ],
+          "upgradeRate": 0.2353,
+          "shopBought": 9,
+          "shopOffered": 127
+        },
+        "IMPATIENCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 122
+        },
+        "THRUMMING_HATCHET": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.6667,
+            null,
+            null
+          ],
+          "upgradeRate": 0.625,
+          "shopBought": 7,
+          "shopOffered": 110
+        },
+        "VOLLEY": {
+          "pool": "colorless",
+          "actPickRate": [
+            0,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 103
+        },
+        "JACK_OF_ALL_TRADES": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.7143,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2083,
+          "shopBought": 14,
+          "shopOffered": 126
+        },
+        "AUTOMATION": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.3333,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5185,
+          "shopBought": 23,
+          "shopOffered": 108
+        },
+        "PANIC_BUTTON": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.6,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0625,
+          "shopBought": 8,
+          "shopOffered": 123
+        },
+        "PANACHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.6667,
+            null,
+            null
+          ],
+          "upgradeRate": 0.15,
+          "shopBought": 34,
+          "shopOffered": 122
+        },
+        "FLASH_OF_STEEL": {
+          "pool": "colorless",
+          "actPickRate": [
+            0.6,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2278,
+          "shopBought": 67,
+          "shopOffered": 119
+        },
+        "FISTICUFFS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5634,
+          "shopBought": 59,
+          "shopOffered": 133
+        },
+        "SECRET_TECHNIQUE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 181
+        },
+        "SCRAWL": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 5,
+          "shopOffered": 168
+        },
+        "NOSTALGIA": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 165
+        },
+        "MY_SHINIES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 196
+        },
+        "BEAT_DOWN": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 1,
+          "shopBought": 0,
+          "shopOffered": 187
+        },
+        "HAND_OF_GREED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 183
+        },
+        "ENTROPY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6939,
+          "shopBought": 49,
+          "shopOffered": 182
+        },
+        "BOLAS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 3,
+          "shopOffered": 182
+        },
+        "SECRET_WEAPON": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 182
+        },
+        "THE_GAMBIT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 182
+        },
+        "JACKPOT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6,
+          "shopBought": 32,
+          "shopOffered": 180
+        },
+        "ALCHEMIZE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 1,
+          "shopOffered": 179
+        },
+        "HIDDEN_GEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 176
+        },
+        "ANOINTED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 174
+        },
+        "SPLASH": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 1,
+          "shopOffered": 172
+        },
+        "MAYHEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.7945,
+          "shopBought": 67,
+          "shopOffered": 168
+        },
+        "REND": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 167
+        },
+        "ROLLING_BOULDER": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 159
+        },
+        "CALAMITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.7808,
+          "shopBought": 70,
+          "shopOffered": 156
+        },
+        "MASTER_OF_STRATEGY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 11,
+          "shopOffered": 156
+        },
+        "GOLD_AXE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 153
+        },
+        "ETERNAL_ARMOR": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.803,
+          "shopBought": 60,
+          "shopOffered": 151
+        },
+        "VENERATE": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1483,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "DEFEND_REGENT": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1328,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "FALLING_STAR": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.197,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "STRIKE_REGENT": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1771,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "METEOR_SHOWER": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5538,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "THE_SEALED_THRONE": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 1,
+          "shopBought": 0,
+          "shopOffered": 0
+        }
+      }
+    },
+    "necrobinder": {
+      "source": "https://spirenet.dev/data/#necrobinder/cards",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/necrobinder.json",
+      "cards": {
+        "WISP": {
+          "pool": "class",
+          "actPickRate": [
+            0.0309,
+            0.1512,
+            0.2052
+          ],
+          "upgradeRate": 0.3624,
+          "shopBought": 22,
+          "shopOffered": 619
+        },
+        "POKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.1925,
+            0.043,
+            0.0377
+          ],
+          "upgradeRate": 0.2395,
+          "shopBought": 16,
+          "shopOffered": 379
+        },
+        "NEGATIVE_PULSE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.0109
+          ],
+          "upgradeRate": 0.3243,
+          "shopBought": 0,
+          "shopOffered": 580
+        },
+        "SCOURGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0015,
+            0.0163,
+            0.0621
+          ],
+          "upgradeRate": 0.625,
+          "shopBought": 0,
+          "shopOffered": 603
+        },
+        "DRAIN_POWER": {
+          "pool": "class",
+          "actPickRate": [
+            0.2003,
+            0.0073,
+            0.0056
+          ],
+          "upgradeRate": 0.2105,
+          "shopBought": 27,
+          "shopOffered": 385
+        },
+        "SCULPTING_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0015,
+            0,
+            0.0061
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 390
+        },
+        "REAP": {
+          "pool": "class",
+          "actPickRate": [
+            0.5656,
+            0.2779,
+            0.1955
+          ],
+          "upgradeRate": 0.2518,
+          "shopBought": 110,
+          "shopOffered": 380
+        },
+        "PULL_AGGRO": {
+          "pool": "class",
+          "actPickRate": [
+            0.1593,
+            0.1434,
+            0.3579
+          ],
+          "upgradeRate": 0.4233,
+          "shopBought": 40,
+          "shopOffered": 603
+        },
+        "SNAP": {
+          "pool": "class",
+          "actPickRate": [
+            0.0079,
+            0,
+            0.0039
+          ],
+          "upgradeRate": 0.1562,
+          "shopBought": 0,
+          "shopOffered": 406
+        },
+        "GRAVE_WARDEN": {
+          "pool": "class",
+          "actPickRate": [
+            0.6043,
+            0.2842,
+            0.2656
+          ],
+          "upgradeRate": 0.3111,
+          "shopBought": 136,
+          "shopOffered": 593
+        },
+        "REAVE": {
+          "pool": "class",
+          "actPickRate": [
+            0.218,
+            0.0406,
+            0.0333
+          ],
+          "upgradeRate": 0.7188,
+          "shopBought": 27,
+          "shopOffered": 432
+        },
+        "BLIGHT_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.002
+          ],
+          "upgradeRate": 0.0909,
+          "shopBought": 0,
+          "shopOffered": 380
+        },
+        "AFTERLIFE": {
+          "pool": "class",
+          "actPickRate": [
+            0.3038,
+            0.1217,
+            0.2987
+          ],
+          "upgradeRate": 0.5672,
+          "shopBought": 18,
+          "shopOffered": 613
+        },
+        "GRAVEBLAST": {
+          "pool": "class",
+          "actPickRate": [
+            0.3744,
+            0.5129,
+            0.5964
+          ],
+          "upgradeRate": 0.2519,
+          "shopBought": 65,
+          "shopOffered": 381
+        },
+        "FEAR": {
+          "pool": "class",
+          "actPickRate": [
+            0.2944,
+            0.2974,
+            0.3597
+          ],
+          "upgradeRate": 0.6267,
+          "shopBought": 59,
+          "shopOffered": 404
+        },
+        "FLATTEN": {
+          "pool": "class",
+          "actPickRate": [
+            0.0493,
+            0.014,
+            0.0455
+          ],
+          "upgradeRate": 0.2632,
+          "shopBought": 8,
+          "shopOffered": 427
+        },
+        "INVOKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.472,
+            0.4071,
+            0.4681
+          ],
+          "upgradeRate": 0.7865,
+          "shopBought": 137,
+          "shopOffered": 575
+        },
+        "SOW": {
+          "pool": "class",
+          "actPickRate": [
+            0.0757,
+            0.0019,
+            0.0021
+          ],
+          "upgradeRate": 0.1389,
+          "shopBought": 6,
+          "shopOffered": 398
+        },
+        "DEFY": {
+          "pool": "class",
+          "actPickRate": [
+            0.9039,
+            0.8336,
+            0.7691
+          ],
+          "upgradeRate": 0.2179,
+          "shopBought": 477,
+          "shopOffered": 576
+        },
+        "DEFILE": {
+          "pool": "class",
+          "actPickRate": [
+            0.302,
+            0.0881,
+            0.1073
+          ],
+          "upgradeRate": 0.2668,
+          "shopBought": 40,
+          "shopOffered": 387
+        },
+        "COUNTDOWN": {
+          "pool": "class",
+          "actPickRate": [
+            0.0315,
+            0,
+            0.0599
+          ],
+          "upgradeRate": 0.2889,
+          "shopBought": 2,
+          "shopOffered": 419
+        },
+        "HAUNT": {
+          "pool": "class",
+          "actPickRate": [
+            0.0043,
+            0,
+            0.0327
+          ],
+          "upgradeRate": 0.2069,
+          "shopBought": 0,
+          "shopOffered": 466
+        },
+        "LETHALITY": {
+          "pool": "class",
+          "actPickRate": [
+            0.9467,
+            0.8443,
+            0.8278
+          ],
+          "upgradeRate": 0.8041,
+          "shopBought": 272,
+          "shopOffered": 393
+        },
+        "CALCIFY": {
+          "pool": "class",
+          "actPickRate": [
+            0.0089,
+            0.0302,
+            0.0788
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 3,
+          "shopOffered": 409
+        },
+        "FRIENDSHIP": {
+          "pool": "class",
+          "actPickRate": [
+            0.4737,
+            0.3971,
+            0.4059
+          ],
+          "upgradeRate": 0.3651,
+          "shopBought": 65,
+          "shopOffered": 423
+        },
+        "DANSE_MACABRE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2926,
+            0.4896,
+            0.6087
+          ],
+          "upgradeRate": 0.6585,
+          "shopBought": 116,
+          "shopOffered": 464
+        },
+        "SHROUD": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.0095
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 0,
+          "shopOffered": 415
+        },
+        "DEATHBRINGER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0876,
+            0.0605,
+            0.1564
+          ],
+          "upgradeRate": 0.2444,
+          "shopBought": 4,
+          "shopOffered": 212
+        },
+        "SEVERANCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6694,
+            0.4555,
+            0.4703
+          ],
+          "upgradeRate": 0.2681,
+          "shopBought": 64,
+          "shopOffered": 246
+        },
+        "BONE_SHARDS": {
+          "pool": "class",
+          "actPickRate": [
+            0.6092,
+            0.2077,
+            0.1198
+          ],
+          "upgradeRate": 0.6641,
+          "shopBought": 30,
+          "shopOffered": 247
+        },
+        "SLEIGHT_OF_FLESH": {
+          "pool": "class",
+          "actPickRate": [
+            0.1384,
+            0.2547,
+            0.2887
+          ],
+          "upgradeRate": 0.505,
+          "shopBought": 37,
+          "shopOffered": 463
+        },
+        "PUTREFY": {
+          "pool": "class",
+          "actPickRate": [
+            0.8837,
+            0.8585,
+            0.7921
+          ],
+          "upgradeRate": 0.3156,
+          "shopBought": 150,
+          "shopOffered": 212
+        },
+        "PAGESTORM": {
+          "pool": "class",
+          "actPickRate": [
+            0.2265,
+            0.4745,
+            0.3737
+          ],
+          "upgradeRate": 0.6161,
+          "shopBought": 97,
+          "shopOffered": 414
+        },
+        "CLEANSE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1429,
+          "shopBought": 0,
+          "shopOffered": 214
+        },
+        "BURY": {
+          "pool": "class",
+          "actPickRate": [
+            0.0628,
+            0.1071,
+            0.2067
+          ],
+          "upgradeRate": 0.5474,
+          "shopBought": 7,
+          "shopOffered": 244
+        },
+        "RIGHT_HAND_HAND": {
+          "pool": "class",
+          "actPickRate": [
+            0.2449,
+            0.2174,
+            0.1676
+          ],
+          "upgradeRate": 0.2367,
+          "shopBought": 18,
+          "shopOffered": 269
+        },
+        "DEATH_MARCH": {
+          "pool": "class",
+          "actPickRate": [
+            0.0166,
+            0.0053,
+            0.0361
+          ],
+          "upgradeRate": 0.3214,
+          "shopBought": 0,
+          "shopOffered": 229
+        },
+        "HIGH_FIVE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5619,
+            0.3188,
+            0.3048
+          ],
+          "upgradeRate": 0.3493,
+          "shopBought": 33,
+          "shopOffered": 218
+        },
+        "FETCH": {
+          "pool": "class",
+          "actPickRate": [
+            0.717,
+            0.6757,
+            0.5476
+          ],
+          "upgradeRate": 0.178,
+          "shopBought": 85,
+          "shopOffered": 242
+        },
+        "SPUR": {
+          "pool": "class",
+          "actPickRate": [
+            0.0806,
+            0.0867,
+            0.2038
+          ],
+          "upgradeRate": 0.8193,
+          "shopBought": 0,
+          "shopOffered": 227
+        },
+        "DEATHS_DOOR": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.0113
+          ],
+          "upgradeRate": 0.3636,
+          "shopBought": 0,
+          "shopOffered": 213
+        },
+        "DELAY": {
+          "pool": "class",
+          "actPickRate": [
+            0.6429,
+            0.4975,
+            0.4529
+          ],
+          "upgradeRate": 0.6866,
+          "shopBought": 41,
+          "shopOffered": 220
+        },
+        "NO_ESCAPE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 0,
+          "shopOffered": 216
+        },
+        "PARSE": {
+          "pool": "class",
+          "actPickRate": [
+            0.4256,
+            0.6784,
+            0.5579
+          ],
+          "upgradeRate": 0.234,
+          "shopBought": 51,
+          "shopOffered": 221
+        },
+        "DEBILITATE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5812,
+            0.6145,
+            0.5775
+          ],
+          "upgradeRate": 0.5212,
+          "shopBought": 89,
+          "shopOffered": 227
+        },
+        "SIC_EM": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.125,
+          "shopBought": 0,
+          "shopOffered": 252
+        },
+        "ENFEEBLING_TOUCH": {
+          "pool": "class",
+          "actPickRate": [
+            0.7803,
+            0.6897,
+            0.7076
+          ],
+          "upgradeRate": 0.2411,
+          "shopBought": 102,
+          "shopOffered": 191
+        },
+        "DIRGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.7202,
+            0.623,
+            0.7072
+          ],
+          "upgradeRate": 0.6296,
+          "shopBought": 72,
+          "shopOffered": 235
+        },
+        "VEILPIERCER": {
+          "pool": "class",
+          "actPickRate": [
+            0.1964,
+            0.0756,
+            0.0417
+          ],
+          "upgradeRate": 0.2439,
+          "shopBought": 9,
+          "shopOffered": 247
+        },
+        "CAPTURE_SPIRIT": {
+          "pool": "class",
+          "actPickRate": [
+            0.0372,
+            0.0112,
+            0.043
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 0,
+          "shopOffered": 204
+        },
+        "BORROWED_TIME": {
+          "pool": "class",
+          "actPickRate": [
+            0.6425,
+            0.6734,
+            0.5614
+          ],
+          "upgradeRate": 0.9231,
+          "shopBought": 95,
+          "shopOffered": 200
+        },
+        "RATTLE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.0058
+          ],
+          "upgradeRate": 0.2143,
+          "shopBought": 0,
+          "shopOffered": 252
+        },
+        "MELANCHOLY": {
+          "pool": "class",
+          "actPickRate": [
+            0.4934,
+            0.454,
+            0.3855
+          ],
+          "upgradeRate": 0.1497,
+          "shopBought": 38,
+          "shopOffered": 186
+        },
+        "DREDGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.7256,
+            0.9005,
+            0.9074
+          ],
+          "upgradeRate": 0.8109,
+          "shopBought": 140,
+          "shopOffered": 201
+        },
+        "PULL_FROM_BELOW": {
+          "pool": "class",
+          "actPickRate": [
+            0.4136,
+            0.6776,
+            0.6224
+          ],
+          "upgradeRate": 0.9128,
+          "shopBought": 85,
+          "shopOffered": 229
+        },
+        "SACRIFICE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6061,
+            0.587,
+            0.5667
+          ],
+          "upgradeRate": 0.1157,
+          "shopBought": 5,
+          "shopOffered": 22
+        },
+        "SENTRY_MODE": {
+          "pool": "class",
+          "actPickRate": [
+            0.5267,
+            0.3709,
+            0.4062
+          ],
+          "upgradeRate": 0.4172,
+          "shopBought": 2,
+          "shopOffered": 12
+        },
+        "EIDOLON": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.2727,
+          "shopBought": 0,
+          "shopOffered": 19
+        },
+        "THE_SCYTHE": {
+          "pool": "class",
+          "actPickRate": [
+            0.4436,
+            0.15,
+            0
+          ],
+          "upgradeRate": 0.2371,
+          "shopBought": 2,
+          "shopOffered": 31
+        },
+        "TRANSFIGURE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 30
+        },
+        "NEUROSURGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.8951,
+            0.7945,
+            0.697
+          ],
+          "upgradeRate": 0.1025,
+          "shopBought": 3,
+          "shopOffered": 14
+        },
+        "OBLIVION": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0071,
+            0
+          ],
+          "upgradeRate": 0.0588,
+          "shopBought": 0,
+          "shopOffered": 34
+        },
+        "SEANCE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 21
+        },
+        "DEMESNE": {
+          "pool": "class",
+          "actPickRate": [
+            0.8583,
+            0.8069,
+            0.8571
+          ],
+          "upgradeRate": 0.8051,
+          "shopBought": 8,
+          "shopOffered": 16
+        },
+        "SOUL_STORM": {
+          "pool": "class",
+          "actPickRate": [
+            0.0136,
+            0.0217,
+            0.0357
+          ],
+          "upgradeRate": 0.2143,
+          "shopBought": 0,
+          "shopOffered": 35
+        },
+        "SQUEEZE": {
+          "pool": "class",
+          "actPickRate": [
+            0.272,
+            0.271,
+            0.2121
+          ],
+          "upgradeRate": 0.1959,
+          "shopBought": 3,
+          "shopOffered": 25
+        },
+        "SHARED_FATE": {
+          "pool": "class",
+          "actPickRate": [
+            0.007,
+            0,
+            0.0938
+          ],
+          "upgradeRate": 0.1875,
+          "shopBought": 0,
+          "shopOffered": 21
+        },
+        "SPIRIT_OF_ASH": {
+          "pool": "class",
+          "actPickRate": [
+            0.4859,
+            0.6538,
+            0.6842
+          ],
+          "upgradeRate": 0.4112,
+          "shopBought": 5,
+          "shopOffered": 10
+        },
+        "DEVOUR_LIFE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 16
+        },
+        "BANSHEES_CRY": {
+          "pool": "class",
+          "actPickRate": [
+            0.6144,
+            0.7463,
+            0.6667
+          ],
+          "upgradeRate": 0.2578,
+          "shopBought": 8,
+          "shopOffered": 25
+        },
+        "UNDEATH": {
+          "pool": "class",
+          "actPickRate": [
+            0.3333,
+            0.2419,
+            0.3056
+          ],
+          "upgradeRate": 0.1881,
+          "shopBought": 2,
+          "shopOffered": 29
+        },
+        "END_OF_DAYS": {
+          "pool": "class",
+          "actPickRate": [
+            0.0077,
+            0,
+            0.0323
+          ],
+          "upgradeRate": 0.125,
+          "shopBought": 0,
+          "shopOffered": 23
+        },
+        "TIMES_UP": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 1,
+          "shopBought": 0,
+          "shopOffered": 39
+        },
+        "CALL_OF_THE_VOID": {
+          "pool": "class",
+          "actPickRate": [
+            0.6838,
+            0.6047,
+            0.5789
+          ],
+          "upgradeRate": 0.8792,
+          "shopBought": 5,
+          "shopOffered": 10
+        },
+        "ERADICATE": {
+          "pool": "class",
+          "actPickRate": [
+            0.9231,
+            0.7519,
+            0.4583
+          ],
+          "upgradeRate": 0.8679,
+          "shopBought": 15,
+          "shopOffered": 32
+        },
+        "NECRO_MASTERY": {
+          "pool": "class",
+          "actPickRate": [
+            0.3511,
+            0.1838,
+            0.3939
+          ],
+          "upgradeRate": 0.3368,
+          "shopBought": 1,
+          "shopOffered": 11
+        },
+        "REAPER_FORM": {
+          "pool": "class",
+          "actPickRate": [
+            0.4474,
+            0.5949,
+            0.6071
+          ],
+          "upgradeRate": 0.4033,
+          "shopBought": 3,
+          "shopOffered": 9
+        },
+        "REANIMATE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6815,
+            0.5912,
+            0.7917
+          ],
+          "upgradeRate": 0.3527,
+          "shopBought": 7,
+          "shopOffered": 17
+        },
+        "MISERY": {
+          "pool": "class",
+          "actPickRate": [
+            0.0567,
+            0.0077,
+            0
+          ],
+          "upgradeRate": 0.28,
+          "shopBought": 0,
+          "shopOffered": 30
+        },
+        "HANG": {
+          "pool": "class",
+          "actPickRate": [
+            0.0703,
+            0,
+            0.0312
+          ],
+          "upgradeRate": 0.375,
+          "shopBought": 0,
+          "shopOffered": 35
+        },
+        "EQUILIBRIUM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2857,
+          "shopBought": 2,
+          "shopOffered": 126
+        },
+        "FASTEN": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5556,
+          "shopBought": 4,
+          "shopOffered": 121
+        },
+        "SEEKER_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 1,
+          "shopBought": 0,
+          "shopOffered": 116
+        },
+        "SHOCKWAVE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5287,
+          "shopBought": 82,
+          "shopOffered": 115
+        },
+        "THRUMMING_HATCHET": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8462,
+          "shopBought": 7,
+          "shopOffered": 103
+        },
+        "THE_GAMBIT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 203
+        },
+        "MAYHEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5517,
+          "shopBought": 53,
+          "shopOffered": 200
+        },
+        "MY_SHINIES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 199
+        },
+        "ALCHEMIZE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 198
+        },
+        "JACKPOT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8043,
+          "shopBought": 42,
+          "shopOffered": 195
+        },
+        "BOLAS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 194
+        },
+        "SECRET_WEAPON": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 189
+        },
+        "HAND_OF_GREED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 186
+        },
+        "SECRET_TECHNIQUE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 0,
+          "shopOffered": 183
+        },
+        "ETERNAL_ARMOR": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.9565,
+          "shopBought": 62,
+          "shopOffered": 182
+        },
+        "MASTER_OF_STRATEGY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2222,
+          "shopBought": 6,
+          "shopOffered": 182
+        },
+        "ROLLING_BOULDER": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1765,
+          "shopBought": 10,
+          "shopOffered": 179
+        },
+        "HIDDEN_GEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 176
+        },
+        "ENTROPY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5263,
+          "shopBought": 15,
+          "shopOffered": 175
+        },
+        "BEAT_DOWN": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 172
+        },
+        "SCRAWL": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2857,
+          "shopBought": 2,
+          "shopOffered": 168
+        },
+        "GOLD_AXE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 2,
+          "shopOffered": 167
+        },
+        "SPLASH": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 2,
+          "shopOffered": 167
+        },
+        "ANOINTED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 165
+        },
+        "CALAMITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.76,
+          "shopBought": 20,
+          "shopOffered": 158
+        },
+        "REND": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 154
+        },
+        "NOSTALGIA": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6667,
+          "shopBought": 0,
+          "shopOffered": 151
+        },
+        "FINESSE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2935,
+          "shopBought": 83,
+          "shopOffered": 146
+        },
+        "PRODUCTION": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2667,
+          "shopBought": 23,
+          "shopOffered": 141
+        },
+        "DRAMATIC_ENTRANCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1818,
+          "shopBought": 7,
+          "shopOffered": 141
+        },
+        "OMNISLICE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0625,
+          "shopBought": 12,
+          "shopOffered": 139
+        },
+        "PREP_TIME": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.4444,
+          "shopBought": 8,
+          "shopOffered": 139
+        },
+        "ULTIMATE_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 138
+        },
+        "VOLLEY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6154,
+          "shopBought": 8,
+          "shopOffered": 131
+        },
+        "MIND_BLAST": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 3,
+          "shopOffered": 130
+        },
+        "THE_BOMB": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 130
+        },
+        "FLASH_OF_STEEL": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1739,
+          "shopBought": 43,
+          "shopOffered": 129
+        },
+        "THINKING_AHEAD": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1111,
+          "shopBought": 1,
+          "shopOffered": 128
+        },
+        "SALVO": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 1,
+          "shopOffered": 128
+        },
+        "JACK_OF_ALL_TRADES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 126
+        },
+        "DARK_SHACKLES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1098,
+          "shopBought": 74,
+          "shopOffered": 124
+        },
+        "PANIC_BUTTON": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0652,
+          "shopBought": 41,
+          "shopOffered": 124
+        },
+        "AUTOMATION": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2308,
+          "shopBought": 21,
+          "shopOffered": 124
+        },
+        "FISTICUFFS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2453,
+          "shopBought": 46,
+          "shopOffered": 123
+        },
+        "STRATAGEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5455,
+          "shopBought": 6,
+          "shopOffered": 121
+        },
+        "CATASTROPHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 12,
+          "shopOffered": 119
+        },
+        "PANACHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.16,
+          "shopBought": 22,
+          "shopOffered": 118
+        },
+        "ULTIMATE_DEFEND": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1494,
+          "shopBought": 7,
+          "shopOffered": 116
+        },
+        "RESTLESSNESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 114
+        },
+        "PROLONG": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 0,
+          "shopOffered": 113
+        },
+        "PURITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 111
+        },
+        "IMPATIENCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 111
+        },
+        "DISCOVERY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2683,
+          "shopBought": 33,
+          "shopOffered": 109
+        },
+        "PROWESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.931,
+          "shopBought": 25,
+          "shopOffered": 109
+        },
+        "BODYGUARD": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.7317,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "UNLEASH": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1426,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "DEFEND_NECROBINDER": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1394,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "STRIKE_NECROBINDER": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1863,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "FORBIDDEN_GRIMOIRE": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 1,
+          "shopBought": 0,
+          "shopOffered": 0
+        }
+      }
+    },
+    "defect": {
+      "source": "https://spirenet.dev/data/#defect/cards",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/defect.json",
+      "cards": {
+        "CHARGE_BATTERY": {
+          "pool": "class",
+          "actPickRate": [
+            0.6023,
+            0.4909,
+            0.4642
+          ],
+          "upgradeRate": 0.2072,
+          "shopBought": 189,
+          "shopOffered": 576
+        },
+        "UPROAR": {
+          "pool": "class",
+          "actPickRate": [
+            0.1867,
+            0.2,
+            0.3111
+          ],
+          "upgradeRate": 0.2695,
+          "shopBought": 25,
+          "shopOffered": 437
+        },
+        "COOLHEADED": {
+          "pool": "class",
+          "actPickRate": [
+            0.5488,
+            0.5078,
+            0.509
+          ],
+          "upgradeRate": 0.3386,
+          "shopBought": 220,
+          "shopOffered": 616
+        },
+        "SWEEPING_BEAM": {
+          "pool": "class",
+          "actPickRate": [
+            0.0269,
+            0.0233,
+            0.0624
+          ],
+          "upgradeRate": 0.3478,
+          "shopBought": 1,
+          "shopOffered": 382
+        },
+        "TURBO": {
+          "pool": "class",
+          "actPickRate": [
+            0.0889,
+            0.3955,
+            0.4281
+          ],
+          "upgradeRate": 0.2961,
+          "shopBought": 131,
+          "shopOffered": 565
+        },
+        "HOTFIX": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0016,
+            0.0246
+          ],
+          "upgradeRate": 0.2586,
+          "shopBought": 0,
+          "shopOffered": 559
+        },
+        "COLD_SNAP": {
+          "pool": "class",
+          "actPickRate": [
+            0.6785,
+            0.4795,
+            0.3652
+          ],
+          "upgradeRate": 0.1753,
+          "shopBought": 121,
+          "shopOffered": 422
+        },
+        "BOOST_AWAY": {
+          "pool": "class",
+          "actPickRate": [
+            0.494,
+            0.4913,
+            0.4803
+          ],
+          "upgradeRate": 0.2427,
+          "shopBought": 192,
+          "shopOffered": 603
+        },
+        "BARRAGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.2303,
+            0.2063,
+            0.3209
+          ],
+          "upgradeRate": 0.4085,
+          "shopBought": 47,
+          "shopOffered": 399
+        },
+        "HOLOGRAM": {
+          "pool": "class",
+          "actPickRate": [
+            0.5047,
+            0.7098,
+            0.7087
+          ],
+          "upgradeRate": 0.4752,
+          "shopBought": 380,
+          "shopOffered": 641
+        },
+        "LIGHTNING_ROD": {
+          "pool": "class",
+          "actPickRate": [
+            0.4574,
+            0.1527,
+            0.152
+          ],
+          "upgradeRate": 0.4085,
+          "shopBought": 91,
+          "shopOffered": 594
+        },
+        "MOMENTUM_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.1674,
+            0.0746,
+            0.0891
+          ],
+          "upgradeRate": 0.3378,
+          "shopBought": 10,
+          "shopOffered": 382
+        },
+        "FOCUSED_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0321,
+            0.0399,
+            0.0939
+          ],
+          "upgradeRate": 0.5929,
+          "shopBought": 0,
+          "shopOffered": 371
+        },
+        "CLAW": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0118,
+            0.0311
+          ],
+          "upgradeRate": 0.3594,
+          "shopBought": 0,
+          "shopOffered": 369
+        },
+        "BEAM_CELL": {
+          "pool": "class",
+          "actPickRate": [
+            0.449,
+            0.3982,
+            0.4509
+          ],
+          "upgradeRate": 0.5517,
+          "shopBought": 111,
+          "shopOffered": 390
+        },
+        "LEAP": {
+          "pool": "class",
+          "actPickRate": [
+            0.2492,
+            0.1096,
+            0.142
+          ],
+          "upgradeRate": 0.271,
+          "shopBought": 34,
+          "shopOffered": 599
+        },
+        "GO_FOR_THE_EYES": {
+          "pool": "class",
+          "actPickRate": [
+            0.8104,
+            0.6814,
+            0.6057
+          ],
+          "upgradeRate": 0.4397,
+          "shopBought": 194,
+          "shopOffered": 359
+        },
+        "COMPILE_DRIVER": {
+          "pool": "class",
+          "actPickRate": [
+            0.4283,
+            0.4753,
+            0.4401
+          ],
+          "upgradeRate": 0.211,
+          "shopBought": 83,
+          "shopOffered": 426
+        },
+        "BALL_LIGHTNING": {
+          "pool": "class",
+          "actPickRate": [
+            0.1977,
+            0.0239,
+            0.0252
+          ],
+          "upgradeRate": 0.1527,
+          "shopBought": 29,
+          "shopOffered": 378
+        },
+        "GUNK_UP": {
+          "pool": "class",
+          "actPickRate": [
+            0.13,
+            0.078,
+            0.1344
+          ],
+          "upgradeRate": 0.3018,
+          "shopBought": 3,
+          "shopOffered": 427
+        },
+        "LOOP": {
+          "pool": "class",
+          "actPickRate": [
+            0.106,
+            0.2584,
+            0.2954
+          ],
+          "upgradeRate": 0.7452,
+          "shopBought": 34,
+          "shopOffered": 369
+        },
+        "BULK_UP": {
+          "pool": "class",
+          "actPickRate": [
+            0.7702,
+            0.5407,
+            0.4299
+          ],
+          "upgradeRate": 0.9521,
+          "shopBought": 149,
+          "shopOffered": 370
+        },
+        "HAILSTORM": {
+          "pool": "class",
+          "actPickRate": [
+            0.3047,
+            0.3125,
+            0.2885
+          ],
+          "upgradeRate": 0.2803,
+          "shopBought": 54,
+          "shopOffered": 393
+        },
+        "SUBROUTINE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0087,
+            0.2431,
+            0.464
+          ],
+          "upgradeRate": 0.537,
+          "shopBought": 32,
+          "shopOffered": 385
+        },
+        "THUNDER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0242,
+            0.0526,
+            0.0704
+          ],
+          "upgradeRate": 0.3208,
+          "shopBought": 3,
+          "shopOffered": 356
+        },
+        "CAPACITOR": {
+          "pool": "class",
+          "actPickRate": [
+            0.2869,
+            0.4724,
+            0.5845
+          ],
+          "upgradeRate": 0.5402,
+          "shopBought": 120,
+          "shopOffered": 369
+        },
+        "STORM": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0144,
+            0.0773
+          ],
+          "upgradeRate": 0.3095,
+          "shopBought": 4,
+          "shopOffered": 359
+        },
+        "FERAL": {
+          "pool": "class",
+          "actPickRate": [
+            0.0457,
+            0.3156,
+            0.4135
+          ],
+          "upgradeRate": 0.6777,
+          "shopBought": 48,
+          "shopOffered": 412
+        },
+        "COMPACT": {
+          "pool": "class",
+          "actPickRate": [
+            0.0556,
+            0.399,
+            0.513
+          ],
+          "upgradeRate": 0.2751,
+          "shopBought": 23,
+          "shopOffered": 170
+        },
+        "DOUBLE_ENERGY": {
+          "pool": "class",
+          "actPickRate": [
+            0.0087,
+            0.1792,
+            0.1787
+          ],
+          "upgradeRate": 0.5426,
+          "shopBought": 1,
+          "shopOffered": 163
+        },
+        "ROCKET_PUNCH": {
+          "pool": "class",
+          "actPickRate": [
+            0.716,
+            0.7078,
+            0.7485
+          ],
+          "upgradeRate": 0.6533,
+          "shopBought": 162,
+          "shopOffered": 380
+        },
+        "SCAVENGE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0043,
+            0.0852,
+            0.1872
+          ],
+          "upgradeRate": 0.4167,
+          "shopBought": 3,
+          "shopOffered": 152
+        },
+        "NULL": {
+          "pool": "class",
+          "actPickRate": [
+            0.6336,
+            0.3091,
+            0.3298
+          ],
+          "upgradeRate": 0.7333,
+          "shopBought": 55,
+          "shopOffered": 352
+        },
+        "FIGHT_THROUGH": {
+          "pool": "class",
+          "actPickRate": [
+            0.6903,
+            0.5773,
+            0.4792
+          ],
+          "upgradeRate": 0.2075,
+          "shopBought": 49,
+          "shopOffered": 183
+        },
+        "CHILL": {
+          "pool": "class",
+          "actPickRate": [
+            0.8991,
+            0.715,
+            0.4194
+          ],
+          "upgradeRate": 0.1405,
+          "shopBought": 85,
+          "shopOffered": 148
+        },
+        "SMOKESTACK": {
+          "pool": "class",
+          "actPickRate": [
+            0.0273,
+            0.0619,
+            0.1737
+          ],
+          "upgradeRate": 0.3125,
+          "shopBought": 10,
+          "shopOffered": 362
+        },
+        "ITERATION": {
+          "pool": "class",
+          "actPickRate": [
+            0.2193,
+            0.4953,
+            0.3523
+          ],
+          "upgradeRate": 0.275,
+          "shopBought": 107,
+          "shopOffered": 417
+        },
+        "GLASSWORK": {
+          "pool": "class",
+          "actPickRate": [
+            0.5378,
+            0.2271,
+            0.1277
+          ],
+          "upgradeRate": 0.2112,
+          "shopBought": 13,
+          "shopOffered": 195
+        },
+        "FTL": {
+          "pool": "class",
+          "actPickRate": [
+            0.7872,
+            0.6321,
+            0.4536
+          ],
+          "upgradeRate": 0.1824,
+          "shopBought": 139,
+          "shopOffered": 328
+        },
+        "TEMPEST": {
+          "pool": "class",
+          "actPickRate": [
+            0.0046,
+            0.0045,
+            0.0053
+          ],
+          "upgradeRate": 0.2273,
+          "shopBought": 0,
+          "shopOffered": 134
+        },
+        "SUNDER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0307,
+            0.019,
+            0.0266
+          ],
+          "upgradeRate": 0.2857,
+          "shopBought": 1,
+          "shopOffered": 378
+        },
+        "SHADOW_SHIELD": {
+          "pool": "class",
+          "actPickRate": [
+            0.5302,
+            0.2423,
+            0.305
+          ],
+          "upgradeRate": 0.2568,
+          "shopBought": 11,
+          "shopOffered": 167
+        },
+        "BOOT_SEQUENCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.7919,
+            0.5423,
+            0.4236
+          ],
+          "upgradeRate": 0.1911,
+          "shopBought": 60,
+          "shopOffered": 170
+        },
+        "OVERCLOCK": {
+          "pool": "class",
+          "actPickRate": [
+            0.6368,
+            0.7179,
+            0.6736
+          ],
+          "upgradeRate": 0.4414,
+          "shopBought": 62,
+          "shopOffered": 175
+        },
+        "DARKNESS": {
+          "pool": "class",
+          "actPickRate": [
+            0.0045,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1,
+          "shopBought": 0,
+          "shopOffered": 159
+        },
+        "SCRAPE": {
+          "pool": "class",
+          "actPickRate": [
+            0.0086,
+            0.0547,
+            0.0811
+          ],
+          "upgradeRate": 0.3469,
+          "shopBought": 0,
+          "shopOffered": 328
+        },
+        "TESLA_COIL": {
+          "pool": "class",
+          "actPickRate": [
+            0.1096,
+            0.065,
+            0.0459
+          ],
+          "upgradeRate": 0.2537,
+          "shopBought": 0,
+          "shopOffered": 358
+        },
+        "FUSION": {
+          "pool": "class",
+          "actPickRate": [
+            0.029,
+            0.1215,
+            0.1755
+          ],
+          "upgradeRate": 0.2771,
+          "shopBought": 6,
+          "shopOffered": 183
+        },
+        "CHAOS": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0.0053
+          ],
+          "upgradeRate": 0.1765,
+          "shopBought": 0,
+          "shopOffered": 143
+        },
+        "SKIM": {
+          "pool": "class",
+          "actPickRate": [
+            0.3498,
+            0.5598,
+            0.569
+          ],
+          "upgradeRate": 0.2905,
+          "shopBought": 24,
+          "shopOffered": 174
+        },
+        "REFRACT": {
+          "pool": "class",
+          "actPickRate": [
+            0.381,
+            0.118,
+            0.0695
+          ],
+          "upgradeRate": 0.1623,
+          "shopBought": 21,
+          "shopOffered": 338
+        },
+        "SYNTHESIS": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0052,
+            0
+          ],
+          "upgradeRate": 0.1053,
+          "shopBought": 0,
+          "shopOffered": 344
+        },
+        "WHITE_NOISE": {
+          "pool": "class",
+          "actPickRate": [
+            0.1429,
+            0.3622,
+            0.4246
+          ],
+          "upgradeRate": 0.424,
+          "shopBought": 22,
+          "shopOffered": 174
+        },
+        "GLACIER": {
+          "pool": "class",
+          "actPickRate": [
+            0.9227,
+            0.7701,
+            0.6012
+          ],
+          "upgradeRate": 0.1701,
+          "shopBought": 104,
+          "shopOffered": 165
+        },
+        "SYNCHRONIZE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0058,
+            0.0387
+          ],
+          "upgradeRate": 0.625,
+          "shopBought": 0,
+          "shopOffered": 176
+        },
+        "CREATIVE_AI": {
+          "pool": "class",
+          "actPickRate": [
+            0.1212,
+            0.2281,
+            0.1852
+          ],
+          "upgradeRate": 0.4167,
+          "shopBought": 0,
+          "shopOffered": 13
+        },
+        "TRASH_TO_TREASURE": {
+          "pool": "class",
+          "actPickRate": [
+            0.3312,
+            0.4132,
+            0.4412
+          ],
+          "upgradeRate": 0.141,
+          "shopBought": 4,
+          "shopOffered": 15
+        },
+        "SPINNER": {
+          "pool": "class",
+          "actPickRate": [
+            0.4521,
+            0.2529,
+            0.2895
+          ],
+          "upgradeRate": 0.0763,
+          "shopBought": 1,
+          "shopOffered": 17
+        },
+        "ICE_LANCE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6235,
+            0.4615,
+            0.4412
+          ],
+          "upgradeRate": 0.134,
+          "shopBought": 6,
+          "shopOffered": 26
+        },
+        "METEOR_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0.0184,
+            0.0606
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 33
+        },
+        "BUFFER": {
+          "pool": "class",
+          "actPickRate": [
+            0.5208,
+            0.5185,
+            0.6389
+          ],
+          "upgradeRate": 0.8883,
+          "shopBought": 3,
+          "shopOffered": 16
+        },
+        "FLAK_CANNON": {
+          "pool": "class",
+          "actPickRate": [
+            0.795,
+            0.6857,
+            0.5676
+          ],
+          "upgradeRate": 0.1094,
+          "shopBought": 12,
+          "shopOffered": 20
+        },
+        "SHATTER": {
+          "pool": "class",
+          "actPickRate": [
+            0.0345,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1538,
+          "shopBought": 0,
+          "shopOffered": 38
+        },
+        "HYPERBEAM": {
+          "pool": "class",
+          "actPickRate": [
+            0.0068,
+            0,
+            0.0303
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 0,
+          "shopOffered": 34
+        },
+        "SUPERCRITICAL": {
+          "pool": "class",
+          "actPickRate": [
+            0.3399,
+            0.4326,
+            0.6098
+          ],
+          "upgradeRate": 0.109,
+          "shopBought": 8,
+          "shopOffered": 31
+        },
+        "COOLANT": {
+          "pool": "class",
+          "actPickRate": [
+            0.7124,
+            0.5695,
+            0.5484
+          ],
+          "upgradeRate": 0.7957,
+          "shopBought": 7,
+          "shopOffered": 13
+        },
+        "ALL_FOR_ONE": {
+          "pool": "class",
+          "actPickRate": [
+            0.6846,
+            0.5844,
+            0.6452
+          ],
+          "upgradeRate": 0.1282,
+          "shopBought": 11,
+          "shopOffered": 34
+        },
+        "DEFRAGMENT": {
+          "pool": "class",
+          "actPickRate": [
+            0.8321,
+            0.7784,
+            0.9333
+          ],
+          "upgradeRate": 0.9327,
+          "shopBought": 7,
+          "shopOffered": 16
+        },
+        "CONSUMING_SHADOW": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.1111,
+          "shopBought": 0,
+          "shopOffered": 7
+        },
+        "ECHO_FORM": {
+          "pool": "class",
+          "actPickRate": [
+            0.9688,
+            0.9343,
+            0.8235
+          ],
+          "upgradeRate": 0.0659,
+          "shopBought": 8,
+          "shopOffered": 13
+        },
+        "VOLTAIC": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 31
+        },
+        "REBOOT": {
+          "pool": "class",
+          "actPickRate": [
+            0.3684,
+            0.3067,
+            0.303
+          ],
+          "upgradeRate": 0.1138,
+          "shopBought": 3,
+          "shopOffered": 24
+        },
+        "MULTI_CAST": {
+          "pool": "class",
+          "actPickRate": [
+            0,
+            0,
+            0
+          ],
+          "upgradeRate": 0.4286,
+          "shopBought": 0,
+          "shopOffered": 26
+        },
+        "HELIX_DRILL": {
+          "pool": "class",
+          "actPickRate": [
+            0.3065,
+            0.3939,
+            0.4595
+          ],
+          "upgradeRate": 0.2319,
+          "shopBought": 4,
+          "shopOffered": 25
+        },
+        "ADAPTIVE_STRIKE": {
+          "pool": "class",
+          "actPickRate": [
+            0.1062,
+            0.0935,
+            0.0741
+          ],
+          "upgradeRate": 0.2222,
+          "shopBought": 1,
+          "shopOffered": 22
+        },
+        "MODDED": {
+          "pool": "class",
+          "actPickRate": [
+            0.5448,
+            0.625,
+            0.8
+          ],
+          "upgradeRate": 0.6842,
+          "shopBought": 15,
+          "shopOffered": 29
+        },
+        "MACHINE_LEARNING": {
+          "pool": "class",
+          "actPickRate": [
+            0.6917,
+            0.6479,
+            0.6829
+          ],
+          "upgradeRate": 0.7911,
+          "shopBought": 4,
+          "shopOffered": 9
+        },
+        "SIGNAL_BOOST": {
+          "pool": "class",
+          "actPickRate": [
+            0.0208,
+            0.0547,
+            0.1163
+          ],
+          "upgradeRate": 0.4,
+          "shopBought": 0,
+          "shopOffered": 31
+        },
+        "GENETIC_ALGORITHM": {
+          "pool": "class",
+          "actPickRate": [
+            0.1974,
+            0.0692,
+            0
+          ],
+          "upgradeRate": 0.0714,
+          "shopBought": 0,
+          "shopOffered": 32
+        },
+        "RAINBOW": {
+          "pool": "class",
+          "actPickRate": [
+            0.0362,
+            0.0214,
+            0.1111
+          ],
+          "upgradeRate": 0.0909,
+          "shopBought": 0,
+          "shopOffered": 23
+        },
+        "PROLONG": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0909,
+          "shopBought": 3,
+          "shopOffered": 118
+        },
+        "SEEKER_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1875,
+          "shopBought": 13,
+          "shopOffered": 111
+        },
+        "MY_SHINIES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 1,
+          "shopOffered": 206
+        },
+        "BOLAS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1429,
+          "shopBought": 17,
+          "shopOffered": 201
+        },
+        "HIDDEN_GEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 1,
+          "shopOffered": 197
+        },
+        "ENTROPY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6812,
+          "shopBought": 67,
+          "shopOffered": 191
+        },
+        "ETERNAL_ARMOR": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8627,
+          "shopBought": 98,
+          "shopOffered": 186
+        },
+        "JACKPOT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8673,
+          "shopBought": 93,
+          "shopOffered": 183
+        },
+        "THE_GAMBIT": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 183
+        },
+        "SECRET_WEAPON": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 2,
+          "shopOffered": 180
+        },
+        "NOSTALGIA": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 180
+        },
+        "HAND_OF_GREED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 1,
+          "shopOffered": 177
+        },
+        "MAYHEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6029,
+          "shopBought": 60,
+          "shopOffered": 176
+        },
+        "ANOINTED": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 176
+        },
+        "ALCHEMIZE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0909,
+          "shopBought": 3,
+          "shopOffered": 175
+        },
+        "MASTER_OF_STRATEGY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.075,
+          "shopBought": 32,
+          "shopOffered": 174
+        },
+        "SECRET_TECHNIQUE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 174
+        },
+        "BEAT_DOWN": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 171
+        },
+        "GOLD_AXE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.4,
+          "shopBought": 3,
+          "shopOffered": 168
+        },
+        "CALAMITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.69,
+          "shopBought": 99,
+          "shopOffered": 166
+        },
+        "SPLASH": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2,
+          "shopBought": 0,
+          "shopOffered": 162
+        },
+        "ROLLING_BOULDER": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.36,
+          "shopBought": 18,
+          "shopOffered": 161
+        },
+        "REND": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1667,
+          "shopBought": 0,
+          "shopOffered": 159
+        },
+        "SCRAWL": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3256,
+          "shopBought": 40,
+          "shopOffered": 157
+        },
+        "FLASH_OF_STEEL": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0959,
+          "shopBought": 69,
+          "shopOffered": 145
+        },
+        "JACK_OF_ALL_TRADES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5,
+          "shopBought": 1,
+          "shopOffered": 145
+        },
+        "CATASTROPHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.5714,
+          "shopBought": 6,
+          "shopOffered": 144
+        },
+        "ULTIMATE_DEFEND": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 3,
+          "shopOffered": 141
+        },
+        "DRAMATIC_ENTRANCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 4,
+          "shopOffered": 140
+        },
+        "PANACHE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3448,
+          "shopBought": 53,
+          "shopOffered": 137
+        },
+        "SHOCKWAVE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8049,
+          "shopBought": 40,
+          "shopOffered": 137
+        },
+        "MIND_BLAST": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6875,
+          "shopBought": 10,
+          "shopOffered": 130
+        },
+        "DARK_SHACKLES": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0645,
+          "shopBought": 28,
+          "shopOffered": 128
+        },
+        "RESTLESSNESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 128
+        },
+        "ULTIMATE_STRIKE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0964,
+          "shopBought": 0,
+          "shopOffered": 123
+        },
+        "IMPATIENCE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 0,
+          "shopOffered": 123
+        },
+        "THE_BOMB": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 0,
+          "shopOffered": 122
+        },
+        "FISTICUFFS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0714,
+          "shopBought": 48,
+          "shopOffered": 121
+        },
+        "THINKING_AHEAD": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1429,
+          "shopBought": 1,
+          "shopOffered": 120
+        },
+        "VOLLEY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 120
+        },
+        "PREP_TIME": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.3333,
+          "shopBought": 3,
+          "shopOffered": 119
+        },
+        "FASTEN": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.25,
+          "shopBought": 5,
+          "shopOffered": 117
+        },
+        "OMNISLICE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.6,
+          "shopBought": 3,
+          "shopOffered": 117
+        },
+        "EQUILIBRIUM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.05,
+          "shopBought": 15,
+          "shopOffered": 116
+        },
+        "PANIC_BUTTON": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 116
+        },
+        "PRODUCTION": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 5,
+          "shopOffered": 115
+        },
+        "SALVO": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 115
+        },
+        "STRATAGEM": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.119,
+          "shopBought": 39,
+          "shopOffered": 114
+        },
+        "THRUMMING_HATCHET": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8182,
+          "shopBought": 10,
+          "shopOffered": 114
+        },
+        "AUTOMATION": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.325,
+          "shopBought": 34,
+          "shopOffered": 109
+        },
+        "PURITY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0,
+          "shopBought": 0,
+          "shopOffered": 109
+        },
+        "PROWESS": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.8649,
+          "shopBought": 70,
+          "shopOffered": 105
+        },
+        "FINESSE": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.0556,
+          "shopBought": 67,
+          "shopOffered": 104
+        },
+        "DISCOVERY": {
+          "pool": "colorless",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.2045,
+          "shopBought": 40,
+          "shopOffered": 103
+        },
+        "DEFEND_DEFECT": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1191,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "ZAP": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.4411,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "STRIKE_DEFECT": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1619,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "DUALCAST": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 0.1208,
+          "shopBought": 0,
+          "shopOffered": 0
+        },
+        "BIASED_COGNITION": {
+          "pool": "class",
+          "actPickRate": [
+            null,
+            null,
+            null
+          ],
+          "upgradeRate": 1,
+          "shopBought": 0,
+          "shopOffered": 0
+        }
+      }
+    }
+  }
+}

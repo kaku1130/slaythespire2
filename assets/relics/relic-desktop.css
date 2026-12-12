@@ -163,3 +163,43 @@ html body main#main-content#main-content .catalog-relic-card .relic-pool-name {d
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
  html body main#main-content#main-content .catalog-relic-card .relic-pool-name {display:block}
 }
+
+/* Character-specific ancient choice rates sit at the bottom of each relic card. */
+html body main#main-content#main-content#main-content#main-content#main-content#main-content .catalog-relic-card:has(>.relic-ancient-rates){grid-template-rows:auto auto minmax(0,1fr) auto}
+html body main#main-content#main-content#main-content#main-content#main-content#main-content .catalog-relic-card:has(>.relic-ancient-rates):has(>.catalog-source-links){grid-template-rows:auto auto minmax(0,1fr) auto auto}
+html body main#main-content .catalog-relic-card>.relic-ancient-rates{grid-area:4 / 1 / 5 / 2;align-self:end;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:10px 0 0;border-top:1px solid #354454;container:relic-rates / inline-size}
+html body main#main-content .catalog-relic-card:has(>.catalog-source-links)>.relic-ancient-rates{grid-row:5 / 6}
+html body main#main-content .relic-rate-metric>h3{margin:0 0 8px;color:#aab6c4;font:600 14px/1.4 Arial,"Microsoft JhengHei",sans-serif;text-align:center}
+html body main#main-content .relic-rate-metric>dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;margin:0;padding:0}
+html body main#main-content .relic-role-rate{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+html body main#main-content .relic-role-rate>dt{display:flex;align-items:center;justify-content:center;margin:0;padding:0}
+html body main#main-content .relic-role-rate img{display:block;width:28px;height:28px;object-fit:contain;margin:0}
+html body main#main-content .relic-role-rate>dd{width:100%;min-width:0;min-height:22px;margin:0;padding:0;color:var(--role-color);font:700 clamp(11px,4.4cqw,16px)/1.4 Arial,sans-serif;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+@container relic-rates (max-width:260px){html body main#main-content .relic-rate-metric>dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+html body main#main-content .relic-rate-metric+.relic-rate-metric{margin-top:12px;padding-top:10px;border-top:1px solid #35445488}
+html body main#main-content .relic-rate-sort,html body main#main-content .relic-rate-icon{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:34px;height:50px;min-height:50px;margin:0;padding:2px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--role-color)}
+html body main#main-content .relic-rate-sort{cursor:pointer}
+html body main#main-content .relic-rate-sort:is(:hover,[aria-pressed=true]){border-color:var(--role-color);background:color-mix(in srgb,var(--role-color) 18%,transparent);box-shadow:0 0 7px color-mix(in srgb,var(--role-color) 35%,transparent)}
+html body main#main-content .relic-rate-sort:focus-visible{outline:2px solid var(--role-color);outline-offset:2px}
+html body main#main-content[data-relic-sort] .relic-section{display:none!important}
+html body main#main-content .relic-sorted-catalog:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;width:100%;min-width:0;margin:0 0 28px}
+html body main#main-content .relic-rate-sort-status{margin:0 0 12px;color:#c5a2e8;font:600 16px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+
+/* Four mutually exclusive acquisition categories replace character Pool filters. */
+html body main#main-content#main-content#main-content .relic-filters>.catalog-filter-rows{display:grid;grid-template-columns:minmax(0,1fr)}
+html body main#main-content #relic-filter-category{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;min-width:0}
+html body main#main-content#main-content#main-content #relic-filter-category>button{border-color:var(--selection-color);font-weight:700;padding-inline:4px;font-size:clamp(12px,4.5cqw,16px)}
+html body main#main-content#main-content#main-content .relic-ancient-subfilters .relic-ancient-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;--selection-color:#c5a2e8;--button-accent:#c5a2e8}
+
+html body main#main-content .relic-category-block{container-type:inline-size}
+
+/* Make the remembered character sort visible on every matching card icon. */
+html body main#main-content .relic-rate-sort{position:relative}
+html body main#main-content .relic-rate-sort[aria-pressed=true]::after{content:'✓';position:absolute;right:1px;top:1px;color:var(--role-color);font:700 11px/1 Arial,sans-serif;pointer-events:none}
+
+/* Acquisition categories use their supplied icons. */
+html body main#main-content #relic-filter-category>button{display:flex;align-items:center;justify-content:center}
+html body main#main-content #relic-filter-category .relic-category-icon{display:block;width:32px;height:32px;object-fit:contain;margin:0}
+html body main#main-content .relic-ancient-subfilters{container-type:inline-size}
+@container (min-width:456px){html body main#main-content#main-content#main-content .relic-ancient-subfilters .relic-ancient-menu{grid-template-columns:repeat(8,minmax(0,1fr))}}

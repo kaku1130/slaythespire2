@@ -11295,9 +11295,419 @@
         }
       ],
       "sourceEn": "https://sts2.untapped.gg/en/relics/ancient/neows-sacrifice"
+    },
+    {
+      "id": "SONG_BOW",
+      "pool": "Fool",
+      "rarity": "Starter",
+      "name": "歌曲之弓",
+      "nameEn": "Song Bow",
+      "image": "song_bow",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/song_bow.png",
+      "description": "Start each combat with 6 Aim.",
+      "descriptionClean": "Start each combat with 6 Aim.",
+      "descEn": "Start each combat with 6 Aim.",
+      "descEnParts": [
+        {
+          "text": "Start each combat with ",
+          "version": false
+        },
+        {
+          "text": "6",
+          "color": "#87ceeb",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Aim",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/fool/song-bow",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/fool/song-bow",
+      "beta": true
+    },
+    {
+      "id": "STORYTELLER",
+      "pool": "Fool",
+      "rarity": "Starter",
+      "name": "說書人",
+      "nameEn": "Storyteller",
+      "image": "storyteller",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/storyteller.png",
+      "description": "Start each combat with 12 Aim. At the end of your turn, gain 3 Aim.",
+      "descriptionClean": "Start each combat with 12 Aim. At the end of your turn, gain 3 Aim.",
+      "descEn": "Start each combat with 12 Aim. At the end of your turn, gain 3 Aim.",
+      "descEnParts": [
+        {
+          "text": "Start each combat with ",
+          "version": false
+        },
+        {
+          "text": "12",
+          "color": "#87ceeb",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Aim",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ". At the end of your turn, gain ",
+          "version": false
+        },
+        {
+          "text": "3",
+          "color": "#87ceeb",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Aim",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/fool/storyteller",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/fool/storyteller",
+      "beta": true
+    },
+    {
+      "id": "EXERCISE_MAT",
+      "pool": "Fool",
+      "rarity": "Common",
+      "name": "健身墊",
+      "nameEn": "Exercise Mat",
+      "image": "exercise_mat",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/exercise_mat.png",
+      "description": "Start each combat with 6 Stretch.",
+      "descriptionClean": "Start each combat with 6 Stretch.",
+      "descEn": "Start each combat with 6 Stretch.",
+      "descEnParts": [
+        {
+          "text": "Start each combat with ",
+          "version": false
+        },
+        {
+          "text": "6",
+          "color": "#87ceeb",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Stretch",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/fool/exercise-mat",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/fool/exercise-mat",
+      "beta": true
+    },
+    {
+      "id": "OCARINA",
+      "pool": "Fool",
+      "rarity": "Uncommon",
+      "name": "陶笛",
+      "nameEn": "Ocarina",
+      "image": "ocarina",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/ocarina.png",
+      "description": "At the start of each combat, add a random “Wah”, “Cho”, or “Ki” card into your Hand.",
+      "descriptionClean": "At the start of each combat, add a random “Wah”, “Cho”, or “Ki” card into your Hand.",
+      "descEn": "At the start of each combat, add a random “Wah”, “Cho”, or “Ki” card into your Hand.",
+      "descEnParts": [
+        {
+          "text": "At the start of each combat, add a random “Wah”, “Cho”, or “Ki” card into your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/fool/ocarina",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/fool/ocarina",
+      "beta": true
+    },
+    {
+      "id": "WHITTLING_KNIFE",
+      "pool": "Fool",
+      "rarity": "Uncommon",
+      "name": "削木刀",
+      "nameEn": "Whittling Knife",
+      "image": "whittling_knife",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/whittling_knife.png",
+      "description": "Whenever you shuffle your Draw Pile, gain 5 Aim.",
+      "descriptionClean": "Whenever you shuffle your Draw Pile, gain 5 Aim.",
+      "descEn": "Whenever you shuffle your Draw Pile, gain 5 Aim.",
+      "descEnParts": [
+        {
+          "text": "Whenever you shuffle your ",
+          "version": false
+        },
+        {
+          "text": "Draw Pile",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ", gain ",
+          "version": false
+        },
+        {
+          "text": "5",
+          "color": "#87ceeb",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Aim",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/fool/whittling-knife",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/fool/whittling-knife",
+      "beta": true
+    },
+    {
+      "id": "CONDUCTORS_BATON",
+      "pool": "Fool",
+      "rarity": "Rare",
+      "name": "指揮棒",
+      "nameEn": "Conductor's Baton",
+      "image": "conductors_baton",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/conductors_baton.png",
+      "description": "When you gain every Melody, receive 25% less attack damage until your next turn.",
+      "descriptionClean": "When you gain every Melody, receive 25% less attack damage until your next turn.",
+      "descEn": "When you gain every Melody, receive 25% less attack damage until your next turn.",
+      "descEnParts": [
+        {
+          "text": "When you gain every ",
+          "version": false
+        },
+        {
+          "text": "Melody",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ", receive ",
+          "version": false
+        },
+        {
+          "text": "25%",
+          "color": "#87ceeb",
+          "version": false
+        },
+        {
+          "text": " less attack damage until your next turn.",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/fool/conductors-baton",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/fool/conductors-baton",
+      "beta": true
+    },
+    {
+      "id": "FERTILIZER",
+      "pool": "Fool",
+      "rarity": "Rare",
+      "name": "肥料",
+      "nameEn": "Fertilizer",
+      "image": "fertilizer",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/fertilizer.png",
+      "description": "Whenever you create a Sadness, gain 1 Strength.",
+      "descriptionClean": "Whenever you create a Sadness, gain 1 Strength.",
+      "descEn": "Whenever you create a Sadness, gain 1 Strength.",
+      "descEnParts": [
+        {
+          "text": "Whenever you create a ",
+          "version": false
+        },
+        {
+          "text": "Sadness",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ", gain ",
+          "version": false
+        },
+        {
+          "text": "1",
+          "color": "#87ceeb",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Strength",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/fool/fertilizer",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/fool/fertilizer",
+      "beta": true
+    },
+    {
+      "id": "TWINE",
+      "pool": "Fool",
+      "rarity": "Rare",
+      "name": "合股線",
+      "nameEn": "Twine",
+      "image": "twine",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/twine.png",
+      "description": "Whenever you Dislodge an Arrow, gain 4 Block.",
+      "descriptionClean": "Whenever you Dislodge an Arrow, gain 4 Block.",
+      "descEn": "Whenever you Dislodge an Arrow, gain 4 Block.",
+      "descEnParts": [
+        {
+          "text": "Whenever you ",
+          "version": false
+        },
+        {
+          "text": "Dislodge",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " an ",
+          "version": false
+        },
+        {
+          "text": "Arrow",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ", gain ",
+          "version": false
+        },
+        {
+          "text": "4",
+          "color": "#87ceeb",
+          "version": false
+        },
+        {
+          "text": " ",
+          "version": false
+        },
+        {
+          "text": "Block",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/fool/twine",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/fool/twine",
+      "beta": true
+    },
+    {
+      "id": "BIZARRE_LAMP",
+      "pool": "Fool",
+      "rarity": "Shop",
+      "name": "奇怪的燈",
+      "nameEn": "Bizarre Lamp",
+      "image": "bizarre_lamp",
+      "imagePath": "https://sts2json.untapped.gg/art/relics/bizarre_lamp.png",
+      "description": "At the start of each combat, add a Joy and a Sadness into your Hand.",
+      "descriptionClean": "At the start of each combat, add a Joy and a Sadness into your Hand.",
+      "descEn": "At the start of each combat, add a Joy and a Sadness into your Hand.",
+      "descEnParts": [
+        {
+          "text": "At the start of each combat, add a ",
+          "version": false
+        },
+        {
+          "text": "Joy",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " and a ",
+          "version": false
+        },
+        {
+          "text": "Sadness",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": " into your ",
+          "version": false
+        },
+        {
+          "text": "Hand",
+          "color": "#efc851",
+          "version": false
+        },
+        {
+          "text": ".",
+          "version": false
+        }
+      ],
+      "sourceEn": "https://sts2.untapped.gg/en/relics/shop/bizarre-lamp",
+      "sourceZh": "https://sts2.untapped.gg/zh/relics/shop/bizarre-lamp",
+      "beta": true
     }
   ],
   "englishNameSource": "https://slaythespire2.net/relic",
   "englishSource": "https://sts2.untapped.gg/en/relics",
-  "descriptionSource": "https://sts2.untapped.gg/en/relics"
+  "descriptionSource": "https://sts2.untapped.gg/en/relics",
+  "foolSource": {
+    "source": "https://sts2.untapped.gg/en/relics/fool",
+    "checkedAt": "2026-12-12T07:42:15.949Z",
+    "count": 9
+  }
 }

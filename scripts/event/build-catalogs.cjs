@@ -43,6 +43,7 @@ for(const kind of Object.keys(kinds).filter(kind=>!only||kind===only)){const nam
 
  if(['relic','potion'].includes(kind)) html=html.replace('</body>','<link rel="stylesheet" href="assets/'+kind+'s/'+kind+'-desktop.css"></body>');
  if(kind==='relic') html=html.replace('</body>','<style>'+require('../relic/relic-card.cjs').styles+'</style></body>');
+ if(kind==='relic'){const version=require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/relics/relic-stats.js')).digest('hex').slice(0,12);html=html.replace('</body>','<script src="assets/relics/relic-stats.js?v='+version+'"></script></body>');}
  require('../cards/desktop-page-css.cjs').writeDesktopPage(name,html);}
 }
 module.exports=buildCatalogs;
