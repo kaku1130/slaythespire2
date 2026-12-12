@@ -52,7 +52,7 @@ function render(content,items){
  const articles=new Map([...content.matchAll(/<article\b[^>]*id="([^"]+)"[\s\S]*?<\/article>/g)].map(m=>[m[1],m[0]]));
  const {order,names,englishNames,iconPath}=require('./ancient-relics.cjs');
  const renderCards=members=>'<div class="catalog">'+members.map(x=>formatCatalogCard(articles.get(x.id).replace('class="entry relic"','class="entry relic catalog-relic-card" data-relic-id="'+x.id+'"'),x,{imageSourceLink:true}).replace('</article>',require('./render-spirenet-relic-stats.cjs')(x.id)+'</article>')).join('')+'</div>';
- const catalogGroups=[['Ancient','Ancient','#c5a2e8'],['Shop','Shop','#00d3bd'],['Event','Event','#f472b6'],['Starter','Starter','#aab6c4']];
+ const catalogGroups=[['Ancient','Ancient','#c5a2e8'],['Shop','Shop','#00d3bd'],['Event','Event','#60a5fa'],['Starter','Starter','#aab6c4']];
  return catalogGroups.map(([pool,label,color])=>{
   const members=items.filter(x=>relicCategory(x)===pool).sort(compare);
   const body=pool==='Ancient'?Object.keys(order).map(slug=>{

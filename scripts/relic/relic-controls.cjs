@@ -1,5 +1,5 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
-const categoryColors={Ancient:'#c5a2e8',Shop:'#00d3bd',Event:'#f472b6',Starter:'#aab6c4'};
+const categoryColors={Ancient:'#c5a2e8',Shop:'#00d3bd',Event:'#60a5fa',Starter:'#aab6c4'};
 const categoryIcons={Ancient:'assets/relics/icons/ancients/neow.webp',Shop:'assets/relics/icons/categories/shop.png',Event:'assets/relics/icons/categories/event.png',Starter:'assets/relics/images/burning_blood.webp'};
 const categoryButtons=Object.entries(categoryColors).map(([value,color])=>'<button type="button" data-catalog-filter="relicCategory" value="'+value+'" aria-pressed="'+(value==='Ancient')+'" style="--selection-color:'+color+';--button-accent:'+color+'" aria-label="'+value+'" title="'+value+'">'+(categoryIcons[value]?'<img class="relic-category-icon" src="'+categoryIcons[value]+'" alt="" width="32" height="32">':value)+'</button>').join('');
 const controls='<div class="catalog-filter-rows" lang="en"><div class="catalog-filter-row relic-category-block"><div class="catalog-filter-buttons" id="relic-filter-category" role="group" aria-label="遺物分類">'+categoryButtons+'</div></div><div class="relic-ancient-subfilters" aria-label="遠古之民">'+require('./ancient-relics.cjs').renderFilterMenu()+'</div></div>';
@@ -44,16 +44,15 @@ function filter(){
  const selected={};
  for(const button of buttons){const key=button.dataset.catalogFilter;selected[key]??=new Set();if(button.getAttribute('aria-pressed')==='true')selected[key].add(button.value);}
  const selectedCategory=[...(selected.relicCategory||[])][0];
- document.querySelector('.relic-ancient-subfilters').hidden=selectedCategory!=='Ancient';
+ const ancientSubmenu=document.querySelector('.relic-ancient-subfilters');if(ancientSubmenu)ancientSubmenu.hidden=selectedCategory!=='Ancient';
  let count=0;
  for(const entry of entries){
   const starterRole=document.getElementById('main-content').dataset.relicSortRole;
-  const includeStarter=entry.dataset.relicCategory==='Starter'&&entry.dataset.pool?.toLowerCase()===starterRole;
-  const matches=includeStarter||Object.entries(selected).every(([key,values])=>!values.size||values.has(entry.dataset[key]));
+  const matches=Object.entries(selected).every(([key,values])=>!values.size||values.has(entry.dataset[key]));
   const exact=query.length>=2&&query.startsWith('"')&&query.endsWith('"');
   const matchesSearch=exact?[...entry.querySelectorAll('.relic-name-en,.relic-name-zh,.catalog-name-en')].some(node=>node.textContent.trim().toLowerCase()===query.slice(1,-1)):!queries.length||queries.some(value=>entry.textContent.toLowerCase().includes(value));
   const exclusiveRole=entry.dataset.pool?.toLowerCase();
-  const matchesRole=!['ironclad','silent','regent','necrobinder','defect','fool'].includes(exclusiveRole)||exclusiveRole===starterRole;
+  const matchesRole=!starterRole||selectedCategory==='Starter'||!['ironclad','silent','regent','necrobinder','defect','fool'].includes(exclusiveRole)||exclusiveRole===starterRole;
   entry.hidden=!matchesRole||!matches||!matchesSearch;if(!entry.hidden)count++;
  }
  for(const group of document.querySelectorAll('.relic-ancient-group')){const count=relicGroupMembers.get(group).filter(entry=>!entry.hidden).length;group.hidden=!count;group.querySelector('.relic-ancient-group-count').textContent='('+count+')';}
@@ -103,7 +102,7 @@ html body main#main-content .filters .catalog-filter-buttons button:is(:hover, :
 `;
 
 // These colors still style relic entries, independently of filter buttons.
-const entryColors={Ancient:'#c4b5fd',Shop:'#00d3bd',Event:'#f472b6'};
+const entryColors={Ancient:'#c4b5fd',Shop:'#00d3bd',Event:'#60a5fa'};
 module.exports.styles += Object.entries(entryColors).map(([rarity,color]) => '\nhtml body #main-content .entry.relic[data-rarity='+rarity+'] {--rarity-color:'+color+'}\nhtml body #main-content .entry.relic[data-rarity='+rarity+'] [data-relic-rarity] {color:'+color+'}').join('');
 
 module.exports.styles += `
@@ -125,3 +124,16 @@ html body main#main-content .relic-ancient-menu>button>img {display:block;width:
 html body main#main-content#main-content#main-content#main-content#main-content #relic-filter-pool>button {border-color:var(--selection-color)!important}
 html body main#main-content#main-content #relic-filter-pool .filter-character-icon {width:32px;height:32px}
 `;
+
+// Both pages share filtering behavior but have disjoint categories and storage.
+module.exports.forPage=page=>{
+ const ancient=page==='ancient',allowed=ancient?['Ancient']:['Shop','Event','Starter'],initial=allowed[0];
+ const buttons=allowed.map(value=>'<button type="button" data-catalog-filter="relicCategory" value="'+value+'" aria-pressed="'+(value===initial)+'" style="--selection-color:'+categoryColors[value]+';--button-accent:'+categoryColors[value]+'" aria-label="'+value+'" title="'+value+'"><img class="relic-category-icon" src="'+categoryIcons[value]+'" alt="" width="32" height="32"></button>').join('');
+ let markup='<div class="catalog-filter-rows" lang="en"><div class="catalog-filter-row relic-category-block"><div class="catalog-filter-buttons" id="relic-filter-category" role="group" aria-label="遺物分類">'+buttons+'</div></div>'+(ancient?'<div class="relic-ancient-subfilters" aria-label="遠古之民">'+require('./ancient-relics.cjs').renderFilterMenu()+'</div>':'')+'</div>';
+ if(ancient)markup='<div class="catalog-filter-rows" lang="en"><div class="relic-ancient-subfilters" aria-label="遠古之民">'+require('./ancient-relics.cjs').renderFilterMenu()+'</div></div>';
+ let code=script.replace("rememberedCategory={category:'Ancient',ancient:''}","rememberedCategory={category:'"+initial+"',ancient:''}").replace("'sts2.relics.category'",ancient?"'sts2.ancient.category'":"'sts2.relics.category'");
+ if(ancient)code=code.replace("rememberedCategory={category:'Ancient',ancient:''}","rememberedCategory={category:'Ancient',ancient:'neow'}")
+ .replace(/try\{const saved=JSON\.parse\(localStorage\.getItem\(relicCategoryStorageKey\)\);[^\n]+catch\{\}/,'')
+ .replace("const selectedCategory=[...(selected.relicCategory||[])][0];","const selectedCategory='Ancient';");
+ return {controls:markup,script:code,styles:module.exports.styles};
+};

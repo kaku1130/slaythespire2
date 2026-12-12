@@ -103,3 +103,18 @@ html body main#main-content#main-content .site-attribution a {
 
 module.exports+=require('./control-heights.cjs');
 module.exports+='\nhtml body main#main-content a[href]{text-decoration-line:none;text-underline-offset:3px}html body main#main-content a[href]:hover{text-decoration-line:underline}html body main#main-content a.content-resource-link{color:inherit;text-decoration-color:#74b3e6}html body main#main-content a.content-resource-link:hover{color:#8bcaf0}\n';
+
+module.exports += `
+/* Keep the first menu row consistently close to the search field. */
+html body main#main-content#main-content#main-content#main-content :is(#tools.tools,.filters,.monster-tools) {
+ row-gap:8px!important;
+}
+`;
+
+module.exports += `
+/* Use one spacing rhythm between filter groups and menu buttons. */
+html body main#main-content#main-content#main-content#main-content :is(#tools.tools,.filters,.monster-tools),
+html body main#main-content#main-content#main-content#main-content :is(#tools,.filters,.monster-tools) :is(.card-filter-rows,.catalog-filter-rows,.card-filter-row,.catalog-filter-row,.card-filter-buttons,.catalog-filter-buttons,#card-extra-filters,.choice-sort-drift-row,.monster-filters,.relic-ancient-menu) {
+ gap:8px!important;
+}
+`;

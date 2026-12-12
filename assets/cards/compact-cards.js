@@ -36,7 +36,10 @@
   const previewChoiceStats=imageDialog?.querySelector('#card-image-choice-stats');
   function renderPreviewChoiceStats(id,name) {
     if(!previewChoiceStats)return;
-    const source=document.getElementById('card-'+id)?.querySelector('.card-choice-stats');
+    const row=document.getElementById('card-'+id);
+    previewChoiceStats.hidden=row?.dataset.searchOnly==='true';
+    if(previewChoiceStats.hidden){previewChoiceStats.replaceChildren();return;}
+    const source=row?.querySelector('.card-choice-stats');
     const template=source||document.querySelector('#card-scroll .card-choice-stats');
     previewChoiceStats.replaceChildren();
     if(!template)return;

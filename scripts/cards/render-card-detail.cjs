@@ -4,11 +4,6 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 const effect = value => esc(value).replace(/&lt;g&gt;/g, '<em>').replace(/&lt;\/g&gt;/g, '</em>')
   .replace(/&lt;e\s*\/&gt;/g, icons.energy).replace(/&lt;s\s*\/&gt;/g, icons.star).replace(/\n/g, '<br>');
 function buildLink(card, build, localBuilds) {
-  const match = build.url.match(/^\/build\/([^#]+)#build-(.+)$/);
-  if (match) {
-    const hash = 'build-' + match[1] + '-' + match[2];
-    if (localBuilds.includes('id="' + hash + '"')) return 'characters.html#' + hash;
-  }
   return new URL(build.url, card.source).href;
 }
 function render(card, {prefix = 'detail-' + card.id.toLowerCase(), localBuilds = '', showBuilds = true, showKeywords = true, showTierRating = true, searchableEffects = false, rarityBeforeType = false, showEffectTooltips = false, showEffectNotes = false, metadataAboveEffects = false, tierBesideName = false, cornerMetadata = false, catalogLayout = false} = {}) {

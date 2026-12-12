@@ -19,7 +19,7 @@ function cardUrl(card){
   ||(card.sourceEn?.startsWith('https://sts2.untapped.gg/en/')?card.sourceEn:'https://sts2.untapped.gg/en/cards/'+card.character.toLowerCase()+'/'+slug(card.name));
 }
 for(const card of cards)remember(card,'cards.html#card-'+card.id,'cards');
-for(const category of ['relic','potion'])for(const item of read('data/'+category+'/catalog.json').items)remember(item,category+'s.html#'+item.id,category+'s');
+for(const category of ['relic','potion'])for(const item of read('data/'+category+'/catalog.json').items)remember(item,(category==='relic'&&require('../relic/relic-category.cjs')(item)==='Ancient'?'ancient':category+'s')+'.html#'+item.id,category+'s');
 const enchantmentNames=read('data/enchantments/names-zh-tw.json').names;
 for(const item of read('data/enchantments/catalog.json').items)remember({...item,nameZh:enchantmentNames[item.slug]},'enchantments.html#enchantment-'+item.id,'enchantments');
 const names=[...byName.keys()].sort((a,b)=>b.length-a.length);
@@ -71,7 +71,9 @@ function normalize(html){
   let url=byUrl.get(plain);
   const localCard=plain.match(/(?:^|\/)cards\.html#card-([^#?]+)/);
   if(localCard)url=byId.get(localCard[1])?.url;
-  const isResource=/(?:\/cards\/|\/card\/|\/relics?\/|\/potions?\/|\/enchantments\/|wiki\.gg\/wiki\/Slay_the_Spire_2:|(?:^|\/)(?:relics|potions|enchantments)\.html)/.test(plain);
+  const localResource=plain.match(/(?:^|\/)(?:ancient|relics|potions|enchantments)\.html#([^#?]+)/);
+  if(localResource)url=byId.get(localResource[1])?.url;
+  const isResource=/(?:\/cards\/|\/card\/|\/relics?\/|\/potions?\/|\/enchantments\/|wiki\.gg\/wiki\/Slay_the_Spire_2:|(?:^|\/)(?:ancient|relics|potions|enchantments)\.html)/.test(plain);
   if(!url&&isResource){
    const id=(before+after).match(/data-card-id="([^"]+)"/)?.[1];
    const title=(before+after).match(/title="([^"]+)"/)?.[1];
@@ -82,7 +84,7 @@ function normalize(html){
     const source=sourceUrls.find(candidate=>candidate.endsWith('/'+tail));
     url=byUrl.get(source);
    }
-   if(!url&&/^(?:relics|potions|enchantments)\.html#/.test(plain))url=plain;
+   if(!url&&/^(?:ancient|relics|potions|enchantments)\.html#/.test(plain))url=plain;
   }
   if(!url)return original;
   const attrs=(before.trimEnd()+' href="'+url+'"'+after).replace(/\s+(?:target|rel|data-same-tab)="[^"]*"/g,'');

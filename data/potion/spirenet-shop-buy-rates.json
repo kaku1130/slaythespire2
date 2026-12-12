@@ -1,0 +1,1481 @@
+{
+  "source": "https://spirenet.dev/data/",
+  "checkedAt": "2026-12-12T15:56:29.699Z",
+  "version": "20261202-w3ult-h3",
+  "gameVersion": "v0.114.0",
+  "sourceBuild": "ffe5408914",
+  "sourceGeneratedAt": "2026-12-06T06:47:09Z",
+  "metric": "shop.clean.shelves.potions[].afford_buy_rate",
+  "roles": {
+    "ironclad": {
+      "source": "https://spirenet.dev/data/#ironclad/shop",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/ironclad.json",
+      "potions": {
+        "BLOOD_POTION": {
+          "shopAffordBuyRate": 0.4484,
+          "bought": 200,
+          "affordable": 446,
+          "offered": 453
+        },
+        "POWER_POTION": {
+          "shopAffordBuyRate": 0.31,
+          "bought": 146,
+          "affordable": 471,
+          "offered": 478
+        },
+        "SKILL_POTION": {
+          "shopAffordBuyRate": 0.2545,
+          "bought": 112,
+          "affordable": 440,
+          "offered": 454
+        },
+        "ATTACK_POTION": {
+          "shopAffordBuyRate": 0.2757,
+          "bought": 110,
+          "affordable": 399,
+          "offered": 408
+        },
+        "COLORLESS_POTION": {
+          "shopAffordBuyRate": 0.2318,
+          "bought": 105,
+          "affordable": 453,
+          "offered": 463
+        },
+        "FAIRY_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.8305,
+          "bought": 49,
+          "affordable": 59,
+          "offered": 63
+        },
+        "STRENGTH_POTION": {
+          "shopAffordBuyRate": 0.0998,
+          "bought": 49,
+          "affordable": 491,
+          "offered": 502
+        },
+        "BLOCK_POTION": {
+          "shopAffordBuyRate": 0.108,
+          "bought": 47,
+          "affordable": 435,
+          "offered": 451
+        },
+        "HEART_OF_IRON": {
+          "shopAffordBuyRate": 0.2199,
+          "bought": 42,
+          "affordable": 191,
+          "offered": 194
+        },
+        "WEAK_POTION": {
+          "shopAffordBuyRate": 0.1015,
+          "bought": 41,
+          "affordable": 404,
+          "offered": 414
+        },
+        "ENERGY_POTION": {
+          "shopAffordBuyRate": 0.0915,
+          "bought": 39,
+          "affordable": 426,
+          "offered": 437
+        },
+        "SWIFT_POTION": {
+          "shopAffordBuyRate": 0.0913,
+          "bought": 39,
+          "affordable": 427,
+          "offered": 443
+        },
+        "FIRE_POTION": {
+          "shopAffordBuyRate": 0.0578,
+          "bought": 27,
+          "affordable": 467,
+          "offered": 481
+        },
+        "OROBIC_ACID": {
+          "shopAffordBuyRate": 0.375,
+          "bought": 24,
+          "affordable": 64,
+          "offered": 67
+        },
+        "REGEN_POTION": {
+          "shopAffordBuyRate": 0.1208,
+          "bought": 18,
+          "affordable": 149,
+          "offered": 157
+        },
+        "FORTIFIER": {
+          "shopAffordBuyRate": 0.1161,
+          "bought": 18,
+          "affordable": 155,
+          "offered": 164
+        },
+        "VULNERABLE_POTION": {
+          "shopAffordBuyRate": 0.0377,
+          "bought": 18,
+          "affordable": 477,
+          "offered": 488
+        },
+        "DISTILLED_CHAOS": {
+          "shopAffordBuyRate": 0.2909,
+          "bought": 16,
+          "affordable": 55,
+          "offered": 58
+        },
+        "ENTROPIC_BREW": {
+          "shopAffordBuyRate": 0.2308,
+          "bought": 15,
+          "affordable": 65,
+          "offered": 67
+        },
+        "RADIANT_TINCTURE": {
+          "shopAffordBuyRate": 0.0893,
+          "bought": 15,
+          "affordable": 168,
+          "offered": 174
+        },
+        "BEETLE_JUICE": {
+          "shopAffordBuyRate": 0.2373,
+          "bought": 14,
+          "affordable": 59,
+          "offered": 63
+        },
+        "CURE_ALL": {
+          "shopAffordBuyRate": 0.0782,
+          "bought": 14,
+          "affordable": 179,
+          "offered": 186
+        },
+        "FLEX_POTION": {
+          "shopAffordBuyRate": 0.0299,
+          "bought": 14,
+          "affordable": 469,
+          "offered": 481
+        },
+        "SNECKO_OIL": {
+          "shopAffordBuyRate": 0.1765,
+          "bought": 12,
+          "affordable": 68,
+          "offered": 73
+        },
+        "EXPLOSIVE_AMPOULE": {
+          "shopAffordBuyRate": 0.0269,
+          "bought": 11,
+          "affordable": 409,
+          "offered": 424
+        },
+        "DEXTERITY_POTION": {
+          "shopAffordBuyRate": 0.023,
+          "bought": 10,
+          "affordable": 434,
+          "offered": 439
+        },
+        "SPEED_POTION": {
+          "shopAffordBuyRate": 0.0202,
+          "bought": 9,
+          "affordable": 446,
+          "offered": 456
+        },
+        "SHACKLING_POTION": {
+          "shopAffordBuyRate": 0.0854,
+          "bought": 7,
+          "affordable": 82,
+          "offered": 89
+        },
+        "SOLDIERS_STEW": {
+          "shopAffordBuyRate": 0.0952,
+          "bought": 6,
+          "affordable": 63,
+          "offered": 69
+        },
+        "POTION_OF_BINDING": {
+          "shopAffordBuyRate": 0.042,
+          "bought": 6,
+          "affordable": 143,
+          "offered": 150
+        },
+        "CLARITY": {
+          "shopAffordBuyRate": 0.0361,
+          "bought": 6,
+          "affordable": 166,
+          "offered": 173
+        },
+        "DUPLICATOR": {
+          "shopAffordBuyRate": 0.0357,
+          "bought": 6,
+          "affordable": 168,
+          "offered": 173
+        },
+        "POWDERED_DEMISE": {
+          "shopAffordBuyRate": 0.0307,
+          "bought": 5,
+          "affordable": 163,
+          "offered": 175
+        },
+        "GIGANTIFICATION_POTION": {
+          "shopAffordBuyRate": 0.0545,
+          "bought": 3,
+          "affordable": 55,
+          "offered": 60
+        },
+        "MAZALETHS_GIFT": {
+          "shopAffordBuyRate": 0.0508,
+          "bought": 3,
+          "affordable": 59,
+          "offered": 62
+        },
+        "TOUCH_OF_INSANITY": {
+          "shopAffordBuyRate": 0.0189,
+          "bought": 3,
+          "affordable": 159,
+          "offered": 171
+        },
+        "LIQUID_MEMORIES": {
+          "shopAffordBuyRate": 0.0303,
+          "bought": 2,
+          "affordable": 66,
+          "offered": 68
+        },
+        "FYSH_OIL": {
+          "shopAffordBuyRate": 0.0125,
+          "bought": 2,
+          "affordable": 160,
+          "offered": 164
+        },
+        "STABLE_SERUM": {
+          "shopAffordBuyRate": 0.0121,
+          "bought": 2,
+          "affordable": 165,
+          "offered": 174
+        },
+        "SHIP_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.0196,
+          "bought": 1,
+          "affordable": 51,
+          "offered": 57
+        },
+        "FRUIT_JUICE": {
+          "shopAffordBuyRate": 0.0161,
+          "bought": 1,
+          "affordable": 62,
+          "offered": 66
+        },
+        "DROPLET_OF_PRECOGNITION": {
+          "shopAffordBuyRate": 0.0156,
+          "bought": 1,
+          "affordable": 64,
+          "offered": 66
+        },
+        "BLESSING_OF_THE_FORGE": {
+          "shopAffordBuyRate": 0.0062,
+          "bought": 1,
+          "affordable": 162,
+          "offered": 166
+        },
+        "GAMBLERS_BREW": {
+          "shopAffordBuyRate": 0.0058,
+          "bought": 1,
+          "affordable": 173,
+          "offered": 180
+        },
+        "LIQUID_BRONZE": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 188,
+          "offered": 193
+        },
+        "ASHWATER": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 178,
+          "offered": 184
+        },
+        "BOTTLED_POTENTIAL": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 71,
+          "offered": 76
+        },
+        "LUCKY_TONIC": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 59,
+          "offered": 61
+        }
+      }
+    },
+    "silent": {
+      "source": "https://spirenet.dev/data/#silent/shop",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/silent.json",
+      "potions": {
+        "POWER_POTION": {
+          "shopAffordBuyRate": 0.2962,
+          "bought": 109,
+          "affordable": 368,
+          "offered": 506
+        },
+        "BLOCK_POTION": {
+          "shopAffordBuyRate": 0.1722,
+          "bought": 57,
+          "affordable": 331,
+          "offered": 498
+        },
+        "DEXTERITY_POTION": {
+          "shopAffordBuyRate": 0.1642,
+          "bought": 55,
+          "affordable": 335,
+          "offered": 469
+        },
+        "FAIRY_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.7959,
+          "bought": 39,
+          "affordable": 49,
+          "offered": 71
+        },
+        "COLORLESS_POTION": {
+          "shopAffordBuyRate": 0.1072,
+          "bought": 37,
+          "affordable": 345,
+          "offered": 515
+        },
+        "POISON_POTION": {
+          "shopAffordBuyRate": 0.1049,
+          "bought": 34,
+          "affordable": 324,
+          "offered": 488
+        },
+        "SWIFT_POTION": {
+          "shopAffordBuyRate": 0.0977,
+          "bought": 34,
+          "affordable": 348,
+          "offered": 503
+        },
+        "HEART_OF_IRON": {
+          "shopAffordBuyRate": 0.2153,
+          "bought": 31,
+          "affordable": 144,
+          "offered": 202
+        },
+        "FIRE_POTION": {
+          "shopAffordBuyRate": 0.0857,
+          "bought": 30,
+          "affordable": 350,
+          "offered": 502
+        },
+        "SKILL_POTION": {
+          "shopAffordBuyRate": 0.085,
+          "bought": 29,
+          "affordable": 341,
+          "offered": 508
+        },
+        "ATTACK_POTION": {
+          "shopAffordBuyRate": 0.0844,
+          "bought": 26,
+          "affordable": 308,
+          "offered": 466
+        },
+        "ENERGY_POTION": {
+          "shopAffordBuyRate": 0.0772,
+          "bought": 26,
+          "affordable": 337,
+          "offered": 488
+        },
+        "REGEN_POTION": {
+          "shopAffordBuyRate": 0.2072,
+          "bought": 23,
+          "affordable": 111,
+          "offered": 170
+        },
+        "STRENGTH_POTION": {
+          "shopAffordBuyRate": 0.0569,
+          "bought": 21,
+          "affordable": 369,
+          "offered": 532
+        },
+        "FORTIFIER": {
+          "shopAffordBuyRate": 0.1417,
+          "bought": 18,
+          "affordable": 127,
+          "offered": 199
+        },
+        "EXPLOSIVE_AMPOULE": {
+          "shopAffordBuyRate": 0.0579,
+          "bought": 18,
+          "affordable": 311,
+          "offered": 468
+        },
+        "GAMBLERS_BREW": {
+          "shopAffordBuyRate": 0.1087,
+          "bought": 15,
+          "affordable": 138,
+          "offered": 211
+        },
+        "CURE_ALL": {
+          "shopAffordBuyRate": 0.0876,
+          "bought": 12,
+          "affordable": 137,
+          "offered": 195
+        },
+        "GHOST_IN_A_JAR": {
+          "shopAffordBuyRate": 0.2444,
+          "bought": 11,
+          "affordable": 45,
+          "offered": 73
+        },
+        "WEAK_POTION": {
+          "shopAffordBuyRate": 0.0316,
+          "bought": 10,
+          "affordable": 316,
+          "offered": 468
+        },
+        "SPEED_POTION": {
+          "shopAffordBuyRate": 0.0294,
+          "bought": 10,
+          "affordable": 340,
+          "offered": 496
+        },
+        "POTION_OF_BINDING": {
+          "shopAffordBuyRate": 0.0748,
+          "bought": 8,
+          "affordable": 107,
+          "offered": 165
+        },
+        "DISTILLED_CHAOS": {
+          "shopAffordBuyRate": 0.1522,
+          "bought": 7,
+          "affordable": 46,
+          "offered": 72
+        },
+        "POWDERED_DEMISE": {
+          "shopAffordBuyRate": 0.0504,
+          "bought": 6,
+          "affordable": 119,
+          "offered": 191
+        },
+        "RADIANT_TINCTURE": {
+          "shopAffordBuyRate": 0.0488,
+          "bought": 6,
+          "affordable": 123,
+          "offered": 179
+        },
+        "CLARITY": {
+          "shopAffordBuyRate": 0.0435,
+          "bought": 6,
+          "affordable": 138,
+          "offered": 195
+        },
+        "VULNERABLE_POTION": {
+          "shopAffordBuyRate": 0.0174,
+          "bought": 6,
+          "affordable": 344,
+          "offered": 528
+        },
+        "BEETLE_JUICE": {
+          "shopAffordBuyRate": 0.1087,
+          "bought": 5,
+          "affordable": 46,
+          "offered": 73
+        },
+        "FLEX_POTION": {
+          "shopAffordBuyRate": 0.014,
+          "bought": 5,
+          "affordable": 358,
+          "offered": 525
+        },
+        "ENTROPIC_BREW": {
+          "shopAffordBuyRate": 0.0952,
+          "bought": 4,
+          "affordable": 42,
+          "offered": 69
+        },
+        "LUCKY_TONIC": {
+          "shopAffordBuyRate": 0.087,
+          "bought": 4,
+          "affordable": 46,
+          "offered": 70
+        },
+        "FRUIT_JUICE": {
+          "shopAffordBuyRate": 0.0769,
+          "bought": 4,
+          "affordable": 52,
+          "offered": 73
+        },
+        "OROBIC_ACID": {
+          "shopAffordBuyRate": 0.0588,
+          "bought": 3,
+          "affordable": 51,
+          "offered": 87
+        },
+        "SHACKLING_POTION": {
+          "shopAffordBuyRate": 0.0448,
+          "bought": 3,
+          "affordable": 67,
+          "offered": 101
+        },
+        "DUPLICATOR": {
+          "shopAffordBuyRate": 0.0226,
+          "bought": 3,
+          "affordable": 133,
+          "offered": 191
+        },
+        "CUNNING_POTION": {
+          "shopAffordBuyRate": 0.0219,
+          "bought": 3,
+          "affordable": 137,
+          "offered": 202
+        },
+        "LIQUID_MEMORIES": {
+          "shopAffordBuyRate": 0.0345,
+          "bought": 2,
+          "affordable": 58,
+          "offered": 72
+        },
+        "BLESSING_OF_THE_FORGE": {
+          "shopAffordBuyRate": 0.0169,
+          "bought": 2,
+          "affordable": 118,
+          "offered": 182
+        },
+        "SHIP_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.0238,
+          "bought": 1,
+          "affordable": 42,
+          "offered": 68
+        },
+        "SNECKO_OIL": {
+          "shopAffordBuyRate": 0.0192,
+          "bought": 1,
+          "affordable": 52,
+          "offered": 83
+        },
+        "MAZALETHS_GIFT": {
+          "shopAffordBuyRate": 0.0189,
+          "bought": 1,
+          "affordable": 53,
+          "offered": 74
+        },
+        "BOTTLED_POTENTIAL": {
+          "shopAffordBuyRate": 0.0185,
+          "bought": 1,
+          "affordable": 54,
+          "offered": 79
+        },
+        "FYSH_OIL": {
+          "shopAffordBuyRate": 0.0076,
+          "bought": 1,
+          "affordable": 132,
+          "offered": 200
+        },
+        "LIQUID_BRONZE": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 142,
+          "offered": 209
+        },
+        "STABLE_SERUM": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 140,
+          "offered": 203
+        },
+        "TOUCH_OF_INSANITY": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 134,
+          "offered": 185
+        },
+        "DROPLET_OF_PRECOGNITION": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 49,
+          "offered": 77
+        },
+        "GIGANTIFICATION_POTION": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 44,
+          "offered": 65
+        }
+      }
+    },
+    "regent": {
+      "source": "https://spirenet.dev/data/#regent/shop",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/regent.json",
+      "potions": {
+        "POWER_POTION": {
+          "shopAffordBuyRate": 0.4448,
+          "bought": 141,
+          "affordable": 317,
+          "offered": 470
+        },
+        "ATTACK_POTION": {
+          "shopAffordBuyRate": 0.4841,
+          "bought": 137,
+          "affordable": 283,
+          "offered": 481
+        },
+        "SKILL_POTION": {
+          "shopAffordBuyRate": 0.44,
+          "bought": 132,
+          "affordable": 300,
+          "offered": 455
+        },
+        "COLORLESS_POTION": {
+          "shopAffordBuyRate": 0.4441,
+          "bought": 127,
+          "affordable": 286,
+          "offered": 467
+        },
+        "FAIRY_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.9375,
+          "bought": 60,
+          "affordable": 64,
+          "offered": 80
+        },
+        "ENERGY_POTION": {
+          "shopAffordBuyRate": 0.1803,
+          "bought": 55,
+          "affordable": 305,
+          "offered": 480
+        },
+        "BLOCK_POTION": {
+          "shopAffordBuyRate": 0.1815,
+          "bought": 49,
+          "affordable": 270,
+          "offered": 453
+        },
+        "SWIFT_POTION": {
+          "shopAffordBuyRate": 0.1855,
+          "bought": 46,
+          "affordable": 248,
+          "offered": 422
+        },
+        "FIRE_POTION": {
+          "shopAffordBuyRate": 0.1077,
+          "bought": 32,
+          "affordable": 297,
+          "offered": 470
+        },
+        "STRENGTH_POTION": {
+          "shopAffordBuyRate": 0.0897,
+          "bought": 27,
+          "affordable": 301,
+          "offered": 476
+        },
+        "DEXTERITY_POTION": {
+          "shopAffordBuyRate": 0.0833,
+          "bought": 23,
+          "affordable": 276,
+          "offered": 437
+        },
+        "HEART_OF_IRON": {
+          "shopAffordBuyRate": 0.1667,
+          "bought": 21,
+          "affordable": 126,
+          "offered": 187
+        },
+        "COSMIC_CONCOCTION": {
+          "shopAffordBuyRate": 0.36,
+          "bought": 18,
+          "affordable": 50,
+          "offered": 73
+        },
+        "FORTIFIER": {
+          "shopAffordBuyRate": 0.1619,
+          "bought": 17,
+          "affordable": 105,
+          "offered": 174
+        },
+        "EXPLOSIVE_AMPOULE": {
+          "shopAffordBuyRate": 0.0639,
+          "bought": 17,
+          "affordable": 266,
+          "offered": 466
+        },
+        "RADIANT_TINCTURE": {
+          "shopAffordBuyRate": 0.1569,
+          "bought": 16,
+          "affordable": 102,
+          "offered": 179
+        },
+        "OROBIC_ACID": {
+          "shopAffordBuyRate": 0.4412,
+          "bought": 15,
+          "affordable": 34,
+          "offered": 62
+        },
+        "DISTILLED_CHAOS": {
+          "shopAffordBuyRate": 0.3333,
+          "bought": 15,
+          "affordable": 45,
+          "offered": 68
+        },
+        "VULNERABLE_POTION": {
+          "shopAffordBuyRate": 0.0421,
+          "bought": 12,
+          "affordable": 285,
+          "offered": 498
+        },
+        "STAR_POTION": {
+          "shopAffordBuyRate": 0.035,
+          "bought": 9,
+          "affordable": 257,
+          "offered": 442
+        },
+        "ENTROPIC_BREW": {
+          "shopAffordBuyRate": 0.1795,
+          "bought": 7,
+          "affordable": 39,
+          "offered": 60
+        },
+        "FRUIT_JUICE": {
+          "shopAffordBuyRate": 0.1346,
+          "bought": 7,
+          "affordable": 52,
+          "offered": 83
+        },
+        "WEAK_POTION": {
+          "shopAffordBuyRate": 0.0257,
+          "bought": 7,
+          "affordable": 272,
+          "offered": 427
+        },
+        "REGEN_POTION": {
+          "shopAffordBuyRate": 0.0674,
+          "bought": 6,
+          "affordable": 89,
+          "offered": 166
+        },
+        "GAMBLERS_BREW": {
+          "shopAffordBuyRate": 0.0526,
+          "bought": 6,
+          "affordable": 114,
+          "offered": 194
+        },
+        "BLESSING_OF_THE_FORGE": {
+          "shopAffordBuyRate": 0.0522,
+          "bought": 6,
+          "affordable": 115,
+          "offered": 183
+        },
+        "CURE_ALL": {
+          "shopAffordBuyRate": 0.0485,
+          "bought": 5,
+          "affordable": 103,
+          "offered": 175
+        },
+        "DUPLICATOR": {
+          "shopAffordBuyRate": 0.0446,
+          "bought": 5,
+          "affordable": 112,
+          "offered": 198
+        },
+        "BEETLE_JUICE": {
+          "shopAffordBuyRate": 0.0909,
+          "bought": 4,
+          "affordable": 44,
+          "offered": 67
+        },
+        "GIGANTIFICATION_POTION": {
+          "shopAffordBuyRate": 0.0755,
+          "bought": 4,
+          "affordable": 53,
+          "offered": 88
+        },
+        "CLARITY": {
+          "shopAffordBuyRate": 0.0396,
+          "bought": 4,
+          "affordable": 101,
+          "offered": 159
+        },
+        "TOUCH_OF_INSANITY": {
+          "shopAffordBuyRate": 0.0364,
+          "bought": 4,
+          "affordable": 110,
+          "offered": 185
+        },
+        "SPEED_POTION": {
+          "shopAffordBuyRate": 0.0146,
+          "bought": 4,
+          "affordable": 274,
+          "offered": 431
+        },
+        "SNECKO_OIL": {
+          "shopAffordBuyRate": 0.0938,
+          "bought": 3,
+          "affordable": 32,
+          "offered": 69
+        },
+        "DROPLET_OF_PRECOGNITION": {
+          "shopAffordBuyRate": 0.0714,
+          "bought": 3,
+          "affordable": 42,
+          "offered": 61
+        },
+        "POTION_OF_BINDING": {
+          "shopAffordBuyRate": 0.0156,
+          "bought": 2,
+          "affordable": 128,
+          "offered": 186
+        },
+        "LIQUID_MEMORIES": {
+          "shopAffordBuyRate": 0.0227,
+          "bought": 1,
+          "affordable": 44,
+          "offered": 69
+        },
+        "MAZALETHS_GIFT": {
+          "shopAffordBuyRate": 0.0222,
+          "bought": 1,
+          "affordable": 45,
+          "offered": 72
+        },
+        "FYSH_OIL": {
+          "shopAffordBuyRate": 0.0104,
+          "bought": 1,
+          "affordable": 96,
+          "offered": 162
+        },
+        "POWDERED_DEMISE": {
+          "shopAffordBuyRate": 0.0095,
+          "bought": 1,
+          "affordable": 105,
+          "offered": 185
+        },
+        "KINGS_COURAGE": {
+          "shopAffordBuyRate": 0.0089,
+          "bought": 1,
+          "affordable": 112,
+          "offered": 182
+        },
+        "FLEX_POTION": {
+          "shopAffordBuyRate": 0.0036,
+          "bought": 1,
+          "affordable": 274,
+          "offered": 486
+        },
+        "STABLE_SERUM": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 96,
+          "offered": 188
+        },
+        "LIQUID_BRONZE": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 106,
+          "offered": 172
+        },
+        "SHACKLING_POTION": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 38,
+          "offered": 77
+        },
+        "LUCKY_TONIC": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 42,
+          "offered": 76
+        },
+        "BOTTLED_POTENTIAL": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 45,
+          "offered": 73
+        },
+        "SHIP_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 40,
+          "offered": 62
+        }
+      }
+    },
+    "necrobinder": {
+      "source": "https://spirenet.dev/data/#necrobinder/shop",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/necrobinder.json",
+      "potions": {
+        "POWER_POTION": {
+          "shopAffordBuyRate": 0.5101,
+          "bought": 176,
+          "affordable": 345,
+          "offered": 526
+        },
+        "ATTACK_POTION": {
+          "shopAffordBuyRate": 0.3156,
+          "bought": 89,
+          "affordable": 282,
+          "offered": 470
+        },
+        "COLORLESS_POTION": {
+          "shopAffordBuyRate": 0.281,
+          "bought": 86,
+          "affordable": 306,
+          "offered": 480
+        },
+        "BLOCK_POTION": {
+          "shopAffordBuyRate": 0.2794,
+          "bought": 76,
+          "affordable": 272,
+          "offered": 468
+        },
+        "SKILL_POTION": {
+          "shopAffordBuyRate": 0.2526,
+          "bought": 72,
+          "affordable": 285,
+          "offered": 499
+        },
+        "WEAK_POTION": {
+          "shopAffordBuyRate": 0.2444,
+          "bought": 65,
+          "affordable": 266,
+          "offered": 461
+        },
+        "HEART_OF_IRON": {
+          "shopAffordBuyRate": 0.3813,
+          "bought": 53,
+          "affordable": 139,
+          "offered": 227
+        },
+        "ENERGY_POTION": {
+          "shopAffordBuyRate": 0.1612,
+          "bought": 49,
+          "affordable": 304,
+          "offered": 504
+        },
+        "FIRE_POTION": {
+          "shopAffordBuyRate": 0.1408,
+          "bought": 40,
+          "affordable": 284,
+          "offered": 460
+        },
+        "VULNERABLE_POTION": {
+          "shopAffordBuyRate": 0.1166,
+          "bought": 40,
+          "affordable": 343,
+          "offered": 535
+        },
+        "SWIFT_POTION": {
+          "shopAffordBuyRate": 0.1423,
+          "bought": 39,
+          "affordable": 274,
+          "offered": 441
+        },
+        "BONE_BREW": {
+          "shopAffordBuyRate": 0.3246,
+          "bought": 37,
+          "affordable": 114,
+          "offered": 192
+        },
+        "FAIRY_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.7083,
+          "bought": 34,
+          "affordable": 48,
+          "offered": 81
+        },
+        "FORTIFIER": {
+          "shopAffordBuyRate": 0.1927,
+          "bought": 21,
+          "affordable": 109,
+          "offered": 186
+        },
+        "DEXTERITY_POTION": {
+          "shopAffordBuyRate": 0.0792,
+          "bought": 21,
+          "affordable": 265,
+          "offered": 445
+        },
+        "EXPLOSIVE_AMPOULE": {
+          "shopAffordBuyRate": 0.0781,
+          "bought": 20,
+          "affordable": 256,
+          "offered": 466
+        },
+        "GAMBLERS_BREW": {
+          "shopAffordBuyRate": 0.1417,
+          "bought": 17,
+          "affordable": 120,
+          "offered": 210
+        },
+        "REGEN_POTION": {
+          "shopAffordBuyRate": 0.1275,
+          "bought": 13,
+          "affordable": 102,
+          "offered": 178
+        },
+        "POTION_OF_DOOM": {
+          "shopAffordBuyRate": 0.0422,
+          "bought": 13,
+          "affordable": 308,
+          "offered": 517
+        },
+        "OROBIC_ACID": {
+          "shopAffordBuyRate": 0.275,
+          "bought": 11,
+          "affordable": 40,
+          "offered": 73
+        },
+        "CURE_ALL": {
+          "shopAffordBuyRate": 0.1089,
+          "bought": 11,
+          "affordable": 101,
+          "offered": 176
+        },
+        "POTION_OF_BINDING": {
+          "shopAffordBuyRate": 0.0902,
+          "bought": 11,
+          "affordable": 122,
+          "offered": 187
+        },
+        "DUPLICATOR": {
+          "shopAffordBuyRate": 0.0866,
+          "bought": 11,
+          "affordable": 127,
+          "offered": 180
+        },
+        "GIGANTIFICATION_POTION": {
+          "shopAffordBuyRate": 0.2326,
+          "bought": 10,
+          "affordable": 43,
+          "offered": 73
+        },
+        "ENTROPIC_BREW": {
+          "shopAffordBuyRate": 0.2041,
+          "bought": 10,
+          "affordable": 49,
+          "offered": 76
+        },
+        "STRENGTH_POTION": {
+          "shopAffordBuyRate": 0.0362,
+          "bought": 10,
+          "affordable": 276,
+          "offered": 469
+        },
+        "DISTILLED_CHAOS": {
+          "shopAffordBuyRate": 0.2308,
+          "bought": 9,
+          "affordable": 39,
+          "offered": 64
+        },
+        "BEETLE_JUICE": {
+          "shopAffordBuyRate": 0.2143,
+          "bought": 9,
+          "affordable": 42,
+          "offered": 75
+        },
+        "SNECKO_OIL": {
+          "shopAffordBuyRate": 0.1739,
+          "bought": 8,
+          "affordable": 46,
+          "offered": 77
+        },
+        "RADIANT_TINCTURE": {
+          "shopAffordBuyRate": 0.0761,
+          "bought": 7,
+          "affordable": 92,
+          "offered": 170
+        },
+        "BLESSING_OF_THE_FORGE": {
+          "shopAffordBuyRate": 0.0619,
+          "bought": 6,
+          "affordable": 97,
+          "offered": 165
+        },
+        "FLEX_POTION": {
+          "shopAffordBuyRate": 0.0205,
+          "bought": 6,
+          "affordable": 293,
+          "offered": 503
+        },
+        "SHIP_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.1316,
+          "bought": 5,
+          "affordable": 38,
+          "offered": 63
+        },
+        "POWDERED_DEMISE": {
+          "shopAffordBuyRate": 0.0495,
+          "bought": 5,
+          "affordable": 101,
+          "offered": 178
+        },
+        "SPEED_POTION": {
+          "shopAffordBuyRate": 0.0182,
+          "bought": 5,
+          "affordable": 275,
+          "offered": 446
+        },
+        "SHACKLING_POTION": {
+          "shopAffordBuyRate": 0.0976,
+          "bought": 4,
+          "affordable": 41,
+          "offered": 75
+        },
+        "MAZALETHS_GIFT": {
+          "shopAffordBuyRate": 0.0638,
+          "bought": 3,
+          "affordable": 47,
+          "offered": 75
+        },
+        "TOUCH_OF_INSANITY": {
+          "shopAffordBuyRate": 0.0273,
+          "bought": 3,
+          "affordable": 110,
+          "offered": 187
+        },
+        "CLARITY": {
+          "shopAffordBuyRate": 0.024,
+          "bought": 3,
+          "affordable": 125,
+          "offered": 202
+        },
+        "LUCKY_TONIC": {
+          "shopAffordBuyRate": 0.0444,
+          "bought": 2,
+          "affordable": 45,
+          "offered": 79
+        },
+        "FYSH_OIL": {
+          "shopAffordBuyRate": 0.0192,
+          "bought": 2,
+          "affordable": 104,
+          "offered": 175
+        },
+        "LIQUID_BRONZE": {
+          "shopAffordBuyRate": 0.0185,
+          "bought": 2,
+          "affordable": 108,
+          "offered": 186
+        },
+        "DROPLET_OF_PRECOGNITION": {
+          "shopAffordBuyRate": 0.0303,
+          "bought": 1,
+          "affordable": 33,
+          "offered": 67
+        },
+        "FRUIT_JUICE": {
+          "shopAffordBuyRate": 0.0286,
+          "bought": 1,
+          "affordable": 35,
+          "offered": 62
+        },
+        "LIQUID_MEMORIES": {
+          "shopAffordBuyRate": 0.025,
+          "bought": 1,
+          "affordable": 40,
+          "offered": 77
+        },
+        "POT_OF_GHOULS": {
+          "shopAffordBuyRate": 0.0238,
+          "bought": 1,
+          "affordable": 42,
+          "offered": 78
+        },
+        "STABLE_SERUM": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 107,
+          "offered": 186
+        },
+        "BOTTLED_POTENTIAL": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 54,
+          "offered": 81
+        }
+      }
+    },
+    "defect": {
+      "source": "https://spirenet.dev/data/#defect/shop",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/defect.json",
+      "potions": {
+        "FOCUS_POTION": {
+          "shopAffordBuyRate": 0.4402,
+          "bought": 151,
+          "affordable": 343,
+          "offered": 472
+        },
+        "COLORLESS_POTION": {
+          "shopAffordBuyRate": 0.216,
+          "bought": 70,
+          "affordable": 324,
+          "offered": 479
+        },
+        "ATTACK_POTION": {
+          "shopAffordBuyRate": 0.2308,
+          "bought": 66,
+          "affordable": 286,
+          "offered": 454
+        },
+        "POWER_POTION": {
+          "shopAffordBuyRate": 0.186,
+          "bought": 61,
+          "affordable": 328,
+          "offered": 491
+        },
+        "BLOCK_POTION": {
+          "shopAffordBuyRate": 0.2034,
+          "bought": 59,
+          "affordable": 290,
+          "offered": 476
+        },
+        "FAIRY_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.8983,
+          "bought": 53,
+          "affordable": 59,
+          "offered": 67
+        },
+        "SWIFT_POTION": {
+          "shopAffordBuyRate": 0.1442,
+          "bought": 46,
+          "affordable": 319,
+          "offered": 485
+        },
+        "HEART_OF_IRON": {
+          "shopAffordBuyRate": 0.2886,
+          "bought": 43,
+          "affordable": 149,
+          "offered": 212
+        },
+        "SKILL_POTION": {
+          "shopAffordBuyRate": 0.1197,
+          "bought": 37,
+          "affordable": 309,
+          "offered": 485
+        },
+        "ENERGY_POTION": {
+          "shopAffordBuyRate": 0.1213,
+          "bought": 33,
+          "affordable": 272,
+          "offered": 451
+        },
+        "DEXTERITY_POTION": {
+          "shopAffordBuyRate": 0.1044,
+          "bought": 31,
+          "affordable": 297,
+          "offered": 448
+        },
+        "WEAK_POTION": {
+          "shopAffordBuyRate": 0.1095,
+          "bought": 30,
+          "affordable": 274,
+          "offered": 446
+        },
+        "FIRE_POTION": {
+          "shopAffordBuyRate": 0.0865,
+          "bought": 27,
+          "affordable": 312,
+          "offered": 499
+        },
+        "REGEN_POTION": {
+          "shopAffordBuyRate": 0.1887,
+          "bought": 20,
+          "affordable": 106,
+          "offered": 167
+        },
+        "DISTILLED_CHAOS": {
+          "shopAffordBuyRate": 0.2619,
+          "bought": 11,
+          "affordable": 42,
+          "offered": 67
+        },
+        "OROBIC_ACID": {
+          "shopAffordBuyRate": 0.2157,
+          "bought": 11,
+          "affordable": 51,
+          "offered": 80
+        },
+        "BEETLE_JUICE": {
+          "shopAffordBuyRate": 0.2273,
+          "bought": 10,
+          "affordable": 44,
+          "offered": 77
+        },
+        "GAMBLERS_BREW": {
+          "shopAffordBuyRate": 0.0862,
+          "bought": 10,
+          "affordable": 116,
+          "offered": 191
+        },
+        "FORTIFIER": {
+          "shopAffordBuyRate": 0.0928,
+          "bought": 9,
+          "affordable": 97,
+          "offered": 176
+        },
+        "DUPLICATOR": {
+          "shopAffordBuyRate": 0.075,
+          "bought": 9,
+          "affordable": 120,
+          "offered": 188
+        },
+        "STRENGTH_POTION": {
+          "shopAffordBuyRate": 0.028,
+          "bought": 9,
+          "affordable": 321,
+          "offered": 507
+        },
+        "CURE_ALL": {
+          "shopAffordBuyRate": 0.065,
+          "bought": 8,
+          "affordable": 123,
+          "offered": 186
+        },
+        "EXPLOSIVE_AMPOULE": {
+          "shopAffordBuyRate": 0.0252,
+          "bought": 7,
+          "affordable": 278,
+          "offered": 448
+        },
+        "ENTROPIC_BREW": {
+          "shopAffordBuyRate": 0.1622,
+          "bought": 6,
+          "affordable": 37,
+          "offered": 67
+        },
+        "SNECKO_OIL": {
+          "shopAffordBuyRate": 0.125,
+          "bought": 6,
+          "affordable": 48,
+          "offered": 75
+        },
+        "RADIANT_TINCTURE": {
+          "shopAffordBuyRate": 0.0522,
+          "bought": 6,
+          "affordable": 115,
+          "offered": 180
+        },
+        "MAZALETHS_GIFT": {
+          "shopAffordBuyRate": 0.125,
+          "bought": 5,
+          "affordable": 40,
+          "offered": 63
+        },
+        "POTION_OF_CAPACITY": {
+          "shopAffordBuyRate": 0.0407,
+          "bought": 5,
+          "affordable": 123,
+          "offered": 192
+        },
+        "SPEED_POTION": {
+          "shopAffordBuyRate": 0.0169,
+          "bought": 5,
+          "affordable": 295,
+          "offered": 478
+        },
+        "VULNERABLE_POTION": {
+          "shopAffordBuyRate": 0.0125,
+          "bought": 4,
+          "affordable": 321,
+          "offered": 525
+        },
+        "FRUIT_JUICE": {
+          "shopAffordBuyRate": 0.0667,
+          "bought": 3,
+          "affordable": 45,
+          "offered": 73
+        },
+        "LIQUID_MEMORIES": {
+          "shopAffordBuyRate": 0.06,
+          "bought": 3,
+          "affordable": 50,
+          "offered": 70
+        },
+        "CLARITY": {
+          "shopAffordBuyRate": 0.027,
+          "bought": 3,
+          "affordable": 111,
+          "offered": 175
+        },
+        "FLEX_POTION": {
+          "shopAffordBuyRate": 0.0097,
+          "bought": 3,
+          "affordable": 309,
+          "offered": 495
+        },
+        "SHIP_IN_A_BOTTLE": {
+          "shopAffordBuyRate": 0.0278,
+          "bought": 1,
+          "affordable": 36,
+          "offered": 59
+        },
+        "DROPLET_OF_PRECOGNITION": {
+          "shopAffordBuyRate": 0.025,
+          "bought": 1,
+          "affordable": 40,
+          "offered": 69
+        },
+        "SHACKLING_POTION": {
+          "shopAffordBuyRate": 0.0175,
+          "bought": 1,
+          "affordable": 57,
+          "offered": 95
+        },
+        "BLESSING_OF_THE_FORGE": {
+          "shopAffordBuyRate": 0.0104,
+          "bought": 1,
+          "affordable": 96,
+          "offered": 172
+        },
+        "POTION_OF_BINDING": {
+          "shopAffordBuyRate": 0.0099,
+          "bought": 1,
+          "affordable": 101,
+          "offered": 168
+        },
+        "FYSH_OIL": {
+          "shopAffordBuyRate": 0.0091,
+          "bought": 1,
+          "affordable": 110,
+          "offered": 181
+        },
+        "POWDERED_DEMISE": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 112,
+          "offered": 187
+        },
+        "LIQUID_BRONZE": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 115,
+          "offered": 186
+        },
+        "STABLE_SERUM": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 97,
+          "offered": 180
+        },
+        "TOUCH_OF_INSANITY": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 110,
+          "offered": 169
+        },
+        "BOTTLED_POTENTIAL": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 48,
+          "offered": 72
+        },
+        "ESSENCE_OF_DARKNESS": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 36,
+          "offered": 70
+        },
+        "LUCKY_TONIC": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 33,
+          "offered": 67
+        },
+        "GIGANTIFICATION_POTION": {
+          "shopAffordBuyRate": 0,
+          "bought": 0,
+          "affordable": 32,
+          "offered": 63
+        }
+      }
+    }
+  }
+}

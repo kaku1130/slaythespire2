@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const source = JSON.parse(fs.readFileSync('data/cards/english-details.json', 'utf8'));
 const details = new Map(source.cards.map(card => [card.id, card]));
-const localBuilds = fs.readFileSync('characters.html', 'utf8');
+const localBuilds = '';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain = value => value.replace(/<\/?(?:article|section|div|p|header|h[1-6]|dl|dt|dd|aside|td|br)\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (entity, key) => {
   if(key[0]==='#')return String.fromCodePoint(key[1].toLowerCase()==='x'?parseInt(key.slice(2),16):Number(key.slice(1)));

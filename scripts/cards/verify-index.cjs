@@ -2,7 +2,7 @@ process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
-const routes=[['Cards','cards','#card-scroll'],['Characters','builds','.character-grid'],['Relics','relic','.relic-section'],['Potions','potion','.potion-section'],['Enchantments','enchantments','.enchantment-section'],['Monster','monster','.monster-grid']];
+const routes=[['Cards','cards','#card-scroll'],['Ancient','ancient','.relic-section'],['Relics','relic','.relic-section'],['Potions','potion','.potion-section'],['Enchantments','enchantments','.enchantment-section'],['Monster','monster','.monster-grid']];
 (async()=>{
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  try{
@@ -35,9 +35,6 @@ const routes=[['Cards','cards','#card-scroll'],['Characters','builds','.characte
      assert.deepEqual(await page.locator('.site-header').boundingBox(),header);
      assert.equal(page.url(),url);
     }
-    await page.locator('.site-nav>a[aria-label=Characters]').click();
-    await root().locator('.character-tile[data-character=regent] .character-tile-link').click();
-    await root().locator('#character-regent .guide-card[data-card-id=RADIATE] .star-resource-icon').waitFor({state:'visible'});
     await page.locator('.site-nav>a[aria-label=Enchantments]').click();
     await root().locator('#search').fill('Adroit');
     await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelectorAll('.enchantment:not([hidden])').length===1);

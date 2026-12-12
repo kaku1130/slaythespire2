@@ -4,7 +4,7 @@ const snapshot=require('../../data/relic/spirenet-ancient-pick-rates.json'),reli
 const categoryOf=require('./relic-category.cjs'),{owners}=require('./ancient-relics.cjs');
 const roles=['ironclad','silent','regent','necrobinder','defect','fool'];
 const own=(relic,role)=>!roles.includes(relic.pool.toLowerCase())||relic.pool.toLowerCase()===role;
-const expected=(category,role,owner)=>relics.filter(relic=>own(relic,role)&&((categoryOf(relic)===category&&(!owner||owners.get(relic.id)===owner))||(relic.rarity==='Starter'&&relic.pool.toLowerCase()===role))).map(relic=>relic.id).sort();
+const expected=(category,role,owner)=>relics.filter(relic=>(category==='Starter'||own(relic,role))&&((categoryOf(relic)===category&&(!owner||owners.get(relic.id)===owner))||(relic.rarity==='Starter'&&relic.pool.toLowerCase()===role))).map(relic=>relic.id).sort();
 const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 (async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});try{
 for(const width of [1440,390]){

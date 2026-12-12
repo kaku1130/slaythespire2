@@ -1,14 +1,14 @@
 # 頁面設計範圍
 
-預設以電腦桌機版為設計與驗證目標，不另建獨立行動版。依使用者最新指示，Monster 頁面另維護非桌機滿寬排版、平板兩欄與手機單欄章節選單；遺物頁面八個遠古之民圖示排成兩列，每列四個；Ancient 文字按鈕位於圖示下方。各頁手機版導覽列隱藏 Game Info，僅保留六個分類圖示。
+預設以電腦桌機版為設計與驗證目標，不另建獨立行動版。依使用者最新指示，Monster 頁面另維護非桌機滿寬排版、平板兩欄與手機單欄章節選單；Ancient 頁面八個遠古之民圖示在寬度足夠時排成一列，較窄時排成兩列，每列四個。各頁手機版導覽列隱藏 Game Info，僅保留六個分類圖示。
 
 # 素材分類
 
-`assets/` 依主頁檔名分類為 `characters`、`cards`、`monsters`、`potions`、`relics`、`enchantments`，不再建立 `offline`、`images`、`icons` 或 `previews` 頂層資料夾。共用素材依所屬內容分類並重用；卡圖原始素材放在 `cards/source`，產生卡圖放在 `cards/images`，共用圖示放在 `cards/icons`。下載圖片使用 `asset-paths.cjs`；驗證截圖只在執行驗證時產生於對應分類的 `previews` 子資料夾。
+`assets/` 依主頁檔名分類為 `ancient`、`cards`、`monsters`、`potions`、`relics`、`enchantments`，不再建立 `offline`、`images`、`icons` 或 `previews` 頂層資料夾。共用素材依所屬內容分類並重用；卡圖原始素材放在 `cards/source`，產生卡圖放在 `cards/images`，共用圖示放在 `cards/icons`。下載圖片使用 `asset-paths.cjs`；驗證截圖只在執行驗證時產生於對應分類的 `previews` 子資料夾。
 
 # 頁面檔名
 
-桌機版根目錄檔名固定為 `monsters.html`、`characters.html`、`cards.html`、`potions.html`、`relics.html`、`enchantments.html`。產生程式與連結使用上述短檔名。
+桌機版根目錄檔名固定為 `monsters.html`、`ancient.html`、`cards.html`、`potions.html`、`relics.html`、`enchantments.html`。產生程式與連結使用上述短檔名。
 
 # 資料分類
 
@@ -24,7 +24,7 @@
 
 # 清理範圍
 
-目前維護上述六個主頁，不再產生遠古之民主頁或詳細頁。遠古之民圖示放在 `assets/relics`，排序程式歸於 `scripts/relic` 分類；共用配色歸於 `cards` 分類。清理素材前應同時檢查頁面引用與產生程式依賴。
+目前維護上述六個主頁。Ancient 主頁取代角色頁面，不再產生 characters.html；Ancient 僅顯示 Ancient 遺物，遺物頁僅顯示 Shop、Event、Starter。遠古之民圖示放在 `assets/relics`，排序程式歸於 `scripts/relic` 分類；共用配色歸於 `cards` 分類。清理素材前應同時檢查頁面引用與產生程式依賴。
 
 # Enchantments 頁面
 

@@ -11,7 +11,8 @@ body[data-view=grid] .grid-pool-heading{display:flex;align-items:center;gap:10px
 .grid-pool-heading .grid-pool-tier-link{min-width:0;max-width:100%;text-align:right;color:inherit;font:inherit;overflow-wrap:anywhere}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse){.grid-pool-heading .grid-pool-tier-links{display:none}}
 body[data-view=grid] .card-scroll .table-wrap{border:0;border-radius:0;overflow:visible;background:transparent;max-width:100%}
-body[data-view=grid] .card-scroll table{display:block;width:100%;min-width:0;max-width:100%;border:0}
+/* Keep visually hidden captions inside the list scroll boundary. */
+body[data-view=grid] .card-scroll table{position:relative;display:block;width:100%;min-width:0;max-width:100%;border:0}
 body[data-view=grid] .card-scroll :is(thead,colgroup,.mobile-sort){display:none!important}
 body[data-view=grid] .card-scroll tbody{display:grid;justify-content:center;width:100%;grid-template-columns:minmax(0,694px);gap:18px 14px}
 body[data-view=grid] .card-scroll tbody tr{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0;align-items:start;align-content:start;margin:0;padding:6px 4px 12px;border:1px solid transparent;border-radius:10px;background:transparent;transition:background .15s,border-color .15s;min-width:0}

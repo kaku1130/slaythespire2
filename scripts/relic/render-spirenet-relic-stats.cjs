@@ -10,7 +10,7 @@ module.exports=id=>{
  const purchasable=['Common','Uncommon','Rare','Shop'].includes(relic.rarity)||Object.values(snapshot.roles).some(role=>(role.relics[id]?.shopOffered||0)>0);
  if(!selection&&!purchasable)return '';
  const metrics=selection?[['ancient','Pick','ancientPickRate']]:[['shop','Buy','shopAffordBuyRate']];
- if(!Object.values(snapshot.roles).some(role=>Number.isFinite(role.relics[id]?.[metrics[0][2]])))return '';
+ if(selection&&!Object.values(snapshot.roles).some(role=>Number.isFinite(role.relics[id]?.[metrics[0][2]])))return '';
  return '<section class="relic-ancient-rates" aria-label="各角色遺物統計" data-checked-at="'+escape(snapshot.checkedAt)+'">'+metrics.map(([metric,label,key])=>'<div class="relic-rate-metric" data-metric="'+metric+'"><h3>'+label+'</h3><dl>'+roles.map(name=>{
  const role=name.toLowerCase(),stats=snapshot.roles[role]?.relics[id],rate=stats?.[key];
  const available=Number.isFinite(rate),text=available?(rate*100).toFixed(1)+'%':'';

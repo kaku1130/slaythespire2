@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 // Match the category tiles at the top of https://slaythespire2.net/.
 const files = {
-  builds:['assets/cards/icons/ironclad.webp','contain'],
+  ancient:['assets/relics/icons/ancients/neow.webp','contain'],
   cards:['assets/cards/icons/nav-cards.webp','cover'],
   relic:['assets/relics/images/nav-relics.webp','contain'],
   potion:['assets/potions/images/nav-potions.webp','contain'],

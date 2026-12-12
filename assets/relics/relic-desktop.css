@@ -203,3 +203,23 @@ html body main#main-content #relic-filter-category>button{display:flex;align-ite
 html body main#main-content #relic-filter-category .relic-category-icon{display:block;width:32px;height:32px;object-fit:contain;margin:0}
 html body main#main-content .relic-ancient-subfilters{container-type:inline-size}
 @container (min-width:456px){html body main#main-content#main-content#main-content .relic-ancient-subfilters .relic-ancient-menu{grid-template-columns:repeat(8,minmax(0,1fr))}}
+
+/* The Ancient-only page keeps its own classification and eight-owner menu. */
+html body.ancient-page main#main-content #relic-filter-category{grid-template-columns:minmax(0,1fr)}
+html body.relics-page main#main-content #relic-filter-category{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Ancient owner filters use the same purple selection accent as Ancient. */
+html body main#main-content .relic-ancient-subfilters .relic-ancient-menu>button {color:#c5a2e8}
+
+/* Ancient selection rates need only character icons and values. */
+html body.ancient-page main#main-content .relic-rate-metric>h3 {display:none}
+
+/* Purchase rates show character icons and values without a Buy heading. */
+html body.relics-page main#main-content .relic-rate-metric[data-metric="shop"]>h3 {display:none}
+
+/* Limit Ancient and Relics results to two columns when both cards fit. */
+html body main#main-content>.catalog-scroll {container:relic-catalog / inline-size}
+html body main#main-content#main-content#main-content#main-content .relic-sorted-catalog:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+@container relic-catalog (min-width:616px) {
+ html body main#main-content#main-content#main-content#main-content .relic-sorted-catalog:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

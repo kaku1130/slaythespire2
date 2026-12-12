@@ -1,6 +1,7 @@
 const snapshot=require('../../data/cards/spirenet-choice-stats.json');
 const {formatStats}=require('./spirenet-choice-stats.cjs');
 module.exports=card=>{
+ if(require('./search-only-cards.cjs').has(card.id))return '';
  const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const pool=card.pool||card.character;
  const role=Object.hasOwn(snapshot.roles,pool?.toLowerCase())?pool.toLowerCase():pool==='Fool'?'fool':'ironclad';

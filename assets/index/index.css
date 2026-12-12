@@ -1227,6 +1227,17 @@ html body main#main-content#main-content#main-content .relic-ancient-menu>button
 
 html body main#main-content a[href]{text-decoration-line:none;text-underline-offset:3px}html body main#main-content a[href]:hover{text-decoration-line:underline}html body main#main-content a.content-resource-link{color:inherit;text-decoration-color:#74b3e6}html body main#main-content a.content-resource-link:hover{color:#8bcaf0}
 
+/* Keep the first menu row consistently close to the search field. */
+html body main#main-content#main-content#main-content#main-content :is(#tools.tools,.filters,.monster-tools) {
+ row-gap:8px!important;
+}
+
+/* Use one spacing rhythm between filter groups and menu buttons. */
+html body main#main-content#main-content#main-content#main-content :is(#tools.tools,.filters,.monster-tools),
+html body main#main-content#main-content#main-content#main-content :is(#tools,.filters,.monster-tools) :is(.card-filter-rows,.catalog-filter-rows,.card-filter-row,.catalog-filter-row,.card-filter-buttons,.catalog-filter-buttons,#card-extra-filters,.choice-sort-drift-row,.monster-filters,.relic-ancient-menu) {
+ gap:8px!important;
+}
+
 /* Category artwork replaces the navigation text labels. */
 html body>.site-header {box-sizing:border-box;width:100vw!important;max-width:none!important;margin-inline:0}
 html body .site-header .site-nav > a {box-sizing:border-box;height:52px!important;min-height:52px!important;max-height:52px!important;min-width:60px;padding:6px 12px!important;align-self:center}
