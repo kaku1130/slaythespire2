@@ -221,10 +221,14 @@ html {--site-nav-icon-size:36px}
 @media screen and (max-width:600px) {html {--site-nav-icon-size:32px}}
 @media screen and (min-width:601px) and (max-width:1180px) {html {--site-nav-icon-size:36px}}
 
-/* Phones show only category icons, with no empty menu column. */
+/* Phones keep four category icons and move Monster/Events into Game Info. */
+html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .game-info-dropdown {display:none!important}
- html body .site-header .site-nav {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .game-info-dropdown {display:block!important}
+ html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
+ html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
+ html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
 }
 
 /* Category icon sizing belongs to navigation, independently of Game Info. */
@@ -1133,25 +1137,45 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number {grid-area:1/1;position:relative;color:#fff;font:900 30px/1 Georgia,"Times New Roman",serif;-webkit-text-stroke:1px #25232c;paint-order:stroke fill;text-shadow:0 2px 2px #000,1px 0 #25232c,-1px 0 #25232c}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number-upgraded {color:#7fff00}
 
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-metadata-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;box-sizing:border-box;width:90%;max-width:90%;margin:0 0 4px;color:#cbd5df;font:600 clamp(13px,5.5cqw,18px)/1.4 Arial,sans-serif}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter {--site-button-height:2em;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:max-content;min-width:0;max-width:100%;justify-self:center;margin:0;padding:2px 3px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=energy] {justify-self:start;justify-content:flex-start!important}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=rarity] {justify-self:end;justify-content:flex-end!important;color:var(--rarity-color,#cbd5df)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter:is(:hover,[aria-pressed=true]) {border-color:currentColor;background:color-mix(in srgb,currentColor 15%,#0d131a)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter:focus-visible {outline:2px solid #88bcec;outline-offset:2px}
+
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Attack] {color:#ff6568}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Skill] {color:#74b3e6}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Power] {color:#05df72}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Curse] {color:#cf8098}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Status] {color:#aab6c4}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Quest] {color:#6ac1b4}
+
+
 /* Downloaded full-card images keep the original game frame, name and effect. */
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle {--site-button-height:1em;grid-column:3;grid-row:1;position:static;align-self:center;justify-self:end;transform:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:1em!important;height:1em!important;min-width:0!important;min-height:0!important;padding:0;margin:0;border:1px solid #7fff00;border-radius:3px;background:#0d131a;color:#7fff00;font:inherit;line-height:1;cursor:pointer}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(11px,5.5cqw,18px);font-variant-numeric:tabular-nums}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:90%;max-width:90%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(13px,6.2cqw,20px);font-variant-numeric:tabular-nums}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-row {grid-template-columns:repeat(6,minmax(0,1fr));font-size:clamp(12px,5cqw,18px)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-header img {display:block;width:28px;height:28px;max-height:28px;margin:0;padding:0;object-fit:contain;cursor:inherit}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values {border-top:1px solid #41535d66}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=picked] {--choice-accent:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=bought] {--choice-accent:#efc851}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=bought] {font-size:min(.95em,4.8cqw)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:min(1em,5.6cqw)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
-/* Compare only the three Act pick rates; purchases and upgrades are overall values. */
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-row-max=true] {font-weight:800;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--choice-accent) 22%,transparent),color-mix(in srgb,var(--choice-accent) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--choice-accent) 45%,transparent),0 0 9px color-mix(in srgb,var(--choice-accent) 15%,transparent);text-shadow:0 0 7px color-mix(in srgb,var(--choice-accent) 65%,transparent)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values button.choice-stats-value-sort {--site-button-height:1.4em;display:inline;box-sizing:border-box;width:auto;min-width:0;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;line-height:inherit;vertical-align:baseline;cursor:pointer}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-sort:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
+/* Compare only the three Act pick rates; the double-width smith cell shows count and priority rate. */
 
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
@@ -1366,10 +1390,14 @@ html {--site-nav-icon-size:36px}
 @media screen and (max-width:600px) {html {--site-nav-icon-size:32px}}
 @media screen and (min-width:601px) and (max-width:1180px) {html {--site-nav-icon-size:36px}}
 
-/* Phones show only category icons, with no empty menu column. */
+/* Phones keep four category icons and move Monster/Events into Game Info. */
+html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .game-info-dropdown {display:none!important}
- html body .site-header .site-nav {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .game-info-dropdown {display:block!important}
+ html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
+ html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
+ html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
 }
 
 /* Category icon sizing belongs to navigation, independently of Game Info. */
@@ -1421,6 +1449,8 @@ html body main#main-content .search-control input#search{display:block;width:100
 html body main#main-content .search-control input#search::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
 html body main#main-content .search-control>button.search-clear{position:absolute;left:4px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;min-height:36px;margin:0;padding:4px;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none!important;color:#aab6c4!important;cursor:pointer}
 html body main#main-content .search-control>button.search-clear:hover{color:#37a8ec!important;background:#163047!important}
+/* Keep the hover fill inset from the input border, including shared toolbar overrides. */
+html body main#main-content#main-content#main-content#main-content#main-content#main-content .search-control>button.search-clear{box-sizing:border-box!important;left:6px!important;top:50%!important;transform:translateY(-50%)!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;padding:4px!important;margin:0!important;border:0!important;border-radius:5px!important}
 html body main#main-content .search-clear .search-icon{font-size:28px;line-height:1;pointer-events:none}
 html body main#main-content:is(.event-browser,.monster-browser,.encounter-browser) .chapter-filters>.search-control{order:-1;flex:0 0 auto}
 
@@ -2436,25 +2466,45 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number {grid-area:1/1;position:relative;color:#fff;font:900 30px/1 Georgia,"Times New Roman",serif;-webkit-text-stroke:1px #25232c;paint-order:stroke fill;text-shadow:0 2px 2px #000,1px 0 #25232c,-1px 0 #25232c}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number-upgraded {color:#7fff00}
 
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-metadata-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;box-sizing:border-box;width:90%;max-width:90%;margin:0 0 4px;color:#cbd5df;font:600 clamp(13px,5.5cqw,18px)/1.4 Arial,sans-serif}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter {--site-button-height:2em;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:max-content;min-width:0;max-width:100%;justify-self:center;margin:0;padding:2px 3px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=energy] {justify-self:start;justify-content:flex-start!important}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=rarity] {justify-self:end;justify-content:flex-end!important;color:var(--rarity-color,#cbd5df)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter:is(:hover,[aria-pressed=true]) {border-color:currentColor;background:color-mix(in srgb,currentColor 15%,#0d131a)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter:focus-visible {outline:2px solid #88bcec;outline-offset:2px}
+
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Attack] {color:#ff6568}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Skill] {color:#74b3e6}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Power] {color:#05df72}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Curse] {color:#cf8098}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Status] {color:#aab6c4}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Quest] {color:#6ac1b4}
+
+
 /* Downloaded full-card images keep the original game frame, name and effect. */
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle {--site-button-height:1em;grid-column:3;grid-row:1;position:static;align-self:center;justify-self:end;transform:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:1em!important;height:1em!important;min-width:0!important;min-height:0!important;padding:0;margin:0;border:1px solid #7fff00;border-radius:3px;background:#0d131a;color:#7fff00;font:inherit;line-height:1;cursor:pointer}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:78%;max-width:78%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(11px,5.5cqw,18px);font-variant-numeric:tabular-nums}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:90%;max-width:90%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(13px,6.2cqw,20px);font-variant-numeric:tabular-nums}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-row {grid-template-columns:repeat(6,minmax(0,1fr));font-size:clamp(12px,5cqw,18px)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-header img {display:block;width:28px;height:28px;max-height:28px;margin:0;padding:0;object-fit:contain;cursor:inherit}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values {border-top:1px solid #41535d66}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=picked] {--choice-accent:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=bought] {--choice-accent:#efc851}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:.95em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=bought] {font-size:min(.95em,4.8cqw)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:min(1em,5.6cqw)}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
-/* Compare only the three Act pick rates; purchases and upgrades are overall values. */
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-row-max=true] {font-weight:800;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--choice-accent) 22%,transparent),color-mix(in srgb,var(--choice-accent) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--choice-accent) 45%,transparent),0 0 9px color-mix(in srgb,var(--choice-accent) 15%,transparent);text-shadow:0 0 7px color-mix(in srgb,var(--choice-accent) 65%,transparent)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values button.choice-stats-value-sort {--site-button-height:1.4em;display:inline;box-sizing:border-box;width:auto;min-width:0;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;line-height:inherit;vertical-align:baseline;cursor:pointer}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-sort:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
+/* Compare only the three Act pick rates; the double-width smith cell shows count and priority rate. */
 
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
@@ -2670,10 +2720,14 @@ html {--site-nav-icon-size:36px}
 @media screen and (max-width:600px) {html {--site-nav-icon-size:32px}}
 @media screen and (min-width:601px) and (max-width:1180px) {html {--site-nav-icon-size:36px}}
 
-/* Phones show only category icons, with no empty menu column. */
+/* Phones keep four category icons and move Monster/Events into Game Info. */
+html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .game-info-dropdown {display:none!important}
- html body .site-header .site-nav {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .game-info-dropdown {display:block!important}
+ html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
+ html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
+ html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
 }
 
 /* Category icon sizing belongs to navigation, independently of Game Info. */

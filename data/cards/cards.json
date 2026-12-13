@@ -17566,456 +17566,6 @@
       "url": "https://slaythespire2.net/zh-TW/card/the-gambit"
     },
     {
-      "id": "ABUNDANCE",
-      "name": "Abundance",
-      "nameZh": "富足",
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "從3張升級過的能力牌中選擇1張加入你的手牌。這張牌在本回合可以免費打出。 消耗。",
-        "upgraded": "費用從 1 變為 0"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "energy": "-1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/abundance"
-    },
-    {
-      "id": "APOTHEOSIS",
-      "name": "Apotheosis",
-      "nameZh": "神化",
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "固有。 升級你的全部卡牌。 消耗。",
-        "upgraded": "費用從 2 變為 1"
-      },
-      "energy": 2,
-      "starCost": null,
-      "upgrade": {
-        "energy": "-1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/apotheosis"
-    },
-    {
-      "id": "APPARITION",
-      "name": "Apparition",
-      "nameZh": "靈體",
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "虛無。 獲得1層無實體。 消耗。",
-        "upgraded": "獲得1層無實體。 消耗。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "keywordsRemoved": [
-          "Ethereal"
-        ]
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/apparition"
-    },
-    {
-      "id": "BRIGHTEST_FLAME",
-      "name": "Brightest Flame",
-      "nameZh": "至明烈焰",
-      "aliases": [
-        "至亮之焰"
-      ],
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "獲得<e/><e/>。 抽2張牌。 失去2點最大生命。",
-        "upgraded": "獲得<e/><e/><e/>。 抽3張牌。 失去2點最大生命。"
-      },
-      "energy": 0,
-      "starCost": null,
-      "upgrade": {
-        "energygain": "+1",
-        "cards": "+1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/brightest-flame"
-    },
-    {
-      "id": "MAUL",
-      "name": "Maul",
-      "nameZh": "猛襲",
-      "aliases": [
-        "撕咬"
-      ],
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Attack",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "造成5點傷害兩次。 在這場戰斗中，將所有“撕咬”牌的傷害增加2。",
-        "upgraded": "造成6點傷害兩次。 在這場戰斗中，將所有“撕咬”牌的傷害增加3。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+1",
-        "increase": "+1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/maul"
-    },
-    {
-      "id": "NEOWS_FURY",
-      "name": "Neow's Fury",
-      "nameZh": "涅奧之怒",
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Attack",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "造成10點傷害。 將你棄牌堆中的至多2張牌放入你的手牌。 消耗。",
-        "upgraded": "造成14點傷害。 將你棄牌堆中的至多3張牌放入你的手牌。 消耗。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+4",
-        "cards": "+1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/neows-fury"
-    },
-    {
-      "id": "RELAX",
-      "name": "Relax",
-      "nameZh": "放鬆",
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "獲得16點格擋。 下個回合，抽2張牌并獲得<e/><e/>。 消耗。",
-        "upgraded": "獲得18點格擋。 下個回合，抽3張牌并獲得<e/><e/><e/>。 消耗。"
-      },
-      "energy": 3,
-      "starCost": null,
-      "upgrade": {
-        "block": "+2",
-        "cards": "+1",
-        "energygain": "+1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/relax"
-    },
-    {
-      "id": "WHISTLE",
-      "name": "Whistle",
-      "nameZh": "吹哨",
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Attack",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "造成33點傷害。 擊暈該敵人。 消耗。",
-        "upgraded": "造成44點傷害。 擊暈該敵人。 消耗。"
-      },
-      "energy": 2,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+11"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/whistle"
-    },
-    {
-      "id": "WISH",
-      "name": "Wish",
-      "nameZh": "祈願",
-      "aliases": [
-        "許願"
-      ],
-      "category": "Ancient",
-      "originalPool": "Event",
-      "type": "Skill",
-      "rarity": "Ancient",
-      "rarityZh": "先古之民",
-      "tier": null,
-      "effect": {
-        "base": "將你抽牌堆中的一張牌放入你的手牌。 消耗。",
-        "upgraded": "保留。 將你抽牌堆中的一張牌放入你的手牌。 消耗。"
-      },
-      "energy": 0,
-      "starCost": null,
-      "upgrade": {
-        "keywords": [
-          "Retain"
-        ]
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/wish"
-    },
-    {
-      "id": "CLASH",
-      "name": "Clash",
-      "nameZh": "交鋒",
-      "category": "Curse",
-      "originalPool": "Ironclad",
-      "type": "Attack",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "只有在手牌中每一張牌都是攻擊牌時才能被打出。 造成14點傷害。",
-        "upgraded": "只有在手牌中每一張牌都是攻擊牌時才能被打出。 造成18點傷害。"
-      },
-      "energy": 0,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+4"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/clash"
-    },
-    {
-      "id": "DUAL_WIELD",
-      "name": "Dual Wield",
-      "nameZh": "雙持",
-      "category": "Curse",
-      "originalPool": "Ironclad",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "選擇一張攻擊牌或能力牌。將該牌的一張復制品加入你的手牌。",
-        "upgraded": "選擇一張攻擊牌或能力牌。將該牌的2張復制品加入你的手牌。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "cards": "+1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/dual-wield"
-    },
-    {
-      "id": "ENTRENCH",
-      "name": "Entrench",
-      "nameZh": "鞏固",
-      "category": "Curse",
-      "originalPool": "Ironclad",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "將你當前的格擋翻倍。",
-        "upgraded": "費用從 2 變為 1"
-      },
-      "energy": 2,
-      "starCost": null,
-      "upgrade": {
-        "energy": "-1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/entrench"
-    },
-    {
-      "id": "CALTROPS",
-      "name": "Caltrops",
-      "nameZh": "鐵蒺藜",
-      "category": "Curse",
-      "originalPool": "Silent",
-      "type": "Power",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "每當你被攻擊時，對攻擊者造成3點傷害。",
-        "upgraded": "每當你被攻擊時，對攻擊者造成5點傷害。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "thornspower": "+2"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/caltrops"
-    },
-    {
-      "id": "DISTRACTION",
-      "name": "Distraction",
-      "nameZh": "聲東擊西",
-      "category": "Curse",
-      "originalPool": "Silent",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "將一張隨機技能牌添加到你的手牌中。這張牌在本回合內可以免費打出。 消耗。",
-        "upgraded": "費用從 1 變為 0"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "energy": "-1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/distraction"
-    },
-    {
-      "id": "OUTMANEUVER",
-      "name": "Outmaneuver",
-      "nameZh": "搶占先機",
-      "aliases": [
-        "搶佔先機"
-      ],
-      "category": "Curse",
-      "originalPool": "Silent",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "在下個回合獲得<e/><e/>。",
-        "upgraded": "在下個回合獲得<e/><e/><e/>。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "energygain": "+1"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/outmaneuver"
-    },
-    {
-      "id": "HELLO_WORLD",
-      "name": "Hello World",
-      "nameZh": "你好世界",
-      "category": "Curse",
-      "originalPool": "Defect",
-      "type": "Power",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "在你的回合開始時，將一張隨機普通牌加入你的手牌。",
-        "upgraded": "固有。 在你的回合開始時，將一張隨機普通牌加入你的手牌。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "keywords": [
-          "Innate"
-        ]
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/hello-world"
-    },
-    {
-      "id": "REBOUND",
-      "name": "Rebound",
-      "nameZh": "回彈",
-      "aliases": [
-        "彈回"
-      ],
-      "category": "Curse",
-      "originalPool": "Defect",
-      "type": "Attack",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "造成9點傷害。 將你在本回合打出的下一張牌放置到你的抽牌堆頂部。",
-        "upgraded": "造成12點傷害。 將你在本回合打出的下一張牌放置到你的抽牌堆頂部。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+3"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/rebound"
-    },
-    {
-      "id": "RIP_AND_TEAR",
-      "name": "Rip and Tear",
-      "nameZh": "撕裂猛扯",
-      "aliases": [
-        "狂亂撕扯"
-      ],
-      "category": "Curse",
-      "originalPool": "Defect",
-      "type": "Attack",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "隨機對敵人造成7點傷害兩次。",
-        "upgraded": "隨機對敵人造成9點傷害兩次。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "damage": "+2"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/rip-and-tear"
-    },
-    {
-      "id": "STACK",
-      "name": "Stack",
-      "nameZh": "堆疊",
-      "aliases": [
-        "堆棧"
-      ],
-      "category": "Curse",
-      "originalPool": "Defect",
-      "type": "Skill",
-      "rarity": "Event",
-      "rarityZh": "事件",
-      "tier": null,
-      "effect": {
-        "base": "獲得等量于與你當前棄牌堆中牌數的格擋值。",
-        "upgraded": "獲得等量于與你當前棄牌堆中牌數+3的格擋值。"
-      },
-      "energy": 1,
-      "starCost": null,
-      "upgrade": {
-        "calculationbase": "+3"
-      },
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/stack"
-    },
-    {
       "id": "BYRD_SWOOP",
       "name": "Byrd Swoop",
       "nameZh": "異鳥俯衝",
@@ -18041,6 +17591,50 @@
       "url": "https://slaythespire2.net/zh-TW/card/byrd-swoop"
     },
     {
+      "id": "CALTROPS",
+      "name": "Caltrops",
+      "nameZh": "鐵蒺藜",
+      "category": "Curse",
+      "originalPool": "Silent",
+      "type": "Power",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "每當你被攻擊時，對攻擊者造成3點傷害。",
+        "upgraded": "每當你被攻擊時，對攻擊者造成5點傷害。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "thornspower": "+2"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/caltrops"
+    },
+    {
+      "id": "CLASH",
+      "name": "Clash",
+      "nameZh": "交鋒",
+      "category": "Curse",
+      "originalPool": "Ironclad",
+      "type": "Attack",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "只有在手牌中每一張牌都是攻擊牌時才能被打出。 造成14點傷害。",
+        "upgraded": "只有在手牌中每一張牌都是攻擊牌時才能被打出。 造成18點傷害。"
+      },
+      "energy": 0,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+4"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/clash"
+    },
+    {
       "id": "DINGY_DAGGER",
       "name": "Dingy Dagger",
       "nameZh": "黯淡匕首",
@@ -18061,6 +17655,50 @@
       "url": "https://slaythespire2.net/zh-TW/card/dingy-dagger"
     },
     {
+      "id": "DISTRACTION",
+      "name": "Distraction",
+      "nameZh": "聲東擊西",
+      "category": "Curse",
+      "originalPool": "Silent",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "將一張隨機技能牌添加到你的手牌中。這張牌在本回合內可以免費打出。 消耗。",
+        "upgraded": "費用從 1 變為 0"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "energy": "-1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/distraction"
+    },
+    {
+      "id": "DUAL_WIELD",
+      "name": "Dual Wield",
+      "nameZh": "雙持",
+      "category": "Curse",
+      "originalPool": "Ironclad",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "選擇一張攻擊牌或能力牌。將該牌的一張復制品加入你的手牌。",
+        "upgraded": "選擇一張攻擊牌或能力牌。將該牌的2張復制品加入你的手牌。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "cards": "+1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/dual-wield"
+    },
+    {
       "id": "ENLIGHTENMENT",
       "name": "Enlightenment",
       "nameZh": "開悟",
@@ -18079,6 +17717,28 @@
       "upgrade": {},
       "builds": [],
       "url": "https://slaythespire2.net/zh-TW/card/enlightenment"
+    },
+    {
+      "id": "ENTRENCH",
+      "name": "Entrench",
+      "nameZh": "鞏固",
+      "category": "Curse",
+      "originalPool": "Ironclad",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "將你當前的格擋翻倍。",
+        "upgraded": "費用從 2 變為 1"
+      },
+      "energy": 2,
+      "starCost": null,
+      "upgrade": {
+        "energy": "-1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/entrench"
     },
     {
       "id": "EXTERMINATE",
@@ -18149,6 +17809,30 @@
       "upgrade": {},
       "builds": [],
       "url": "https://slaythespire2.net/zh-TW/card/god-byrd"
+    },
+    {
+      "id": "HELLO_WORLD",
+      "name": "Hello World",
+      "nameZh": "你好世界",
+      "category": "Curse",
+      "originalPool": "Defect",
+      "type": "Power",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "在你的回合開始時，將一張隨機普通牌加入你的手牌。",
+        "upgraded": "固有。 在你的回合開始時，將一張隨機普通牌加入你的手牌。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "keywords": [
+          "Innate"
+        ]
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/hello-world"
     },
     {
       "id": "MAD_SCIENCE",
@@ -18240,6 +17924,31 @@
       "url": "https://slaythespire2.net/zh-TW/card/mighty-weapon"
     },
     {
+      "id": "OUTMANEUVER",
+      "name": "Outmaneuver",
+      "nameZh": "搶占先機",
+      "aliases": [
+        "搶佔先機"
+      ],
+      "category": "Curse",
+      "originalPool": "Silent",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "在下個回合獲得<e/><e/>。",
+        "upgraded": "在下個回合獲得<e/><e/><e/>。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "energygain": "+1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/outmaneuver"
+    },
+    {
       "id": "PECK",
       "name": "Peck",
       "nameZh": "啄擊",
@@ -18260,6 +17969,56 @@
       },
       "builds": [],
       "url": "https://slaythespire2.net/zh-TW/card/peck"
+    },
+    {
+      "id": "REBOUND",
+      "name": "Rebound",
+      "nameZh": "回彈",
+      "aliases": [
+        "彈回"
+      ],
+      "category": "Curse",
+      "originalPool": "Defect",
+      "type": "Attack",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "造成9點傷害。 將你在本回合打出的下一張牌放置到你的抽牌堆頂部。",
+        "upgraded": "造成12點傷害。 將你在本回合打出的下一張牌放置到你的抽牌堆頂部。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+3"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/rebound"
+    },
+    {
+      "id": "RIP_AND_TEAR",
+      "name": "Rip and Tear",
+      "nameZh": "撕裂猛扯",
+      "aliases": [
+        "狂亂撕扯"
+      ],
+      "category": "Curse",
+      "originalPool": "Defect",
+      "type": "Attack",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "隨機對敵人造成7點傷害兩次。",
+        "upgraded": "隨機對敵人造成9點傷害兩次。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+2"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/rip-and-tear"
     },
     {
       "id": "SQUASH",
@@ -18283,6 +18042,31 @@
       },
       "builds": [],
       "url": "https://slaythespire2.net/zh-TW/card/squash"
+    },
+    {
+      "id": "STACK",
+      "name": "Stack",
+      "nameZh": "堆疊",
+      "aliases": [
+        "堆棧"
+      ],
+      "category": "Curse",
+      "originalPool": "Defect",
+      "type": "Skill",
+      "rarity": "Event",
+      "rarityZh": "事件",
+      "tier": null,
+      "effect": {
+        "base": "獲得等量于與你當前棄牌堆中牌數的格擋值。",
+        "upgraded": "獲得等量于與你當前棄牌堆中牌數+3的格擋值。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "calculationbase": "+3"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/stack"
     },
     {
       "id": "TORIC_TOUGHNESS",
@@ -18686,89 +18470,6 @@
       "upgrade": null,
       "builds": [],
       "url": "https://slaythespire2.net/zh-TW/card/writhe"
-    },
-    {
-      "id": "BYRDONIS_EGG",
-      "name": "Byrdonis Egg",
-      "nameZh": "異鳥成鳥之蛋",
-      "aliases": [
-        "多尼斯異鳥蛋"
-      ],
-      "category": "Curse",
-      "originalPool": "Quest",
-      "type": "Quest",
-      "rarity": "Quest",
-      "rarityZh": "任務",
-      "tier": null,
-      "effect": {
-        "base": "不能被打出。 能在休息處被孵化。",
-        "upgraded": null
-      },
-      "energy": null,
-      "starCost": null,
-      "upgrade": null,
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/byrdonis-egg"
-    },
-    {
-      "id": "DOWSING",
-      "name": "Dowsing",
-      "nameZh": "探尋",
-      "category": "Curse",
-      "originalPool": "Quest",
-      "type": "Quest",
-      "rarity": "Quest",
-      "rarityZh": "任務",
-      "tier": null,
-      "effect": {
-        "base": "不能被打出。 在進入5個?房間后，這張牌變化為富足。",
-        "upgraded": null
-      },
-      "energy": null,
-      "starCost": null,
-      "upgrade": null,
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/dowsing"
-    },
-    {
-      "id": "LANTERN_KEY",
-      "name": "Lantern Key",
-      "nameZh": "燈火鑰匙",
-      "category": "Curse",
-      "originalPool": "Quest",
-      "type": "Quest",
-      "rarity": "Quest",
-      "rarityZh": "任務",
-      "tier": null,
-      "effect": {
-        "base": "不能被打出。 在下一階段解鎖一個特殊事件。",
-        "upgraded": null
-      },
-      "energy": null,
-      "starCost": null,
-      "upgrade": null,
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/lantern-key"
-    },
-    {
-      "id": "SPOILS_MAP",
-      "name": "Spoils Map",
-      "nameZh": "藏寶圖",
-      "category": "Curse",
-      "originalPool": "Quest",
-      "type": "Quest",
-      "rarity": "Quest",
-      "rarityZh": "任務",
-      "tier": null,
-      "effect": {
-        "base": "不能被打出。 在下一階段的地圖上，標記一個有600額外金幣的地點。",
-        "upgraded": null
-      },
-      "energy": null,
-      "starCost": null,
-      "upgrade": null,
-      "builds": [],
-      "url": "https://slaythespire2.net/zh-TW/card/spoils-map"
     },
     {
       "id": "BECKON",
@@ -19809,6 +19510,305 @@
       "upgrade": {},
       "builds": [],
       "url": "https://slaythespire2.net/zh-TW/card/wheel-of-fortune"
+    },
+    {
+      "id": "BYRDONIS_EGG",
+      "name": "Byrdonis Egg",
+      "nameZh": "異鳥成鳥之蛋",
+      "aliases": [
+        "多尼斯異鳥蛋"
+      ],
+      "category": "Curse",
+      "originalPool": "Quest",
+      "type": "Quest",
+      "rarity": "Quest",
+      "rarityZh": "任務",
+      "tier": null,
+      "effect": {
+        "base": "不能被打出。 能在休息處被孵化。",
+        "upgraded": null
+      },
+      "energy": null,
+      "starCost": null,
+      "upgrade": null,
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/byrdonis-egg"
+    },
+    {
+      "id": "DOWSING",
+      "name": "Dowsing",
+      "nameZh": "探尋",
+      "category": "Curse",
+      "originalPool": "Quest",
+      "type": "Quest",
+      "rarity": "Quest",
+      "rarityZh": "任務",
+      "tier": null,
+      "effect": {
+        "base": "不能被打出。 在進入5個?房間后，這張牌變化為富足。",
+        "upgraded": null
+      },
+      "energy": null,
+      "starCost": null,
+      "upgrade": null,
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/dowsing"
+    },
+    {
+      "id": "LANTERN_KEY",
+      "name": "Lantern Key",
+      "nameZh": "燈火鑰匙",
+      "category": "Curse",
+      "originalPool": "Quest",
+      "type": "Quest",
+      "rarity": "Quest",
+      "rarityZh": "任務",
+      "tier": null,
+      "effect": {
+        "base": "不能被打出。 在下一階段解鎖一個特殊事件。",
+        "upgraded": null
+      },
+      "energy": null,
+      "starCost": null,
+      "upgrade": null,
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/lantern-key"
+    },
+    {
+      "id": "SPOILS_MAP",
+      "name": "Spoils Map",
+      "nameZh": "藏寶圖",
+      "category": "Curse",
+      "originalPool": "Quest",
+      "type": "Quest",
+      "rarity": "Quest",
+      "rarityZh": "任務",
+      "tier": null,
+      "effect": {
+        "base": "不能被打出。 在下一階段的地圖上，標記一個有600額外金幣的地點。",
+        "upgraded": null
+      },
+      "energy": null,
+      "starCost": null,
+      "upgrade": null,
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/spoils-map"
+    },
+    {
+      "id": "ABUNDANCE",
+      "name": "Abundance",
+      "nameZh": "富足",
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "從3張升級過的能力牌中選擇1張加入你的手牌。這張牌在本回合可以免費打出。 消耗。",
+        "upgraded": "費用從 1 變為 0"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "energy": "-1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/abundance"
+    },
+    {
+      "id": "APOTHEOSIS",
+      "name": "Apotheosis",
+      "nameZh": "神化",
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "固有。 升級你的全部卡牌。 消耗。",
+        "upgraded": "費用從 2 變為 1"
+      },
+      "energy": 2,
+      "starCost": null,
+      "upgrade": {
+        "energy": "-1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/apotheosis"
+    },
+    {
+      "id": "APPARITION",
+      "name": "Apparition",
+      "nameZh": "靈體",
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "虛無。 獲得1層無實體。 消耗。",
+        "upgraded": "獲得1層無實體。 消耗。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "keywordsRemoved": [
+          "Ethereal"
+        ]
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/apparition"
+    },
+    {
+      "id": "BRIGHTEST_FLAME",
+      "name": "Brightest Flame",
+      "nameZh": "至明烈焰",
+      "aliases": [
+        "至亮之焰"
+      ],
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "獲得<e/><e/>。 抽2張牌。 失去2點最大生命。",
+        "upgraded": "獲得<e/><e/><e/>。 抽3張牌。 失去2點最大生命。"
+      },
+      "energy": 0,
+      "starCost": null,
+      "upgrade": {
+        "energygain": "+1",
+        "cards": "+1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/brightest-flame"
+    },
+    {
+      "id": "MAUL",
+      "name": "Maul",
+      "nameZh": "猛襲",
+      "aliases": [
+        "撕咬"
+      ],
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Attack",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "造成5點傷害兩次。 在這場戰斗中，將所有“撕咬”牌的傷害增加2。",
+        "upgraded": "造成6點傷害兩次。 在這場戰斗中，將所有“撕咬”牌的傷害增加3。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+1",
+        "increase": "+1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/maul"
+    },
+    {
+      "id": "NEOWS_FURY",
+      "name": "Neow's Fury",
+      "nameZh": "涅奧之怒",
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Attack",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "造成10點傷害。 將你棄牌堆中的至多2張牌放入你的手牌。 消耗。",
+        "upgraded": "造成14點傷害。 將你棄牌堆中的至多3張牌放入你的手牌。 消耗。"
+      },
+      "energy": 1,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+4",
+        "cards": "+1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/neows-fury"
+    },
+    {
+      "id": "RELAX",
+      "name": "Relax",
+      "nameZh": "放鬆",
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "獲得16點格擋。 下個回合，抽2張牌并獲得<e/><e/>。 消耗。",
+        "upgraded": "獲得18點格擋。 下個回合，抽3張牌并獲得<e/><e/><e/>。 消耗。"
+      },
+      "energy": 3,
+      "starCost": null,
+      "upgrade": {
+        "block": "+2",
+        "cards": "+1",
+        "energygain": "+1"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/relax"
+    },
+    {
+      "id": "WHISTLE",
+      "name": "Whistle",
+      "nameZh": "吹哨",
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Attack",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "造成33點傷害。 擊暈該敵人。 消耗。",
+        "upgraded": "造成44點傷害。 擊暈該敵人。 消耗。"
+      },
+      "energy": 2,
+      "starCost": null,
+      "upgrade": {
+        "damage": "+11"
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/whistle"
+    },
+    {
+      "id": "WISH",
+      "name": "Wish",
+      "nameZh": "祈願",
+      "aliases": [
+        "許願"
+      ],
+      "category": "Ancient",
+      "originalPool": "Event",
+      "type": "Skill",
+      "rarity": "Ancient",
+      "rarityZh": "先古之民",
+      "tier": null,
+      "effect": {
+        "base": "將你抽牌堆中的一張牌放入你的手牌。 消耗。",
+        "upgraded": "保留。 將你抽牌堆中的一張牌放入你的手牌。 消耗。"
+      },
+      "energy": 0,
+      "starCost": null,
+      "upgrade": {
+        "keywords": [
+          "Retain"
+        ]
+      },
+      "builds": [],
+      "url": "https://slaythespire2.net/zh-TW/card/wish"
     }
   ]
 }

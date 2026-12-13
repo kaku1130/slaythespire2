@@ -1,6 +1,6 @@
 function setupStickyCatalogMenu() {
   const main = document.getElementById('main-content');
-  const menus = [...main.querySelectorAll(':scope > .filters, :scope > .mobile-search-row, :scope > .monster-tools')];
+  const menus = [...main.querySelectorAll(':scope > .filters, :scope > .mobile-search-row, :scope > .monster-tools, :scope > .event-tools')];
   const header = document.querySelector('body > .site-header');
   for (const menu of menus) menu.classList.add('catalog-sticky-menu');
   // Wait until filtering and layout finish before resetting the active page.

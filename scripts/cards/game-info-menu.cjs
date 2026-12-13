@@ -1,9 +1,12 @@
 const items=[
- ['Events','https://sts2.untapped.gg/en/events'],
+ ['Monster','monsters.html',true],
+ ['Events','events.html',true],
+ ['Enchantments','enchantments.html'],
+ ['Cross-Role Benchmark','https://spirenet.dev/data/#cross'],
  ['Badges','https://sts2.untapped.gg/en/badges'],
  ['Patch Notes','https://sts2.untapped.gg/en/patch-notes']
 ];
-const markup='<details class="game-info-dropdown"><summary>Game Info<span class="game-info-chevron" aria-hidden="true"></span></summary><div class="game-info-menu">'+items.map(([label,url])=>'<a href="'+url+'" '+(url.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':'data-same-tab="true" target="_self"')+'>'+label+'</a>').join('')+'</div></details>';
+const markup='<details class="game-info-dropdown"><summary>Game Info<span class="game-info-chevron" aria-hidden="true"></span></summary><div class="game-info-menu">'+items.map(([label,url,mobile])=>'<a'+(mobile?' class="mobile-nav-link"':'')+' aria-label="'+label+'" href="'+url+'" '+(url.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':'data-same-tab="true" target="_self"')+'>'+label+'</a>').join('')+'</div></details>';
 const styles=`
 /* Keep the final navigation menu outside the icon strip's clipping area. */
 html body .site-header .site-nav {overflow:visible!important}

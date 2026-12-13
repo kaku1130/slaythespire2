@@ -117,7 +117,7 @@
     try{localStorage.setItem(selectionStorageKey,key);}catch{}
     clearTimeout(completionTimer);
     updateRoute({key,hash},push);
-    for(const link of document.querySelectorAll('.site-nav>a')){
+    for(const link of document.querySelectorAll('.site-nav a[data-same-tab]')){
       if(new URL(link.href).pathname===new URL(pages[key].file,root).pathname)link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }

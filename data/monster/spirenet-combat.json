@@ -1,0 +1,640 @@
+{
+  "source": "https://spirenet.dev/data/",
+  "checkedAt": "2026-12-13T03:21:42.888Z",
+  "version": "20261202-w3ult-h3",
+  "gameVersion": "v0.114.0",
+  "sourceBuild": "ffe5408914",
+  "sourceGeneratedAt": "2026-12-06T06:47:09Z",
+  "roles": {
+    "ironclad": {
+      "source": "https://spirenet.dev/data/#ironclad/combat",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/ironclad.json",
+      "encounters": {
+        "overgrowth-vantom-boss": {
+          "sourceId": "VANTOM_BOSS",
+          "averageHpLoss": 31.11,
+          "fights": 161
+        },
+        "overgrowth-the-kin-boss": {
+          "sourceId": "THE_KIN_BOSS",
+          "averageHpLoss": 26.42,
+          "fights": 176
+        },
+        "overgrowth-ceremonial-beast-boss": {
+          "sourceId": "CEREMONIAL_BEAST_BOSS",
+          "averageHpLoss": 22.87,
+          "fights": 164
+        },
+        "overgrowth-phrog-parasite-elite": {
+          "sourceId": "PHROG_PARASITE_ELITE",
+          "averageHpLoss": 11.53,
+          "fights": 450
+        },
+        "overgrowth-bygone-effigy-elite": {
+          "sourceId": "BYGONE_EFFIGY_ELITE",
+          "averageHpLoss": 10.96,
+          "fights": 462
+        },
+        "overgrowth-byrdonis-elite": {
+          "sourceId": "BYRDONIS_ELITE",
+          "averageHpLoss": 13.68,
+          "fights": 472
+        },
+        "underdocks-waterfall-giant-boss": {
+          "sourceId": "WATERFALL_GIANT_BOSS",
+          "averageHpLoss": 32.27,
+          "fights": 162
+        },
+        "underdocks-lagavulin-matriarch-boss": {
+          "sourceId": "LAGAVULIN_MATRIARCH_BOSS",
+          "averageHpLoss": 21.67,
+          "fights": 156
+        },
+        "underdocks-soul-fysh-boss": {
+          "sourceId": "SOUL_FYSH_BOSS",
+          "averageHpLoss": 23.24,
+          "fights": 172
+        },
+        "underdocks-phantasmal-gardeners-elite": {
+          "sourceId": "PHANTASMAL_GARDENERS_ELITE",
+          "averageHpLoss": 9.36,
+          "fights": 449
+        },
+        "underdocks-terror-eel-elite": {
+          "sourceId": "TERROR_EEL_ELITE",
+          "averageHpLoss": 11.21,
+          "fights": 438
+        },
+        "underdocks-skulking-colony-elite": {
+          "sourceId": "SKULKING_COLONY_ELITE",
+          "averageHpLoss": 16.29,
+          "fights": 451
+        },
+        "hive-kaiser-crab-boss": {
+          "sourceId": "KAISER_CRAB_BOSS",
+          "averageHpLoss": 26.28,
+          "fights": 308
+        },
+        "hive-knowledge-demon-boss": {
+          "sourceId": "KNOWLEDGE_DEMON_BOSS",
+          "averageHpLoss": 18.31,
+          "fights": 360
+        },
+        "hive-the-insatiable-boss": {
+          "sourceId": "THE_INSATIABLE_BOSS",
+          "averageHpLoss": 19.74,
+          "fights": 301
+        },
+        "hive-decimillipede-elite": {
+          "sourceId": "DECIMILLIPEDE_ELITE",
+          "averageHpLoss": 11.26,
+          "fights": 846
+        },
+        "hive-infested-prisms-elite": {
+          "sourceId": "INFESTED_PRISMS_ELITE",
+          "averageHpLoss": 11.29,
+          "fights": 852
+        },
+        "hive-entomancer-elite": {
+          "sourceId": "ENTOMANCER_ELITE",
+          "averageHpLoss": 12.45,
+          "fights": 866
+        },
+        "glory-aeonglass-boss": {
+          "sourceId": "AEONGLASS_BOSS",
+          "averageHpLoss": 19.07,
+          "fights": 659
+        },
+        "glory-test-subject-boss": {
+          "sourceId": "TEST_SUBJECT_BOSS",
+          "averageHpLoss": 17.24,
+          "fights": 644
+        },
+        "glory-queen-boss": {
+          "sourceId": "QUEEN_BOSS",
+          "averageHpLoss": 21.3,
+          "fights": 615
+        },
+        "glory-knights-elite": {
+          "sourceId": "KNIGHTS_ELITE",
+          "averageHpLoss": 7.38,
+          "fights": 782
+        },
+        "glory-mecha-knight-elite": {
+          "sourceId": "MECHA_KNIGHT_ELITE",
+          "averageHpLoss": 12.46,
+          "fights": 775
+        },
+        "glory-soul-nexus-elite": {
+          "sourceId": "SOUL_NEXUS_ELITE",
+          "averageHpLoss": 8.79,
+          "fights": 751
+        }
+      }
+    },
+    "silent": {
+      "source": "https://spirenet.dev/data/#silent/combat",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/silent.json",
+      "encounters": {
+        "overgrowth-vantom-boss": {
+          "sourceId": "VANTOM_BOSS",
+          "averageHpLoss": 17.43,
+          "fights": 158
+        },
+        "overgrowth-the-kin-boss": {
+          "sourceId": "THE_KIN_BOSS",
+          "averageHpLoss": 16.32,
+          "fights": 175
+        },
+        "overgrowth-ceremonial-beast-boss": {
+          "sourceId": "CEREMONIAL_BEAST_BOSS",
+          "averageHpLoss": 16.37,
+          "fights": 164
+        },
+        "overgrowth-phrog-parasite-elite": {
+          "sourceId": "PHROG_PARASITE_ELITE",
+          "averageHpLoss": 11.09,
+          "fights": 350
+        },
+        "overgrowth-bygone-effigy-elite": {
+          "sourceId": "BYGONE_EFFIGY_ELITE",
+          "averageHpLoss": 12.53,
+          "fights": 363
+        },
+        "overgrowth-byrdonis-elite": {
+          "sourceId": "BYRDONIS_ELITE",
+          "averageHpLoss": 9.07,
+          "fights": 377
+        },
+        "underdocks-waterfall-giant-boss": {
+          "sourceId": "WATERFALL_GIANT_BOSS",
+          "averageHpLoss": 18.88,
+          "fights": 161
+        },
+        "underdocks-lagavulin-matriarch-boss": {
+          "sourceId": "LAGAVULIN_MATRIARCH_BOSS",
+          "averageHpLoss": 13.17,
+          "fights": 154
+        },
+        "underdocks-soul-fysh-boss": {
+          "sourceId": "SOUL_FYSH_BOSS",
+          "averageHpLoss": 16.03,
+          "fights": 175
+        },
+        "underdocks-phantasmal-gardeners-elite": {
+          "sourceId": "PHANTASMAL_GARDENERS_ELITE",
+          "averageHpLoss": 10.16,
+          "fights": 420
+        },
+        "underdocks-terror-eel-elite": {
+          "sourceId": "TERROR_EEL_ELITE",
+          "averageHpLoss": 10.77,
+          "fights": 408
+        },
+        "underdocks-skulking-colony-elite": {
+          "sourceId": "SKULKING_COLONY_ELITE",
+          "averageHpLoss": 8.28,
+          "fights": 407
+        },
+        "hive-kaiser-crab-boss": {
+          "sourceId": "KAISER_CRAB_BOSS",
+          "averageHpLoss": 14.68,
+          "fights": 312
+        },
+        "hive-knowledge-demon-boss": {
+          "sourceId": "KNOWLEDGE_DEMON_BOSS",
+          "averageHpLoss": 9.75,
+          "fights": 360
+        },
+        "hive-the-insatiable-boss": {
+          "sourceId": "THE_INSATIABLE_BOSS",
+          "averageHpLoss": 13.78,
+          "fights": 297
+        },
+        "hive-decimillipede-elite": {
+          "sourceId": "DECIMILLIPEDE_ELITE",
+          "averageHpLoss": 11.59,
+          "fights": 814
+        },
+        "hive-infested-prisms-elite": {
+          "sourceId": "INFESTED_PRISMS_ELITE",
+          "averageHpLoss": 14.74,
+          "fights": 816
+        },
+        "hive-entomancer-elite": {
+          "sourceId": "ENTOMANCER_ELITE",
+          "averageHpLoss": 5.74,
+          "fights": 817
+        },
+        "glory-aeonglass-boss": {
+          "sourceId": "AEONGLASS_BOSS",
+          "averageHpLoss": 14.18,
+          "fights": 661
+        },
+        "glory-test-subject-boss": {
+          "sourceId": "TEST_SUBJECT_BOSS",
+          "averageHpLoss": 13.9,
+          "fights": 640
+        },
+        "glory-queen-boss": {
+          "sourceId": "QUEEN_BOSS",
+          "averageHpLoss": 11.48,
+          "fights": 608
+        },
+        "glory-knights-elite": {
+          "sourceId": "KNIGHTS_ELITE",
+          "averageHpLoss": 8.9,
+          "fights": 764
+        },
+        "glory-mecha-knight-elite": {
+          "sourceId": "MECHA_KNIGHT_ELITE",
+          "averageHpLoss": 7.35,
+          "fights": 725
+        },
+        "glory-soul-nexus-elite": {
+          "sourceId": "SOUL_NEXUS_ELITE",
+          "averageHpLoss": 3.86,
+          "fights": 728
+        }
+      }
+    },
+    "regent": {
+      "source": "https://spirenet.dev/data/#regent/combat",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/regent.json",
+      "encounters": {
+        "overgrowth-vantom-boss": {
+          "sourceId": "VANTOM_BOSS",
+          "averageHpLoss": 26.24,
+          "fights": 164
+        },
+        "overgrowth-the-kin-boss": {
+          "sourceId": "THE_KIN_BOSS",
+          "averageHpLoss": 24.04,
+          "fights": 179
+        },
+        "overgrowth-ceremonial-beast-boss": {
+          "sourceId": "CEREMONIAL_BEAST_BOSS",
+          "averageHpLoss": 23,
+          "fights": 148
+        },
+        "overgrowth-phrog-parasite-elite": {
+          "sourceId": "PHROG_PARASITE_ELITE",
+          "averageHpLoss": 12.68,
+          "fights": 463
+        },
+        "overgrowth-bygone-effigy-elite": {
+          "sourceId": "BYGONE_EFFIGY_ELITE",
+          "averageHpLoss": 8.43,
+          "fights": 460
+        },
+        "overgrowth-byrdonis-elite": {
+          "sourceId": "BYRDONIS_ELITE",
+          "averageHpLoss": 11.78,
+          "fights": 454
+        },
+        "underdocks-waterfall-giant-boss": {
+          "sourceId": "WATERFALL_GIANT_BOSS",
+          "averageHpLoss": 23.54,
+          "fights": 137
+        },
+        "underdocks-lagavulin-matriarch-boss": {
+          "sourceId": "LAGAVULIN_MATRIARCH_BOSS",
+          "averageHpLoss": 15.75,
+          "fights": 174
+        },
+        "underdocks-soul-fysh-boss": {
+          "sourceId": "SOUL_FYSH_BOSS",
+          "averageHpLoss": 20.48,
+          "fights": 188
+        },
+        "underdocks-phantasmal-gardeners-elite": {
+          "sourceId": "PHANTASMAL_GARDENERS_ELITE",
+          "averageHpLoss": 9.49,
+          "fights": 477
+        },
+        "underdocks-terror-eel-elite": {
+          "sourceId": "TERROR_EEL_ELITE",
+          "averageHpLoss": 12.19,
+          "fights": 469
+        },
+        "underdocks-skulking-colony-elite": {
+          "sourceId": "SKULKING_COLONY_ELITE",
+          "averageHpLoss": 14.2,
+          "fights": 473
+        },
+        "hive-kaiser-crab-boss": {
+          "sourceId": "KAISER_CRAB_BOSS",
+          "averageHpLoss": 24.9,
+          "fights": 322
+        },
+        "hive-knowledge-demon-boss": {
+          "sourceId": "KNOWLEDGE_DEMON_BOSS",
+          "averageHpLoss": 16.59,
+          "fights": 318
+        },
+        "hive-the-insatiable-boss": {
+          "sourceId": "THE_INSATIABLE_BOSS",
+          "averageHpLoss": 19.75,
+          "fights": 338
+        },
+        "hive-decimillipede-elite": {
+          "sourceId": "DECIMILLIPEDE_ELITE",
+          "averageHpLoss": 13.38,
+          "fights": 842
+        },
+        "hive-infested-prisms-elite": {
+          "sourceId": "INFESTED_PRISMS_ELITE",
+          "averageHpLoss": 15.8,
+          "fights": 838
+        },
+        "hive-entomancer-elite": {
+          "sourceId": "ENTOMANCER_ELITE",
+          "averageHpLoss": 12.34,
+          "fights": 833
+        },
+        "glory-aeonglass-boss": {
+          "sourceId": "AEONGLASS_BOSS",
+          "averageHpLoss": 17.27,
+          "fights": 657
+        },
+        "glory-test-subject-boss": {
+          "sourceId": "TEST_SUBJECT_BOSS",
+          "averageHpLoss": 15.64,
+          "fights": 609
+        },
+        "glory-queen-boss": {
+          "sourceId": "QUEEN_BOSS",
+          "averageHpLoss": 21.07,
+          "fights": 654
+        },
+        "glory-knights-elite": {
+          "sourceId": "KNIGHTS_ELITE",
+          "averageHpLoss": 8.74,
+          "fights": 787
+        },
+        "glory-mecha-knight-elite": {
+          "sourceId": "MECHA_KNIGHT_ELITE",
+          "averageHpLoss": 11.71,
+          "fights": 771
+        },
+        "glory-soul-nexus-elite": {
+          "sourceId": "SOUL_NEXUS_ELITE",
+          "averageHpLoss": 9.21,
+          "fights": 775
+        }
+      }
+    },
+    "necrobinder": {
+      "source": "https://spirenet.dev/data/#necrobinder/combat",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/necrobinder.json",
+      "encounters": {
+        "overgrowth-vantom-boss": {
+          "sourceId": "VANTOM_BOSS",
+          "averageHpLoss": 21.7,
+          "fights": 153
+        },
+        "overgrowth-the-kin-boss": {
+          "sourceId": "THE_KIN_BOSS",
+          "averageHpLoss": 12.28,
+          "fights": 156
+        },
+        "overgrowth-ceremonial-beast-boss": {
+          "sourceId": "CEREMONIAL_BEAST_BOSS",
+          "averageHpLoss": 13.63,
+          "fights": 174
+        },
+        "overgrowth-phrog-parasite-elite": {
+          "sourceId": "PHROG_PARASITE_ELITE",
+          "averageHpLoss": 9.44,
+          "fights": 366
+        },
+        "overgrowth-bygone-effigy-elite": {
+          "sourceId": "BYGONE_EFFIGY_ELITE",
+          "averageHpLoss": 8.18,
+          "fights": 360
+        },
+        "overgrowth-byrdonis-elite": {
+          "sourceId": "BYRDONIS_ELITE",
+          "averageHpLoss": 11.34,
+          "fights": 380
+        },
+        "underdocks-waterfall-giant-boss": {
+          "sourceId": "WATERFALL_GIANT_BOSS",
+          "averageHpLoss": 5.78,
+          "fights": 177
+        },
+        "underdocks-lagavulin-matriarch-boss": {
+          "sourceId": "LAGAVULIN_MATRIARCH_BOSS",
+          "averageHpLoss": 6.32,
+          "fights": 158
+        },
+        "underdocks-soul-fysh-boss": {
+          "sourceId": "SOUL_FYSH_BOSS",
+          "averageHpLoss": 15.04,
+          "fights": 171
+        },
+        "underdocks-phantasmal-gardeners-elite": {
+          "sourceId": "PHANTASMAL_GARDENERS_ELITE",
+          "averageHpLoss": 6.3,
+          "fights": 454
+        },
+        "underdocks-terror-eel-elite": {
+          "sourceId": "TERROR_EEL_ELITE",
+          "averageHpLoss": 8.33,
+          "fights": 450
+        },
+        "underdocks-skulking-colony-elite": {
+          "sourceId": "SKULKING_COLONY_ELITE",
+          "averageHpLoss": 8.55,
+          "fights": 445
+        },
+        "hive-kaiser-crab-boss": {
+          "sourceId": "KAISER_CRAB_BOSS",
+          "averageHpLoss": 14.19,
+          "fights": 329
+        },
+        "hive-knowledge-demon-boss": {
+          "sourceId": "KNOWLEDGE_DEMON_BOSS",
+          "averageHpLoss": 8.36,
+          "fights": 331
+        },
+        "hive-the-insatiable-boss": {
+          "sourceId": "THE_INSATIABLE_BOSS",
+          "averageHpLoss": 11.47,
+          "fights": 301
+        },
+        "hive-decimillipede-elite": {
+          "sourceId": "DECIMILLIPEDE_ELITE",
+          "averageHpLoss": 10.37,
+          "fights": 808
+        },
+        "hive-infested-prisms-elite": {
+          "sourceId": "INFESTED_PRISMS_ELITE",
+          "averageHpLoss": 12.69,
+          "fights": 803
+        },
+        "hive-entomancer-elite": {
+          "sourceId": "ENTOMANCER_ELITE",
+          "averageHpLoss": 6.18,
+          "fights": 799
+        },
+        "glory-aeonglass-boss": {
+          "sourceId": "AEONGLASS_BOSS",
+          "averageHpLoss": 13.72,
+          "fights": 641
+        },
+        "glory-test-subject-boss": {
+          "sourceId": "TEST_SUBJECT_BOSS",
+          "averageHpLoss": 11.05,
+          "fights": 599
+        },
+        "glory-queen-boss": {
+          "sourceId": "QUEEN_BOSS",
+          "averageHpLoss": 10.3,
+          "fights": 649
+        },
+        "glory-knights-elite": {
+          "sourceId": "KNIGHTS_ELITE",
+          "averageHpLoss": 6.13,
+          "fights": 783
+        },
+        "glory-mecha-knight-elite": {
+          "sourceId": "MECHA_KNIGHT_ELITE",
+          "averageHpLoss": 8.01,
+          "fights": 788
+        },
+        "glory-soul-nexus-elite": {
+          "sourceId": "SOUL_NEXUS_ELITE",
+          "averageHpLoss": 5.16,
+          "fights": 796
+        }
+      }
+    },
+    "defect": {
+      "source": "https://spirenet.dev/data/#defect/combat",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/defect.json",
+      "encounters": {
+        "overgrowth-vantom-boss": {
+          "sourceId": "VANTOM_BOSS",
+          "averageHpLoss": 19.86,
+          "fights": 161
+        },
+        "overgrowth-the-kin-boss": {
+          "sourceId": "THE_KIN_BOSS",
+          "averageHpLoss": 20.88,
+          "fights": 178
+        },
+        "overgrowth-ceremonial-beast-boss": {
+          "sourceId": "CEREMONIAL_BEAST_BOSS",
+          "averageHpLoss": 20.84,
+          "fights": 165
+        },
+        "overgrowth-phrog-parasite-elite": {
+          "sourceId": "PHROG_PARASITE_ELITE",
+          "averageHpLoss": 10.6,
+          "fights": 463
+        },
+        "overgrowth-bygone-effigy-elite": {
+          "sourceId": "BYGONE_EFFIGY_ELITE",
+          "averageHpLoss": 12.48,
+          "fights": 489
+        },
+        "overgrowth-byrdonis-elite": {
+          "sourceId": "BYRDONIS_ELITE",
+          "averageHpLoss": 11.95,
+          "fights": 490
+        },
+        "underdocks-waterfall-giant-boss": {
+          "sourceId": "WATERFALL_GIANT_BOSS",
+          "averageHpLoss": 26.65,
+          "fights": 159
+        },
+        "underdocks-lagavulin-matriarch-boss": {
+          "sourceId": "LAGAVULIN_MATRIARCH_BOSS",
+          "averageHpLoss": 21.06,
+          "fights": 154
+        },
+        "underdocks-soul-fysh-boss": {
+          "sourceId": "SOUL_FYSH_BOSS",
+          "averageHpLoss": 21.82,
+          "fights": 174
+        },
+        "underdocks-phantasmal-gardeners-elite": {
+          "sourceId": "PHANTASMAL_GARDENERS_ELITE",
+          "averageHpLoss": 11.63,
+          "fights": 469
+        },
+        "underdocks-terror-eel-elite": {
+          "sourceId": "TERROR_EEL_ELITE",
+          "averageHpLoss": 13.24,
+          "fights": 451
+        },
+        "underdocks-skulking-colony-elite": {
+          "sourceId": "SKULKING_COLONY_ELITE",
+          "averageHpLoss": 12.5,
+          "fights": 471
+        },
+        "hive-kaiser-crab-boss": {
+          "sourceId": "KAISER_CRAB_BOSS",
+          "averageHpLoss": 19.44,
+          "fights": 318
+        },
+        "hive-knowledge-demon-boss": {
+          "sourceId": "KNOWLEDGE_DEMON_BOSS",
+          "averageHpLoss": 19.05,
+          "fights": 361
+        },
+        "hive-the-insatiable-boss": {
+          "sourceId": "THE_INSATIABLE_BOSS",
+          "averageHpLoss": 19.3,
+          "fights": 305
+        },
+        "hive-decimillipede-elite": {
+          "sourceId": "DECIMILLIPEDE_ELITE",
+          "averageHpLoss": 11.12,
+          "fights": 883
+        },
+        "hive-infested-prisms-elite": {
+          "sourceId": "INFESTED_PRISMS_ELITE",
+          "averageHpLoss": 13.9,
+          "fights": 886
+        },
+        "hive-entomancer-elite": {
+          "sourceId": "ENTOMANCER_ELITE",
+          "averageHpLoss": 11.28,
+          "fights": 893
+        },
+        "glory-aeonglass-boss": {
+          "sourceId": "AEONGLASS_BOSS",
+          "averageHpLoss": 15.5,
+          "fights": 669
+        },
+        "glory-test-subject-boss": {
+          "sourceId": "TEST_SUBJECT_BOSS",
+          "averageHpLoss": 14.96,
+          "fights": 656
+        },
+        "glory-queen-boss": {
+          "sourceId": "QUEEN_BOSS",
+          "averageHpLoss": 20.05,
+          "fights": 624
+        },
+        "glory-knights-elite": {
+          "sourceId": "KNIGHTS_ELITE",
+          "averageHpLoss": 8.06,
+          "fights": 805
+        },
+        "glory-mecha-knight-elite": {
+          "sourceId": "MECHA_KNIGHT_ELITE",
+          "averageHpLoss": 8.6,
+          "fights": 771
+        },
+        "glory-soul-nexus-elite": {
+          "sourceId": "SOUL_NEXUS_ELITE",
+          "averageHpLoss": 7.22,
+          "fights": 775
+        }
+      }
+    }
+  }
+}

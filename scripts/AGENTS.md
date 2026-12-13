@@ -29,3 +29,35 @@
 # Enchantments 頁面
 
 使用 `enchantments.html`，程式、資料與素材分別位於 `scripts/enchantments/`、`data/enchantments/`、`assets/enchantments/`。搜尋列與卡片排版共用藥水頁面實作；保留來源的 icon、名稱、效果與 Found in，導覽圖示使用 Soul's Power。
+
+# Events 頁面
+
+依使用者指示新增 `events.html`，產生入口為 `node scripts/event/build-event.cjs`，資料同步使用 `node scripts/event/sync-events.cjs`。資料放在 `data/event/`，頁面樣式與互動放在 `assets/events/`。Events 導覽位於 Monster 右側，重用 `assets/relics/icons/categories/event.png`，不再放在 Game Info；Enchantments 保留於 Game Info。Events 顯示 SpireNet 五個角色的事件、各階段選項及可重複事件分布，以角色選單切換。重建所有受影響頁面後執行 `node scripts/cards/build-index.cjs`，並從首頁驗證桌機及手機寬度。
+
+Events 角色選單只顯示 icon，與共用搜尋列置頂；不顯示章節、類型、排序控制。事件內容使用單欄，以整頁捲動，不另設內容捲動框。來源文字在建置時透過 `scripts/event/vendor/opencc-cn2t.cjs`（OpenCC.js 1.0.5，MIT 授權附於同目錄）轉為台灣繁體，原始資料仍保留來源文字。
+
+Events 搜尋列排在角色圖示上方，事件依第一幕、第二幕、第三幕、全幕共享順序排列，各幕內依事件英文名稱 A–Z 排序。Monster 與 Events 的搜尋焦點框線使用內縮樣式，避免被置頂容器裁切。
+
+Monster 怪物卡片在所有寬度維持單欄，中英文名稱並排在同一列。
+
+卡牌統計移除商店欄，升級欄佔原商店與升級兩欄寬度，顯示 SpireNet 火堆 SMITH 排行的被敲次數與在場敲牌率（例：`526(74.0%)`），點擊被敲次數可依次數排序。
+
+卡牌選單包含六角色、無色與其他；點選角色只顯示該角色卡牌，無色獨立篩選，其他包含 Ancient、Event、Curse、Quest、Status、Token。無色統計同時顯示六個角色圖示與可負擔購買率（整數百分比），tooltip 顯示購買次數/上架次數，例如永恆鎧甲 Ironclad 為 74%、89/171。A1～A3 不強調最高值。
+
+卡牌選單八個 icon 等寬，選單可用寬度足夠時同列；不足時六個角色在第一列，無色與其他在第二列，第二列按鈕與第一列等寬。
+
+卡片下方不顯示 New in beta、Beta changes 標籤。選取無色或其他時，列表與放大預覽皆隱藏 Synergy Cards。
+
+Synergy Cards 標題加上角色英文名稱，例如 Ironclad Synergy Cards，列表與放大預覽皆同步。中文卡名有別名時顯示「別名(新名稱)」，無別名時維持新名稱。
+
+卡片列表的中文名稱有別名時只顯示別名，放大預覽仍用「別名(新名稱)」。列表排列為名稱、圖片、能量／類型／稀有度、統計表；圖片緊接中文名稱下方。無色統計表的六個角色圖示可依各角色購買率排序。
+
+卡牌預設先依稀有度、再依英文名稱 A–Z 排序，Ancient 排在最後；其他分類中的 Ancient 區塊也放在最後，事件卡不再依角色來源優先排序。
+
+切換卡牌分類（六角色、無色、其他）時，一律取消先前的統計欄位排序，回復稀有度、英文名稱的預設順序。
+
+Synergy Cards 的 tooltip 卡圖使用卡片列表的實際卡圖尺寸，列表與放大預覽一致；僅在視窗空間不足時等比例縮小。
+
+Synergy Cards 依區塊實際可用寬度切換欄數：內容寬度達 960px 時雙欄，不足時單欄；列表與放大預覽各自判斷。
+
+手機導覽列顯示 Ancient、Cards、Relics、Potions 四個圖示與 Game Info；Monster、Events 移至 Game Info。手機橫向同樣套用，桌機維持原本六個分類圖示，Game Info 不重複顯示 Monster、Events。

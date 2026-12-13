@@ -1,1 +1,1 @@
-module.exports="資料來源：<a href=\"https://sts2.untapped.gg\" target=\"_blank\" rel=\"noopener noreferrer\">https://sts2.untapped.gg</a> · <a href=\"https://spirebird.com\" target=\"_blank\" rel=\"noopener noreferrer\">https://spirebird.com</a>遊戲內容與圖片屬各自權利人所有。";
+module.exports='資料來源：<a href="https://sts2.untapped.gg" target="_blank" rel="noopener noreferrer">https://sts2.untapped.gg</a> · <a href="https://spirenet.dev" target="_blank" rel="noopener noreferrer">https://spirenet.dev</a> 遊戲內容與圖片屬各自權利人所有';

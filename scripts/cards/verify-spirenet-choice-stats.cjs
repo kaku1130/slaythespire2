@@ -14,15 +14,17 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    await page.locator('.site-nav>a[aria-label=Cards]').click();
    const root=page.frameLocator('iframe[data-page=cards]');
    await root.locator('#card-BASH').waitFor();
-   assert.deepEqual(await root.locator('#card-choice-sort button').evaluateAll(buttons=>buttons.map(b=>b.value)),['picked-1','picked-2','picked-3','bought','upgraded','early','late']);
-   const colorlessValues=[];
+   assert.equal(await root.locator('.card-choice-stats [data-stat=bought]').count(),0);
+   assert.equal(await root.locator('#card-STONE_ARMOR [role=cell][data-stat=upgraded]').textContent(),'526(74.0%)');
+   assert.deepEqual(await root.locator('#card-choice-sort button').evaluateAll(buttons=>buttons.map(b=>b.value)),[]);
+   
    for(const role of ['ironclad','silent','regent','necrobinder','defect','fool']){
     await root.locator('#card-filter-character button[value="'+role[0].toUpperCase()+role.slice(1)+'"]').click();
-    const tables=await root.locator('#card-scroll .card-choice-stats').evaluateAll(tables=>tables.map(table=>({
+    const tables=await root.locator('#card-scroll .card-choice-stats:not(.colorless-choice-stats)').evaluateAll(tables=>tables.map(table=>({
      id:table.dataset.cardId,pool:table.dataset.cardPool,role:table.dataset.statsRole,
      picked:[...table.querySelectorAll('[role=cell][data-stat=picked]')].map(c=>c.textContent),
      maxima:[...table.querySelectorAll('[data-row-max]')].map(c=>Number(c.dataset.act)),
-     bought:table.querySelector('[role=cell][data-stat=bought]').textContent,
+
      upgraded:table.querySelector('[role=cell][data-stat=upgraded]').textContent,
      counts:[...table.querySelectorAll('[role=row]')].map(row=>row.children.length)
     })));
@@ -30,24 +32,20 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
      const own=table.pool.toLowerCase();const expectedRole=Object.hasOwn(snapshot.roles,own)?own:role;
      const data=snapshot.roles[expectedRole]?.cards[table.id];
      const picked=[0,1,2].map(i=>Number.isFinite(data?.actPickRate?.[i])?(data.actPickRate[i]*100).toFixed(1):'');
-     const upgraded=Number.isFinite(data?.upgradeRate)?String(Math.round(data.upgradeRate*100)):'';
-     const bought=Number.isFinite(data?.shopBought)&&Number.isFinite(data?.shopOffered)?data.shopBought+'/'+data.shopOffered:'';
+     const upgraded=Number.isFinite(data?.smithCount)&&Number.isFinite(data?.smithPriorityRate)?data.smithCount+'('+(data.smithPriorityRate*100).toFixed(1)+'%)':'';
      assert.equal(table.role,expectedRole);assert.deepEqual(table.picked,picked,role+' '+table.id);
-     assert.equal(table.bought,bought);assert.equal(table.upgraded,upgraded);assert.deepEqual(table.counts,[5,5]);
+     assert.equal(table.upgraded,upgraded);assert.deepEqual(table.counts,[4,4]);
      const max=Math.max(...picked.filter(v=>v!=='').map(Number));
-     assert.deepEqual(table.maxima,picked.flatMap((v,i)=>v!==''&&Number(v)===max?[i+1]:[]));
+     assert.deepEqual(table.maxima,[]);
     }
-    const colorless=tables.find(t=>t.id==='ULTIMATE_DEFEND');colorlessValues.push(colorless.bought+';'+colorless.upgraded+';'+colorless.picked.join('/'));
-    console.log('PASS homepage '+width+' '+role+': '+tables.length+' tables match source, including role-specific colorless');
+    console.log('PASS homepage '+width+' '+role+': '+tables.length+' tables match source, class card stats');
    }
-   assert(new Set(colorlessValues.slice(0,5)).size>1,'Colorless values must change by role');
    await root.locator('#card-filter-character button[value=Ironclad]').click();
-   assert.deepEqual(await root.locator('#card-BATTLE_TRANCE .card-choice-stats [role=cell]').allTextContents(),['93.5','83.1','62.4','102/215','39']);
-   if(width===390)await root.locator('#card-filters-toggle').click();
-   for(const key of ['picked-1','picked-2','picked-3','bought','upgraded','early','late']){
-    await root.locator('#card-choice-sort button[value="'+key+'"]').click();
+   assert.deepEqual(await root.locator('#card-BATTLE_TRANCE .card-choice-stats [role=cell]').allTextContents(),['93.5','83.1','62.4',snapshot.roles.ironclad.cards.BATTLE_TRANCE.smithCount+'('+(snapshot.roles.ironclad.cards.BATTLE_TRANCE.smithPriorityRate*100).toFixed(1)+'%)']);
+   for(const key of ['picked-1','picked-2','picked-3','upgraded']){
+    if(key==='early'||key==='late')await root.locator('#card-choice-sort button[value="'+key+'"]').click();else await root.locator('#card-scroll tr:not([hidden]) button[data-choice-sort="'+key+'"]').first().click();
     const [metric,act]=key.split('-');
-    const sorted=await root.locator('section[data-pool=Colorless] tbody').evaluate((tbody,{metric,act})=>[...tbody.rows].filter(row=>!row.hidden).map(row=>{
+    const sorted=await root.locator('section[data-pool=Ironclad] tbody').evaluate((tbody,{metric,act})=>[...tbody.rows].filter(row=>!row.hidden).map(row=>{
      if(metric==='early'||metric==='late'){
       const first=row.querySelector('[data-stat="picked"][data-act="1"]')?.getAttribute('data-rate');
       const last=row.querySelector('[data-stat="picked"][data-act="3"]')?.getAttribute('data-rate');
@@ -58,16 +56,17 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
     }),{metric,act});
     for(let i=1;i<sorted.length;i++)if(sorted[i]!==null){assert(sorted[i-1]!==null&&sorted[i-1]>=sorted[i],key+' descending sort');}
    }
-   if(width===390)await root.locator('#card-filters-toggle').click();
    await root.locator('#card-BATTLE_TRANCE .downloaded-card-image:not([hidden])').click();
    await root.locator('#card-image-dialog[open]').waitFor();
-   assert.deepEqual(await root.locator('#card-image-choice-stats [role=cell]').allTextContents(),['93.5','83.1','62.4','102/215','39']);
+   assert.deepEqual(await root.locator('#card-image-choice-stats [role=cell]').allTextContents(),['93.5','83.1','62.4',snapshot.roles.ironclad.cards.BATTLE_TRANCE.smithCount+'('+(snapshot.roles.ironclad.cards.BATTLE_TRANCE.smithPriorityRate*100).toFixed(1)+'%)']);
    const geometry=await root.locator('#card-image-choice-stats .card-choice-stats').evaluate(table=>{
     const heads=[...table.querySelectorAll('[role=columnheader]')],cells=[...table.querySelectorAll('[role=cell]')];
     return {headings:heads.map(h=>h.textContent),aligned:cells.every((cell,i)=>{const a=cell.getBoundingClientRect(),b=heads[i].getBoundingClientRect();return Math.abs(a.left-b.left)<1&&Math.abs(a.width-b.width)<1;}),overflow:cells.some(cell=>cell.scrollWidth>cell.clientWidth+1)};
    });
-   assert.deepEqual(geometry.headings,['A1','A2','A3','🛒','⚒️']);
-   assert(geometry.aligned&&!geometry.overflow,'Five columns align and values fit');
+   assert.deepEqual(geometry.headings,['A1','A2','A3','⚒️']);
+   assert(geometry.aligned&&!geometry.overflow,'Four columns align and smith values fit');
+   const widths=await root.locator('#card-image-choice-stats [role=cell]').evaluateAll(cells=>cells.map(cell=>cell.getBoundingClientRect().width));
+   assert(Math.abs(widths[3]-widths[0]*2)<2,'Smith occupies the former shop and upgrade columns');
    const fs=require('node:fs');fs.mkdirSync('assets/cards/previews',{recursive:true});
    await page.screenshot({path:'assets/cards/previews/spirenet-stats-'+width+'.png'});
    await root.locator('#card-image-preview').click();

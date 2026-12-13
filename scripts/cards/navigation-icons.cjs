@@ -6,8 +6,8 @@ const files = {
   cards:['assets/cards/icons/nav-cards.webp','cover'],
   relic:['assets/relics/images/nav-relics.webp','contain'],
   potion:['assets/potions/images/nav-potions.webp','contain'],
-  enchantments:['assets/enchantments/images/souls-power.webp','contain'],
-  monster:['assets/monsters/images/the-insatiable.webp','contain']
+  monster:['assets/monsters/images/the-insatiable.webp','contain'],
+  event:['assets/relics/icons/categories/event.png','contain']
 };
 const columnCount=Object.keys(files).length;
 const navigationWidth=columnCount*62+(columnCount-1)*4;
@@ -118,10 +118,14 @@ html {--site-nav-icon-size:36px}
 `;
 
 module.exports.styles+=`
-/* Phones show only category icons, with no empty menu column. */
+/* Phones keep four category icons and move Monster/Events into Game Info. */
+html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .game-info-dropdown {display:none!important}
- html body .site-header .site-nav {grid-template-columns:repeat(${columnCount},minmax(0,1fr))!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .game-info-dropdown {display:block!important}
+ html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
+ html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
+ html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
 }
 `;
 

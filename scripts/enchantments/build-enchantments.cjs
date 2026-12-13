@@ -31,5 +31,5 @@ const html = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><m
   nav.renderHeader('enchantments') + '<main id="main-content">' + search +
   '<div id="catalog-scroll" class="catalog-scroll" role="region" aria-label="瀏覽附魔" tabindex="0"><section class="potion-section enchantment-section"><h2 class="potion-section-title" lang="en">Enchantments <span class="potion-section-count">(22)</span></h2><div class="catalog">' + entries +
   '</div></section><p id="empty" hidden>沒有符合條件的內容。</p></div></main><script>' + potion.script + '</script><script src="assets/cards/page-scroll.js?v=' + scrollVersion + '"></script></body></html>';
-writeDesktopPage('enchantments.html', html, {attribution: '資料來源：<a href="' + catalog.source + '" target="_blank" rel="noopener noreferrer">Untapped.gg Enchantments</a> · 遊戲內容與圖片屬各自權利人所有。'});
+writeDesktopPage('enchantments.html', html, {attribution: require('../cards/source-credit.cjs')});
 console.log('Built enchantments.html: 22 enchantments, shared potion search and card presentation.');

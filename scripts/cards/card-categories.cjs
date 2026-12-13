@@ -5,7 +5,7 @@ function category(card) {
   if (['Curse', 'Quest', 'Status', 'Token'].includes(card.pool) || ['Curse', 'Quest', 'Status', 'Token'].includes(card.rarity)) return 'Curse';
   return card.pool;
 }
-const groups = [...categories.slice(0,-1), 'Event', 'Curse', 'Quest', 'Status', 'Token'];
+const groups = [...categories.slice(0,-2), 'Event', 'Curse', 'Status', 'Token', 'Quest', 'Ancient'];
 function group(card) {
   const parent = category(card);
   if (parent !== 'Curse') return parent;

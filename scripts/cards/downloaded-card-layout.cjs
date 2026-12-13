@@ -1,6 +1,21 @@
 const catalogCard='main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]';
 const card='html body '+catalogCard;
 module.exports=`
+${card}>.card-metadata-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;box-sizing:border-box;width:90%;max-width:90%;margin:0 0 4px;color:#cbd5df;font:600 clamp(13px,5.5cqw,18px)/1.4 Arial,sans-serif}
+${card} .card-metadata-filter {--site-button-height:2em;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:max-content;min-width:0;max-width:100%;justify-self:center;margin:0;padding:2px 3px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+${card} .card-metadata-filter[data-card-filter-kind=energy] {justify-self:start;justify-content:flex-start!important}
+${card} .card-metadata-filter[data-card-filter-kind=rarity] {justify-self:end;justify-content:flex-end!important;color:var(--rarity-color,#cbd5df)}
+${card} .card-metadata-filter:is(:hover,[aria-pressed=true]) {border-color:currentColor;background:color-mix(in srgb,currentColor 15%,#0d131a)}
+${card} .card-metadata-filter:focus-visible {outline:2px solid #88bcec;outline-offset:2px}
+
+${card} .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Attack] {color:#ff6568}
+${card} .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Skill] {color:#74b3e6}
+${card} .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Power] {color:#05df72}
+${card} .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Curse] {color:#cf8098}
+${card} .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Status] {color:#aab6c4}
+${card} .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value=Quest] {color:#6ac1b4}
+
+
 /* Downloaded full-card images keep the original game frame, name and effect. */
 ${card} .downloaded-card-title>.card-upgrades-toggle {--site-button-height:1em;grid-column:3;grid-row:1;position:static;align-self:center;justify-self:end;transform:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:1em!important;height:1em!important;min-width:0!important;min-height:0!important;padding:0;margin:0;border:1px solid #7fff00;border-radius:3px;background:#0d131a;color:#7fff00;font:inherit;line-height:1;cursor:pointer}
 ${card} .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}

@@ -37,7 +37,7 @@
   function renderPreviewChoiceStats(id,name) {
     if(!previewChoiceStats)return;
     const row=document.getElementById('card-'+id);
-    previewChoiceStats.hidden=row?.dataset.searchOnly==='true';
+    previewChoiceStats.hidden=row?.dataset.searchOnly==='true'&&row.dataset.type!=='Quest';
     if(previewChoiceStats.hidden){previewChoiceStats.replaceChildren();return;}
     const source=row?.querySelector('.card-choice-stats');
     const template=source||document.querySelector('#card-scroll .card-choice-stats');
@@ -147,6 +147,7 @@
 
   }
   let previewCard, previewImage, previewReturnScroll;
+  document.addEventListener('cardlistreset',()=>{if(imageDialog?.open)previewReturnScroll=rememberListScroll();});
   function rememberListScroll(){
     const area=document.getElementById('card-scroll');
     return {area,top:area.scrollTop,left:area.scrollLeft,x:window.scrollX,y:window.scrollY};
@@ -154,9 +155,11 @@
   const previewArrows = [...(imageDialog?.querySelectorAll('[data-card-image-step]') || [])];
   const previewStage=imageDialog?.querySelector('.card-image-stage');
   if(previewStage)previewStage.append(...previewArrows);
-  function galleryImages() {
-    return [...document.querySelectorAll('.downloaded-card-image:not([hidden]), .related-card-details .detail-art > img')]
+  function galleryImages(includeCurrent=true) {
+    const images = [...document.querySelectorAll('.downloaded-card-image:not([hidden]), .related-card-details .detail-art > img')]
       .filter(image => image.getClientRects().length && getComputedStyle(image).display !== 'none');
+    if(includeCurrent&&previewImage&&!images.includes(previewImage))images.unshift(previewImage);
+    return images;
   }
   function navigatePreview(step) {
     const images = galleryImages();
@@ -173,6 +176,7 @@
     if (icon) icon.textContent = upgraded ? '✅' : '🔳';
   }
   function syncImagePreview() {
+    window.updateCardPreviewBounds?.();
     if (!previewImage) return;
     const versionImages = [...(previewCard?.querySelectorAll('[data-card-image-version]') || [])]
       .filter(image => !image.dataset.cardVariant || image.dataset.cardVariant === previewCard.dataset.cardVariant);
@@ -183,8 +187,9 @@
     else upgradedPreview.removeAttribute('src');
     imageDialog.dataset.cardId = previewImage.closest('tr')?.id || '';
     renderPreviewRatings((imageDialog.dataset.cardId || previewImage.closest('.related-card-detail')?.id || '').replace(/^card-/,''));
+    window.updatePreviewCardSynergies?.((imageDialog.dataset.cardId||previewImage.closest('.related-card-detail')?.id||'').replace(/^card-/,''));
     const {width, height} = image.getBoundingClientRect();
-    preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height);
+    preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height || Number(image.getAttribute('width'))/Number(image.getAttribute('height')) || 512/654);
     preview.alt = image.alt;
     preview.src = image.currentSrc || image.src;
     const nameSource = previewCard || image.closest('.card-detail,.related-card-detail');
@@ -209,7 +214,7 @@
   document.addEventListener('cardfilterschange',()=>{
     if(!splitPreview.matches||!imageDialog?.open)return;
     previewReturnScroll=rememberListScroll();
-    const images=galleryImages();
+    const images=galleryImages(false);
     if(!images.length){imageDialog.close();return;}
     if(!images.includes(previewImage)){previewImage=images[0];previewCard=previewImage.closest('[data-catalog-layout]');}
     syncImagePreview();
@@ -228,8 +233,24 @@
   desktop.addEventListener('change', update);
   update();
 
+  function openImagePreview(image){
+    if(!image||!imageDialog)return;
+    if(!imageDialog.open)previewReturnScroll=rememberListScroll();
+    previewImage = image;
+    previewCard = image.closest('[data-catalog-layout]');
+    syncImagePreview();
+    if(!imageDialog.open){if(splitPreview.matches)imageDialog.show();else imageDialog.showModal();}
+    imageDialog.scrollTop=0;
+  }
   const imageTrigger = 'img[aria-haspopup="dialog"]';
   document.addEventListener('click', event => {
+    const synergy=event.target.closest('button[data-synergy-card]');
+    if(synergy){
+      event.preventDefault();
+      const target=document.getElementById('card-'+synergy.dataset.synergyCard);
+      openImagePreview(target?.querySelector('.downloaded-card-image:not([hidden])'));
+      return;
+    }
     const name = event.target.closest('.downloaded-card-title .detail-name-zh');
     const image = name
       ? name.closest('[data-catalog-layout]')?.querySelector('.downloaded-card-image:not([hidden])')
@@ -237,12 +258,7 @@
     if (!image) return;
     const {width, height} = image.getBoundingClientRect();
     if (!height) return;
-    if(!imageDialog.open)previewReturnScroll=rememberListScroll();
-    previewImage = image;
-    previewCard = image.closest('[data-catalog-layout]');
-    syncImagePreview();
-    if(!imageDialog.open){if(splitPreview.matches)imageDialog.show();else imageDialog.showModal();}
-    imageDialog.scrollTop=0;
+    openImagePreview(image);
   });
 
   function openLinkedPreview() {
