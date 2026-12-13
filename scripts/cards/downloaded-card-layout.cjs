@@ -1,6 +1,17 @@
 const catalogCard='main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]';
 const card='html body '+catalogCard;
 module.exports=`
+.card-beta-status {--beta-color:#008fbb;box-sizing:border-box;min-width:0;max-width:100%;margin:12px 0;color:#cbd5df;text-align:left;font:18px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
+.card-beta-status.beta-added {--beta-color:#388d00}
+.card-beta-status .card-beta-label {display:table;padding:2px 12px;border-radius:9px 9px 0 0;background:var(--beta-color);color:#fff;font-weight:700;text-decoration:none;line-height:1.5}
+.card-beta-status .card-beta-content {padding:12px 14px;border:1px solid var(--beta-color);border-radius:0 12px 12px 12px;background:color-mix(in srgb,var(--beta-color) 15%,transparent)}
+.card-beta-status .card-beta-upgraded {display:table;margin-top:12px;padding:0 7px;background:#003e38;color:#7fff00;font:700 14px/1.6 Georgia,serif;letter-spacing:2px}
+${card}>.card-beta-status {width:90%;max-width:90%;flex:none}
+#card-image-beta {box-sizing:border-box;width:100%;min-width:0}
+html body.cards-desktop #card-scroll .card-beta-status {text-align:left}
+html body #card-scroll .card-beta-status .card-beta-content {text-align:left}
+html body.cards-desktop #card-scroll .card-beta-status .card-beta-label {border-radius:9px 9px 0 0;font-size:16px;padding:2px 12px}
+html body #card-image-dialog .card-beta-content img.energy-resource-icon {display:inline-block;margin:0 .03em;max-height:none;cursor:inherit;vertical-align:-.15em}
 ${card}>.card-metadata-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;box-sizing:border-box;width:90%;max-width:90%;margin:0 0 4px;color:#cbd5df;font:600 clamp(13px,5.5cqw,18px)/1.4 Arial,sans-serif}
 ${card} .card-metadata-filter {--site-button-height:2em;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:max-content;min-width:0;max-width:100%;justify-self:center;margin:0;padding:2px 3px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
 ${card} .card-metadata-filter[data-card-filter-kind=energy] {justify-self:start;justify-content:flex-start!important}

@@ -1,43 +1,58 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
-const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 (async()=>{
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
- try{
- const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
- page.on('pageerror',e=>errors.push(e.message));
- await page.goto(require('node:url').pathToFileURL(path.resolve('index.html')).href);
- const f=page.frameLocator('#main-content>iframe');
- await f.locator('#card-scroll').waitFor();
- assert.equal(await f.locator('.card-beta-status').count(),144);
- for(const width of [1440,390]){
- await page.setViewportSize({width,height:1000});
- await f.locator('#card-filter-character button[value=Fool]').click();
- await f.locator('#search').fill('');
- assert.equal(await f.locator('section[data-pool=Fool] tr[data-id]').count(),91);
- assert.equal(await f.locator('section[data-pool=Fool] tr[data-id]:visible').count(),85);
- const card=f.locator('section[data-pool=Fool] tr[data-id]:visible').first();
- await card.locator('.detail-name-zh').click();
- await f.locator('#card-image-dialog[open]').waitFor();
- assert.match(await f.locator('#card-image-beta').innerText(),/New in beta/);
- assert(await f.locator('#card-image-preview').evaluate(i=>i.complete&&i.naturalWidth>0));
- await page.keyboard.press('Escape');
- await f.locator('#card-filter-character button[value=Necrobinder]').click();
- await f.locator('#search').fill('Neurosurge');
- await f.locator('#card-NEUROSURGE .detail-name-zh').click();
- assert.match(await f.locator('#card-image-beta').innerText(),/UPGRADED.*Gain[\s\S]*Draw 2 cards/);
- assert.equal(await f.locator('#card-image-beta .energy-resource-icon').count(),4);
- const bounds=await f.locator('#card-image-beta').boundingBox();assert(bounds.width<=width);
- await f.locator('#card-image-beta').scrollIntoViewIfNeeded();
- await page.screenshot({path:'assets/cards/previews/beta-details-'+width+'.png'});
- await page.keyboard.press('Escape');
- await f.locator('#search').fill('');
- }
- await page.locator('.site-nav>a[aria-label=Characters]').click();
- await f.locator('.character-tile').last().click();
- assert.equal(await f.locator('.fool-card').count(),91);
- assert.equal(await f.locator('.fool-card').evaluateAll(cards=>cards.filter(c=>!c.querySelector('p:last-child').textContent.trim()).length),0);
- assert.deepEqual(errors,[]);
- console.log('PASS: index iframe desktop/mobile, 144 beta labels, Neurosurge resources, Fool 91 cards and character page.');
- }finally{await browser.close();}
+ try {for(const width of [1440,390]){
+  const page=await browser.newPage({viewport:{width,height:1000}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(require('node:url').pathToFileURL(path.resolve('index.html')).href);
+  await page.locator('.site-nav>a[aria-label=Cards]').click();
+  const f=page.frameLocator('iframe[data-page=cards]');
+  const assertBelowStats=async(beta,stats)=>{
+   const betaBox=await beta.boundingBox(),statsBox=await stats.boundingBox();
+   assert(betaBox&&statsBox&&betaBox.y>=statsBox.y+statsBox.height-1,'Beta information appears below statistics');
+  };
+  await f.locator('#card-BASH').waitFor();
+  assert.equal(await f.locator('#card-scroll .card-beta-status').count(),Object.keys(require('../../data/cards/beta-changes.json').cards).length);
+  assert.equal(await f.locator('#card-BASH .detail-name-zh').textContent(),'猛擊(痛擊)');
+  await f.locator('#search').fill('EXPECT_A_FIGHT');
+  await f.locator('#card-BASH').waitFor({state:'hidden'});
+  const changed=f.locator('#card-EXPECT_A_FIGHT');
+  await changed.waitFor({state:'visible'});
+  await assertBelowStats(changed.locator('.card-beta-status'),changed.locator('.card-choice-stats'));
+  await changed.locator('.downloaded-card-image:not([hidden])').evaluate(img=>img.decode());
+  const content=await changed.locator('.card-beta-content').innerText();
+  assert.match(content,/Gain 15 Block/);assert.match(content,/UPGRADED\s+Gain 20 Block/);
+  assert.equal(await changed.locator('.card-beta-content .energy-resource-icon').count(),2);
+  assert(await changed.locator('.card-beta-content .energy-resource-icon').first().evaluate(img=>img.getAttribute('src').includes('ironclad')));
+  await changed.locator('.card-beta-status').scrollIntoViewIfNeeded();
+  fs.mkdirSync('assets/cards/previews',{recursive:true});
+  await page.screenshot({path:'assets/cards/previews/beta-list-'+width+'.png'});
+  await changed.locator('.detail-name-zh').click();
+  await f.locator('#card-image-dialog[open]').waitFor();
+  await assertBelowStats(f.locator('#card-image-beta'),f.locator('#card-image-choice-stats'));
+  assert.equal((await f.locator('#card-image-beta .card-beta-content').innerText()).replace(/\s+/g,' '),content.replace(/\s+/g,' '));
+  await page.keyboard.press('Escape');
+  await f.locator('#search').fill('Bash');
+  await f.locator('#card-BASH .detail-name-zh').click();
+  assert.equal(await f.locator('.card-image-title').textContent(),'猛擊(痛擊)');
+  assert.equal(await f.locator('#card-image-beta').isVisible(),false);
+  await page.keyboard.press('Escape');
+  await f.locator('#card-filter-character button[value=Fool]').click();
+  await f.locator('#search').fill('All Is Well');
+  const added=f.locator('#card-ALL_IS_WELL');
+  await added.waitFor({state:'visible'});
+  await assertBelowStats(added.locator('.card-beta-status'),added.locator('.card-choice-stats'));
+  assert.equal(await added.locator('.card-beta-label').innerText(),'New in Beta');
+  assert.match(await added.locator('.card-beta-content').innerText(),/This card was added in the Beta and is not yet available in the Main version\./);
+  await added.locator('.card-beta-status').scrollIntoViewIfNeeded();
+  await page.screenshot({path:'assets/cards/previews/beta-added-'+width+'.png'});
+  await added.locator('.detail-name-zh').click();
+  assert.equal(await f.locator('#card-image-beta .card-beta-label').innerText(),'New in Beta');
+  await assertBelowStats(f.locator('#card-image-beta'),f.locator('#card-image-choice-stats'));
+  const overflow=await f.locator('#card-image-beta').evaluate(el=>el.scrollWidth>el.clientWidth+1);
+  assert.equal(overflow,false);assert.deepEqual(errors,[]);
+  await page.close();console.log('PASS '+width+': homepage iframe names, Beta changes, New in Beta, previews and layout.');
+ }}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

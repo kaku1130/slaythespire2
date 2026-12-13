@@ -8,9 +8,9 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
   const page=await browser.newPage({viewport:{width,height:1000}}),errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(pathToFileURL(path.resolve('index.html')).href);await page.locator('.site-nav>a[aria-label=Cards]').click();
   const root=page.frameLocator('iframe[data-page=cards]');await root.locator('#card-BASH').waitFor();
-  assert.equal(await root.locator('.card-beta-status,.card-beta-label').count(),0);
-  assert.equal(await root.locator('#card-BASH .detail-name-zh').textContent(),'痛擊');
-  assert.equal(await root.locator('#card-ANGER .detail-name-zh').textContent(),'憤怒');
+  assert.equal(await root.locator('#card-scroll .card-beta-status').count(),Object.keys(require('../../data/cards/beta-changes.json').cards).length);
+  assert.equal(await root.locator('#card-BASH .detail-name-zh').textContent(),'猛擊(痛擊)');
+  assert.equal(await root.locator('#card-ANGER .detail-name-zh').textContent(),'怒火(憤怒)');
   assert.deepEqual(await root.locator('#card-filter-character button').evaluateAll(buttons=>buttons.map(button=>button.value)),['Ironclad','Silent','Regent','Necrobinder','Defect','Fool','Colorless','Other']);
   for(const pool of ['Ironclad','Silent','Regent','Necrobinder','Defect','Fool','Colorless','Other']){
    await root.locator('#card-filter-character button[value='+pool+']').click();
@@ -44,7 +44,7 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
   assert.equal(await root.locator('#card-image-dialog [data-row-max]').count(),0);await page.keyboard.press('Escape');
   await root.locator('#search').fill('Bash');await root.locator('#card-BASH').waitFor({state:'visible'});
   await root.locator('#card-BASH .detail-name-zh').click();await root.locator('#card-image-dialog').waitFor({state:'visible'});
-  assert.equal(await root.locator('.card-image-title').textContent(),'痛擊(猛擊)');
+  assert.equal(await root.locator('.card-image-title').textContent(),'猛擊(痛擊)');
   assert.equal(await root.locator('#card-image-synergy-top20>h2').textContent(),'Ironclad Synergy Cards');
   await page.keyboard.press('Escape');
   await root.locator('#tools .search-clear').click();await root.locator('#card-BASH').waitFor();

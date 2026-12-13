@@ -5,7 +5,7 @@ const colors={...require('./rarity-text-colors.cjs'),Basic:'#b9c2cc',Uncommon:'#
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function cardButton(id){const rarity=cards.get(id).rarity;return '<button type="button" class="card-synergy-link" data-synergy-card="'+esc(id)+'" data-rarity="'+esc(rarity)+'" style="--synergy-color:'+colors[rarity]+'" aria-haspopup="dialog" aria-label="放大卡片：'+esc(names.get(id))+'">'+esc(names.get(id))+'</button>';}
 function renderTop20(id,{hidden=false}={}){
- return '<section id="'+id+'" class="synergy-top20" lang="en" aria-label="Ironclad Synergy Cards" data-synergy-role="ironclad"'+(hidden?' hidden':'')+'><h2>Ironclad Synergy Cards</h2>'+Object.entries(snapshot.roles).map(([role,data])=>'<ol data-synergy-role="'+role+'" data-source="'+esc(data.source)+'"'+(role==='ironclad'?'':' hidden')+'>'+data.pairs.map(pair=>'<li data-synergy-rank="'+pair.rank+'" data-synergy-cards="'+esc(pair.cardIds.join('|'))+'">'+pair.cardIds.map(cardButton).join(' + ')+'</li>').join('')+'</ol>').join('')+'</section>';
+ return '<section id="'+id+'" class="synergy-top20" lang="en" aria-label="Ironclad Synergy Cards" data-synergy-role="ironclad"'+(hidden?' hidden':'')+'><h2><img class="synergy-role-icon" src="assets/cards/icons/ironclad.webp" alt="" width="28" height="28"><span>Ironclad Synergy Cards</span></h2>'+Object.entries(snapshot.roles).map(([role,data])=>'<ol data-synergy-role="'+role+'" data-source="'+esc(data.source)+'"'+(role==='ironclad'?'':' hidden')+'>'+data.pairs.map(pair=>'<li data-synergy-rank="'+pair.rank+'" data-synergy-cards="'+esc(pair.cardIds.join('|'))+'">'+pair.cardIds.map(cardButton).join(' + ')+'</li>').join('')+'</ol>').join('')+'</section>';
 }
 function setupSynergies(){
  const hideCardTooltip=(()=>{
@@ -38,16 +38,17 @@ function setupSynergies(){
   return hide;
  })();
  const roles=['ironclad','silent','regent','necrobinder','defect','fool'];let activeRole='ironclad';
- function showRole(panel,role){if(!panel)return;let visible=false;for(const group of panel.querySelectorAll('ol[data-synergy-role]')){group.hidden=group.dataset.synergyRole!==role;if(!group.hidden)visible=true;}panel.dataset.synergyRole=role;const title=role.charAt(0).toUpperCase()+role.slice(1)+' Synergy Cards';panel.querySelector('h2').textContent=title;panel.setAttribute('aria-label',title);const selectedPool=document.querySelector('#card-filter-character button[aria-pressed=true]')?.value;panel.hidden=!visible||['Colorless','Other'].includes(selectedPool);}
+ function showRole(panel,role){if(!panel)return;let visible=false;for(const group of panel.querySelectorAll('ol[data-synergy-role]')){group.hidden=group.dataset.synergyRole!==role;if(!group.hidden)visible=true;}panel.dataset.synergyRole=role;const title=role.charAt(0).toUpperCase()+role.slice(1)+' Synergy Cards';panel.querySelector('h2 span').textContent=title;panel.querySelector('.synergy-role-icon').src='assets/cards/icons/'+role+'.webp';panel.setAttribute('aria-label',title);const selectedPool=document.querySelector('#card-filter-character button[aria-pressed=true]')?.value;panel.hidden=!visible||['Colorless','Other'].includes(selectedPool);}
  window.updatePreviewCardSynergies=cardId=>{const row=document.getElementById('card-'+cardId),pool=row?.dataset.characterPool?.toLowerCase();showRole(document.getElementById('card-image-synergy-top20'),roles.includes(pool)?pool:activeRole);};
- window.updateCardSynergies=selectedRole=>{hideCardTooltip();activeRole=String(selectedRole||'ironclad').toLowerCase();showRole(document.getElementById('card-synergy-top20'),activeRole);const dialog=document.getElementById('card-image-dialog');if(dialog?.open)window.updatePreviewCardSynergies((dialog.dataset.cardId||'').replace(/^card-/,''));};
+ window.updateCardSynergies=selectedRole=>{hideCardTooltip();activeRole=String(selectedRole||'ironclad').toLowerCase();const dialog=document.getElementById('card-image-dialog');if(dialog?.open)window.updatePreviewCardSynergies((dialog.dataset.cardId||'').replace(/^card-/,''));};
  window.updateCardSynergies(document.querySelector('#card-filter-character button[aria-pressed=true]')?.value||'Ironclad');
 }
 const panels='html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)';
 const styles=`
 ${panels} {display:block;flex:none;grid-column:1/-1;order:100;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:24px 0 16px;padding:16px;border:1px solid #354454;border-radius:10px;background:#0d131a;color:#cbd5df;text-align:left;container:synergy-panel / inline-size;--synergy-font-size:clamp(20px,1.45vw,26px)}
 ${panels}[hidden],${panels}>ol[hidden] {display:none!important}
-${panels}>h2 {display:block;margin:0 0 12px;font:700 22px/1.4 Arial,"Microsoft JhengHei",sans-serif;color:#e3e8ee}
+${panels}>h2 {display:flex;align-items:center;gap:8px;margin:0 0 12px;font:700 22px/1.4 Arial,"Microsoft JhengHei",sans-serif;color:#e3e8ee}
+${panels}>h2>.synergy-role-icon {display:block;flex:none;width:28px;height:28px;max-height:28px;margin:0;object-fit:contain;cursor:inherit}
 ${panels}>ol {display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px;list-style:decimal inside;margin:0;padding:0}
 ${panels} li {min-width:0;margin:0;padding:6px 8px;border-bottom:1px solid #293340;overflow-wrap:anywhere;font:500 var(--preview-english-font-size,var(--synergy-font-size))/1.6 Arial,"Microsoft JhengHei",sans-serif}
 ${panels} .card-synergy-link {--site-button-height:auto;display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;max-width:100%;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:var(--synergy-color);font:inherit;font-weight:700;line-height:inherit;white-space:normal;text-align:left;vertical-align:baseline;cursor:pointer}

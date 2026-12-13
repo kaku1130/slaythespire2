@@ -4,8 +4,8 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  const cleanName=name=>name.replace(/[\p{P}\p{S}]/gu,'').trim();
  const displayName=cleanName(card.nameZh);
  const aliases=[...new Set((card.aliases||[]).map(cleanName))].filter(name=>name&&name!==displayName);
- const previewName=aliases.length?aliases.join('、')+'('+displayName+')':displayName;
- const displayNameHtml='<span class="downloaded-card-primary-name">'+esc(aliases.length?aliases.join('、'):displayName)+'</span>';
+ const previewName=displayName+(aliases.length?'('+aliases.join('、')+')':'');
+ const displayNameHtml='<span class="downloaded-card-primary-name">'+esc(previewName)+'</span>';
  const image=images[card.id];
  if(!image?.base&&!image?.unavailable)throw Error('Missing downloaded card image: '+card.id);
  const variants=image.variants||[];
@@ -32,6 +32,6 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  '<h2 class="downloaded-card-title" id="'+prefix+'-title"><button type="button" class="detail-name-zh downloaded-card-source" lang="zh-Hant" data-source-url="'+esc(source)+'" aria-haspopup="dialog" title="'+esc(card.name+' · 放大卡片')+'">'+displayNameHtml+'</button>'+(hasUpgrade||hasVariants?'<button type="button" class="card-upgrades-toggle" data-all-card-upgrades aria-label="切換全部卡牌升級" aria-pressed="false" title="切換全部卡牌升級">+</button>':'')+'</h2>'+
  '</header>'+
  '<figure class="downloaded-card-art" id="'+prefix+'-images"'+variantData+'>'+art+variantArrows+'</figure>'+
- metadata+require('./render-choice-stats.cjs')(card)+
+ metadata+require('./render-choice-stats.cjs')(card)+require('./render-beta-changes.cjs')(card)+
  '</article>';
 };

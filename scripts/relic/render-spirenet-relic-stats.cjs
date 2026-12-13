@@ -6,6 +6,7 @@ const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 module.exports=id=>{
  const relic=relics.get(id);
  if(!relic)return '';
+ if(require('./relic-category.cjs')(relic)==='Event')return '';
  const selection=['Ancient','Event'].includes(relic.rarity)||['Ancient','Event'].includes(relic.pool);
  const purchasable=['Common','Uncommon','Rare','Shop'].includes(relic.rarity)||Object.values(snapshot.roles).some(role=>(role.relics[id]?.shopOffered||0)>0);
  if(!selection&&!purchasable)return '';
