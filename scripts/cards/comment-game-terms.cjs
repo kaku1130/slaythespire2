@@ -1,6 +1,7 @@
 // Wording from cards-zh-TW.json card effects and effect-tooltips.json definitions.
 // Inflected English forms use the same in-game Chinese term.
 module.exports=[
+ ['Neow','涅奧'],
  ['Exhaust','消耗',['exhausted','exhausting','exhausts']],
  ['Block','格擋',['blocking','blocked','blocks']],
  ['Vulnerable','易傷'],['Weak','虛弱'],['Frail','脆弱'],

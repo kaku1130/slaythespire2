@@ -1,6 +1,6 @@
 {
   "source": "https://spirenet.dev/data/",
-  "checkedAt": "2026-12-13T02:07:14.032Z",
+  "checkedAt": "2026-12-14T11:37:13.897Z",
   "version": "20261202-w3ult-h3",
   "gameVersion": "v0.114.0",
   "sourceBuild": "ffe5408914",
@@ -1134,6 +1134,232 @@
           "lift": 1.53,
           "winRate": 0.95,
           "winRateLift": 0.003
+        }
+      ]
+    },
+    "fool": {
+      "source": "https://spirenet.dev/data/#fool/deck",
+      "dataSource": "https://spirenet.dev/data/data/versions/20261202-w3ult-h3/fool.json",
+      "pairs": [
+        {
+          "rank": 1,
+          "cardIds": [
+            "ECSTASY",
+            "VITRIOL"
+          ],
+          "coOccurrences": 39,
+          "lift": 3.45,
+          "winRate": 0.8718,
+          "winRateLift": 0.0508
+        },
+        {
+          "rank": 2,
+          "cardIds": [
+            "PUNCH_OF_JOY",
+            "VITRIOL"
+          ],
+          "coOccurrences": 30,
+          "lift": 3.08,
+          "winRate": 0.8333,
+          "winRateLift": 0.0123
+        },
+        {
+          "rank": 3,
+          "cardIds": [
+            "ECSTASY",
+            "MOURNING_BLOW"
+          ],
+          "coOccurrences": 44,
+          "lift": 2.21,
+          "winRate": 0.9091,
+          "winRateLift": 0.0881
+        },
+        {
+          "rank": 4,
+          "cardIds": [
+            "DIVINE_SHOT",
+            "HONING"
+          ],
+          "coOccurrences": 36,
+          "lift": 1.94,
+          "winRate": 0.9444,
+          "winRateLift": 0.1234
+        },
+        {
+          "rank": 5,
+          "cardIds": [
+            "LOST_LUTE",
+            "WAH_CHO_KI"
+          ],
+          "coOccurrences": 23,
+          "lift": 1.93,
+          "winRate": 0.9565,
+          "winRateLift": 0.1355
+        },
+        {
+          "rank": 6,
+          "cardIds": [
+            "ECSTASY",
+            "RUMMAGE"
+          ],
+          "coOccurrences": 19,
+          "lift": 1.93,
+          "winRate": 0.8421,
+          "winRateLift": 0.0211
+        },
+        {
+          "rank": 7,
+          "cardIds": [
+            "BRIGHTEN_UP",
+            "GROWTH"
+          ],
+          "coOccurrences": 21,
+          "lift": 1.87,
+          "winRate": 0.9524,
+          "winRateLift": 0.1314
+        },
+        {
+          "rank": 8,
+          "cardIds": [
+            "MOURNING_BLOW",
+            "PUNCH_OF_JOY"
+          ],
+          "coOccurrences": 32,
+          "lift": 1.86,
+          "winRate": 0.8125,
+          "winRateLift": -0.0085
+        },
+        {
+          "rank": 9,
+          "cardIds": [
+            "SONG_PATH",
+            "WAH_BLAST"
+          ],
+          "coOccurrences": 31,
+          "lift": 1.78,
+          "winRate": 0.9355,
+          "winRateLift": 0.1145
+        },
+        {
+          "rank": 10,
+          "cardIds": [
+            "GROWTH",
+            "VITRIOL"
+          ],
+          "coOccurrences": 18,
+          "lift": 1.76,
+          "winRate": 0.8889,
+          "winRateLift": 0.0679
+        },
+        {
+          "rank": 11,
+          "cardIds": [
+            "WREST",
+            "YAH"
+          ],
+          "coOccurrences": 31,
+          "lift": 1.74,
+          "winRate": 0.9032,
+          "winRateLift": 0.0822
+        },
+        {
+          "rank": 12,
+          "cardIds": [
+            "GROWTH",
+            "MYTHIC_FORM"
+          ],
+          "coOccurrences": 31,
+          "lift": 1.72,
+          "winRate": 0.7742,
+          "winRateLift": -0.0468
+        },
+        {
+          "rank": 13,
+          "cardIds": [
+            "ETERNAL_ARMOR",
+            "MOURNING_BLOW"
+          ],
+          "coOccurrences": 20,
+          "lift": 1.72,
+          "winRate": 0.8,
+          "winRateLift": -0.021
+        },
+        {
+          "rank": 14,
+          "cardIds": [
+            "DIVINE_SHOT",
+            "FLASH_OF_STEEL"
+          ],
+          "coOccurrences": 19,
+          "lift": 1.63,
+          "winRate": 0.8421,
+          "winRateLift": 0.0211
+        },
+        {
+          "rank": 15,
+          "cardIds": [
+            "ULTIMATE_DEFEND",
+            "WHISTLING_ARROWS"
+          ],
+          "coOccurrences": 34,
+          "lift": 1.62,
+          "winRate": 0.9118,
+          "winRateLift": 0.0908
+        },
+        {
+          "rank": 16,
+          "cardIds": [
+            "HONING",
+            "SQUASH"
+          ],
+          "coOccurrences": 20,
+          "lift": 1.61,
+          "winRate": 0.85,
+          "winRateLift": 0.029
+        },
+        {
+          "rank": 17,
+          "cardIds": [
+            "DIVINE_SHOT",
+            "PROWESS"
+          ],
+          "coOccurrences": 22,
+          "lift": 1.58,
+          "winRate": 0.8182,
+          "winRateLift": -0.0028
+        },
+        {
+          "rank": 18,
+          "cardIds": [
+            "BLOSSOM_SHOT",
+            "ECSTASY"
+          ],
+          "coOccurrences": 31,
+          "lift": 1.57,
+          "winRate": 0.9355,
+          "winRateLift": 0.1145
+        },
+        {
+          "rank": 19,
+          "cardIds": [
+            "JEST",
+            "WHISTLING_ARROWS"
+          ],
+          "coOccurrences": 20,
+          "lift": 1.56,
+          "winRate": 0.9,
+          "winRateLift": 0.079
+        },
+        {
+          "rank": 20,
+          "cardIds": [
+            "BRIGHTEN_UP",
+            "ECSTASY"
+          ],
+          "coOccurrences": 19,
+          "lift": 1.53,
+          "winRate": 0.7895,
+          "winRateLift": -0.0315
         }
       ]
     }

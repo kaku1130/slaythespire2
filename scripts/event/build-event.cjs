@@ -2,7 +2,7 @@ process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('node:fs'),nav=require('../cards/site-navigation.cjs');
 const convert=require('./vendor/opencc-cn2t.cjs').Converter({from:'cn',to:'tw'});
 const catalog=JSON.parse(convert(JSON.stringify(require('../../data/event/catalog.json')))),colors=require('../cards/pool-colors.cjs');
-const roles=[['Ironclad','鐵甲戰士'],['Silent','靜默獵手'],['Regent','儲君'],['Necrobinder','亡靈契約師'],['Defect','故障機器人']];
+const roles=[['Ironclad','鐵甲戰士'],['Silent','靜默獵手'],['Regent','儲君'],['Necrobinder','亡靈契約師'],['Defect','故障機器人'],['Fool','Fool']];
 const actOrder=['第一幕','第二幕','第三幕','全幕共享'];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=value=>Number.isFinite(value)?(value*100).toFixed(1)+'%':'—';

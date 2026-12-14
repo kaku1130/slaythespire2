@@ -1,11 +1,27 @@
 (() => {
   const desktop = matchMedia('(min-width: 1441px), (width > 1024px) and (hover: hover) and (pointer: fine), (min-width:1025px) and (min-height:600px) and (orientation:landscape)');
+  const mobileCardTap=matchMedia('(max-width:600px), (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse)');
   const imageDialog = document.getElementById('card-image-dialog');
   const splitPreview=matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine), (min-width:1025px) and (min-height:600px) and (orientation:landscape)');
   splitPreview.addEventListener('change',()=>{if(imageDialog?.open)imageDialog.close();});
   const preview = imageDialog?.querySelector('img');
   const previewTitle = imageDialog?.querySelector('.card-image-title');
   const pageSearch = document.getElementById('search');
+  const pageTools=document.getElementById('tools');let previewToolsHome=null;
+  function mountPreviewMenu(){
+    if(!pageTools||previewToolsHome)return;
+    const style=getComputedStyle(pageTools),bounds=pageTools.getBoundingClientRect();
+    previewToolsHome=document.createElement('div');previewToolsHome.className='card-preview-tools-home';
+    previewToolsHome.style.height=(bounds.height+(parseFloat(style.marginTop)||0)+(parseFloat(style.marginBottom)||0))+'px';
+    pageTools.before(previewToolsHome);pageTools.classList.add('card-preview-menu');imageDialog.prepend(pageTools);
+  }
+  function restorePreviewMenu(){
+    if(!previewToolsHome)return;
+    previewToolsHome.replaceWith(pageTools);pageTools.classList.remove('card-preview-menu');previewToolsHome=null;
+  }
+  for(const button of imageDialog?.querySelectorAll('[data-card-preview-return]')||[]){
+    button.addEventListener('click',()=>imageDialog.close());
+  }
   const clearLabel = '清除搜尋關鍵字與 Pool 以外的篩選';
   const listClear = pageSearch?.closest('.search-control').querySelector('.search-clear');
   if(listClear){listClear.title=clearLabel;listClear.setAttribute('aria-label',clearLabel);}
@@ -31,6 +47,16 @@
   }
   const upgradedPreview = imageDialog?.querySelector('#card-image-preview-upgraded');
   const upgradedPanel = imageDialog?.querySelector('#card-image-upgraded-panel');
+  function updatePreviewImageVersion(){
+    if(!preview||!upgradedPreview)return;
+    const hasUpgrade=upgradedPreview.hasAttribute('src');
+    preview.closest('figure').hidden=false;
+    upgradedPanel.hidden=!hasUpgrade;
+    for(const image of [preview,upgradedPreview]){
+      image.tabIndex=0;image.setAttribute('role','button');
+      image.removeAttribute('aria-pressed');image.setAttribute('aria-label','返回卡片列表');
+    }
+  }
 
   const previewRatings = imageDialog?.querySelector('#card-image-ratings');
   const previewChoiceStats=imageDialog?.querySelector('#card-image-choice-stats');
@@ -67,22 +93,15 @@
   function reviewCardLink(part,text){
     const link=document.createElement('a');
     link.className='preview-card-reference';
-    link.href='#card-'+part.cardId;
-    link.dataset.previewCardId=part.cardId;
+    link.href=part.cardUrl||document.getElementById('card-'+part.cardId)?.querySelector('.downloaded-card-source')?.href||'https://sts2.untapped.gg/en/cards';
+    link.target='_blank';link.rel='noopener noreferrer';
     link.textContent=reviewText(text);
-    link.title='放大卡片';
+    link.title='開啟卡牌網站';
     return link;
   }
   document.addEventListener('click',event=>{
     const term=event.target.closest('[data-review-search]');
     if(term&&previewRatings?.contains(term)){event.preventDefault();event.stopPropagation();pageSearch.value=term.dataset.reviewSearch;previewReturnScroll=null;imageDialog.close();window.searchAllCards?.();pageSearch.focus({preventScroll:true});return;}
-    const link=event.target.closest('[data-preview-card-id]');if(!link||!previewRatings?.contains(link))return;
-    event.preventDefault();event.stopPropagation();
-    const card=document.getElementById('card-'+link.dataset.previewCardId)?.querySelector('[data-catalog-layout]');
-    const image=card?.querySelector('.downloaded-card-image:not([hidden])');
-    if(!image)return;
-    previewCard=card;previewImage=image;syncImagePreview();imageDialog.scrollTop=0;
-    previewTitle.focus({preventScroll:true});
   },true);
   previewTitle?.setAttribute('tabindex','-1');
   function renderPreviewRatings(id) {
@@ -153,12 +172,22 @@
     return {area,top:area.scrollTop,left:area.scrollLeft,x:window.scrollX,y:window.scrollY};
   }
   const previewArrows = [...(imageDialog?.querySelectorAll('[data-card-image-step]') || [])];
-  const previewStage=imageDialog?.querySelector('.card-image-stage');
-  if(previewStage)previewStage.append(...previewArrows);
+  function placePreviewArrows(){
+    if(previewTitle){
+      for(const arrow of previewArrows){
+        if(Number(arrow.dataset.cardImageStep)<0)previewTitle.prepend(arrow);
+        else previewTitle.append(arrow);
+      }
+    }
+  }
+  placePreviewArrows();
   function galleryImages(includeCurrent=true) {
+    const owner=image=>image.closest('[data-catalog-layout],.related-card-detail')||image;
+    const seen=new Set();
     const images = [...document.querySelectorAll('.downloaded-card-image:not([hidden]), .related-card-details .detail-art > img')]
-      .filter(image => image.getClientRects().length && getComputedStyle(image).display !== 'none');
-    if(includeCurrent&&previewImage&&!images.includes(previewImage))images.unshift(previewImage);
+      .filter(image => image.getClientRects().length && getComputedStyle(image).display !== 'none')
+      .filter(image=>{const card=owner(image);if(seen.has(card))return false;seen.add(card);return true;});
+    if(includeCurrent&&previewImage&&!seen.has(owner(previewImage)))images.unshift(previewImage);
     return images;
   }
   function navigatePreview(step) {
@@ -192,7 +221,11 @@
     preview.style.setProperty('--preview-aspect', image.naturalWidth / image.naturalHeight || width / height || Number(image.getAttribute('width'))/Number(image.getAttribute('height')) || 512/654);
     preview.alt = image.alt;
     preview.src = image.currentSrc || image.src;
+    updatePreviewImageVersion();
     const nameSource = previewCard || image.closest('.card-detail,.related-card-detail');
+    const accent=nameSource?getComputedStyle(nameSource).getPropertyValue('--accent').trim():'';
+    imageDialog.style.setProperty('--card-preview-color',accent||'#aab6c4');
+    imageDialog.dataset.character=nameSource?.dataset.character||previewImage.closest('tr')?.dataset.characterPool||'';
     const titleText = nameSource?.dataset.previewName || (nameSource?.querySelector('.downloaded-card-primary-name')?.textContent.trim() || nameSource?.querySelector('.detail-name-zh')?.textContent.trim() || image.alt.split(' — ')[0]).replace(/[\p{P}\p{S}]/gu,'').trim();
     const sourceLink=nameSource?.querySelector('.downloaded-card-source,.detail-name-zh');
     const sourceUrl=sourceLink?.dataset.sourceUrl || sourceLink?.href;
@@ -201,6 +234,7 @@
     titleName.className = 'preview-title-name';
     titleName.textContent = titleText;
     previewTitle.replaceChildren(titleName);
+    placePreviewArrows();
     previewTitle.setAttribute('aria-label', titleText);
     renderPreviewChoiceStats((imageDialog.dataset.cardId || previewImage.closest('.related-card-detail')?.id || '').replace(/^card-/,''),titleText);
 
@@ -212,37 +246,41 @@
     for (const arrow of previewArrows) arrow.hidden = !hasNavigation;
   }
   document.addEventListener('cardfilterschange',()=>{
-    if(!splitPreview.matches||!imageDialog?.open)return;
+    if(!imageDialog?.open)return;
     previewReturnScroll=rememberListScroll();
     const images=galleryImages(false);
     if(!images.length){imageDialog.close();return;}
-    if(!images.includes(previewImage)){previewImage=images[0];previewCard=previewImage.closest('[data-catalog-layout]');}
+    if(!images.some(image=>previewCard?image.closest('[data-catalog-layout]')===previewCard:image===previewImage)){previewImage=images[0];previewCard=previewImage.closest('[data-catalog-layout]');}
     syncImagePreview();
   });
   const cardImages = imageDialog ? document.querySelectorAll('.downloaded-card-image, .related-card-details .detail-art > img') : [];
+  function updateImageAction(image){
+    image.tabIndex=0;image.setAttribute('role','button');
+    image.setAttribute('aria-haspopup','dialog');image.removeAttribute('aria-pressed');
+  }
 
   function update() {
     document.body.classList.toggle('cards-desktop', desktop.matches);
     for (const image of cardImages) {
-      image.tabIndex = 0;
-      image.setAttribute('role', 'button');
-      image.setAttribute('aria-haspopup', 'dialog');
+      updateImageAction(image);
     }
+    for(const card of document.querySelectorAll('#card-scroll [data-catalog-layout]'))updateCardImages(card);
   }
 
   desktop.addEventListener('change', update);
+  mobileCardTap.addEventListener('change',()=>{update();if(imageDialog?.open)updatePreviewImageVersion();});
   update();
 
   function openImagePreview(image){
     if(!image||!imageDialog)return;
-    if(!imageDialog.open)previewReturnScroll=rememberListScroll();
+    if(!imageDialog.open){previewReturnScroll=rememberListScroll();mountPreviewMenu();}
     previewImage = image;
     previewCard = image.closest('[data-catalog-layout]');
     syncImagePreview();
     if(!imageDialog.open){if(splitPreview.matches)imageDialog.show();else imageDialog.showModal();}
     imageDialog.scrollTop=0;
   }
-  const imageTrigger = 'img[aria-haspopup="dialog"]';
+  const imageTrigger = '.downloaded-card-image[role="button"],.related-card-details .detail-art>img[aria-haspopup="dialog"]';
   document.addEventListener('click', event => {
     const synergy=event.target.closest('button[data-synergy-card]');
     if(synergy){
@@ -251,10 +289,12 @@
       openImagePreview(target?.querySelector('.downloaded-card-image:not([hidden])'));
       return;
     }
-    const name = event.target.closest('.downloaded-card-title .detail-name-zh');
-    const image = name
-      ? name.closest('[data-catalog-layout]')?.querySelector('.downloaded-card-image:not([hidden])')
-      : event.target.closest(imageTrigger);
+    const upgradeControl=event.target.closest('[data-card-upgrade-toggle]');
+    if(upgradeControl){
+      const card=upgradeControl.closest('[data-catalog-layout]');
+      setCardUpgraded(card,card.dataset.effectVersion!=='upgraded');return;
+    }
+    const image=event.target.closest(imageTrigger);
     if (!image) return;
     const {width, height} = image.getBoundingClientRect();
     if (!height) return;
@@ -267,8 +307,8 @@
       let id;
       try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
       if (!id.startsWith('card-')) return;
-      const image = document.getElementById(id)?.querySelector('img[aria-haspopup="dialog"]:not([hidden])');
-      image?.click();
+      const image = document.getElementById(id)?.querySelector('.downloaded-card-image:not([hidden]),img[aria-haspopup="dialog"]:not([hidden])');
+      if(image)openImagePreview(image);
     });
   }
   window.addEventListener('hashchange', openLinkedPreview);
@@ -286,6 +326,7 @@
     scrollPreviewToTop(arrow);
   });
   imageDialog?.addEventListener('close', () => {
+    restorePreviewMenu();
     delete imageDialog.dataset.cardId;
     previewCard = null;
     window.filter?.({resetScroll:false});
@@ -304,7 +345,13 @@
     event.preventDefault();
     if (!event.repeat) event.target.click();
   });
-  for (const image of [preview,upgradedPreview]) image?.addEventListener('click', () => imageDialog.close());
+  for(const image of [preview,upgradedPreview]){
+    image?.addEventListener('click',()=>imageDialog.close());
+    image?.addEventListener('keydown',event=>{
+      if(!['Enter',' '].includes(event.key))return;
+      event.preventDefault();if(!event.repeat)image.click();
+    });
+  }
   imageDialog?.addEventListener('click', event => {
     // Only empty surfaces close the preview; content and controls retain their actions.
     if (event.target === imageDialog || event.target.matches('.card-image-stage,.card-image-versions')) imageDialog.close();
@@ -341,7 +388,7 @@
 
   function updateCardImages(card) {
     for (const image of card.querySelectorAll('[data-card-image-version]')) {
-      image.hidden = image.dataset.cardImageVersion !== card.dataset.effectVersion
+      image.hidden = (!mobileCardTap.matches&&image.dataset.cardImageVersion !== card.dataset.effectVersion)
         || Boolean(image.dataset.cardVariant && image.dataset.cardVariant !== card.dataset.cardVariant);
     }
   }
@@ -360,7 +407,7 @@
     for (const source of card.querySelectorAll('.card-name-link, .detail-untapped-link, .downloaded-card-source')) {
       if(source.matches('button'))source.dataset.sourceUrl=variant.source;
       else source.href = variant.source;
-      source.title = card.dataset.cardNameEn + ' (' + variant.label + ') · ' + (source.matches('.detail-name-zh') ? '放大卡片' : 'Untapped.gg');
+      source.title = card.dataset.cardNameEn + ' (' + variant.label + ') · ' + (source.matches('.detail-name-zh') ? '開啟卡牌網站' : 'Untapped.gg');
     }
     const status = card.querySelector('[data-card-variant-status]');
     if (status) status.textContent = (index + 1) + ' / ' + variants.length + ' · ' + variant.label;
@@ -368,7 +415,7 @@
 
   function setCardUpgraded(card, upgraded) {
     const version = upgraded ? 'upgraded' : 'base';
-    for (const button of card.querySelectorAll('[data-card-version]')) {
+    for (const button of card.querySelectorAll('[data-card-version],[data-card-upgrade-toggle]')) {
       setUpgradeButtonState(button, upgraded);
     }
     card.dataset.effectVersion = version;
@@ -378,6 +425,7 @@
       name.textContent=name.dataset.baseName;
     }
     updateCardImages(card);
+    for(const image of card.querySelectorAll('.downloaded-card-image'))updateImageAction(image);
     for (const panel of card.querySelectorAll('.detail-effect-panel')) {
       panel.hidden = panel.getAttribute('aria-label').toLowerCase() !== version;
     }

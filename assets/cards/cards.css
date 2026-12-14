@@ -161,10 +161,10 @@ html body .site-header .site-nav {margin-left:auto!important;justify-content:end
 @media screen and (min-width:601px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) {
   html body .site-header .site-nav {
     display:grid!important;
-    grid-template-columns:repeat(6,62px)!important;
+    grid-template-columns:repeat(7,62px)!important;
     grid-auto-columns:62px!important;
-    flex:0 1 392px!important;
-    width:392px!important;
+    flex:0 1 458px!important;
+    width:458px!important;
     max-width:100%;
     margin-left:auto;
     gap:4px;
@@ -186,7 +186,7 @@ html body .site-header .site-logo {content:normal;width:112px;height:63px;object
     display:block!important;position:static!important;width:auto!important;height:auto!important;
     margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;white-space:nowrap;
   }
-  html body .site-header .site-nav {flex:0 1 392px!important;width:392px!important;min-width:0;max-width:100%}
+  html body .site-header .site-nav {flex:0 1 458px!important;width:458px!important;min-width:0;max-width:100%}
 }
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
   html body .site-header .site-brand {display:none!important}
@@ -197,9 +197,9 @@ html body .site-header .site-logo {content:normal;width:112px;height:63px;object
 /* Scale desktop navigation artwork and buttons together by 25%. */
 @media screen and (min-width:601px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) {
   html body .site-header .site-nav {
-    grid-template-columns:repeat(6,77.5px)!important;
+    grid-template-columns:repeat(7,77.5px)!important;
     grid-auto-columns:77.5px!important;
-    flex:0 1 490px!important;width:490px!important;gap:5px;
+    flex:0 1 572.5px!important;width:572.5px!important;gap:5px;
   }
   html body .site-header .site-nav > a {
     flex:0 0 77.5px!important;width:77.5px!important;min-width:77.5px!important;max-width:77.5px!important;
@@ -223,8 +223,7 @@ html body .site-header .game-info-dropdown>summary::-webkit-details-marker {disp
 html body .site-header .game-info-dropdown>summary:hover,
 html body .site-header .game-info-dropdown[open]>summary {color:#e3e8ee;border-color:#238cc2;background:#163047}
 html body .site-header .game-info-dropdown>summary:focus-visible {outline:2px solid #37a8ec;outline-offset:3px}
-html body .site-header .game-info-chevron {display:block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-html body .site-header .game-info-dropdown[open] .game-info-chevron {transform:translateY(2px) rotate(225deg)}
+html body .site-header .game-info-hamburger {display:block;flex:none;width:28px;height:28px}
 html body .site-header .game-info-menu {
  position:absolute;right:0;top:calc(100% + 8px);z-index:110;box-sizing:border-box;
  width:220px;padding:6px;border:1px solid #354454;border-radius:8px;
@@ -237,10 +236,12 @@ html body .site-header .game-info-menu>a {
  font:500 14px/1.4 Arial,"Microsoft JhengHei",sans-serif!important;
 }
 html body .site-header .game-info-menu>a:hover {color:#fff!important;background:#1b2b3a}
+html body .site-header .game-info-menu>a>.game-info-link-content {display:flex!important;align-items:center;gap:10px}
+html body .site-header .game-info-item-icon {display:block;flex:none;width:24px;height:24px;object-fit:contain}
 
 /* Compact tablets keep identical navigation sizing regardless of input detection. */
 @media screen and (min-width:601px) and (max-width:1180px) {
- html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(6,62px) 108px!important;grid-auto-columns:62px!important;flex:0 0 504px!important;width:504px!important;gap:4px}
+ html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(7,62px) 108px!important;grid-auto-columns:62px!important;flex:0 0 504px!important;width:504px!important;gap:4px}
  html body .site-header .site-nav>a {flex:0 0 62px!important;width:62px!important;min-width:62px!important;max-width:62px!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:6px 12px!important;border-radius:6px}
  html body .site-header .site-nav a>.site-nav-visual {flex:0 0 36px;width:36px;height:36px}
  html body .site-header .site-nav .site-nav-icon {width:36px!important;height:36px!important;border-radius:6px!important}
@@ -255,7 +256,7 @@ html body .site-header .site-nav>a,html body .site-header .game-info-dropdown>su
 /* Navigation fills the space beside the logo with a consistent separation. */
 html body .site-header>.site-header-inner {flex-wrap:nowrap!important;column-gap:24px!important}
 html body .site-header .site-brand {flex:0 0 auto}
-html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(108px,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
+html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
 html body .site-header .site-nav>a {width:100%!important;min-width:0!important;max-width:none!important;flex:1 1 0!important;padding-inline:0!important}
 html body .site-header .game-info-dropdown {width:100%;min-width:0;max-width:none;justify-self:stretch}
 
@@ -268,11 +269,15 @@ html {--site-nav-icon-size:36px}
 /* Phones keep four category icons and move Monster/Events into Game Info. */
 html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events],[aria-label=Enchantments]) {display:none!important}
  html body .site-header .game-info-dropdown {display:block!important}
  html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
  html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
- html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
+ html body .site-header .game-info-menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ html body .site-header .game-info-menu>a {grid-column:1/-1}
+ html body .site-header .game-info-menu>a.mobile-nav-link {grid-column:auto;padding:10px!important}
+ html body .site-header .game-info-menu>a.mobile-nav-link>.game-info-link-content {justify-content:center}
+ html body .site-header .site-nav {grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 
 /* Category icon sizing belongs to navigation, independently of Game Info. */
@@ -1248,9 +1253,8 @@ html body[data-view=grid] main#main-content#main-content#main-content #card-scro
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-title-row {display:block;width:100%}
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-name-tier {display:inline-flex;flex-wrap:nowrap;align-items:center;max-width:100%}
 }
-/* Compact layouts keep character, type and keywords; rarity/cost stay on desktop. */
+/* Cost filters stay out of compact menus. */
 @media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse) {
- html body main#main-content #tools .card-filter-row:has(#card-filter-rarity) {display:none!important}
  html body main#main-content #tools .card-filter-row:has(#card-filter-energy) {display:none!important}
 }
 
@@ -1347,13 +1351,14 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:1em minmax(0,1fr) 1em;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-creator-rating {grid-row:1;margin:0;font:inherit}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-creator-rating .creator-tier-badge {font:inherit;font-size:inherit!important;min-width:1.2em;min-height:1.2em;padding:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>[data-author="Baalorlord"] {grid-column:1;justify-self:start}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>[data-author="Jorbs"] {grid-column:3;justify-self:end}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-name-zh {grid-column:2;grid-row:1;align-self:center;margin:0;display:block;width:100%;min-width:0;text-align:center;font:inherit;color:inherit;text-decoration:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-name-slot {grid-column:2;grid-row:1;align-self:center;min-width:0;width:100%;text-align:center;font:inherit;color:inherit}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-name-slot>.detail-name-zh {display:inline;width:auto;margin:0;padding:0;font:inherit;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline;overflow-wrap:anywhere}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>.downloaded-card-alias {display:none}
 }
@@ -1453,10 +1458,10 @@ html body .site-header .site-nav {margin-left:auto!important;justify-content:end
 @media screen and (min-width:601px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) {
   html body .site-header .site-nav {
     display:grid!important;
-    grid-template-columns:repeat(6,62px)!important;
+    grid-template-columns:repeat(7,62px)!important;
     grid-auto-columns:62px!important;
-    flex:0 1 392px!important;
-    width:392px!important;
+    flex:0 1 458px!important;
+    width:458px!important;
     max-width:100%;
     margin-left:auto;
     gap:4px;
@@ -1478,7 +1483,7 @@ html body .site-header .site-logo {content:normal;width:112px;height:63px;object
     display:block!important;position:static!important;width:auto!important;height:auto!important;
     margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;white-space:nowrap;
   }
-  html body .site-header .site-nav {flex:0 1 392px!important;width:392px!important;min-width:0;max-width:100%}
+  html body .site-header .site-nav {flex:0 1 458px!important;width:458px!important;min-width:0;max-width:100%}
 }
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
   html body .site-header .site-brand {display:none!important}
@@ -1489,9 +1494,9 @@ html body .site-header .site-logo {content:normal;width:112px;height:63px;object
 /* Scale desktop navigation artwork and buttons together by 25%. */
 @media screen and (min-width:601px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) {
   html body .site-header .site-nav {
-    grid-template-columns:repeat(6,77.5px)!important;
+    grid-template-columns:repeat(7,77.5px)!important;
     grid-auto-columns:77.5px!important;
-    flex:0 1 490px!important;width:490px!important;gap:5px;
+    flex:0 1 572.5px!important;width:572.5px!important;gap:5px;
   }
   html body .site-header .site-nav > a {
     flex:0 0 77.5px!important;width:77.5px!important;min-width:77.5px!important;max-width:77.5px!important;
@@ -1515,8 +1520,7 @@ html body .site-header .game-info-dropdown>summary::-webkit-details-marker {disp
 html body .site-header .game-info-dropdown>summary:hover,
 html body .site-header .game-info-dropdown[open]>summary {color:#e3e8ee;border-color:#238cc2;background:#163047}
 html body .site-header .game-info-dropdown>summary:focus-visible {outline:2px solid #37a8ec;outline-offset:3px}
-html body .site-header .game-info-chevron {display:block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-html body .site-header .game-info-dropdown[open] .game-info-chevron {transform:translateY(2px) rotate(225deg)}
+html body .site-header .game-info-hamburger {display:block;flex:none;width:28px;height:28px}
 html body .site-header .game-info-menu {
  position:absolute;right:0;top:calc(100% + 8px);z-index:110;box-sizing:border-box;
  width:220px;padding:6px;border:1px solid #354454;border-radius:8px;
@@ -1529,10 +1533,12 @@ html body .site-header .game-info-menu>a {
  font:500 14px/1.4 Arial,"Microsoft JhengHei",sans-serif!important;
 }
 html body .site-header .game-info-menu>a:hover {color:#fff!important;background:#1b2b3a}
+html body .site-header .game-info-menu>a>.game-info-link-content {display:flex!important;align-items:center;gap:10px}
+html body .site-header .game-info-item-icon {display:block;flex:none;width:24px;height:24px;object-fit:contain}
 
 /* Compact tablets keep identical navigation sizing regardless of input detection. */
 @media screen and (min-width:601px) and (max-width:1180px) {
- html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(6,62px) 108px!important;grid-auto-columns:62px!important;flex:0 0 504px!important;width:504px!important;gap:4px}
+ html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(7,62px) 108px!important;grid-auto-columns:62px!important;flex:0 0 504px!important;width:504px!important;gap:4px}
  html body .site-header .site-nav>a {flex:0 0 62px!important;width:62px!important;min-width:62px!important;max-width:62px!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:6px 12px!important;border-radius:6px}
  html body .site-header .site-nav a>.site-nav-visual {flex:0 0 36px;width:36px;height:36px}
  html body .site-header .site-nav .site-nav-icon {width:36px!important;height:36px!important;border-radius:6px!important}
@@ -1547,7 +1553,7 @@ html body .site-header .site-nav>a,html body .site-header .game-info-dropdown>su
 /* Navigation fills the space beside the logo with a consistent separation. */
 html body .site-header>.site-header-inner {flex-wrap:nowrap!important;column-gap:24px!important}
 html body .site-header .site-brand {flex:0 0 auto}
-html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(108px,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
+html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
 html body .site-header .site-nav>a {width:100%!important;min-width:0!important;max-width:none!important;flex:1 1 0!important;padding-inline:0!important}
 html body .site-header .game-info-dropdown {width:100%;min-width:0;max-width:none;justify-self:stretch}
 
@@ -1560,11 +1566,15 @@ html {--site-nav-icon-size:36px}
 /* Phones keep four category icons and move Monster/Events into Game Info. */
 html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events],[aria-label=Enchantments]) {display:none!important}
  html body .site-header .game-info-dropdown {display:block!important}
  html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
  html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
- html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
+ html body .site-header .game-info-menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ html body .site-header .game-info-menu>a {grid-column:1/-1}
+ html body .site-header .game-info-menu>a.mobile-nav-link {grid-column:auto;padding:10px!important}
+ html body .site-header .game-info-menu>a.mobile-nav-link>.game-info-link-content {justify-content:center}
+ html body .site-header .site-nav {grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 
 /* Category icon sizing belongs to navigation, independently of Game Info. */
@@ -2282,7 +2292,6 @@ html body #card-image-dialog #card-image-choice-stats .choice-stats-row>:is([rol
   html body #card-image-dialog #card-image-choice-stats {width:100%}
 }
 
-html body main#main-content #card-scroll [data-effect-version="upgraded"] .downloaded-card-primary-name {color:#7fff00}
 
 html body main#main-content #card-scroll .downloaded-card-title .detail-name-zh {touch-action:manipulation;user-select:none}
 
@@ -3304,9 +3313,8 @@ html body[data-view=grid] main#main-content#main-content#main-content #card-scro
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-title-row {display:block;width:100%}
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-name-tier {display:inline-flex;flex-wrap:nowrap;align-items:center;max-width:100%}
 }
-/* Compact layouts keep character, type and keywords; rarity/cost stay on desktop. */
+/* Cost filters stay out of compact menus. */
 @media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse) {
- html body main#main-content #tools .card-filter-row:has(#card-filter-rarity) {display:none!important}
  html body main#main-content #tools .card-filter-row:has(#card-filter-energy) {display:none!important}
 }
 
@@ -3403,13 +3411,14 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:1em minmax(0,1fr) 1em;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-creator-rating {grid-row:1;margin:0;font:inherit}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-creator-rating .creator-tier-badge {font:inherit;font-size:inherit!important;min-width:1.2em;min-height:1.2em;padding:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>[data-author="Baalorlord"] {grid-column:1;justify-self:start}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>[data-author="Jorbs"] {grid-column:3;justify-self:end}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-name-zh {grid-column:2;grid-row:1;align-self:center;margin:0;display:block;width:100%;min-width:0;text-align:center;font:inherit;color:inherit;text-decoration:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-name-slot {grid-column:2;grid-row:1;align-self:center;min-width:0;width:100%;text-align:center;font:inherit;color:inherit}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-name-slot>.detail-name-zh {display:inline;width:auto;margin:0;padding:0;font:inherit;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline;overflow-wrap:anywhere}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>.downloaded-card-alias {display:none}
 }
@@ -3510,10 +3519,10 @@ html body .site-header .site-nav {margin-left:auto!important;justify-content:end
 @media screen and (min-width:601px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) {
   html body .site-header .site-nav {
     display:grid!important;
-    grid-template-columns:repeat(6,62px)!important;
+    grid-template-columns:repeat(7,62px)!important;
     grid-auto-columns:62px!important;
-    flex:0 1 392px!important;
-    width:392px!important;
+    flex:0 1 458px!important;
+    width:458px!important;
     max-width:100%;
     margin-left:auto;
     gap:4px;
@@ -3535,7 +3544,7 @@ html body .site-header .site-logo {content:normal;width:112px;height:63px;object
     display:block!important;position:static!important;width:auto!important;height:auto!important;
     margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;white-space:nowrap;
   }
-  html body .site-header .site-nav {flex:0 1 392px!important;width:392px!important;min-width:0;max-width:100%}
+  html body .site-header .site-nav {flex:0 1 458px!important;width:458px!important;min-width:0;max-width:100%}
 }
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
   html body .site-header .site-brand {display:none!important}
@@ -3546,9 +3555,9 @@ html body .site-header .site-logo {content:normal;width:112px;height:63px;object
 /* Scale desktop navigation artwork and buttons together by 25%. */
 @media screen and (min-width:601px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) {
   html body .site-header .site-nav {
-    grid-template-columns:repeat(6,77.5px)!important;
+    grid-template-columns:repeat(7,77.5px)!important;
     grid-auto-columns:77.5px!important;
-    flex:0 1 490px!important;width:490px!important;gap:5px;
+    flex:0 1 572.5px!important;width:572.5px!important;gap:5px;
   }
   html body .site-header .site-nav > a {
     flex:0 0 77.5px!important;width:77.5px!important;min-width:77.5px!important;max-width:77.5px!important;
@@ -3572,8 +3581,7 @@ html body .site-header .game-info-dropdown>summary::-webkit-details-marker {disp
 html body .site-header .game-info-dropdown>summary:hover,
 html body .site-header .game-info-dropdown[open]>summary {color:#e3e8ee;border-color:#238cc2;background:#163047}
 html body .site-header .game-info-dropdown>summary:focus-visible {outline:2px solid #37a8ec;outline-offset:3px}
-html body .site-header .game-info-chevron {display:block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-html body .site-header .game-info-dropdown[open] .game-info-chevron {transform:translateY(2px) rotate(225deg)}
+html body .site-header .game-info-hamburger {display:block;flex:none;width:28px;height:28px}
 html body .site-header .game-info-menu {
  position:absolute;right:0;top:calc(100% + 8px);z-index:110;box-sizing:border-box;
  width:220px;padding:6px;border:1px solid #354454;border-radius:8px;
@@ -3586,10 +3594,12 @@ html body .site-header .game-info-menu>a {
  font:500 14px/1.4 Arial,"Microsoft JhengHei",sans-serif!important;
 }
 html body .site-header .game-info-menu>a:hover {color:#fff!important;background:#1b2b3a}
+html body .site-header .game-info-menu>a>.game-info-link-content {display:flex!important;align-items:center;gap:10px}
+html body .site-header .game-info-item-icon {display:block;flex:none;width:24px;height:24px;object-fit:contain}
 
 /* Compact tablets keep identical navigation sizing regardless of input detection. */
 @media screen and (min-width:601px) and (max-width:1180px) {
- html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(6,62px) 108px!important;grid-auto-columns:62px!important;flex:0 0 504px!important;width:504px!important;gap:4px}
+ html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(7,62px) 108px!important;grid-auto-columns:62px!important;flex:0 0 504px!important;width:504px!important;gap:4px}
  html body .site-header .site-nav>a {flex:0 0 62px!important;width:62px!important;min-width:62px!important;max-width:62px!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:6px 12px!important;border-radius:6px}
  html body .site-header .site-nav a>.site-nav-visual {flex:0 0 36px;width:36px;height:36px}
  html body .site-header .site-nav .site-nav-icon {width:36px!important;height:36px!important;border-radius:6px!important}
@@ -3604,7 +3614,7 @@ html body .site-header .site-nav>a,html body .site-header .game-info-dropdown>su
 /* Navigation fills the space beside the logo with a consistent separation. */
 html body .site-header>.site-header-inner {flex-wrap:nowrap!important;column-gap:24px!important}
 html body .site-header .site-brand {flex:0 0 auto}
-html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(108px,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
+html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
 html body .site-header .site-nav>a {width:100%!important;min-width:0!important;max-width:none!important;flex:1 1 0!important;padding-inline:0!important}
 html body .site-header .game-info-dropdown {width:100%;min-width:0;max-width:none;justify-self:stretch}
 
@@ -3617,11 +3627,15 @@ html {--site-nav-icon-size:36px}
 /* Phones keep four category icons and move Monster/Events into Game Info. */
 html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events],[aria-label=Enchantments]) {display:none!important}
  html body .site-header .game-info-dropdown {display:block!important}
  html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
  html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
- html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
+ html body .site-header .game-info-menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ html body .site-header .game-info-menu>a {grid-column:1/-1}
+ html body .site-header .game-info-menu>a.mobile-nav-link {grid-column:auto;padding:10px!important}
+ html body .site-header .game-info-menu>a.mobile-nav-link>.game-info-link-content {justify-content:center}
+ html body .site-header .site-nav {grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 
 /* Category icon sizing belongs to navigation, independently of Game Info. */
@@ -3660,9 +3674,16 @@ html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important
 
 /* Cards share the catalog page width and keep their controls above the list. */
 @media screen {
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content #card-scroll .downloaded-card-title>.card-upgrade-toggle {grid-column:3;grid-row:1;display:grid;place-items:center;justify-self:end;box-sizing:border-box;width:36px;height:36px!important;min-height:36px!important;max-height:36px!important;padding:0;margin:0;border:1px solid #7fff00;border-radius:3px;background:#0d131a;color:#7fff00;font:700 28px/1 Arial,sans-serif;cursor:pointer}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content #card-scroll .card-upgrade-toggle:is(:hover,:focus-visible) {border-color:#7fff00;background:#17320d}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content #card-scroll .card-upgrade-toggle>svg {display:block;width:24px;height:24px}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content #card-scroll .card-upgrade-toggle[aria-pressed=true] {background:#7fff00;color:#000;border-color:#7fff00}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content #card-scroll .downloaded-card-image {cursor:zoom-in}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content #card-scroll .downloaded-card-image[role=button],
+ html body #card-image-dialog#card-image-dialog .card-image-versions img[role=button] {height:auto!important;min-height:0!important;max-height:none!important}
  html:has(#card-filter-character) {height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important}
  html body:has(#card-filter-character) {position:static!important;inset:auto!important;display:block!important;width:100%;height:auto!important;min-height:100dvh!important;overflow:visible!important}
- html body main#main-content#main-content#main-content#main-content#main-content#main-content:has(>#tools #card-filter-character) {display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:auto!important;padding:8px 16px 24px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content:has(>#card-scroll) {display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:auto!important;padding:8px 16px 24px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
  html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools {position:static!important;top:auto!important;z-index:auto;display:flex!important;flex-direction:column;align-items:stretch;gap:8px!important;box-sizing:border-box;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 0 8px!important;padding:0 0 8px!important;overflow:visible!important;background:#040609;container:card-controls / inline-size}
  html body .site-page-scroll main#main-content#main-content#main-content#main-content#main-content#main-content>#tools {top:auto!important}
  html body main#main-content#main-content#main-content#main-content#main-content#main-content>#card-scroll {position:static!important;box-sizing:border-box;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important}
@@ -3670,37 +3691,110 @@ html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important
  html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools .card-toolbar-row>.card-search>.search-control {grid-area:1 / 1;min-width:0;width:100%}
  html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools>.card-toolbar-row {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;width:100%}
  html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools .card-toolbar-row>.card-filter-rows {min-width:0;width:100%;margin:0}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools .card-filter-row:has(#card-filter-type,#card-filter-rarity) {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools .card-filter-row:has(#card-filter-type,#card-filter-rarity)>span {display:block;font:700 16px/1.4 Arial,sans-serif;color:#e3e8ee}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools :is(#card-filter-type,#card-filter-rarity) {display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
  html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools #card-filter-character {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;width:100%;min-width:0}
  html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools #card-filter-character>button {grid-area:auto!important;box-sizing:border-box;flex:none!important;width:100%!important;min-width:0!important;max-width:none!important;padding-inline:0!important}
  @container card-controls (min-width:456px) {
   html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools #card-filter-character {grid-template-columns:repeat(8,minmax(0,1fr))!important}
  }
- html body #card-image-dialog#card-image-dialog:has(#card-image-ratings) {position:fixed;inset:auto!important;top:var(--card-overlay-top,0px)!important;left:0!important;width:100dvw!important;max-width:100dvw!important;height:calc(100dvh - var(--card-overlay-top,0px))!important;max-height:calc(100dvh - var(--card-overlay-top,0px))!important;margin:0!important;background:#080d14!important;--card-preview-gutter:12px;padding-left:calc(var(--card-overlay-left,0px) + var(--card-preview-gutter))!important;padding-right:calc(100dvw - var(--card-overlay-left,0px) - var(--card-overlay-width,100dvw) + var(--card-preview-gutter))!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box}
+ html body #card-image-dialog#card-image-dialog:has(#card-image-ratings) {position:fixed;inset:auto!important;top:0!important;left:0!important;width:100dvw!important;max-width:100dvw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;background:#080d14!important;--card-preview-gutter:12px;padding-left:calc(var(--card-overlay-left,0px) + var(--card-preview-gutter))!important;padding-right:calc(100dvw - var(--card-overlay-left,0px) - var(--card-overlay-width,100dvw) + var(--card-preview-gutter))!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box}
+ html body #card-image-dialog#card-image-dialog>#tools.card-preview-menu {position:static!important;top:auto!important;flex:none!important;box-sizing:border-box;width:100%!important;max-width:100%;height:auto!important;max-height:none!important;margin:0 0 8px!important;align-self:stretch;overflow:visible!important}
  html body #card-image-dialog::backdrop {background:transparent}
  html:has(#card-image-dialog#card-image-dialog[open]) {overflow-y:hidden!important}
  html body:has(#card-image-dialog#card-image-dialog[open])>.site-page-scroll {overflow-y:hidden!important}
 }
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
- html body main#main-content#main-content#main-content#main-content#main-content#main-content:has(>#tools #card-filter-character) {width:60%!important}
- html body #card-image-dialog#card-image-dialog:has(#card-image-ratings) {--card-preview-gutter:24px}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content:has(>#card-scroll) {width:60%!important}
+ html body #card-image-dialog#card-image-dialog:has(#card-image-ratings) {--card-preview-gutter:0px}
 }
 
 html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) {display:block;flex:none;grid-column:1/-1;order:100;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:24px 0 16px;padding:16px;border:1px solid #354454;border-radius:10px;background:#0d131a;color:#cbd5df;text-align:left;container:synergy-panel / inline-size;--synergy-font-size:clamp(20px,1.45vw,26px)}
 html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)[hidden],html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>ol[hidden] {display:none!important}
-html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>h2 {display:flex;align-items:center;gap:8px;margin:0 0 12px;font:700 22px/1.4 Arial,"Microsoft JhengHei",sans-serif;color:#e3e8ee}
-html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>h2>.synergy-role-icon {display:block;flex:none;width:28px;height:28px;max-height:28px;margin:0;object-fit:contain;cursor:inherit}
-html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>ol {display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px;list-style:decimal inside;margin:0;padding:0}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group {min-width:0;scroll-margin-top:0}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group[data-synergy-role="ironclad"] {--synergy-role-color:#dc6c68}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group[data-synergy-role="silent"] {--synergy-role-color:#70bf8b}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group[data-synergy-role="regent"] {--synergy-role-color:#e3bf72}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group[data-synergy-role="necrobinder"] {--synergy-role-color:#b595dd}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group[data-synergy-role="defect"] {--synergy-role-color:#6faeee}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group[data-synergy-role="fool"] {--synergy-role-color:#edc65d}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group+.synergy-role-group {margin-top:24px;padding-top:24px;border-top:1px solid #354454}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-role-group>h2 {display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin:0 0 16px;padding:12px;border:1px solid color-mix(in srgb,var(--synergy-role-color) 40%,#354454);border-left:4px solid var(--synergy-role-color);border-radius:8px;background:color-mix(in srgb,var(--synergy-role-color) 12%,#0d131a);font:700 clamp(26px,2.4vw,34px)/1.35 Arial,"Microsoft JhengHei",sans-serif;color:#f0f4f8}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-role-group>h2>span {min-width:0;overflow-wrap:anywhere}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-role-group>h2>.synergy-role-icon {display:block;flex:none;width:32px;height:32px;max-height:32px;margin:0;object-fit:contain;cursor:inherit}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-role-group>ol {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;list-style:none;margin:0;padding:0}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-pair-languages {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-width:0}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-pair-en {display:none;min-width:0}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-pair-zh {display:block;min-width:0}
 html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) li {min-width:0;margin:0;padding:6px 8px;border-bottom:1px solid #293340;overflow-wrap:anywhere;font:500 var(--preview-english-font-size,var(--synergy-font-size))/1.6 Arial,"Microsoft JhengHei",sans-serif}
-html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .card-synergy-link {--site-button-height:auto;display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;max-width:100%;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:var(--synergy-color);font:inherit;font-weight:700;line-height:inherit;white-space:normal;text-align:left;vertical-align:baseline;cursor:pointer}
+html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .card-synergy-link {--site-button-height:auto;display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;max-width:100%;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:var(--synergy-color);font:inherit;font-weight:700;line-height:inherit;white-space:normal;text-align:left;vertical-align:baseline;cursor:pointer;text-decoration:none}
 html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .card-synergy-link:hover {filter:brightness(1.2);text-decoration:underline;text-underline-offset:3px}
 html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .card-synergy-link:focus-visible {outline:2px solid currentColor;outline-offset:2px}
 html body #card-image-dialog#card-image-dialog #card-image-synergy-top20 {width:var(--preview-visible-width,78%);align-self:center}
-@media (max-width:767px), (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (pointer:coarse) {html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) {--synergy-font-size:17px}}
+@media (max-width:767px), (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (pointer:coarse) {
+ html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) {--synergy-font-size:17px}
+ html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-role-group>h2 {gap:8px;padding:10px;font-size:clamp(12px,5cqw,22px)}
+ html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-role-group>h2>span {white-space:nowrap;overflow-wrap:normal}
+ html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-role-group>h2>.synergy-role-icon {width:28px;height:28px;max-height:28px}
+ html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>.synergy-role-group+.synergy-role-group {padding-top:0;border-top:0}
+ html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-role-group>ol>li:last-child {border-bottom:0}
+}
 html body #synergy-card-tooltip#synergy-card-tooltip {position:fixed;inset:auto;z-index:1000;display:none;margin:0;padding:0;border:0;outline:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;pointer-events:none;max-width:none;max-height:none}
 html body #synergy-card-tooltip#synergy-card-tooltip[data-open=true] {display:block}
 html body #synergy-card-tooltip#synergy-card-tooltip[hidden] {display:none!important}
 html body #synergy-card-tooltip#synergy-card-tooltip>img {display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;object-fit:contain;filter:drop-shadow(0 8px 14px #0009)}
-@container synergy-panel (min-width:960px) {html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20)>ol {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
+ html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-pair-languages {grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body :is(#card-synergy-top20#card-synergy-top20,#card-image-synergy-top20#card-image-synergy-top20) .synergy-pair-en {display:block}
+}
+
+/* Let artwork fill the preview and align all reading panels to its visible frame. */
+@media screen {
+ html body #card-image-dialog#card-image-dialog>.card-preview-frame {display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:12px 0 16px;border:1px solid var(--card-preview-color,#aab6c4);border-radius:16px;background:#0d131a}
+ html body #card-image-dialog#card-image-dialog .card-preview-frame>.card-image-heading {position:relative;inset:auto;transform:none;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:0;box-sizing:border-box;width:100%;padding-inline:12px}
+ html body #card-image-dialog#card-image-dialog .card-preview-frame>.card-image-heading>.card-image-title {grid-column:1;grid-row:1;align-self:center;margin:0}
+ html body #card-image-dialog#card-image-dialog #card-image-ratings {border:1px solid #354454;border-radius:8px;background:#0d131a;overflow:hidden;gap:0}
+ html body #card-image-dialog#card-image-dialog #card-image-ratings>.card-image-rating {box-sizing:border-box;border:0;border-radius:0;background:transparent}
+ html body #card-image-dialog#card-image-dialog #card-image-ratings>.card-image-rating+.card-image-rating {border-top:1px solid #354454}
+ html body #card-image-dialog#card-image-dialog .card-image-title {display:grid;grid-template-columns:44px minmax(0,max-content) 44px;justify-content:center;gap:4px;width:100%;min-width:0}
+ html body #card-image-dialog#card-image-dialog .card-image-title .preview-title-name {grid-column:2;grid-row:1;min-width:0}
+ html body #card-image-dialog#card-image-dialog .card-image-title .card-image-arrow {position:static;inset:auto;transform:none;display:flex;align-items:center;justify-content:center;width:44px;height:52px;min-height:52px;margin:0;padding:0;grid-row:1}
+ html body #card-image-dialog#card-image-dialog .card-image-title .card-image-arrow[data-card-image-step="-1"] {grid-column:1}
+ html body #card-image-dialog#card-image-dialog .card-image-title .card-image-arrow[data-card-image-step="1"] {grid-column:3}
+ html body #card-image-dialog#card-image-dialog .card-image-title .card-image-arrow svg {width:32px;height:32px}
+ html body #card-image-dialog#card-image-dialog .card-image-stage {padding-inline:0}
+ html body #card-image-dialog#card-image-dialog .card-image-versions,
+ html body #card-image-dialog#card-image-dialog .card-image-versions:has(#card-image-upgraded-panel[hidden]) {width:100%;max-width:none}
+ html body #card-image-dialog#card-image-dialog .card-image-versions figure {max-width:none}
+ html body #card-image-dialog#card-image-dialog .card-image-versions img {width:100%;height:auto;max-height:none}
+ html body #card-image-dialog#card-image-dialog :is(#card-image-choice-stats,#card-image-ratings,#card-image-synergy-top20,.preview-search) {box-sizing:border-box;flex:none;align-self:center;width:var(--preview-visible-width,100%);max-width:100%;min-width:0;margin-inline:0}
+}
+
+/* Desktop preview sections share the same outer edges. */
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
+ html body #card-image-dialog#card-image-dialog>:is(.card-preview-frame,#card-image-ratings,#card-image-synergy-top20) {width:100%;max-width:100%;align-self:stretch;box-sizing:border-box;margin-inline:0}
+}
+/* Mobile: three characters per row, then two equal-width shared pools. */
+@media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools #card-filter-character {grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools #card-filter-character>button {grid-column:span 2!important}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content>#tools #card-filter-character>button:is([value="Colorless"],[value="Other"]) {grid-column:span 3!important}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content #card-scroll .downloaded-card-title>.card-upgrade-toggle {display:none!important}
+ html body main#main-content#main-content#main-content#main-content#main-content#main-content #card-scroll .downloaded-card-art {display:flex;flex-direction:column;gap:12px;aspect-ratio:auto}
+ html body #card-image-dialog#card-image-dialog:has(#card-image-ratings) {top:0!important;height:100dvh!important;max-height:100dvh!important;padding-inline:16px!important;--preview-visible-width:100%!important}
+
+ html body #card-image-dialog#card-image-dialog .card-image-heading {box-sizing:border-box;width:100%;padding-inline:0}
+ html body #card-image-dialog#card-image-dialog :is(.card-image-stage,#card-image-choice-stats,#card-image-beta,#card-image-ratings,#card-image-synergy-top20,.preview-search) {width:100%;max-width:100%;margin-inline:0}
+}
+
+html body #card-image-dialog#card-image-dialog>.card-preview-return-row {display:flex;justify-content:center;align-items:center;flex:none;align-self:stretch;box-sizing:border-box;width:100%;margin:0;padding:8px 0}
+html body #card-image-dialog#card-image-dialog>.card-preview-return-top {order:99}
+html body #card-image-dialog#card-image-dialog>.card-preview-return-bottom {order:101}
+html body #card-image-dialog#card-image-dialog .card-preview-return-row>button {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:48px;margin:0;padding:8px 18px;border:1px solid #f6ce48;border-radius:8px;background:#27210f;color:#ffe275;font:700 20px/1.4 Arial,"Microsoft JhengHei",sans-serif;cursor:pointer}
+html body #card-image-dialog#card-image-dialog .card-preview-return-icon {display:block;flex:none;transform:scaleY(-1);color:#ffd43b;filter:drop-shadow(0 0 3px #ffd43b55)}
+html body #card-image-dialog#card-image-dialog .card-preview-return-row>button:hover {background:#493c12;color:#fff2b3}
+html body #card-image-dialog#card-image-dialog .card-preview-return-row>button:focus-visible {outline:2px solid #ffe275;outline-offset:3px}
 /* Each card occupies one full row with seven detail sections. */
 html body #card-scroll .card-detail-row {
   grid-column:1 / -1;
@@ -4032,10 +4126,10 @@ html body .site-header .site-nav {margin-left:auto!important;justify-content:end
 @media screen and (min-width:601px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) {
   html body .site-header .site-nav {
     display:grid!important;
-    grid-template-columns:repeat(6,62px)!important;
+    grid-template-columns:repeat(7,62px)!important;
     grid-auto-columns:62px!important;
-    flex:0 1 392px!important;
-    width:392px!important;
+    flex:0 1 458px!important;
+    width:458px!important;
     max-width:100%;
     margin-left:auto;
     gap:4px;
@@ -4057,7 +4151,7 @@ html body .site-header .site-logo {content:normal;width:112px;height:63px;object
     display:block!important;position:static!important;width:auto!important;height:auto!important;
     margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;white-space:nowrap;
   }
-  html body .site-header .site-nav {flex:0 1 392px!important;width:392px!important;min-width:0;max-width:100%}
+  html body .site-header .site-nav {flex:0 1 458px!important;width:458px!important;min-width:0;max-width:100%}
 }
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
   html body .site-header .site-brand {display:none!important}
@@ -4068,9 +4162,9 @@ html body .site-header .site-logo {content:normal;width:112px;height:63px;object
 /* Scale desktop navigation artwork and buttons together by 25%. */
 @media screen and (min-width:601px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) {
   html body .site-header .site-nav {
-    grid-template-columns:repeat(6,77.5px)!important;
+    grid-template-columns:repeat(7,77.5px)!important;
     grid-auto-columns:77.5px!important;
-    flex:0 1 490px!important;width:490px!important;gap:5px;
+    flex:0 1 572.5px!important;width:572.5px!important;gap:5px;
   }
   html body .site-header .site-nav > a {
     flex:0 0 77.5px!important;width:77.5px!important;min-width:77.5px!important;max-width:77.5px!important;
@@ -4094,8 +4188,7 @@ html body .site-header .game-info-dropdown>summary::-webkit-details-marker {disp
 html body .site-header .game-info-dropdown>summary:hover,
 html body .site-header .game-info-dropdown[open]>summary {color:#e3e8ee;border-color:#238cc2;background:#163047}
 html body .site-header .game-info-dropdown>summary:focus-visible {outline:2px solid #37a8ec;outline-offset:3px}
-html body .site-header .game-info-chevron {display:block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-html body .site-header .game-info-dropdown[open] .game-info-chevron {transform:translateY(2px) rotate(225deg)}
+html body .site-header .game-info-hamburger {display:block;flex:none;width:28px;height:28px}
 html body .site-header .game-info-menu {
  position:absolute;right:0;top:calc(100% + 8px);z-index:110;box-sizing:border-box;
  width:220px;padding:6px;border:1px solid #354454;border-radius:8px;
@@ -4108,10 +4201,12 @@ html body .site-header .game-info-menu>a {
  font:500 14px/1.4 Arial,"Microsoft JhengHei",sans-serif!important;
 }
 html body .site-header .game-info-menu>a:hover {color:#fff!important;background:#1b2b3a}
+html body .site-header .game-info-menu>a>.game-info-link-content {display:flex!important;align-items:center;gap:10px}
+html body .site-header .game-info-item-icon {display:block;flex:none;width:24px;height:24px;object-fit:contain}
 
 /* Compact tablets keep identical navigation sizing regardless of input detection. */
 @media screen and (min-width:601px) and (max-width:1180px) {
- html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(6,62px) 108px!important;grid-auto-columns:62px!important;flex:0 0 504px!important;width:504px!important;gap:4px}
+ html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(7,62px) 108px!important;grid-auto-columns:62px!important;flex:0 0 504px!important;width:504px!important;gap:4px}
  html body .site-header .site-nav>a {flex:0 0 62px!important;width:62px!important;min-width:62px!important;max-width:62px!important;height:52px!important;min-height:52px!important;max-height:52px!important;padding:6px 12px!important;border-radius:6px}
  html body .site-header .site-nav a>.site-nav-visual {flex:0 0 36px;width:36px;height:36px}
  html body .site-header .site-nav .site-nav-icon {width:36px!important;height:36px!important;border-radius:6px!important}
@@ -4126,7 +4221,7 @@ html body .site-header .site-nav>a,html body .site-header .game-info-dropdown>su
 /* Navigation fills the space beside the logo with a consistent separation. */
 html body .site-header>.site-header-inner {flex-wrap:nowrap!important;column-gap:24px!important}
 html body .site-header .site-brand {flex:0 0 auto}
-html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(108px,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
+html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
 html body .site-header .site-nav>a {width:100%!important;min-width:0!important;max-width:none!important;flex:1 1 0!important;padding-inline:0!important}
 html body .site-header .game-info-dropdown {width:100%;min-width:0;max-width:none;justify-self:stretch}
 
@@ -4139,11 +4234,15 @@ html {--site-nav-icon-size:36px}
 /* Phones keep four category icons and move Monster/Events into Game Info. */
 html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events],[aria-label=Enchantments]) {display:none!important}
  html body .site-header .game-info-dropdown {display:block!important}
  html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
  html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
- html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
+ html body .site-header .game-info-menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ html body .site-header .game-info-menu>a {grid-column:1/-1}
+ html body .site-header .game-info-menu>a.mobile-nav-link {grid-column:auto;padding:10px!important}
+ html body .site-header .game-info-menu>a.mobile-nav-link>.game-info-link-content {justify-content:center}
+ html body .site-header .site-nav {grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 
 /* Category icon sizing belongs to navigation, independently of Game Info. */
@@ -4706,9 +4805,8 @@ html body[data-view=grid] main#main-content#main-content#main-content #card-scro
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-title-row {display:block;width:100%}
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-name-tier {display:inline-flex;flex-wrap:nowrap;align-items:center;max-width:100%}
 }
-/* Compact layouts keep character, type and keywords; rarity/cost stay on desktop. */
+/* Cost filters stay out of compact menus. */
 @media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse) {
- html body main#main-content #tools .card-filter-row:has(#card-filter-rarity) {display:none!important}
  html body main#main-content #tools .card-filter-row:has(#card-filter-energy) {display:none!important}
 }
 
@@ -4805,13 +4903,14 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:1em minmax(0,1fr) 1em;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-creator-rating {grid-row:1;margin:0;font:inherit}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-creator-rating .creator-tier-badge {font:inherit;font-size:inherit!important;min-width:1.2em;min-height:1.2em;padding:0}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>[data-author="Baalorlord"] {grid-column:1;justify-self:start}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>[data-author="Jorbs"] {grid-column:3;justify-self:end}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.detail-name-zh {grid-column:2;grid-row:1;align-self:center;margin:0;display:block;width:100%;min-width:0;text-align:center;font:inherit;color:inherit;text-decoration:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.downloaded-card-name-slot {grid-column:2;grid-row:1;align-self:center;min-width:0;width:100%;text-align:center;font:inherit;color:inherit}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-name-slot>.detail-name-zh {display:inline;width:auto;margin:0;padding:0;font:inherit;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline;overflow-wrap:anywhere}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
  html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .detail-name-zh>.downloaded-card-alias {display:none}
 }
@@ -5020,3 +5119,862 @@ html body main#main-content :is(.relic-filters,.potion-filters)>.catalog-search-
 
 /* Search text scales with the shared 48px search field. */
 html body main#main-content#main-content#main-content .search-control input#search {font-size:20px!important;line-height:1.4!important}
+
+/* Shared filters inside the scrolling preview. */
+#card-image-dialog :is(.tools,.filters){font-family:Arial,"Microsoft JhengHei",sans-serif;margin:0 0 var(--section-gap);padding:0;min-width:0;max-width:100%}
+#card-image-dialog :is(.tools,.filters) :is(button,input[type=search],select){box-sizing:border-box;min-height:var(--control-height);font:400 var(--control-font)/1.4 Arial,"Microsoft JhengHei",sans-serif;padding:8px 14px;border:1px solid var(--control-border);border-radius:var(--control-radius);background:var(--control-bg);max-width:100%}
+#card-image-dialog :is(.tools,.filters) #search{height:var(--control-height);min-height:var(--control-height);min-width:0;width:100%;font:400 var(--control-font)/1.4 Arial,"Microsoft JhengHei",sans-serif;padding:8px 14px;color:var(--ink);border:1px solid var(--control-border);border-radius:var(--control-radius);background:var(--control-bg)}
+#card-image-dialog :is(.tools,.filters) #search::placeholder{color:var(--muted);opacity:1}
+#card-image-dialog :is(.tools,.filters) :is(button,select){cursor:pointer}
+#card-image-dialog :is(.tools,.filters) :is(button,select):hover{border-color:currentColor}
+#card-image-dialog :is(.tools,.filters) :is(button,input,select):focus-visible{outline:2px solid var(--focus,#37a8ec);outline-offset:3px}
+#card-image-dialog .tools :is(.primary-filter-row,.secondary-filter-row){display:flex;flex-wrap:wrap;align-items:center;gap:var(--group-gap);padding:0;overflow:visible}
+#card-image-dialog .tools .primary-filter-row{margin:0 0 var(--group-gap)}
+#card-image-dialog .tools .secondary-filter-row{margin:0}
+#card-image-dialog .tools :is(.chips,.rarity-buttons,.filter-cluster,.presentation-controls,.image-size-controls){gap:var(--control-gap);padding:0}
+#card-image-dialog .tools .inline-search{flex:1 1 320px;max-width:420px;margin-left:auto}
+@media(max-width:640px){#card-image-dialog .tools .inline-search{flex:1 1 100%;max-width:none;margin-left:0}
+#card-image-dialog .tools .presentation-controls{flex:1 1 100%;width:100%;margin:0;justify-content:flex-start}
+#card-image-dialog .tools .presentation-controls .image-size-controls{flex:1 1 100%;margin:0}
+#card-image-dialog .tools .presentation-controls>button{flex:1 1 0}
+}
+#card-image-dialog :is(.tools,.filters) #search{appearance:none;outline:none;box-shadow:none;border:1px solid var(--control-border)}
+#card-image-dialog :is(.tools,.filters) #search:hover{border-color:var(--muted)}
+#card-image-dialog :is(.tools,.filters) #search:focus{border-color:var(--focus,#37a8ec);outline:none;box-shadow:0 0 0 1px var(--focus,#37a8ec)}
+html body #card-image-dialog :is(.tools button,.filters button,.character-sidebar .character-nav a,.tier-sidebar .tier-index-item){
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 14px;border:1px solid #293340;border-radius:7px;background:#0d131a;font:400 20px/1.4 Arial,"Microsoft JhengHei",sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;max-width:100%;touch-action:manipulation
+}
+html body #card-image-dialog :is(.tools button,.filters button,.character-sidebar .character-nav a,.tier-sidebar .tier-index-item):hover{border-color:currentColor!important}
+html body #card-image-dialog :is(.tools button,.filters button,.character-sidebar .character-nav a,.tier-sidebar .tier-index-item):focus-visible{outline:2px solid var(--focus,#37a8ec);outline-offset:3px}
+html body #card-image-dialog :is(.tools button,.filters button)[aria-pressed=true]{border-color:currentColor!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools .card-filter-buttons button,#tools .filter-menu-toggle,.catalog-filter-buttons button,.monster-filters button,.character-nav a,.tier-index-item,.character-tile-link){border:1px solid #344454!important;border-radius:8px!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools .card-filter-buttons button,#tools .filter-menu-toggle,.catalog-filter-buttons button,.monster-filters button,.character-nav a,.tier-index-item,.character-tile-link):is(:hover,:focus-visible,[aria-pressed=true],[aria-expanded=true],[aria-current=page]){border-color:var(--button-accent,#238cc2)!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools .card-filter-buttons button,#tools .filter-menu-toggle,.catalog-filter-buttons button,.monster-filters button,.character-nav a,.tier-index-item,.character-tile-link):focus-visible{outline:2px solid #37a8ec;outline-offset:3px}
+html body #card-image-dialog :is(.tools,.filters) input#search{
+ box-sizing:border-box;appearance:none;display:block;width:100%;min-width:0;height:48px;min-height:48px;padding:8px 14px;font:400 20px/1.4 Arial,"Microsoft JhengHei",sans-serif;color:#e3e8ee;background:#0d131a;border:1px solid #293340;border-radius:7px;outline:none;box-shadow:none
+}
+html body #card-image-dialog :is(.tools,.filters) input#search::placeholder{color:#86909b;opacity:1}
+html body #card-image-dialog :is(.tools,.filters) input#search:hover{border-color:#86909b}
+html body #card-image-dialog :is(.tools,.filters) input#search:focus{border-color:#37a8ec;outline:none;box-shadow:0 0 0 1px #37a8ec}
+html body #card-image-dialog .tools .inline-search{flex:1 1 320px;max-width:420px;margin-left:auto}
+html body #card-image-dialog .tools .primary-filter-row{gap:16px}
+@media(max-width:640px){html body #card-image-dialog .tools .inline-search{flex:1 1 100%;max-width:none;margin-left:0}
+}
+@media screen{#card-image-dialog>:is(.tools,.filters){flex:0 0 auto;min-height:0;max-height:45%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+html body #card-image-dialog :is(.tools,.filters,.primary-filter-row,.secondary-filter-row,.chips,.filter-cluster,.rarity-buttons,.relic-menu-row,.chapter-filter-group,.monster-filter-options,.character-nav,.tier-index){
+  row-gap:8px!important;
+}
+html body #card-image-dialog>:is(.tools,.filters,.character-sidebar,.tier-sidebar){
+  margin-block:0 8px!important;padding-block:0!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(.tools,.filters,.monster-tools,.filter-menu-panel){row-gap:24px!important}
+html body #card-image-dialog #tools .card-filter-row{
+  box-sizing:border-box;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-character){
+  --filter-frame-color:#b595dd;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-rarity){
+  --filter-frame-color:#e3bf72;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-type){--filter-frame-color:#6faeee}
+html body #card-image-dialog #tools .card-filter-row{
+  grid-template-columns:minmax(0,1fr);
+}
+html body #card-image-dialog #tools .card-filter-row > span{
+  display:none;
+}
+html body #card-image-dialog #tools .card-filter-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  width:100%;
+  min-width:0;
+}
+html body #card-image-dialog #tools .card-filter-buttons button{
+  box-sizing:border-box;
+  width:auto;
+  flex:1 1 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  max-width:none;
+  margin:0;
+}
+html body #card-image-dialog :is(#tools,.relic-filters,.potion-filters) .filter-character-icon{
+  display:block;width:32px;height:32px;object-fit:contain;
+}
+html body #card-image-dialog :is(.tools, .filters) :is(.card-dropdown, .potion-rarity-dropdown, .encounter-filters > label) > select{
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 38px;
+  min-height: 38px;
+  padding: 5px 4px;
+  border: 1px solid var(--line, #293340);
+  border-radius: 8px;
+  background: var(--paper, #0d131a);
+  color: var(--ink, #e3e8ee);
+  font: 16px/1.4 system-ui, sans-serif;
+  text-overflow: ellipsis;
+}
+html body #card-image-dialog :is(.tools, .filters) :is(.card-dropdown, .potion-rarity-dropdown, .encounter-filters > label) > select:focus-visible{
+  outline: 2px solid var(--focus, #37a8ec);
+  outline-offset: -2px;
+}
+html body #card-image-dialog :is(.tools, .filters) :is(.card-dropdown, .potion-rarity-dropdown, .encounter-filters > label){
+  color: #fff;
+  align-items: center;
+  margin-block: 0;
+  font: 600 14px/1.6 Arial, "Microsoft JhengHei", sans-serif;
+}
+html body #card-image-dialog :is(.tools, .filters) :is(.card-dropdown, .potion-rarity-dropdown) > label{
+  margin-block: 0;
+}
+@media screen{html body #card-image-dialog#card-image-dialog:is(:has(>.card-scroll),:has(>.relic-filters),:has(>.potion-filters))>:is(.tools,.filters,.card-scroll,.catalog-scroll,.split-body,.mobile-search-row){
+    position:static!important;flex:none!important;height:auto!important;
+    min-height:0;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto;
+  }
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Rare],[data-catalog-filter=rarity][value=Rare],button[data-rarity-filter=Rare]){--selection-color:#efc851!important;--rarity-color:#efc851!important;--plain-rarity-color:#efc851!important;--rarity-text-color:#efc851!important;color:#efc851!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Common],[data-catalog-filter=rarity][value=Common],button[data-rarity-filter=Common]){--selection-color:#a8dca4!important;--rarity-color:#a8dca4!important;--plain-rarity-color:#a8dca4!important;--rarity-text-color:#a8dca4!important;color:#a8dca4!important}
+html body #card-image-dialog#card-image-dialog>#tools{
+  box-sizing:border-box;width:100%!important;max-width:none!important;padding-inline:0;
+}
+html body #card-image-dialog#card-image-dialog #tools .card-filter-buttons button[aria-pressed=false]{
+  background:var(--control-bg,#0d131a)!important;
+  box-shadow:none!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button,
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle{
+  border:2px solid #465365!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button:is(:hover,[aria-pressed=true]),
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle:is(:hover,[aria-expanded=true]){
+  border-color:var(--selection-color,#d9e5f2)!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button:focus-visible,
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle:focus-visible{
+  outline:2px solid #fff;outline-offset:3px;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog .card-results-footer>#card-filter-result{order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:0;color:#9aabbf;text-align:center;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+html body #card-image-dialog#card-image-dialog#card-image-dialog>#tools{margin-bottom:0!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog>#tools+#card-scroll{margin-top:0;padding-top:0}
+@media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse){html body #card-image-dialog #tools .card-filter-row:has(#card-filter-energy){display:none!important}
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog .search-control,
+html body #card-image-dialog#card-image-dialog#card-image-dialog .search-control input#search{
+ box-sizing:border-box;height:var(--catalog-control-height)!important;
+ min-height:var(--catalog-control-height)!important;max-height:var(--catalog-control-height)!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools.tools,.filters,.monster-tools){
+ row-gap:8px!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools.tools,.filters,.monster-tools),
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools,.filters,.monster-tools) :is(.card-filter-rows,.catalog-filter-rows,.card-filter-row,.catalog-filter-row,.card-filter-buttons,.catalog-filter-buttons,#card-extra-filters,.choice-sort-drift-row,.monster-filters,.relic-ancient-menu){
+ gap:8px!important;
+}
+@media screen{#card-image-dialog>#tools{
+    grid-column: 1;
+    grid-row: 1 / -1;
+    max-height: none;
+    margin: 0;
+    padding: 3px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+#card-image-dialog #tools :is(.primary-filter-row,.secondary-filter-row){
+    flex-direction: column;
+    align-items: stretch;
+  }
+#card-image-dialog #tools .primary-filter-row .chips{
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+#card-image-dialog #tools :is(.chips,.rarity-buttons)>button{
+    flex: 1 0 auto;
+  }
+#card-image-dialog #tools .profession-filter-row{
+    display: grid;
+    flex: 0 0 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--control-gap);
+  }
+#card-image-dialog #tools .profession-filter-row>button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+#card-image-dialog #tools .profession-filter-row .pool-icon{
+    width: 28px;
+    height: 28px;
+    margin: 0;
+  }
+#card-image-dialog #tools .profession-filter-row .profession-filter-label{
+    display: none;
+  }
+#card-image-dialog #tools .extra-category-row{
+    display: flex;
+    flex: 0 0 100%;
+    gap: var(--control-gap);
+  }
+#card-image-dialog #tools .extra-category-row>button{
+    flex: 1 0 auto;
+    font-size: 18px;
+    padding-inline: 6px;
+  }
+#card-image-dialog #tools .secondary-filter-row .filter-cluster{
+    flex: 0 0 auto;
+    width: 100%;
+  }
+#card-image-dialog #tools .secondary-filter-row .rarity-buttons{
+    flex: 1 1 auto;
+  }
+#card-image-dialog #tools .card-search{ width: 100%; min-width: 0; margin-bottom: 0; }
+#card-image-dialog #tools .card-search #search{
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--control-height);
+    min-height: var(--control-height);
+    padding: 8px 14px;
+    font: 400 var(--control-font)/1.4 Arial, "Microsoft JhengHei", sans-serif;
+    color: var(--ink);
+    background: var(--control-bg);
+    border: 1px solid var(--control-border);
+    border-radius: var(--control-radius);
+  }
+#card-image-dialog #tools .card-search #search:focus{
+    border-color: var(--focus);
+    outline: none;
+  }
+}
+@media screen and (max-width:1440px){html body #card-image-dialog>:is(.card-search,#tools,#card-scroll){flex:none;width:100%;max-width:none;min-height:0;max-height:none;overflow:visible;margin:0;padding:0}
+html body #card-image-dialog #tools{display:flex;flex-direction:column;gap:16px}
+html body #card-image-dialog #tools :is(.primary-filter-row,.secondary-filter-row,.chips,.filter-cluster,.rarity-buttons){width:100%;max-width:none}
+}
+@media screen and (max-width:1440px){html body #card-image-dialog #tools :is(.primary-filter-row,.secondary-filter-row,.chips,.filter-cluster){
+    margin:0;padding:0;row-gap:16px;
+  }
+}
+html body.cards-desktop #card-image-dialog > :is(#tools,#card-scroll){
+  flex: none;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+html body #card-image-dialog #tools .card-search{
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--control-gap);
+}
+html body #card-image-dialog #tools .card-search > :is(#search,.search-control){
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+}
+html body #card-image-dialog #tools{
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+html body #card-image-dialog #tools,
+html body #card-image-dialog #tools :is(.primary-filter-row,.secondary-filter-row,.chips,.filter-cluster,.rarity-buttons){
+  row-gap: var(--control-gap) !important;
+}
+html body #card-image-dialog #tools :is(.primary-filter-row,.secondary-filter-row,.chips,.filter-cluster,.rarity-buttons){
+  margin-block: 0;
+  padding-block: 0;
+}
+html body #card-image-dialog #tools .primary-filter-row .chips:has(>.profession-filter-row){ width: 100%; margin-inline: 0; padding-inline: 0; }
+html body #card-image-dialog > #tools{
+  padding-top: 0;
+}
+html body #card-image-dialog #tools > .primary-filter-row > .chips{
+  flex: none;
+  align-content: start;
+}
+html body #card-image-dialog #tools > .card-search + .primary-filter-row{
+  flex: none;
+}
+@media screen and (max-width:760px), screen and (max-width:1133px) and (hover:none) and (pointer:coarse){html body #card-image-dialog #tools .rarity-cluster > .rarity-buttons{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+html body #card-image-dialog #tools .rarity-cluster > .rarity-buttons > button{
+    width: 100%;
+    min-width: 0;
+    padding-inline: 4px;
+    white-space: nowrap;
+  }
+}
+html body #card-image-dialog #tools > .card-dropdowns{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 52rem;
+  min-width: 0;
+}
+@media screen and (max-width: 599px), screen and (pointer: coarse) and (max-width: 1400px){html body #card-image-dialog #tools > .card-dropdowns{
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+  }
+}
+@media screen and (pointer: coarse) and (min-width: 744px) and (max-width: 1400px) and (min-height: 501px){html body #card-image-dialog #tools > .card-dropdowns{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+html body #card-image-dialog #tools label[for="card-filter-character"]{ color: #fff; font: 600 14px/1.6 Arial, "Microsoft JhengHei", sans-serif; }
+html body #card-image-dialog #tools label[for="card-filter-rarity"]{ color: #fff; font: 600 14px/1.6 Arial, "Microsoft JhengHei", sans-serif; }
+html body #card-image-dialog #tools label[for="card-filter-type"]{ color: #fff; font: 600 14px/1.6 Arial, "Microsoft JhengHei", sans-serif; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-character option[value="Ironclad"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-character:has(option[value="Ironclad"]:checked){ color: #dc6c68; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-character option[value="Silent"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-character:has(option[value="Silent"]:checked){ color: #70bf8b; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-character option[value="Defect"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-character:has(option[value="Defect"]:checked){ color: #6faeee; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-character option[value="Necrobinder"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-character:has(option[value="Necrobinder"]:checked){ color: #b595dd; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-character option[value="Regent"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-character:has(option[value="Regent"]:checked){ color: #e3bf72; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-character option[value="Colorless"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-character:has(option[value="Colorless"]:checked){ color: #aab6c4; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity option[value="Starter"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity:has(option[value="Starter"]:checked){ color: #a1a1aa; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity option[value="Common"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity:has(option[value="Common"]:checked){ color: #cbd5e1; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity option[value="Uncommon"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity:has(option[value="Uncommon"]:checked){ color: #74b3e6; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity option[value="Rare"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity:has(option[value="Rare"]:checked){ color: #e3bf72; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity option[value="Ancient"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-rarity:has(option[value="Ancient"]:checked){ color: #c084fc; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-type option[value="Attack"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-type:has(option[value="Attack"]:checked){ color: #ff777a; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-type option[value="Skill"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-type:has(option[value="Skill"]:checked){ color: lab(78.503% -64.9265 39.7492); }
+html body #card-image-dialog #tools .card-dropdown #card-filter-type option[value="Power"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-type:has(option[value="Power"]:checked){ color: lab(83.2664% 8.65132 106.895); }
+html body #card-image-dialog #tools .card-dropdown #card-filter-type option[value="Status"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-type:has(option[value="Status"]:checked){ color: #aab6c4; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-type option[value="Curse"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-type:has(option[value="Curse"]:checked){ color: #cf8098; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-type option[value="Event"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-type:has(option[value="Event"]:checked){ color: #6ac1b4; }
+html body #card-image-dialog #tools .card-dropdown #card-filter-type option[value="Quest"],
+html body #card-image-dialog #tools .card-dropdown #card-filter-type:has(option[value="Quest"]:checked){ color: #c8ab79; }
+html body #card-image-dialog #tools .card-filter-rows{
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+html body #card-image-dialog #tools .card-filter-buttons button{
+  --selection-color: #aab6c4;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding-inline: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--control-bg);
+  color: var(--selection-color);
+  font: 400 var(--control-font)/1.4 Arial, "Microsoft JhengHei", sans-serif;
+  cursor: pointer;
+}
+html body #card-image-dialog #tools .card-filter-buttons button:is(:hover, :focus-visible, [aria-pressed=true]){
+  border-color: var(--selection-color);
+  background: var(--paper);
+}
+html body #card-image-dialog #tools #card-filter-character button[value="Ironclad"]{ --selection-color: #dc6c68; }
+html body #card-image-dialog #tools #card-filter-character button[value="Silent"]{ --selection-color: #70bf8b; }
+html body #card-image-dialog #tools #card-filter-character button[value="Defect"]{ --selection-color: #6faeee; }
+html body #card-image-dialog #tools #card-filter-character button[value="Necrobinder"]{ --selection-color: #b595dd; }
+html body #card-image-dialog #tools #card-filter-character button[value="Regent"]{ --selection-color: #e3bf72; }
+html body #card-image-dialog #tools #card-filter-character button[value="Colorless"]{ --selection-color: #aab6c4; }
+html body #card-image-dialog #tools #card-filter-rarity button[value="Starter"]{ --selection-color: #a1a1aa; }
+html body #card-image-dialog #tools #card-filter-rarity button[value="Common"]{ --selection-color: #cbd5e1; }
+html body #card-image-dialog #tools #card-filter-rarity button[value="Uncommon"]{ --selection-color: #74b3e6; }
+html body #card-image-dialog #tools #card-filter-rarity button[value="Rare"]{ --selection-color: #e3bf72; }
+html body #card-image-dialog #tools #card-filter-rarity button[value="Ancient"]{ --selection-color: #c084fc; }
+html body #card-image-dialog #tools #card-filter-type button[value="Attack"]{ --selection-color: #ff777a; }
+html body #card-image-dialog #tools #card-filter-type button[value="Skill"]{ --selection-color: lab(78.503% -64.9265 39.7492); }
+html body #card-image-dialog #tools #card-filter-type button[value="Power"]{ --selection-color: lab(83.2664% 8.65132 106.895); }
+html body #card-image-dialog #tools #card-filter-type button[value="Status"]{ --selection-color: #aab6c4; }
+html body #card-image-dialog #tools #card-filter-type button[value="Curse"]{ --selection-color: #cf8098; }
+html body #card-image-dialog #tools #card-filter-type button[value="Event"]{ --selection-color: #6ac1b4; }
+html body #card-image-dialog #tools #card-filter-type button[value="Quest"]{ --selection-color: #c8ab79; }
+html body #card-image-dialog #tools #card-filter-keyword button{ --selection-color: #b595dd; }
+html body #card-image-dialog #tools .card-search{grid-template-columns:minmax(0,1fr)}
+@media screen and (max-width: 599px), screen and (pointer: coarse) and (max-width: 1400px){html body #card-image-dialog #tools .card-filter-row{
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px;
+    border: 1px solid var(--filter-frame-color, #293340);
+    border-radius: 10px;
+  }
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-character){ --filter-frame-color: #b595dd; }
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-rarity){ --filter-frame-color: #e3bf72; }
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-type){ --filter-frame-color: #6faeee; }
+html body #card-image-dialog #tools .card-filter-row > span{
+    display: none;
+  }
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button,
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button:is(:hover,:focus-visible,[aria-pressed=true]){border-color:currentColor!important}
+html body #card-image-dialog #tools #card-extra-filters{display:grid;gap:24px;width:100%;min-width:0}
+html body #card-image-dialog #tools #card-extra-filters#card-extra-filters .card-filter-row{display:grid!important}
+html body #card-image-dialog #tools #card-extra-filters[hidden]{display:none!important}
+html body #card-image-dialog #tools #card-filters-toggle{grid-area:1 / 1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:48px;height:48px;min-height:48px;white-space:nowrap;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--control-bg,#0d131a);font:inherit;cursor:pointer}
+html body #card-image-dialog #tools #card-filters-toggle:focus-visible{outline:2px solid #74b3e6;outline-offset:3px}
+html body #card-image-dialog #tools .card-search:has(#card-filters-toggle){grid-template-columns:48px 48px minmax(0,1fr);gap:8px}
+html body #card-image-dialog #tools .card-search:has(#card-filters-toggle) > .search-control{grid-area:1 / 3}
+html body #card-image-dialog #tools #card-filters-toggle > span{font:28px/1 Arial,sans-serif}
+html body #card-image-dialog #tools #card-filters-toggle[aria-expanded=true]{
+  background:#163047!important;
+  border-color:#238cc2!important;
+  box-shadow:inset 0 0 0 1px #238cc2!important;
+}
+html body #card-image-dialog #tools #card-filter-tier button[value="S"]{--selection-color:rgb(225, 112, 132)}
+html body #card-image-dialog #tools #card-filter-tier button[value="A"]{--selection-color:rgb(227, 191, 114)}
+html body #card-image-dialog #tools #card-filter-tier button[value="B"]{--selection-color:rgb(105, 176, 222)}
+html body #card-image-dialog #tools #card-filter-tier button[value="C"]{--selection-color:rgb(105, 183, 139)}
+html body #card-image-dialog #tools #card-filter-tier button[value="D"]{--selection-color:rgb(120, 132, 145)}
+html body #card-image-dialog #tools .card-choice-sort{width:100%;min-width:0;margin:0}
+html body #card-image-dialog #tools select#card-choice-sort{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:50px;padding:10px 14px;border:1px solid #88bcec;border-radius:8px;background:#0d131a;color:#b9cbd5;font:600 18px/1.4 Arial,"Microsoft JhengHei",sans-serif;cursor:pointer;color-scheme:dark}
+html body #card-image-dialog #tools select#card-choice-sort:focus{outline:none;box-shadow:none;border-color:#37a8ec}
+html body #card-image-dialog #tools select#card-choice-sort[data-stat=picked]{color:#88bcec}
+html body #card-image-dialog #tools select#card-choice-sort[data-stat=bought]{color:#efc851}
+html body #card-image-dialog #tools select#card-choice-sort[data-stat=upgraded]{color:lab(78.503% -64.9265 39.7492)}
+html body #card-image-dialog #tools select#card-choice-sort :is(option,optgroup){background:#0d131a;color:#e3e8ee}
+html body #card-image-dialog #tools select#card-choice-sort option[value=default]{color:#b9cbd5}
+html body #card-image-dialog #tools select#card-choice-sort option[value^="picked-"]{color:#88bcec}
+html body #card-image-dialog #tools select#card-choice-sort option[value^="bought-"]{color:#efc851}
+html body #card-image-dialog #tools select#card-choice-sort option[value^="upgraded-"]{color:lab(78.503% -64.9265 39.7492)}
+html body #card-image-dialog #tools #card-filter-character button[value=Fool]{--selection-color:#edc65d;color:var(--selection-color);border-color:var(--selection-color)}
+html body #card-image-dialog #tools #card-filter-beta button[value=added]{--selection-color:#3a9100;--selection-color:lab(53.2111% -43.8224 54.8529);border-color:var(--selection-color)}
+html body #card-image-dialog #tools #card-filter-beta button[value=modified]{--selection-color:#0088a9;--selection-color:lab(51.9245% -34.6722 -42.3448);border-color:var(--selection-color)}
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){html body #card-image-dialog#card-image-dialog#card-image-dialog>#tools{grid-column:1;grid-row:1;min-width:0;margin:0;padding:0 16px 24px;border-bottom:0}
+}
+html body #card-image-dialog #tools select#card-choice-sort[size]{height:440px!important;min-height:0;padding:6px;line-height:1.4}
+html body #card-image-dialog #tools select#card-choice-sort[size] option{padding:5px 10px;border-radius:4px}
+html body #card-image-dialog #tools select#card-choice-sort[size] optgroup{padding-block:4px;font-style:normal}
+html body #card-image-dialog #tools select#card-choice-sort[size] option:checked{background:color-mix(in srgb,currentColor 20%,#0d131a);font-weight:700}
+html body #card-image-dialog #tools #card-choice-sort{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;min-width:0}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-default{grid-column:1/-1;justify-self:start;width:auto;min-width:100px;--selection-color:#b9cbd5}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-column{display:contents;color:var(--selection-color)}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-heading{align-self:center;text-align:left;font-size:16px;font-weight:700;line-height:1.25}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog #tools #card-choice-sort button{min-height:var(--site-button-height)!important;height:var(--site-button-height)!important;padding:4px 8px;font-size:16px;line-height:1.25;--selection-color:inherit;color:inherit}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-default{color:#b9cbd5}
+html body #card-image-dialog #tools #card-choice-sort [data-stat=picked]{--selection-color:#88bcec}
+html body #card-image-dialog #tools #card-choice-sort [data-stat=bought]{--selection-color:#efc851}
+html body #card-image-dialog #tools #card-choice-sort [data-stat=upgraded]{--selection-color:lab(78.503% -64.9265 39.7492)}
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog #tools{row-gap:16px!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog #tools #card-extra-filters{row-gap:16px!important}
+}
+@media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1025px) and (min-height:600px) and (orientation:landscape){html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>:is(#tools,#card-scroll){padding-inline:1vw!important}
+}
+html body #card-image-dialog #tools #card-choice-sort button{container-type:inline-size}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-label{display:block;white-space:nowrap;font-size:clamp(12px,12cqi,16px)}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-label{display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.2}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-label>[aria-hidden=true]{display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:1.3em;line-height:1}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-column:not([data-stat=picked])>button{grid-column:auto}
+html body #card-image-dialog #tools #card-choice-sort>.choice-sort-drift-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;--selection-color:#b595dd;color:#b595dd}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog #tools #card-choice-sort .choice-sort-drift{height:var(--site-button-height)!important;min-height:var(--site-button-height)!important;padding:6px 8px;color:#b595dd;--selection-color:#b595dd}
+html body #card-image-dialog #tools #card-choice-sort .choice-sort-drift .choice-sort-label{white-space:nowrap;font-size:16px;line-height:1.4;text-align:center}
+html body #card-image-dialog .search-control{position:relative;display:block;min-width:0;width:100%;flex:1 1 240px}
+html body #card-image-dialog .search-control input#search{display:block;width:100%;max-width:none;margin:0;padding-left:50px!important;box-sizing:border-box}
+html body #card-image-dialog .search-control input#search::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+html body #card-image-dialog .search-control>button.search-clear{position:absolute;left:4px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;min-height:36px;margin:0;padding:4px;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none!important;color:#aab6c4!important;cursor:pointer}
+html body #card-image-dialog .search-control>button.search-clear:hover{color:#37a8ec!important;background:#163047!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog .search-control>button.search-clear{box-sizing:border-box!important;left:6px!important;top:50%!important;transform:translateY(-50%)!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;padding:4px!important;margin:0!important;border:0!important;border-radius:5px!important}
+html body #card-image-dialog .search-clear .search-icon{font-size:28px;line-height:1;pointer-events:none}
+html body #card-image-dialog:is(.event-browser,.monster-browser,.encounter-browser) .chapter-filters>.search-control{order:-1;flex:0 0 auto}
+html body #card-image-dialog #tools.filter-menu-closed>.card-filter-rows{display:none!important}
+html body #card-image-dialog #tools .card-search:has(.filter-menu-toggle){display:grid!important;grid-template-columns:minmax(0,1fr) var(--catalog-control-height,48px)!important;gap:8px;align-items:center;width:100%;min-width:0}
+html body #card-image-dialog :is(#tools,.filters) button.filter-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:var(--catalog-control-height,48px);min-width:var(--catalog-control-height,48px);height:48px;min-height:48px;margin:0;padding:8px;border:1px solid #6faeee;border-radius:7px;background:#0d131a;color:#e3e8ee!important;font:16px/1.4 Arial,"Microsoft JhengHei",sans-serif;cursor:pointer}
+html body #card-image-dialog :is(#tools,.filters) button.filter-menu-toggle:is(:hover,:focus-visible,[aria-expanded=true]){border-color:#37a8ec;background:#163047}
+html body #card-image-dialog :is(#tools .card-search,.filters .catalog-search-tools):has(.card-language-toggle){grid-template-columns:minmax(0,1fr) 52px var(--catalog-control-height,48px)!important}
+html body #card-image-dialog :is(#tools,.filters) button.card-language-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:52px;min-width:52px;height:48px;min-height:48px;margin:0;padding:8px;border:1px solid #6faeee;border-radius:7px;background:#0d131a;color:#e3e8ee;font:600 18px/1.4 Arial,"Microsoft JhengHei",sans-serif;cursor:pointer}
+html body #card-image-dialog :is(#tools,.filters) button.card-language-toggle:is(:hover,:focus-visible){border-color:#37a8ec;background:#163047}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>:is(#tools,.filters):has(>.filter-menu-panel){position:sticky!important;top:0!important;overflow:visible!important;z-index:40;background:#040609;padding-block:8px}
+html body #card-image-dialog :is(#tools,.filters)>.filter-menu-panel{position:absolute;inset:calc(100% + 8px) 0 auto;z-index:30;display:grid;gap:8px;box-sizing:border-box;min-width:0;max-height:min(70vh,640px);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid #405063;border-radius:10px;background:#0d131a;box-shadow:0 10px 28px #0009}
+html body #card-image-dialog#card-image-dialog#card-image-dialog .search-control input#search{font-size:20px!important;line-height:1.4!important}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity]){border-radius:4px!important;position:relative;font-weight:700!important}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity])[aria-pressed=true]{outline:none;box-shadow:none!important}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity])[aria-pressed=true]::after{
+ content:"✓";position:absolute;right:4px;top:3px;
+ display:grid;place-items:center;width:18px;height:18px;
+ border-radius:50%;background:#fff;color:#040609;font:800 14px/1 Arial,sans-serif;
+}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity]):focus-visible{outline:2px solid #fff;outline-offset:3px}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity]):hover{filter:brightness(1.12)}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Basic],[data-relic-rarity=Basic],.entry.potion[data-rarity=Basic] .potion-rarity-row,#card-filter-rarity button[value=Basic],button[data-catalog-filter=rarity][value=Basic]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Starter],[data-relic-rarity=Starter],.entry.potion[data-rarity=Starter] .potion-rarity-row,#card-filter-rarity button[value=Starter],button[data-catalog-filter=rarity][value=Starter]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Common],[data-relic-rarity=Common],.entry.potion[data-rarity=Common] .potion-rarity-row,#card-filter-rarity button[value=Common],button[data-catalog-filter=rarity][value=Common]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Uncommon],[data-relic-rarity=Uncommon],.entry.potion[data-rarity=Uncommon] .potion-rarity-row,#card-filter-rarity button[value=Uncommon],button[data-catalog-filter=rarity][value=Uncommon]){
+ color:rgb(255, 255, 255)!important;background:rgb(105, 176, 222)!important;border-color:rgb(105, 176, 222)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Rare],[data-relic-rarity=Rare],.entry.potion[data-rarity=Rare] .potion-rarity-row,#card-filter-rarity button[value=Rare],button[data-catalog-filter=rarity][value=Rare]){
+ color:rgb(255, 255, 255)!important;background:rgb(227, 191, 114)!important;border-color:rgb(227, 191, 114)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Ancient],[data-relic-rarity=Ancient],.entry.potion[data-rarity=Ancient] .potion-rarity-row,#card-filter-rarity button[value=Ancient],button[data-catalog-filter=rarity][value=Ancient]){
+ color:rgb(255, 255, 255)!important;background:rgb(225, 112, 132)!important;border-color:rgb(225, 112, 132)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Shop],[data-relic-rarity=Shop],.entry.potion[data-rarity=Shop] .potion-rarity-row,#card-filter-rarity button[value=Shop],button[data-catalog-filter=rarity][value=Shop]){
+ color:rgb(255, 255, 255)!important;background:rgb(105, 183, 139)!important;border-color:rgb(105, 183, 139)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Event],[data-relic-rarity=Event],.entry.potion[data-rarity=Event] .potion-rarity-row,#card-filter-rarity button[value=Event],button[data-catalog-filter=rarity][value=Event]){
+ color:rgb(255, 255, 255)!important;background:rgb(105, 183, 139)!important;border-color:rgb(105, 183, 139)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Curse],[data-relic-rarity=Curse],.entry.potion[data-rarity=Curse] .potion-rarity-row,#card-filter-rarity button[value=Curse],button[data-catalog-filter=rarity][value=Curse]){
+ color:rgb(255, 255, 255)!important;background:rgb(225, 112, 132)!important;border-color:rgb(225, 112, 132)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Status],[data-relic-rarity=Status],.entry.potion[data-rarity=Status] .potion-rarity-row,#card-filter-rarity button[value=Status],button[data-catalog-filter=rarity][value=Status]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Token],[data-relic-rarity=Token],.entry.potion[data-rarity=Token] .potion-rarity-row,#card-filter-rarity button[value=Token],button[data-catalog-filter=rarity][value=Token]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Quest],[data-relic-rarity=Quest],.entry.potion[data-rarity=Quest] .potion-rarity-row,#card-filter-rarity button[value=Quest],button[data-catalog-filter=rarity][value=Quest]){
+ color:rgb(255, 255, 255)!important;background:rgb(227, 191, 114)!important;border-color:rgb(227, 191, 114)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=None],[data-relic-rarity=None],.entry.potion[data-rarity=None] .potion-rarity-row,#card-filter-rarity button[value=None],button[data-catalog-filter=rarity][value=None]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Ancient],[data-relic-rarity=Ancient],.entry.potion[data-rarity=Ancient] .potion-rarity-row,#card-filter-rarity button[value=Ancient],button[data-catalog-filter=rarity][value=Ancient]){
+ background:#a78bdf!important;border-color:#a78bdf!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Event],[data-relic-rarity=Event],.entry.potion[data-rarity=Event] .potion-rarity-row,#card-filter-rarity button[value=Event],button[data-catalog-filter=rarity][value=Event]){
+ background:#b08b70!important;border-color:#b08b70!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Rare],[data-catalog-filter=rarity][value=Rare],button[data-rarity-filter=Rare]){--selection-color:#efc851!important;--rarity-color:#efc851!important;--plain-rarity-color:#efc851!important;--rarity-text-color:#efc851!important;color:#efc851!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Common],[data-catalog-filter=rarity][value=Common],button[data-rarity-filter=Common]){--selection-color:#a8dca4!important;--rarity-color:#a8dca4!important;--plain-rarity-color:#a8dca4!important;--rarity-text-color:#a8dca4!important;color:#a8dca4!important}
+html body #card-image-dialog :is(.tools,.filters,.primary-filter-row,.secondary-filter-row,.chips,.filter-cluster,.rarity-buttons,.relic-menu-row,.chapter-filter-group,.monster-filter-options,.character-nav,.tier-index){
+  row-gap:8px!important;
+}
+html body #card-image-dialog>:is(.tools,.filters,.character-sidebar,.tier-sidebar){
+  margin-block:0 8px!important;padding-block:0!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(.tools,.filters,.monster-tools,.filter-menu-panel){row-gap:24px!important}
+html body #card-image-dialog #tools .card-filter-row{
+  box-sizing:border-box;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-character){
+  --filter-frame-color:#b595dd;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-rarity){
+  --filter-frame-color:#e3bf72;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-type){--filter-frame-color:#6faeee}
+html body #card-image-dialog #tools .card-filter-row{
+  grid-template-columns:minmax(0,1fr);
+}
+html body #card-image-dialog #tools .card-filter-row > span{
+  display:none;
+}
+html body #card-image-dialog #tools .card-filter-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  width:100%;
+  min-width:0;
+}
+html body #card-image-dialog #tools .card-filter-buttons button{
+  box-sizing:border-box;
+  width:auto;
+  flex:1 1 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  max-width:none;
+  margin:0;
+}
+html body #card-image-dialog :is(#tools,.relic-filters,.potion-filters) .filter-character-icon{
+  display:block;width:32px;height:32px;object-fit:contain;
+}
+html body #card-image-dialog :is(.tools, .filters) :is(.card-dropdown, .potion-rarity-dropdown, .encounter-filters > label) > select{
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 38px;
+  min-height: 38px;
+  padding: 5px 4px;
+  border: 1px solid var(--line, #293340);
+  border-radius: 8px;
+  background: var(--paper, #0d131a);
+  color: var(--ink, #e3e8ee);
+  font: 16px/1.4 system-ui, sans-serif;
+  text-overflow: ellipsis;
+}
+html body #card-image-dialog :is(.tools, .filters) :is(.card-dropdown, .potion-rarity-dropdown, .encounter-filters > label) > select:focus-visible{
+  outline: 2px solid var(--focus, #37a8ec);
+  outline-offset: -2px;
+}
+html body #card-image-dialog :is(.tools, .filters) :is(.card-dropdown, .potion-rarity-dropdown, .encounter-filters > label){
+  color: #fff;
+  align-items: center;
+  margin-block: 0;
+  font: 600 14px/1.6 Arial, "Microsoft JhengHei", sans-serif;
+}
+html body #card-image-dialog :is(.tools, .filters) :is(.card-dropdown, .potion-rarity-dropdown) > label{
+  margin-block: 0;
+}
+@media screen{html body #card-image-dialog#card-image-dialog:is(:has(>.card-scroll),:has(>.relic-filters),:has(>.potion-filters))>:is(.tools,.filters,.card-scroll,.catalog-scroll,.split-body,.mobile-search-row){
+    position:static!important;flex:none!important;height:auto!important;
+    min-height:0;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto;
+  }
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Rare],[data-catalog-filter=rarity][value=Rare],button[data-rarity-filter=Rare]){--selection-color:#efc851!important;--rarity-color:#efc851!important;--plain-rarity-color:#efc851!important;--rarity-text-color:#efc851!important;color:#efc851!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Common],[data-catalog-filter=rarity][value=Common],button[data-rarity-filter=Common]){--selection-color:#a8dca4!important;--rarity-color:#a8dca4!important;--plain-rarity-color:#a8dca4!important;--rarity-text-color:#a8dca4!important;color:#a8dca4!important}
+html body #card-image-dialog#card-image-dialog>#tools{
+  box-sizing:border-box;width:100%!important;max-width:none!important;padding-inline:0;
+}
+html body #card-image-dialog#card-image-dialog #tools .card-filter-buttons button[aria-pressed=false]{
+  background:var(--control-bg,#0d131a)!important;
+  box-shadow:none!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button,
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle{
+  border:2px solid #465365!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button:is(:hover,[aria-pressed=true]),
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle:is(:hover,[aria-expanded=true]){
+  border-color:var(--selection-color,#d9e5f2)!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button:focus-visible,
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle:focus-visible{
+  outline:2px solid #fff;outline-offset:3px;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog .card-results-footer>#card-filter-result{order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:0;color:#9aabbf;text-align:center;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+html body #card-image-dialog#card-image-dialog#card-image-dialog>#tools{margin-bottom:0!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog>#tools+#card-scroll{margin-top:0;padding-top:0}
+@media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse){html body #card-image-dialog #tools .card-filter-row:has(#card-filter-energy){display:none!important}
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog .search-control,
+html body #card-image-dialog#card-image-dialog#card-image-dialog .search-control input#search{
+ box-sizing:border-box;height:var(--catalog-control-height)!important;
+ min-height:var(--catalog-control-height)!important;max-height:var(--catalog-control-height)!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools.tools,.filters,.monster-tools){
+ row-gap:8px!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools.tools,.filters,.monster-tools),
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog :is(#tools,.filters,.monster-tools) :is(.card-filter-rows,.catalog-filter-rows,.card-filter-row,.catalog-filter-row,.card-filter-buttons,.catalog-filter-buttons,#card-extra-filters,.choice-sort-drift-row,.monster-filters,.relic-ancient-menu){
+ gap:8px!important;
+}
+@media screen{html body #card-image-dialog#card-image-dialog:is(:has(>.card-scroll),:has(>.relic-filters),:has(>.potion-filters))>:is(.tools,.filters,.card-scroll,.catalog-scroll,.split-body,.mobile-search-row){
+    position:static!important;flex:none!important;height:auto!important;
+    min-height:0;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto;
+  }
+}
+@media screen{html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools{position:static!important;top:auto!important;z-index:auto;display:flex!important;flex-direction:column;align-items:stretch;gap:8px!important;box-sizing:border-box;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 0 8px!important;padding:0 0 8px!important;overflow:visible!important;background:#040609;container:card-controls / inline-size}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools{top:auto!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools .card-toolbar-row>.card-search{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;flex:none;min-width:0;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools .card-toolbar-row>.card-search>.search-control{grid-area:1 / 1;min-width:0;width:100%}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools>.card-toolbar-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;width:100%}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools .card-toolbar-row>.card-filter-rows{min-width:0;width:100%;margin:0}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools .card-filter-row:has(#card-filter-type,#card-filter-rarity){display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools .card-filter-row:has(#card-filter-type,#card-filter-rarity)>span{display:block;font:700 16px/1.4 Arial,sans-serif;color:#e3e8ee}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools :is(#card-filter-type,#card-filter-rarity){display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools #card-filter-character{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;width:100%;min-width:0}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools #card-filter-character>button{grid-area:auto!important;box-sizing:border-box;flex:none!important;width:100%!important;min-width:0!important;max-width:none!important;padding-inline:0!important}
+@container card-controls (min-width:456px){html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools #card-filter-character{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+}
+}
+@media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse){html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools #card-filter-character{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools #card-filter-character>button{grid-column:span 2!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>#tools #card-filter-character>button:is([value="Colorless"],[value="Other"]){grid-column:span 3!important}
+}
+html body #card-image-dialog #tools #card-filter-rarity button{
+  background:var(--control-bg)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important;
+  padding:8px;font:400 var(--control-font)/1.4 Arial,"Microsoft JhengHei",sans-serif!important;
+  color:var(--rarity-text-color,#b9c2cc)!important;
+}
+html body #card-image-dialog #tools #card-filter-rarity button[value=Uncommon]{--rarity-text-color:#88bcec}
+html body #card-image-dialog #tools #card-filter-rarity button[value=Rare]{--rarity-text-color:#efc851}
+html body #card-image-dialog #tools #card-filter-rarity button[value=Ancient]{--rarity-text-color:#c5a2e8}
+html body #card-image-dialog #tools #card-filter-rarity button:is(:hover,:focus-visible,[aria-pressed=true]){border-color:var(--rarity-text-color,#b9c2cc)!important}
+html body #card-image-dialog #tools #card-filter-rarity button[aria-pressed=true]{background:color-mix(in srgb,var(--rarity-text-color,#b9c2cc) 22%,#0d131a)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rarity-text-color,#b9c2cc) 40%,transparent)!important}
+html body #card-image-dialog #tools #card-filter-rarity button[aria-pressed=true]::after{content:none}
+html body #card-image-dialog .card-results-footer #card-filter-result{display:block;width:100%;margin:0;color:#9aabbf;text-align:center;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+html body #card-image-dialog #tools #card-filter-character{display:grid;grid-template-columns:repeat(30,minmax(0,1fr))}
+html body #card-image-dialog #tools #card-filter-character button{grid-column:span 5;width:100%}
+html body #card-image-dialog #tools #card-filter-character button:is([value=Colorless],[value=Ancient],[value=Curse]){grid-column:span 10}
+html body.cards-desktop #card-image-dialog#card-image-dialog#card-image-dialog #tools :is(#card-filter-type button[value=Power],#card-filter-rarity button[value=Rare]){
+ --selection-color:#efc851!important;--rarity-text-color:#efc851!important;--tier-text-color:#efc851!important;color:#efc851!important;
+}
+html body[data-resource-detail] #card-image-dialog>:not(.related-card-details):not(#tools){display:none!important}
+html body[data-resource-detail] #card-image-dialog #tools .card-filter-rows{display:none!important}
+html body #card-image-dialog #tools .card-filter-row{
+  box-sizing:border-box;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-character){
+  --filter-frame-color:#b595dd;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-rarity){
+  --filter-frame-color:#e3bf72;
+}
+html body #card-image-dialog #tools .card-filter-row:has(#card-filter-type){--filter-frame-color:#6faeee}
+html body #card-image-dialog #tools .card-filter-row{
+  grid-template-columns:minmax(0,1fr);
+}
+html body #card-image-dialog #tools .card-filter-row > span{
+  display:none;
+}
+html body #card-image-dialog #tools .card-filter-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  width:100%;
+  min-width:0;
+}
+html body #card-image-dialog #tools .card-filter-buttons button{
+  box-sizing:border-box;
+  width:auto;
+  flex:1 1 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  max-width:none;
+  margin:0;
+}
+html body #card-image-dialog :is(#tools,.relic-filters,.potion-filters) .filter-character-icon{
+  display:block;width:32px;height:32px;object-fit:contain;
+}
+@media screen{html body #card-image-dialog#card-image-dialog:is(:has(>.card-scroll),:has(>.relic-filters),:has(>.potion-filters))>:is(.tools,.filters,.card-scroll,.catalog-scroll,.split-body,.mobile-search-row){
+    position:static!important;flex:none!important;height:auto!important;
+    min-height:0;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto;
+  }
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Rare],[data-catalog-filter=rarity][value=Rare],button[data-rarity-filter=Rare]){--selection-color:#efc851!important;--rarity-color:#efc851!important;--plain-rarity-color:#efc851!important;--rarity-text-color:#efc851!important;color:#efc851!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Common],[data-catalog-filter=rarity][value=Common],button[data-rarity-filter=Common]){--selection-color:#a8dca4!important;--rarity-color:#a8dca4!important;--plain-rarity-color:#a8dca4!important;--rarity-text-color:#a8dca4!important;color:#a8dca4!important}
+html body #card-image-dialog#card-image-dialog>#tools{
+  box-sizing:border-box;width:100%!important;max-width:none!important;padding-inline:0;
+}
+html body #card-image-dialog#card-image-dialog #tools .card-filter-buttons button[aria-pressed=false]{
+  background:var(--control-bg,#0d131a)!important;
+  box-shadow:none!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button,
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle{
+  border:2px solid #465365!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button:is(:hover,[aria-pressed=true]),
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle:is(:hover,[aria-expanded=true]){
+  border-color:var(--selection-color,#d9e5f2)!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .card-filter-buttons button:focus-visible,
+html body #card-image-dialog#card-image-dialog#card-image-dialog #tools .filter-menu-toggle:focus-visible{
+  outline:2px solid #fff;outline-offset:3px;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog .card-results-footer>#card-filter-result{order:1;display:block;flex:0 0 auto;width:auto;max-width:100%;margin:0;padding:0;color:#9aabbf;text-align:center;font:14px/1.4 Arial,"Microsoft JhengHei",sans-serif}
+html body #card-image-dialog#card-image-dialog#card-image-dialog>#tools{margin-bottom:0!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog>#tools+#card-scroll{margin-top:0;padding-top:0}
+@media screen and (max-width:1024px), screen and (max-width:1440px) and (hover:none), screen and (max-width:1440px) and (pointer:coarse){html body #card-image-dialog #tools .card-filter-row:has(#card-filter-energy){display:none!important}
+}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity]){border-radius:4px!important;position:relative;font-weight:700!important}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity])[aria-pressed=true]{outline:none;box-shadow:none!important}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity])[aria-pressed=true]::after{
+ content:"✓";position:absolute;right:4px;top:3px;
+ display:grid;place-items:center;width:18px;height:18px;
+ border-radius:50%;background:#fff;color:#040609;font:800 14px/1 Arial,sans-serif;
+}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity]):focus-visible{outline:2px solid #fff;outline-offset:3px}
+html body #card-image-dialog :is(#card-filter-rarity button,button[data-catalog-filter=rarity]):hover{filter:brightness(1.12)}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Basic],[data-relic-rarity=Basic],.entry.potion[data-rarity=Basic] .potion-rarity-row,#card-filter-rarity button[value=Basic],button[data-catalog-filter=rarity][value=Basic]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Starter],[data-relic-rarity=Starter],.entry.potion[data-rarity=Starter] .potion-rarity-row,#card-filter-rarity button[value=Starter],button[data-catalog-filter=rarity][value=Starter]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Common],[data-relic-rarity=Common],.entry.potion[data-rarity=Common] .potion-rarity-row,#card-filter-rarity button[value=Common],button[data-catalog-filter=rarity][value=Common]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Uncommon],[data-relic-rarity=Uncommon],.entry.potion[data-rarity=Uncommon] .potion-rarity-row,#card-filter-rarity button[value=Uncommon],button[data-catalog-filter=rarity][value=Uncommon]){
+ color:rgb(255, 255, 255)!important;background:rgb(105, 176, 222)!important;border-color:rgb(105, 176, 222)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Rare],[data-relic-rarity=Rare],.entry.potion[data-rarity=Rare] .potion-rarity-row,#card-filter-rarity button[value=Rare],button[data-catalog-filter=rarity][value=Rare]){
+ color:rgb(255, 255, 255)!important;background:rgb(227, 191, 114)!important;border-color:rgb(227, 191, 114)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Ancient],[data-relic-rarity=Ancient],.entry.potion[data-rarity=Ancient] .potion-rarity-row,#card-filter-rarity button[value=Ancient],button[data-catalog-filter=rarity][value=Ancient]){
+ color:rgb(255, 255, 255)!important;background:rgb(225, 112, 132)!important;border-color:rgb(225, 112, 132)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Shop],[data-relic-rarity=Shop],.entry.potion[data-rarity=Shop] .potion-rarity-row,#card-filter-rarity button[value=Shop],button[data-catalog-filter=rarity][value=Shop]){
+ color:rgb(255, 255, 255)!important;background:rgb(105, 183, 139)!important;border-color:rgb(105, 183, 139)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Event],[data-relic-rarity=Event],.entry.potion[data-rarity=Event] .potion-rarity-row,#card-filter-rarity button[value=Event],button[data-catalog-filter=rarity][value=Event]){
+ color:rgb(255, 255, 255)!important;background:rgb(105, 183, 139)!important;border-color:rgb(105, 183, 139)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Curse],[data-relic-rarity=Curse],.entry.potion[data-rarity=Curse] .potion-rarity-row,#card-filter-rarity button[value=Curse],button[data-catalog-filter=rarity][value=Curse]){
+ color:rgb(255, 255, 255)!important;background:rgb(225, 112, 132)!important;border-color:rgb(225, 112, 132)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Status],[data-relic-rarity=Status],.entry.potion[data-rarity=Status] .potion-rarity-row,#card-filter-rarity button[value=Status],button[data-catalog-filter=rarity][value=Status]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Token],[data-relic-rarity=Token],.entry.potion[data-rarity=Token] .potion-rarity-row,#card-filter-rarity button[value=Token],button[data-catalog-filter=rarity][value=Token]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Quest],[data-relic-rarity=Quest],.entry.potion[data-rarity=Quest] .potion-rarity-row,#card-filter-rarity button[value=Quest],button[data-catalog-filter=rarity][value=Quest]){
+ color:rgb(255, 255, 255)!important;background:rgb(227, 191, 114)!important;border-color:rgb(227, 191, 114)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=None],[data-relic-rarity=None],.entry.potion[data-rarity=None] .potion-rarity-row,#card-filter-rarity button[value=None],button[data-catalog-filter=rarity][value=None]){
+ color:rgb(255, 255, 255)!important;background:rgb(120, 132, 145)!important;border-color:rgb(120, 132, 145)!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Ancient],[data-relic-rarity=Ancient],.entry.potion[data-rarity=Ancient] .potion-rarity-row,#card-filter-rarity button[value=Ancient],button[data-catalog-filter=rarity][value=Ancient]){
+ background:#a78bdf!important;border-color:#a78bdf!important;
+}
+html body #card-image-dialog :is(.rarity-label[data-label-rarity=Event],[data-relic-rarity=Event],.entry.potion[data-rarity=Event] .potion-rarity-row,#card-filter-rarity button[value=Event],button[data-catalog-filter=rarity][value=Event]){
+ background:#b08b70!important;border-color:#b08b70!important;
+}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Rare],[data-catalog-filter=rarity][value=Rare],button[data-rarity-filter=Rare]){--selection-color:#efc851!important;--rarity-color:#efc851!important;--plain-rarity-color:#efc851!important;--rarity-text-color:#efc851!important;color:#efc851!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog :is(#card-filter-rarity button[value=Common],[data-catalog-filter=rarity][value=Common],button[data-rarity-filter=Common]){--selection-color:#a8dca4!important;--rarity-color:#a8dca4!important;--plain-rarity-color:#a8dca4!important;--rarity-text-color:#a8dca4!important;color:#a8dca4!important}
+html body #card-image-dialog .search-control{position:relative;display:block;min-width:0;width:100%;flex:1 1 240px}
+html body #card-image-dialog .search-control input#search{display:block;width:100%;max-width:none;margin:0;padding-left:50px!important;box-sizing:border-box}
+html body #card-image-dialog .search-control input#search::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+html body #card-image-dialog .search-control>button.search-clear{position:absolute;left:4px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;min-height:36px;margin:0;padding:4px;border:0!important;border-radius:5px;background:transparent!important;box-shadow:none!important;color:#aab6c4!important;cursor:pointer}
+html body #card-image-dialog .search-control>button.search-clear:hover{color:#37a8ec!important;background:#163047!important}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog .search-control>button.search-clear{box-sizing:border-box!important;left:6px!important;top:50%!important;transform:translateY(-50%)!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;padding:4px!important;margin:0!important;border:0!important;border-radius:5px!important}
+html body #card-image-dialog .search-clear .search-icon{font-size:28px;line-height:1;pointer-events:none}
+html body #card-image-dialog:is(.event-browser,.monster-browser,.encounter-browser) .chapter-filters>.search-control{order:-1;flex:0 0 auto}
+html body #card-image-dialog #tools.filter-menu-closed>.card-filter-rows{display:none!important}
+html body #card-image-dialog #tools .card-search:has(.filter-menu-toggle){display:grid!important;grid-template-columns:minmax(0,1fr) var(--catalog-control-height,48px)!important;gap:8px;align-items:center;width:100%;min-width:0}
+html body #card-image-dialog :is(#tools,.filters) button.filter-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:var(--catalog-control-height,48px);min-width:var(--catalog-control-height,48px);height:48px;min-height:48px;margin:0;padding:8px;border:1px solid #6faeee;border-radius:7px;background:#0d131a;color:#e3e8ee!important;font:16px/1.4 Arial,"Microsoft JhengHei",sans-serif;cursor:pointer}
+html body #card-image-dialog :is(#tools,.filters) button.filter-menu-toggle:is(:hover,:focus-visible,[aria-expanded=true]){border-color:#37a8ec;background:#163047}
+html body #card-image-dialog :is(#tools .card-search,.filters .catalog-search-tools):has(.card-language-toggle){grid-template-columns:minmax(0,1fr) 52px var(--catalog-control-height,48px)!important}
+html body #card-image-dialog :is(#tools,.filters) button.card-language-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:52px;min-width:52px;height:48px;min-height:48px;margin:0;padding:8px;border:1px solid #6faeee;border-radius:7px;background:#0d131a;color:#e3e8ee;font:600 18px/1.4 Arial,"Microsoft JhengHei",sans-serif;cursor:pointer}
+html body #card-image-dialog :is(#tools,.filters) button.card-language-toggle:is(:hover,:focus-visible){border-color:#37a8ec;background:#163047}
+html body #card-image-dialog#card-image-dialog#card-image-dialog#card-image-dialog>:is(#tools,.filters):has(>.filter-menu-panel){position:sticky!important;top:0!important;overflow:visible!important;z-index:40;background:#040609;padding-block:8px}
+html body #card-image-dialog :is(#tools,.filters)>.filter-menu-panel{position:absolute;inset:calc(100% + 8px) 0 auto;z-index:30;display:grid;gap:8px;box-sizing:border-box;min-width:0;max-height:min(70vh,640px);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid #405063;border-radius:10px;background:#0d131a;box-shadow:0 10px 28px #0009}
+html body #card-image-dialog#card-image-dialog#card-image-dialog .search-control input#search{font-size:20px!important;line-height:1.4!important}

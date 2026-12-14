@@ -575,7 +575,6 @@ html body #card-image-dialog #card-image-choice-stats .choice-stats-row>:is([rol
   html body #card-image-dialog #card-image-choice-stats {width:100%}
 }
 
-html body main#main-content #card-scroll [data-effect-version="upgraded"] .downloaded-card-primary-name {color:#7fff00}
 
 html body main#main-content #card-scroll .downloaded-card-title .detail-name-zh {touch-action:manipulation;user-select:none}
 

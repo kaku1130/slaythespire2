@@ -30,13 +30,14 @@ module.exports=(source,parts,character)=>{
   const candidates=byName.get(match[1]);
   const card=candidates.find(c=>c.pool===character)||candidates[0];
   if(match.index>end)originalParts.push({text:source.slice(end,match.index)});
-  originalParts.push({text:match[0],cardId:card.id});
-  referenced.set(chinese.get(card.id),card.id);
+  const cardUrl=require('./card-source-link.cjs')({...card,character:card.pool});
+  originalParts.push({text:match[0],cardId:card.id,cardUrl});
+  referenced.set(chinese.get(card.id),{id:card.id,cardUrl});
   end=match.index+match[0].length;
  }
  if(end<source.length)originalParts.push({text:source.slice(end)});
  return {originalParts:originalParts.flatMap(termParts),translationParts:parts.map(part=>{
-  const id=referenced.get(part.text.replace(/[+＋]$/,''));
-  return id?{...part,cardId:id}:chineseTerms.has(part.text)?{...part,searchTerm:part.text}:part;
+  const reference=referenced.get(part.text.replace(/[+＋]$/,''));
+  return reference?{...part,cardId:reference.id,cardUrl:reference.cardUrl}:chineseTerms.has(part.text)?{...part,searchTerm:part.text}:part;
  })};
 };

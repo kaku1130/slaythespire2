@@ -1,5 +1,6 @@
 // Correct machine-translated wording only when the source review uses that game term.
 module.exports={
+ '涅奧':['New','Neow'],
  '消耗':['耗盡','排氣','排放','筋疲力盡','耗竭','疲憊','精疲力竭','排空','用盡','廢氣'],
  '格擋':['方塊','區塊','街區','布洛克','塊','阻擋','阻塞','封鎖','阻止傷害'],
  '易傷':['脆弱性','脆弱','弱勢','易受攻擊','易受傷害','漏洞'],

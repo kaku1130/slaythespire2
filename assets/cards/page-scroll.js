@@ -2,7 +2,8 @@
   const main = document.getElementById('main-content');
   // Native touch scrolling also needs a bounded container inside the homepage iframe.
   const touchCatalog=matchMedia('(any-pointer:coarse)').matches&&(document.body.matches('.characters-page')||main?.querySelector(':scope > .relic-filters,:scope > .potion-filters'));
-  if (!touchCatalog && (window.parent !== window || document.body.matches('.characters-page,.enchantments-page'))) return;
+  const embeddedEvents = main?.matches('.events-page');
+  if (!touchCatalog && !embeddedEvents && (window.parent !== window || document.body.matches('.characters-page,.enchantments-page'))) return;
   if (!main || main.closest('.site-page-scroll')) return;
   const style = document.createElement('style');
   style.textContent = `

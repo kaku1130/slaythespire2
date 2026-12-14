@@ -5,7 +5,7 @@ async function get(file){const response=await fetch(new URL(file,base));assert(r
 (async()=>{
  const index=await get('data/versions.json'),version=index.versions.find(item=>item.id===index.default_version);
  assert(version,'Missing default version');
- const entries=await Promise.all(['ironclad','silent','regent','necrobinder','defect'].map(async role=>{
+ const entries=await Promise.all(['ironclad','silent','regent','necrobinder','defect','fool'].map(async role=>{
   const dataPath=version.data_dir+'/'+role+'.json',data=await get(dataPath+'?v='+version.build_hash);
   assert(Array.isArray(data.events)&&data.events.length>0,role);
   assert.equal(new Set(data.events.map(event=>event.id)).size,data.events.length);

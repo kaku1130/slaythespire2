@@ -89,6 +89,7 @@ fs.writeFileSync('assets/cards/' + output + '.css', baseCss + '\n' + fs.readFile
 html = html.replace(/<!--card-effect-tooltips-->[\s\S]*?<!--\/card-effect-tooltips-->/g, '');
 fs.writeFileSync((output === 'cards' ? 'cards' : output) + '.html', require('./page-load-progress.cjs')(require('./content-links.cjs').normalize(html)));
 fs.appendFileSync('assets/cards/' + output + '.css', require('./rarity-labels.cjs') + fs.readFileSync('assets/cards/search-control.css','utf8'));
+fs.appendFileSync('assets/cards/'+output+'.css','\n/* Shared filters inside the scrolling preview. */\n'+require('./preview-menu-styles.cjs')(fs.readFileSync('assets/cards/'+output+'.css','utf8')));
 require('./version-stylesheet.cjs')((output === 'cards' ? 'cards' : output) + '.html','assets/cards/' + output + '.css');
 console.log('Created ' + (output === 'cards' ? 'cards' : output) + '.html: ' + count + ' cards with English detail sections.');
 }

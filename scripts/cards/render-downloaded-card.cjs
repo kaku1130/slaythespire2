@@ -23,15 +23,12 @@ module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true
  const chevron=direction=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(direction<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
  const variantArrows=hasVariants?[-1,1].map(direction=>'<button type="button" class="downloaded-card-arrow" data-card-variant-step="'+direction+'" aria-label="'+(direction<0?'上一個':'下一個')+' Mad Science 版本" aria-controls="'+prefix+'-images">'+chevron(direction)+'</button>').join('')+'<span class="sr-only" data-card-variant-status aria-live="polite" aria-atomic="true">1 / '+variants.length+' · '+esc(variants[0].label)+'</span>':'';
  const source=variants[0]?.source||require('./card-source-link.cjs')(card);
- const rawCost=(card.stats.find(stat=>stat.label==='Energy cost')?.value||'').split('→')[0].replace(/<[^>]*>/g,'').trim();
- const cost=/^(?:\d+|X)$/.test(rawCost)?rawCost:'none';
- const metadataButton=(kind,value,label,html)=>'<button type="button" class="card-metadata-filter" data-card-filter-kind="'+kind+'" data-card-filter-value="'+esc(value)+'" aria-pressed="false" aria-label="篩選'+label+'" title="篩選'+label+'">'+html+'</button>';
- const metadata='<div class="card-metadata-filters" aria-label="卡牌篩選">'+metadataButton('energy',cost,'能量 '+(cost==='none'?'無費用':cost),esc(cost==='none'?'—':cost)+(cost==='none'?'':require('./resource-icons.cjs').energyFor(card.character)))+metadataButton('type',card.type,'Type '+card.type,esc(card.type))+metadataButton('rarity',card.rarity,'Rarity '+card.rarity,esc(card.rarity==='Basic'?'Starter':card.rarity))+'</div>';
+ const upgradeButton=(hasUpgrade||variants.some(v=>v.upgraded))?'<button type="button" class="card-upgrade-toggle" data-card-upgrade-toggle aria-pressed="false" aria-label="切換升級前、升級後卡片" title="切換升級前、升級後卡片">+</button>':'';
  return '<article class="card-detail" data-card-layout="compact" data-catalog-layout="true" data-card-presentation="download" data-effect-version="base"'+(hasVariants?' data-card-variant="'+esc(variants[0].slug)+'"':'')+' data-preview-name="'+esc(previewName)+'" data-character="'+esc(card.character)+'" data-card-name-en="'+esc(card.name)+'" aria-labelledby="'+prefix+'-title" lang="en">'+
  '<header class="downloaded-card-heading">'+
- '<h2 class="downloaded-card-title" id="'+prefix+'-title"><button type="button" class="detail-name-zh downloaded-card-source" lang="zh-Hant" data-source-url="'+esc(source)+'" aria-haspopup="dialog" title="'+esc(card.name+' · 放大卡片')+'">'+displayNameHtml+'</button>'+(hasUpgrade||hasVariants?'<button type="button" class="card-upgrades-toggle" data-all-card-upgrades aria-label="切換全部卡牌升級" aria-pressed="false" title="切換全部卡牌升級">+</button>':'')+'</h2>'+
+ '<h2 class="downloaded-card-title" id="'+prefix+'-title">'+upgradeButton+'<span class="downloaded-card-name-slot"><a class="detail-name-zh downloaded-card-source" lang="zh-Hant" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" title="'+esc(card.name+' · 開啟卡牌網站')+'">'+displayNameHtml+'</a></span>'+'</h2>'+
  '</header>'+
  '<figure class="downloaded-card-art" id="'+prefix+'-images"'+variantData+'>'+art+variantArrows+'</figure>'+
- metadata+require('./render-choice-stats.cjs')(card)+require('./render-beta-changes.cjs')(card)+
+ require('./render-choice-stats.cjs')(card)+require('./render-beta-changes.cjs')(card)+
  '</article>';
 };

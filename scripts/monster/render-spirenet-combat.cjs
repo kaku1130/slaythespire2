@@ -1,6 +1,6 @@
 const snapshot = require('../../data/monster/spirenet-combat.json');
 const colors = require('../cards/pool-colors.cjs');
-const roles = ['Ironclad', 'Silent', 'Regent', 'Necrobinder', 'Defect'];
+const roles = ['Ironclad', 'Silent', 'Regent', 'Necrobinder', 'Defect', 'Fool'];
 module.exports = item => {
   if (!['Boss', 'Elite'].includes(item.type)) return '';
   return '<section class="monster-combat-stats" aria-label="各角色均損血" data-source="' + snapshot.source + '" data-checked-at="' + snapshot.checkedAt + '"><dl>' + roles.map(name => {

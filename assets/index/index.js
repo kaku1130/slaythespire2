@@ -26,6 +26,25 @@
     entry.progress=Math.max(entry.progress,value);
     renderProgress(entry);
   }
+  // Report completed parser-loaded resources, including failures, without waiting
+  // for the iframe's final load event. Lazy card artwork is loaded on demand.
+  function trackPageResources(){
+    let loaded=0,timer;
+    const seen=new WeakSet();
+    function report(){
+      timer=undefined;
+      window.parent.postMessage({type:'sts2-page-progress',stage:'resources',loaded},'*');
+    }
+    function complete(event){
+      const element=event.target;
+      if(!element?.matches?.('script[src],link[rel~="stylesheet"],img:not([loading="lazy"])')||seen.has(element))return;
+      seen.add(element);loaded++;
+      if(timer===undefined)timer=setTimeout(report,50);
+    }
+    document.addEventListener('load',complete,true);
+    document.addEventListener('error',complete,true);
+    document.addEventListener('DOMContentLoaded',report,{once:true});
+  }
   function showLoading(entry){
     clearTimeout(completionTimer);
     host.setAttribute('aria-busy','true');
@@ -47,9 +66,13 @@
   }
   window.addEventListener('message',event=>{
     if(event.data?.type!=='sts2-page-progress')return;
-    const value={parsing:35,initialized:85}[event.data.stage];
-    if(!value)return;
-    for(const entry of frames.values())if(entry.frame.contentWindow===event.source){progress(entry,value);break;}
+    for(const entry of frames.values())if(entry.frame.contentWindow===event.source){
+      const value=event.data.stage==='resources'
+        ?35+45*Math.min(1,Math.max(0,Number(event.data.loaded)||0)/Math.max(1,entry.resourceCount))
+        :{parsing:35,initialized:85}[event.data.stage];
+      if(value)progress(entry,Math.floor(value));
+      break;
+    }
   });
   function updateRoute(route,push){
     const method=push?'pushState':'replaceState';
@@ -136,7 +159,7 @@
     frame.title=pages[key].label;
     frame.dataset.page=key;
     frame.style.visibility='hidden';
-    entry={key,frame,ready:false,hash,progress:10};
+    entry={key,frame,ready:false,hash,progress:10,resourceCount:0};
     frames.set(key,entry);
     showLoading(entry);
     const fail=()=>{
@@ -173,12 +196,15 @@
     },{once:true});
     try{
         progress(entry,35);
+        const resourceTemplate=document.createElement('template');
+        resourceTemplate.innerHTML=pages[key].html;
+        entry.resourceCount=resourceTemplate.content.querySelectorAll('script[src],link[rel~="stylesheet"],img:not([loading="lazy"])').length;
         const source=pages[key].html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi,(tag,attributes,code)=>{
           if(/\bsrc\s*=|\btype\s*=/i.test(attributes))return tag;
           return '<script'+attributes+'>'+code.replace(/\blocation\.href\b/g,'document.baseURI')+'</script>';
         });
         const html=/<head\b/i.test(source)?source:source.replace(/(<html\b[^>]*>)/i,'$1<head>');
-        frame.srcdoc=html.replace(/<head\b[^>]*>/i,head=>head+'<base href="'+new URL(pages[key].file,root).href+'"><style>html body>.site-header,html body>.skip-link{display:none!important}</style>');
+        frame.srcdoc=html.replace(/<head\b[^>]*>/i,head=>head+'<base href="'+new URL(pages[key].file,root).href+'"><script>('+trackPageResources.toString()+')();</script><style>html body>.site-header,html body>.skip-link{display:none!important}</style>');
         host.append(frame);
     }catch{fail();}
   }

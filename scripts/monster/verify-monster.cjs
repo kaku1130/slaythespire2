@@ -37,8 +37,8 @@ catalog.items = catalog.items.filter(item => item.type !== 'Event');
       assert.equal(await root.locator('.monster-card:is([data-type=Hard],[data-type=Weak]) .monster-combat-stats').count(),0);
       const stats=await root.locator('.monster-combat-stats').evaluateAll(sections=>sections.map(section=>({id:section.closest('.monster-card').id.slice(8),roles:[...section.querySelectorAll('.monster-role-stat')].map(row=>({role:row.dataset.role,text:row.querySelector('dd').textContent,value:row.querySelector('dd').getAttribute('data-hp-loss')}))})));
       for(const card of stats){
-        assert.deepEqual(card.roles.map(row=>row.role),['ironclad','silent','regent','necrobinder','defect']);
-        for(const row of card.roles){const expected=combat.roles[row.role].encounters[card.id].averageHpLoss;assert.equal(row.value,String(expected));assert.equal(row.text,'-'+expected.toFixed(2));}
+        assert.deepEqual(card.roles.map(row=>row.role),['ironclad','silent','regent','necrobinder','defect','fool']);
+        for(const row of card.roles){const expected=combat.roles[row.role]?.encounters[card.id]?.averageHpLoss;if(Number.isFinite(expected)){assert.equal(row.value,String(expected));assert.equal(row.text,'-'+expected.toFixed(2));}else{assert.equal(row.value,null);assert.equal(row.text,'—');}}
       }
       await root.locator('.monster-combat-stats img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
       assert.equal(await root.locator('.monster-category[data-type=Event],.monster-card[data-type=Event]').count(), 0, 'Event is excluded');

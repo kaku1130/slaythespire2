@@ -35,13 +35,14 @@ ${require('./choice-stats-style.cjs')(card)}
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 ${card} {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 ${card}>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
-${card} .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:1em minmax(0,1fr) 1em;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
+${card} .downloaded-card-heading>.downloaded-card-title {position:static;display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;place-items:center;flex:none;box-sizing:border-box;width:100%;max-width:100%;min-height:56px;margin:0 auto;color:#e3e8ee;font:700 clamp(20px,8cqi,28px)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}
 ${card} .downloaded-card-title>.detail-creator-rating {grid-row:1;margin:0;font:inherit}
 ${card} .downloaded-card-title>.detail-creator-rating .creator-tier-badge {font:inherit;font-size:inherit!important;min-width:1.2em;min-height:1.2em;padding:0}
 ${card} .downloaded-card-title>[data-author="Baalorlord"] {grid-column:1;justify-self:start}
 ${card} .downloaded-card-title>[data-author="Jorbs"] {grid-column:3;justify-self:end}
-${card} .downloaded-card-title>.detail-name-zh {grid-column:2;grid-row:1;align-self:center;margin:0;display:block;width:100%;min-width:0;text-align:center;font:inherit;color:inherit;text-decoration:none}
-${card} .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}
+${card} .downloaded-card-title>.downloaded-card-name-slot {grid-column:2;grid-row:1;align-self:center;min-width:0;width:100%;text-align:center;font:inherit;color:inherit}
+${card} .downloaded-card-name-slot>.detail-name-zh {display:inline;width:auto;margin:0;padding:0;font:inherit;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+${card} .detail-name-zh>:is(.downloaded-card-primary-name,.downloaded-card-alias) {display:inline;overflow-wrap:anywhere}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
  ${card} .detail-name-zh>.downloaded-card-alias {display:none}
 }

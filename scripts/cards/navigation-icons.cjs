@@ -7,7 +7,8 @@ const files = {
   relic:['assets/relics/images/nav-relics.webp','contain'],
   potion:['assets/potions/images/nav-potions.webp','contain'],
   monster:['assets/monsters/images/the-insatiable.webp','contain'],
-  event:['assets/relics/icons/categories/event.png','contain']
+  event:['assets/relics/icons/categories/event.png','contain'],
+  enchantments:['assets/enchantments/images/souls-power.webp','contain']
 };
 const columnCount=Object.keys(files).length;
 const navigationWidth=columnCount*62+(columnCount-1)*4;
@@ -104,7 +105,7 @@ module.exports.styles+=`
 /* Navigation fills the space beside the logo with a consistent separation. */
 html body .site-header>.site-header-inner {flex-wrap:nowrap!important;column-gap:24px!important}
 html body .site-header .site-brand {flex:0 0 auto}
-html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(${columnCount},minmax(0,1fr)) minmax(108px,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
+html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(${columnCount},minmax(0,1fr)) minmax(0,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
 html body .site-header .site-nav>a {width:100%!important;min-width:0!important;max-width:none!important;flex:1 1 0!important;padding-inline:0!important}
 html body .site-header .game-info-dropdown {width:100%;min-width:0;max-width:none;justify-self:stretch}
 `;
@@ -121,11 +122,15 @@ module.exports.styles+=`
 /* Phones keep four category icons and move Monster/Events into Game Info. */
 html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events]) {display:none!important}
+ html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events],[aria-label=Enchantments]) {display:none!important}
  html body .site-header .game-info-dropdown {display:block!important}
  html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
  html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
- html body .site-header .site-nav {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.4fr)!important}
+ html body .site-header .game-info-menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ html body .site-header .game-info-menu>a {grid-column:1/-1}
+ html body .site-header .game-info-menu>a.mobile-nav-link {grid-column:auto;padding:10px!important}
+ html body .site-header .game-info-menu>a.mobile-nav-link>.game-info-link-content {justify-content:center}
+ html body .site-header .site-nav {grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 `;
 
