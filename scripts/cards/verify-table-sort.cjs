@@ -12,8 +12,12 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
  assert.equal(await button().locator('..').getAttribute('aria-sort'),'descending');await button().click();assert.equal(await button().getAttribute('aria-pressed'),'false');assert.deepEqual(await ids(),original);
  }
  const a1=root.locator('#card-BASH button[data-choice-sort="picked-1"]');await a1.focus();await a1.press('Enter');assert.equal(await a1.getAttribute('aria-pressed'),'true');
- await root.locator('#card-BASH .detail-name-zh').click();await root.locator('#card-image-dialog').waitFor({state:'visible'});const preview=root.locator('#card-image-choice-stats button.choice-stats-value-sort');await preview.click();assert.equal(await preview.getAttribute('aria-pressed'),'true');assert.equal(await root.locator('#card-BASH button.choice-stats-value-sort').getAttribute('aria-pressed'),'true');assert(await root.locator('#card-image-dialog').isVisible());await page.keyboard.press('Escape');
- const counts=await root.locator('section[data-pool=Ironclad] tbody tr:not([hidden])').evaluateAll(rows=>rows.map(row=>{const value=row.querySelector('[role=cell][data-stat=upgraded]')?.dataset.rate;return value===undefined?null:Number(value);}));
- let last=Infinity,seenMissing=false;for(const count of counts){if(count===null){seenMissing=true;continue;}assert(!seenMissing&&count<=last,'Clicking the count sorts by count');last=count;}
- const layout=await root.locator('#card-BASH .card-choice-stats').evaluate(table=>{const heads=[...table.querySelectorAll('[role=columnheader]')],cells=[...table.querySelectorAll('[role=cell]')];return{fit:table.scrollWidth<=table.clientWidth,align:heads.every((h,i)=>Math.abs(h.getBoundingClientRect().x-cells[i].getBoundingClientRect().x)<1)};});assert(layout.fit&&layout.align);assert.deepEqual(errors,[]);console.log('PASS '+width+': header sorting, descending values, toggle reset, keyboard, preview sync, removed sidebar controls and aligned table.');await context.close();
+ const upgraded=root.locator('#card-BASH [role=cell][data-stat=upgraded]');
+ assert.equal(await root.locator('.choice-stats-values [data-stat=upgraded] button').count(),0);
+ assert.match(await upgraded.innerText(),/^\d+\(.*%\)$/);
+ const sorted=await ids();
+ await upgraded.click();
+ assert.deepEqual(await ids(),sorted);
+ assert.equal(await a1.getAttribute('aria-pressed'),'true');
+ const layout=await root.locator('#card-BASH .card-choice-stats').evaluate(table=>{const heads=[...table.querySelectorAll('[role=columnheader]')],cells=[...table.querySelectorAll('[role=cell]')];return{fit:table.scrollWidth<=table.clientWidth,align:heads.every((h,i)=>Math.abs(h.getBoundingClientRect().x-cells[i].getBoundingClientRect().x)<1)};});assert(layout.fit&&layout.align);assert.deepEqual(errors,[]);console.log('PASS '+width+': header sorting, descending values, toggle reset, keyboard, non-interactive upgrade values, removed sidebar controls and aligned table.');await context.close();
 }}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

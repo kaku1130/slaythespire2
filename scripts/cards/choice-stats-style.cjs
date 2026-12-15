@@ -7,14 +7,13 @@ ${card} .colorless-choice-stats .choice-stats-header img {display:block;width:28
 ${card} .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
 ${card} .choice-stats-values {border-top:1px solid #41535d66}
 ${card} [data-stat=picked] {--choice-accent:#88bcec}
-${card} [data-stat=upgraded] {--choice-accent:lab(78.503% -64.9265 39.7492)}
+${card} [data-stat=upgraded] {--choice-accent:#7fff00}
 ${card} .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
 ${card} .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
-${card} .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:500;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+${card} .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:700;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
 ${card} .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:min(1em,5.6cqw)}
 ${card} .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
 ${card} .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
-${card} .choice-stats-values button.choice-stats-value-sort {--site-button-height:1.4em;display:inline;box-sizing:border-box;width:auto;min-width:0;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;line-height:inherit;vertical-align:baseline;cursor:pointer}
 ${card} .choice-stats-sort:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
 ${card} .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
 /* Compare only the three Act pick rates; the double-width smith cell shows count and priority rate. */

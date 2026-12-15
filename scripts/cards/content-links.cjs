@@ -55,7 +55,7 @@ function linkProse(html){
    if(/^<\//.test(token)){const tag=token.match(/^<\/([\w-]+)/)?.[1].toLowerCase();const i=stack.findLastIndex(item=>item.tag===tag);if(i>=0)stack.length=i;}
    else if(!/^<(?:script|style)\b|^<!/i.test(token)){
     const tag=token.match(/^<([\w-]+)/)?.[1].toLowerCase();
-    if(tag&&!/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag)&&!token.endsWith('/>'))stack.push({tag,skip:/^(?:a|button|select|textarea|code|pre|h[1-6]|footer|nav)$/.test(tag)||/class="[^"]*(?:source|attribution)/.test(token)});
+    if(tag&&!/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/.test(tag)&&!token.endsWith('/>'))stack.push({tag,skip:/^(?:a|button|select|textarea|code|pre|h[1-6]|footer|nav)$/.test(tag)||/class="[^"]*(?:source|attribution)/.test(token)||/\sdata-no-autolink\b/.test(token)});
    }
    return token;
   }

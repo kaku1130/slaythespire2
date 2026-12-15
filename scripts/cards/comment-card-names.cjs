@@ -1,6 +1,7 @@
 const {createHash}=require('node:crypto');
-const chinese=new Map(require('../../data/cards/cards-zh-TW.json').cards.map(card=>[card.id,card.name]));
-const glossary=new Map(require('../../data/cards/cards-source.json').map(card=>[card.name,chinese.get(card.id)]).filter(([,name])=>name));
+const chinese=require('./card-display-names.cjs');
+const glossary=new Map(require('../../data/cards/cards-source.json').filter(card=>card.id!=='STRENGTH').map(card=>[card.name,chinese.get(card.id)]).filter(([,name])=>name));
+glossary.set('Bungle of Joy',chinese.get('BUNDLE_OF_JOY'));
 // Capitalized character names and plural starter-card references in reviews.
 glossary.set('Defect','故障機器人');
 glossary.set('Defends',chinese.get('DEFEND_DEFECT'));
@@ -28,6 +29,7 @@ function prepare(text){
   if(lower==='strength'&&(/^\s+of\b/i.test(after)||/\b(?:its|their|card's)\s+$/i.test(before)))return term;
   if(lower==='hand'&&/on the (?:other|one)\s+$/i.test(before))return term;
   if(lower==='hand'&&/helping\s+$/i.test(before))return term;
+  if(lower==='hand'&&(/^-in-hand\b/i.test(after)||/hand-in-$/i.test(before)))return term;
   if(lower==='power'&&/^\s+Potion\b/.test(after))return term;
   return protect(termMap.get(lower));
  });
@@ -41,8 +43,8 @@ function prepare(text){
  }};
 }
 const emphasizedNames=new Set([...terms.map(([,name])=>name),...chinese.values()]);
-function translationParts(text,source){
- const names=[...new Set(prepare(source).names.map(item=>item.name))].sort((a,b)=>b.length-a.length);
+function translationParts(text,source,cardNames=[]){
+ const names=[...new Set([...prepare(source).names.map(item=>item.name),...cardNames])].sort((a,b)=>b.length-a.length);
  if(!names.length)return [{text,strong:false}];
  const match=new RegExp('(?:'+names.map(escape).join('|')+')(?:[+＋])?','g');
  const parts=[];let end=0;

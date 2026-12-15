@@ -2,7 +2,13 @@ process.chdir(require('node:path').resolve(__dirname, '../..'));
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const source = JSON.parse(fs.readFileSync('data/cards/english-details.json', 'utf8'));
-const details = new Map(source.cards.map(card => [card.id, card]));
+const namesZh=require('./card-display-names.cjs');
+const details = new Map(source.cards.map(card => {
+  const nameZh=namesZh.get(card.id);
+  assert.ok(nameZh,'Missing Untapped Chinese name: '+card.id);
+  const aliases=[...new Set([card.nameZh,...(card.aliases||[])])].filter(name=>name!==nameZh);
+  return [card.id,{...card,nameZh,aliases}];
+}));
 const localBuilds = '';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain = value => value.replace(/<\/?(?:article|section|div|p|header|h[1-6]|dl|dt|dd|aside|td|br)\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (entity, key) => {

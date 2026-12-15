@@ -24,13 +24,6 @@ function setupStats(snapshot,format){
     const value=metric==='picked'?values.picked[Number(cell.dataset.act)-1]:values[metric];
     const missing=value===null;
     cell.textContent=missing?'':metric==='picked'?value.toFixed(1):String(value);
-    if(metric==='upgraded'&&!missing){
-     const button=document.createElement('button');
-     button.type='button';button.className='choice-stats-sort choice-stats-value-sort';button.dataset.choiceSort='upgraded';
-     button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','依被敲次數由高至低排序');button.title='依被敲次數由高至低排序';
-     button.textContent=values.upgradedCount;
-     cell.replaceChildren(button,document.createTextNode(value.slice(value.indexOf('('))));
-    }
     const numeric=metric==='upgraded'?values.upgradedCount:value;
     if(Number.isFinite(numeric))cell.dataset.rate=numeric;else delete cell.dataset.rate;
     if(missing)cell.dataset.missing='true';else delete cell.dataset.missing;

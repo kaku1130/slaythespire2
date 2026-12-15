@@ -2,11 +2,7 @@ const main='html body main#main-content#main-content#main-content#main-content#m
 module.exports=`
 /* Cards share the catalog page width and keep their controls above the list. */
 @media screen {
- ${main} #card-scroll .downloaded-card-title>.card-upgrade-toggle {grid-column:3;grid-row:1;display:grid;place-items:center;justify-self:end;box-sizing:border-box;width:36px;height:36px!important;min-height:36px!important;max-height:36px!important;padding:0;margin:0;border:1px solid #7fff00;border-radius:3px;background:#0d131a;color:#7fff00;font:700 28px/1 Arial,sans-serif;cursor:pointer}
- ${main} #card-scroll .card-upgrade-toggle:is(:hover,:focus-visible) {border-color:#7fff00;background:#17320d}
- ${main} #card-scroll .card-upgrade-toggle>svg {display:block;width:24px;height:24px}
- ${main} #card-scroll .card-upgrade-toggle[aria-pressed=true] {background:#7fff00;color:#000;border-color:#7fff00}
- ${main} #card-scroll .downloaded-card-image {cursor:zoom-in}
+ ${main} #card-scroll .downloaded-card-image {cursor:default}
  ${main} #card-scroll .downloaded-card-image[role=button],
  html body #card-image-dialog#card-image-dialog .card-image-versions img[role=button] {height:auto!important;min-height:0!important;max-height:none!important}
  html:has(#card-filter-character) {height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important}
@@ -27,7 +23,7 @@ module.exports=`
  @container card-controls (min-width:456px) {
   ${main}>#tools #card-filter-character {grid-template-columns:repeat(8,minmax(0,1fr))!important}
  }
- html body #card-image-dialog#card-image-dialog:has(#card-image-ratings) {position:fixed;inset:auto!important;top:0!important;left:0!important;width:100dvw!important;max-width:100dvw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;background:#080d14!important;--card-preview-gutter:12px;padding-left:calc(var(--card-overlay-left,0px) + var(--card-preview-gutter))!important;padding-right:calc(100dvw - var(--card-overlay-left,0px) - var(--card-overlay-width,100dvw) + var(--card-preview-gutter))!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box}
+ html body #card-image-dialog#card-image-dialog:has(#card-image-choice-stats) {position:fixed;inset:auto!important;top:0!important;left:0!important;width:100dvw!important;max-width:100dvw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;background:#080d14!important;--card-preview-gutter:12px;padding-left:calc(var(--card-overlay-left,0px) + var(--card-preview-gutter))!important;padding-right:calc(100dvw - var(--card-overlay-left,0px) - var(--card-overlay-width,100dvw) + var(--card-preview-gutter))!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box}
  html body #card-image-dialog#card-image-dialog>#tools.card-preview-menu {position:static!important;top:auto!important;flex:none!important;box-sizing:border-box;width:100%!important;max-width:100%;height:auto!important;max-height:none!important;margin:0 0 8px!important;align-self:stretch;overflow:visible!important}
  html body #card-image-dialog::backdrop {background:transparent}
  html:has(#card-image-dialog#card-image-dialog[open]) {overflow-y:hidden!important}
@@ -35,7 +31,7 @@ module.exports=`
 }
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
  ${main}:has(>#card-scroll) {width:60%!important}
- html body #card-image-dialog#card-image-dialog:has(#card-image-ratings) {--card-preview-gutter:0px}
+ html body #card-image-dialog#card-image-dialog:has(#card-image-choice-stats) {--card-preview-gutter:0px}
 }
 `;
 
@@ -75,9 +71,8 @@ module.exports+=`
  ${main}>#tools #card-filter-character {grid-template-columns:repeat(6,minmax(0,1fr))!important}
  ${main}>#tools #card-filter-character>button {grid-column:span 2!important}
  ${main}>#tools #card-filter-character>button:is([value="Colorless"],[value="Other"]) {grid-column:span 3!important}
- ${main} #card-scroll .downloaded-card-title>.card-upgrade-toggle {display:none!important}
  ${main} #card-scroll .downloaded-card-art {display:flex;flex-direction:column;gap:12px;aspect-ratio:auto}
- html body #card-image-dialog#card-image-dialog:has(#card-image-ratings) {top:0!important;height:100dvh!important;max-height:100dvh!important;padding-inline:16px!important;--preview-visible-width:100%!important}
+ html body #card-image-dialog#card-image-dialog:has(#card-image-choice-stats) {top:0!important;height:100dvh!important;max-height:100dvh!important;padding-inline:16px!important;--preview-visible-width:100%!important}
 
  html body #card-image-dialog#card-image-dialog .card-image-heading {box-sizing:border-box;width:100%;padding-inline:0}
  html body #card-image-dialog#card-image-dialog :is(.card-image-stage,#card-image-choice-stats,#card-image-beta,#card-image-ratings,#card-image-synergy-top20,.preview-search) {width:100%;max-width:100%;margin-inline:0}
