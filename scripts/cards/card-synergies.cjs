@@ -61,6 +61,7 @@ function setupSynergies(){
  window.updateCardSynergies=()=>{hideCardTooltip();};
 }
 const panels='html body #main-content #synergy-list>.synergy-top20';
+const headingStyle='display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin:0 0 16px;padding:12px;border:1px solid color-mix(in srgb,var(--synergy-role-color) 40%,#354454);border-left:4px solid var(--synergy-role-color);border-radius:8px;background:color-mix(in srgb,var(--synergy-role-color) 12%,#0d131a);font:700 clamp(26px,2.4vw,34px)/1.35 Arial,"Microsoft JhengHei",sans-serif;color:#f0f4f8';
 const styles=`
 html body #main-content #card-scroll[hidden],html body #main-content #synergy-list[hidden] {display:none!important}
 html body main#main-content#main-content#main-content#main-content #tools :is(button[aria-pressed],#synergy-toggle) {font-size:20px!important;font-weight:700!important}
@@ -73,7 +74,7 @@ ${panels} {display:block;flex:none;grid-column:1/-1;order:100;box-sizing:border-
 ${panels}[hidden],${panels}>ol[hidden] {display:none!important}
 ${panels}>.synergy-role-group {min-width:0;scroll-margin-top:0}
 ${roles.map(role=>panels+'>.synergy-role-group[data-synergy-role="'+role+'"] {--synergy-role-color:'+poolColors[role.charAt(0).toUpperCase()+role.slice(1)]+'}').join('\n')}
-${panels} .synergy-role-group>h2 {display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin:0 0 16px;padding:12px;border:1px solid color-mix(in srgb,var(--synergy-role-color) 40%,#354454);border-left:4px solid var(--synergy-role-color);border-radius:8px;background:color-mix(in srgb,var(--synergy-role-color) 12%,#0d131a);font:700 clamp(26px,2.4vw,34px)/1.35 Arial,"Microsoft JhengHei",sans-serif;color:#f0f4f8}
+${panels} .synergy-role-group>h2 {${headingStyle}}
 ${panels} .synergy-role-group>h2>span {min-width:0;overflow-wrap:anywhere}
 ${panels} .synergy-role-group>h2>.synergy-role-icon {display:block;flex:none;width:32px;height:32px;max-height:32px;margin:0;object-fit:contain;cursor:inherit}
 ${panels} .synergy-role-group>ol {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;list-style:none;margin:0;padding:0}
@@ -96,4 +97,4 @@ html body #synergy-card-tooltip#synergy-card-tooltip[data-open=true] {display:bl
 html body #synergy-card-tooltip#synergy-card-tooltip[hidden] {display:none!important}
 html body #synergy-card-tooltip#synergy-card-tooltip>img {display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;object-fit:contain;filter:drop-shadow(0 8px 14px #0009)}
 `;
-module.exports={renderAll:()=>roles.map(renderTop20).join(''),setupSynergies,styles};
+module.exports={renderAll:()=>roles.map(renderTop20).join(''),setupSynergies,styles,headingStyle};

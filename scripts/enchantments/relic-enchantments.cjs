@@ -4,7 +4,7 @@ const sources = new Set(items.flatMap(item => item.foundIn.map(source => source.
 const byName = new Map(items.map(item => [item.name.toLowerCase(), item]));
 
 function isRelated(relic) {
-  return sources.has(relic.sourceEn) || /\benchant(?:ment)?s?\b|\benchanted\b/i.test(relic.descEn || relic.descriptionClean || '');
+  return sources.has(relic.sourceEn?.split('?')[0]) || /\benchant(?:ment)?s?\b|\benchanted\b/i.test(relic.descEn || relic.descriptionClean || '');
 }
 
 function linkDescription(html, prefix = '') {

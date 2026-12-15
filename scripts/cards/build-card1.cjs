@@ -93,6 +93,8 @@ html=html.replace('</main>',specialDetails+'</main>');
 const baseCss = fs.readFileSync('assets/cards/cards.css', 'utf8').split('/* Each card occupies one full row with seven detail sections. */')[0].replaceAll('#tools > .card-filter-rows','#tools .card-filter-rows').trimEnd();
 fs.writeFileSync('assets/cards/' + output + '.css', baseCss + '\n' + fs.readFileSync('assets/cards/card1-detail.css', 'utf8') + require('./navigation-icons.cjs').styles + require('./desktop-content-width.cjs') + require('./filter-frames.cjs') + require('./page-scroll.cjs') + require('./tier-colors.cjs') + require('./tier-labels.cjs') + require('./card-content-width.cjs'));
 html = html.replace(/<!--card-effect-tooltips-->[\s\S]*?<!--\/card-effect-tooltips-->/g, '');
+html = html.replace(/<script defer src="assets\/cards\/wiki-sections\.js[^"]*"><\/script>/g,'')
+  .replace('</head>',require('./card-wiki-sections.cjs').writeScript()+'</head>');
 fs.writeFileSync((output === 'cards' ? 'cards' : output) + '.html', require('./page-load-progress.cjs')(require('./content-links.cjs').normalize(html)));
 fs.appendFileSync('assets/cards/' + output + '.css', require('./rarity-labels.cjs') + fs.readFileSync('assets/cards/search-control.css','utf8'));
 fs.appendFileSync('assets/cards/'+output+'.css','\n/* Shared filters inside the scrolling preview. */\n'+require('./preview-menu-styles.cjs')(fs.readFileSync('assets/cards/'+output+'.css','utf8')));

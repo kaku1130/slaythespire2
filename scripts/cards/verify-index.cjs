@@ -19,12 +19,18 @@ const routes=[['Cards','cards','#card-scroll'],['Ancient','ancient','.relic-sect
    const url=mode==='file'?pathToFileURL(path.resolve('index.html')).href:'http://index.test/index.html';
    await page.goto(url);
    const root=()=>page.frameLocator('#main-content>iframe');
+   async function openPage(label){
+    const primary=page.locator('.site-nav>a[aria-label="'+label+'"]');
+    if(await primary.isVisible())return primary.click();
+    await page.locator('.game-info-dropdown>summary').click();
+    await page.locator('.game-info-menu a[aria-label="'+label+'"]').click();
+   }
    await root().locator('#card-scroll').waitFor();
    for(const width of [1440,390]){
     await page.setViewportSize({width,height:1000});
     const header=await page.locator('.site-header').boundingBox();
     for(const [label,key,selector]of routes){
-     await page.locator('.site-nav>a[aria-label="'+label+'"]').click();
+     await openPage(label);
      await page.waitForFunction(()=>document.querySelector('#main-content').getAttribute('aria-busy')==='false');
      await root().locator(selector+':visible').first().waitFor({state:'visible'});
      assert.equal(await page.locator('#main-content>iframe').count(),1);
@@ -35,7 +41,7 @@ const routes=[['Cards','cards','#card-scroll'],['Ancient','ancient','.relic-sect
      assert.deepEqual(await page.locator('.site-header').boundingBox(),header);
      assert.equal(page.url(),url);
     }
-    await page.locator('.site-nav>a[aria-label=Enchantments]').click();
+    await openPage('Enchantments');
     await root().locator('#search').fill('Adroit');
     await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelectorAll('.enchantment:not([hidden])').length===1);
     await page.locator('.site-nav>a[aria-label=Cards]').click();

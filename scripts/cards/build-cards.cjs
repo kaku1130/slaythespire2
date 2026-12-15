@@ -331,7 +331,6 @@ ${fs.readFileSync('assets/cards/search-control.css','utf8')}
 <div id="card-scroll" class="card-scroll" role="region" aria-label="卡牌表格" tabindex="0">${sections}<p id="empty" hidden>找不到符合條件的卡片，請調整搜尋文字、分類或稀有度。</p>
 </div>
 </main>
-<script type="application/json" id="card-preview-ratings-data">${JSON.stringify(require('./preview-ratings.cjs')).replace(/</g,'\\u003c')}</script>
 <script>
 
 const search=document.getElementById('search');
@@ -582,36 +581,6 @@ function updateSortFocus(){for(const button of document.querySelectorAll('.sort-
 compactView.addEventListener('change',updateSortFocus);updateSortFocus();
 
 function selectCardRow(row){for(const current of document.querySelectorAll('.card-scroll tbody tr.is-selected'))current.classList.remove('is-selected');row.classList.add('is-selected');}
-// Handle review links before the index router so the current list stays mounted.
-window.addEventListener('click',event=>{
-  const link=event.target.closest('.card-reviews a.preview-card-reference');
-  if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-  const row=document.getElementById(decodeURIComponent(link.hash.slice(1)));
-  if(!row)return;
-  event.preventDefault();
-  cancelCardSearch();
-  showSynergies(false);
-  if(row.hidden){
-    const pools=selectedValues(characterFilter);
-    if(pools.size){
-      pools.add(cardPoolForRow(row));
-      setFilterValues(characterFilter,[...pools]);
-    }
-    const queries=cardSearchQueries();
-    if(queries.length&&!cardMatchesSearch(row,queries))search.value='';
-    const empty=new Set();
-    const filters={characters:empty,rarities:empty,types:empty,energies:empty,betas:empty};
-    for(const [key,group] of Object.entries({rarities:rarityFilter,types:typeFilter,energies:energyFilter,betas:betaFilter})){
-      if(!cardMatchesFilters(row,{...filters,[key]:selectedValues(group)}))setFilterValues(group,[]);
-    }
-    filter({resetScroll:false});
-  }
-  selectCardRow(row);
-  requestAnimationFrame(()=>{
-    row.querySelector('.detail-name-zh')?.focus({preventScroll:true});
-    row.scrollIntoView({block:'start',behavior:'instant'});
-  });
-},true);
 function scrollToCard(row){const area=document.getElementById('card-scroll'),head=row.closest('table').querySelector('thead'),pageScroll=getComputedStyle(area).overflowY==='visible';const headerHeight=pageScroll?document.querySelector('.site-header').getBoundingClientRect().height+(compactView.matches?0:head.getBoundingClientRect().height):compactView.matches?0:head.getBoundingClientRect().height;row.style.scrollMarginTop=(headerHeight+12)+'px';if(pageScroll){row.scrollIntoView({block:'start',behavior:'instant'});return;}const top=area.scrollTop+row.getBoundingClientRect().top-area.getBoundingClientRect().top-headerHeight-12;area.scrollTo({top:Math.max(0,top),behavior:'instant'});}
 function revealLinkedCard(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(!id.startsWith('card-'))return;const row=document.getElementById(id);if(!row)return;const section=row.closest('section[data-pool]');if(!section)return;const pools=selectedValues(characterFilter);pools.add(cardPoolForRow(row));setFilterValues(characterFilter,[...pools]);search.value='';setFilterValues(rarityFilter,[]);setFilterValues(typeFilter,[]);setFilterValues(energyFilter,[]);setFilterValues(betaFilter,[]);filter();selectCardRow(row);requestAnimationFrame(()=>scrollToCard(row));}
 window.addEventListener('hashchange',revealLinkedCard);revealLinkedCard();

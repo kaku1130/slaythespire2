@@ -7,8 +7,7 @@ const files = {
   relic:['assets/relics/images/nav-relics.webp','contain'],
   potion:['assets/potions/images/nav-potions.webp','contain'],
   monster:['assets/monsters/images/the-insatiable.webp','contain'],
-  event:['assets/relics/icons/categories/event.png','contain'],
-  enchantments:['assets/enchantments/images/souls-power.webp','contain']
+  event:['assets/relics/icons/categories/event.png','contain']
 };
 const columnCount=Object.keys(files).length;
 const navigationWidth=columnCount*62+(columnCount-1)*4;
@@ -81,7 +80,8 @@ module.exports.styles += `
 }
 `;
 
-module.exports.styles += require('./game-info-menu.cjs').styles;
+const gameInfo = require('./game-info-menu.cjs');
+module.exports.styles += gameInfo.styles;
 
 module.exports.styles+=`
 /* Compact tablets keep identical navigation sizing regardless of input detection. */
@@ -105,7 +105,7 @@ module.exports.styles+=`
 /* Navigation fills the space beside the logo with a consistent separation. */
 html body .site-header>.site-header-inner {flex-wrap:nowrap!important;column-gap:24px!important}
 html body .site-header .site-brand {flex:0 0 auto}
-html body .site-header .site-nav {display:grid!important;grid-template-columns:repeat(${columnCount},minmax(0,1fr)) minmax(0,1fr)!important;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
+html body .site-header .site-nav {container:site-nav / inline-size;display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)!important;flex:1 1 0!important;width:auto!important;min-width:0;max-width:none;margin-inline:0!important}
 html body .site-header .site-nav>a {width:100%!important;min-width:0!important;max-width:none!important;flex:1 1 0!important;padding-inline:0!important}
 html body .site-header .game-info-dropdown {width:100%;min-width:0;max-width:none;justify-self:stretch}
 `;
@@ -118,19 +118,29 @@ html {--site-nav-icon-size:36px}
 @media screen and (min-width:601px) and (max-width:1180px) {html {--site-nav-icon-size:36px}}
 `;
 
+// Reserve a column for the hamburger. Only visible items create grid columns.
+const collapsible = gameInfo.items.filter(([, , canCollapse]) => canCollapse);
+const fixedCount = columnCount - collapsible.length;
+const minButtonWidth = 80, buttonGap = 4;
+function moveToMenu(label) {
+  return `
+ html body .site-header .site-nav>a[aria-label="${label}"] {display:none!important}
+ html body .site-header .game-info-menu>a.overflow-nav-link[aria-label="${label}"] {display:block!important}`;
+}
 module.exports.styles+=`
-/* Phones keep four category icons and move Monster/Events into Game Info. */
-html body .site-header .game-info-menu>a.mobile-nav-link {display:none!important}
+/* Collapse from the right as the space remaining beside the logo shrinks. */
+html body .site-header .game-info-menu>a.overflow-nav-link {display:none!important}
+${collapsible.map(([label], index) => {
+  const buttons = fixedCount + index + 2;
+  const required = buttons * minButtonWidth + (buttons - 1) * buttonGap;
+  return `@container site-nav (width < ${required}px) {${moveToMenu(label)}
+}`;
+}).join('\n')}
+/* Phones always keep Cards, Ancient and Relics, including in landscape. */
 @media screen and (max-width:600px), screen and (orientation:landscape) and (max-height:500px) and (max-width:1000px) and (hover:none) and (pointer:coarse) {
- html body .site-header .site-nav>a:is([aria-label=Monster],[aria-label=Events],[aria-label=Enchantments]) {display:none!important}
+${collapsible.map(([label]) => moveToMenu(label)).join('')}
  html body .site-header .game-info-dropdown {display:block!important}
  html body .site-header .game-info-dropdown>summary {font-size:13px;padding-inline:6px;gap:6px}
- html body .site-header .game-info-menu>a.mobile-nav-link {display:block!important}
- html body .site-header .game-info-menu {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
- html body .site-header .game-info-menu>a {grid-column:1/-1}
- html body .site-header .game-info-menu>a.mobile-nav-link {grid-column:auto;padding:10px!important}
- html body .site-header .game-info-menu>a.mobile-nav-link>.game-info-link-content {justify-content:center}
- html body .site-header .site-nav {grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 `;
 

@@ -1,13 +1,18 @@
 const items=[
- ['Monster','monsters.html',true],
- ['Events','events.html',true],
- ['Enchantments','enchantments.html',true],
- ['Cross-Role Benchmark','https://spirenet.dev/data/#cross'],
- ['Badges','https://sts2.untapped.gg/en/badges'],
- ['Patch Notes','https://sts2.untapped.gg/en/patch-notes']
+ ['Potions','potions.html',true,'assets/potions/images/nav-potions.webp'],
+ ['Monster','monsters.html',true,'assets/monsters/images/the-insatiable.webp'],
+ ['Events','events.html',true,'assets/relics/icons/categories/event.png'],
+ ['Enchantments','enchantments.html',false,'assets/enchantments/images/souls-power.webp'],
+ ['Patch Notes','patch-notes.html',false,'assets/relics/images/massive_scroll.webp']
 ];
-const menuIcons={Monster:'assets/monsters/images/the-insatiable.webp',Events:'assets/relics/icons/categories/event.png',Enchantments:'assets/enchantments/images/souls-power.webp'};
-const markup='<details class="game-info-dropdown"><summary aria-label="Game Info" title="Game Info"><svg class="game-info-hamburger" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div class="game-info-menu">'+items.map(([label,url,mobile])=>'<a'+(mobile?' class="mobile-nav-link"':'')+' aria-label="'+label+'" href="'+url+'" '+(url.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':'data-same-tab="true" target="_self"')+'>'+(menuIcons[label]?'<span class="game-info-link-content"><img class="game-info-item-icon" src="'+menuIcons[label]+'" alt="" width="24" height="24"></span>':label)+'</a>').join('')+'</div></details>';
+function renderMenu(activeFile){
+ const links=items.map(([label,url,collapsible,icon])=>
+  '<a'+(url===activeFile?' aria-current="page"':'')+(collapsible?' class="overflow-nav-link"':'')+
+  ' aria-label="'+label+'" title="'+label+'" href="'+url+'" data-same-tab="true" target="_self">'+
+  '<span class="game-info-link-content"><img class="game-info-item-icon site-nav-icon" src="'+icon+'" alt="" width="36" height="36"></span></a>'
+ ).join('');
+ return '<details class="game-info-dropdown"><summary aria-label="Game Info" title="Game Info"><svg class="game-info-hamburger" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div class="game-info-menu">'+links+'</div></details>';
+}
 const styles=`
 /* Keep the final navigation menu outside the icon strip's clipping area. */
 html body .site-header .site-nav {overflow:visible!important}
@@ -25,17 +30,16 @@ html body .site-header .game-info-dropdown>summary:focus-visible {outline:2px so
 html body .site-header .game-info-hamburger {display:block;flex:none;width:28px;height:28px}
 html body .site-header .game-info-menu {
  position:absolute;right:0;top:calc(100% + 8px);z-index:110;box-sizing:border-box;
- width:220px;padding:6px;border:1px solid #354454;border-radius:8px;
+ width:100%;min-width:64px;max-height:calc(100dvh - 100px);overflow-y:auto;padding:6px;border:1px solid #354454;border-radius:8px;
  background:#0d141c;box-shadow:0 12px 32px #0008;
 }
 html body .site-header .game-info-menu>a {
  display:block!important;box-sizing:border-box;width:100%!important;min-width:0!important;max-width:none!important;
- height:auto!important;min-height:0!important;max-height:none!important;padding:12px 14px!important;
- margin:0;border:0;border-radius:5px;color:#cbd5df!important;text-align:left;text-decoration:none;
- font:500 14px/1.4 Arial,"Microsoft JhengHei",sans-serif!important;
+ height:auto!important;min-height:0!important;max-height:none!important;padding:8px 0!important;
+ margin:0;border:0;border-radius:5px;
 }
 html body .site-header .game-info-menu>a:hover {color:#fff!important;background:#1b2b3a}
-html body .site-header .game-info-menu>a>.game-info-link-content {display:flex!important;align-items:center;gap:10px}
-html body .site-header .game-info-item-icon {display:block;flex:none;width:24px;height:24px;object-fit:contain}
+html body .site-header .game-info-menu>a>.game-info-link-content {display:flex!important;align-items:center;justify-content:center}
+html body .site-header .game-info-item-icon {object-fit:contain}
 `;
-module.exports={items,markup,styles};
+module.exports={items,renderMenu,styles};

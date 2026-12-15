@@ -11,14 +11,18 @@ async function main(){
   fs.writeFileSync(cache,result.parse.text['*']);
  }
  const html=fs.readFileSync(cache,'utf8');
- const links=new Map([...html.matchAll(/<a\b[^>]*href="(\/wiki\/Slay_the_Spire_2:[^"]+)"[^>]*>([^<]+)<\/a>/g)].map(match=>[decode(match[2]),new URL(decode(match[1]),source).href]));
+ // Descriptions can link to a power with the same name as a card (e.g. Strength).
+ const titles=html.matchAll(/<div class="card-title compendium-cell-title">\s*<a\b[^>]*href="(\/wiki\/Slay_the_Spire_2:[^"]+)"[^>]*>([^<]+)<\/a>/g);
+ const links=new Map([...titles].map(match=>[decode(match[2]),new URL(decode(match[1]),source).href]));
  const cards=JSON.parse(fs.readFileSync('data/cards/english-details.json','utf8')).cards;
  const special=JSON.parse(fs.readFileSync('data/cards/special-cards.json','utf8')).cards.map(item=>item.detail);
  const urls={};
- for(const card of [...cards,...special]){
+ for(const card of [...cards,...special].sort((a,b)=>a.id.localeCompare(b.id))){
   const name=['Strike','Defend'].includes(card.name)?card.name+' ('+card.character+')':card.name;
   const url=links.get(name);assert(url,'Missing Wiki card '+card.id+' / '+name);
-  urls[card.id]=url;
+  // The older list points at the Tarot gallery, but The Empress now has its own article.
+  urls[card.id]=url.endsWith('/Slay_the_Spire_2:Mythic_Form#The_Empress-0')
+    ? new URL('/wiki/Slay_the_Spire_2:The_Empress',source).href : url;
  }
  fs.writeFileSync('data/cards/wiki-links.json',JSON.stringify({source,urls},null,2)+'\n');
  console.log('Mapped '+Object.keys(urls).length+' cards to Wiki card pages, including character variants and token anchors.');

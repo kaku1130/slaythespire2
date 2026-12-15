@@ -1,0 +1,1409 @@
+{
+  "source": "https://sts2.untapped.gg/en/relics?patch=v0.115.0",
+  "patch": "v0.115.0",
+  "checkedAt": "2026-12-15T14:33:19.874Z",
+  "total": 314,
+  "added": [
+    {
+      "id": "BATH_ROBES",
+      "name": "浴袍",
+      "nameEn": "Bath Robes",
+      "pool": "Event",
+      "rarity": "Event"
+    },
+    {
+      "id": "BATH_TOWEL",
+      "name": "浴巾",
+      "nameEn": "Bath Towel",
+      "pool": "Event",
+      "rarity": "Event"
+    },
+    {
+      "id": "BYRDINE",
+      "name": "小異鳥",
+      "nameEn": "Byrdine",
+      "pool": "Event",
+      "rarity": "Event"
+    },
+    {
+      "id": "MIGHTY_WINGS",
+      "name": "強悍翅膀",
+      "nameEn": "Mighty Wings",
+      "pool": "Event",
+      "rarity": "Event"
+    },
+    {
+      "id": "OBSIDIAN_VICE",
+      "name": "黑曜石鉗子",
+      "nameEn": "Obsidian Vice",
+      "pool": "Event",
+      "rarity": "Event"
+    },
+    {
+      "id": "THUMBSCREW",
+      "name": "拇指夾",
+      "nameEn": "Thumbscrew",
+      "pool": "Event",
+      "rarity": "Event"
+    },
+    {
+      "id": "TORMENTOUS_COLLAR",
+      "name": "苦痛項圈",
+      "nameEn": "Tormentous Collar",
+      "pool": "Event",
+      "rarity": "Event"
+    },
+    {
+      "id": "WUPPY",
+      "name": "瓦皮",
+      "nameEn": "Wuppy",
+      "pool": "Event",
+      "rarity": "Event"
+    }
+  ],
+  "removed": [],
+  "changes": [
+    {
+      "id": "GORGET",
+      "fields": {
+        "name": {
+          "before": "護頸甲",
+          "after": "護喉甲"
+        }
+      }
+    },
+    {
+      "id": "STONE_HUMIDIFIER",
+      "fields": {
+        "name": {
+          "before": "石製加濕器",
+          "after": "石爐加溼器"
+        }
+      }
+    },
+    {
+      "id": "ODDLY_SMOOTH_STONE",
+      "fields": {
+        "name": {
+          "before": "異常光滑的石頭",
+          "after": "意外光滑的石頭"
+        }
+      }
+    },
+    {
+      "id": "WINGED_BOOTS",
+      "fields": {
+        "name": {
+          "before": "有翼靴",
+          "after": "羽翼之靴"
+        }
+      }
+    },
+    {
+      "id": "LEES_WAFFLE",
+      "fields": {
+        "name": {
+          "before": "李家鬆餅",
+          "after": "李家華夫餅"
+        }
+      }
+    },
+    {
+      "id": "DOWSING_ROD",
+      "fields": {
+        "name": {
+          "before": "探尋杖",
+          "after": "尋龍尺"
+        }
+      }
+    },
+    {
+      "id": "GOLDEN_PEARL",
+      "fields": {
+        "name": {
+          "before": "黃金珍珠",
+          "after": "金色珍珠"
+        }
+      }
+    },
+    {
+      "id": "BAG_OF_PREPARATION",
+      "fields": {
+        "name": {
+          "before": "準備背包",
+          "after": "準備揹包"
+        }
+      }
+    },
+    {
+      "id": "BRONZE_SCALES",
+      "fields": {
+        "name": {
+          "before": "青銅鱗片",
+          "after": "銅質鱗片"
+        }
+      }
+    },
+    {
+      "id": "PHIAL_HOLSTER",
+      "fields": {
+        "name": {
+          "before": "藥瓶套",
+          "after": "藥瓶皮套"
+        }
+      }
+    },
+    {
+      "id": "PENDULUM",
+      "fields": {
+        "name": {
+          "before": "擺錘",
+          "after": "擺動球"
+        }
+      }
+    },
+    {
+      "id": "PRECISE_SCISSORS",
+      "fields": {
+        "name": {
+          "before": "精密剪刀",
+          "after": "精準剪刀"
+        }
+      }
+    },
+    {
+      "id": "POMANDER",
+      "fields": {
+        "name": {
+          "before": "香盒",
+          "after": "橙型香盒"
+        }
+      }
+    },
+    {
+      "id": "PRECARIOUS_SHEARS",
+      "fields": {
+        "name": {
+          "before": "鬆動大剪",
+          "after": "鬆動羊毛剪"
+        }
+      }
+    },
+    {
+      "id": "SILVER_CRUCIBLE",
+      "fields": {
+        "name": {
+          "before": "白銀坩堝",
+          "after": "白銀熔爐"
+        }
+      }
+    },
+    {
+      "id": "LEAD_PAPERWEIGHT",
+      "fields": {
+        "name": {
+          "before": "鉛製紙鎮",
+          "after": "鉛製鎮紙"
+        }
+      }
+    },
+    {
+      "id": "SILKEN_TRESS",
+      "fields": {
+        "name": {
+          "before": "絲綢髮束",
+          "after": "華美髮束"
+        }
+      }
+    },
+    {
+      "id": "FISHING_ROD",
+      "fields": {
+        "name": {
+          "before": "釣竿",
+          "after": "釣魚竿"
+        }
+      }
+    },
+    {
+      "id": "REGAL_PILLOW",
+      "fields": {
+        "name": {
+          "before": "皇室枕頭",
+          "after": "皇家枕頭"
+        }
+      }
+    },
+    {
+      "id": "LOST_COFFER",
+      "fields": {
+        "name": {
+          "before": "失落寶匣",
+          "after": "失物盒"
+        }
+      }
+    },
+    {
+      "id": "LEAFY_POULTICE",
+      "fields": {
+        "name": {
+          "before": "葉片膏藥",
+          "after": "樹葉藥膏"
+        }
+      }
+    },
+    {
+      "id": "NEOWS_BONES",
+      "fields": {
+        "name": {
+          "before": "涅奧之骨",
+          "after": "涅奧骨骰"
+        }
+      }
+    },
+    {
+      "id": "ALCHEMICAL_COFFER",
+      "fields": {
+        "name": {
+          "before": "鍊金寶匣",
+          "after": "鍊金箱"
+        }
+      }
+    },
+    {
+      "id": "BEATING_REMNANT",
+      "fields": {
+        "name": {
+          "before": "脈動殘片",
+          "after": "律動殘餘"
+        }
+      }
+    },
+    {
+      "id": "BEAUTIFUL_BRACELET",
+      "fields": {
+        "name": {
+          "before": "精美手環",
+          "after": "華美手鐲"
+        }
+      }
+    },
+    {
+      "id": "BIIIG_HUG",
+      "fields": {
+        "name": {
+          "before": "大大大抱抱",
+          "after": "大～抱抱"
+        }
+      }
+    },
+    {
+      "id": "BLOOD_VIAL",
+      "fields": {
+        "name": {
+          "before": "血瓶",
+          "after": "小血瓶"
+        }
+      }
+    },
+    {
+      "id": "BOOK_REPAIR_KNIFE",
+      "fields": {
+        "name": {
+          "before": "修書刀",
+          "after": "修書小刀"
+        }
+      }
+    },
+    {
+      "id": "BRILLIANT_SCARF",
+      "fields": {
+        "name": {
+          "before": "璀璨圍巾",
+          "after": "豔麗圍巾"
+        }
+      }
+    },
+    {
+      "id": "CANDELABRA",
+      "fields": {
+        "name": {
+          "before": "枝形燭臺",
+          "after": "燭臺"
+        }
+      }
+    },
+    {
+      "id": "CAPTAINS_WHEEL",
+      "fields": {
+        "name": {
+          "before": "船長舵輪",
+          "after": "舵盤"
+        }
+      }
+    },
+    {
+      "id": "CHEMICAL_X",
+      "fields": {
+        "name": {
+          "before": "化學物 X",
+          "after": "化學物X"
+        }
+      }
+    },
+    {
+      "id": "DATA_DISK",
+      "fields": {
+        "name": {
+          "before": "資料磁碟",
+          "after": "數據磁盤"
+        }
+      }
+    },
+    {
+      "id": "DELICATE_FROND",
+      "fields": {
+        "name": {
+          "before": "纖細葉片",
+          "after": "嬌嫩蕨草"
+        }
+      }
+    },
+    {
+      "id": "DIAMOND_DIADEM",
+      "fields": {
+        "name": {
+          "before": "鑽石冠冕",
+          "after": "鑽石頭冠"
+        }
+      }
+    },
+    {
+      "id": "DISTINGUISHED_CAPE",
+      "fields": {
+        "name": {
+          "before": "尊貴披風",
+          "after": "卓越斗篷"
+        }
+      }
+    },
+    {
+      "id": "DUSTY_TOME",
+      "fields": {
+        "name": {
+          "before": "塵封古籍",
+          "after": "塵封魔典"
+        }
+      }
+    },
+    {
+      "id": "ECTOPLASM",
+      "fields": {
+        "name": {
+          "before": "靈質",
+          "after": "靈體外質"
+        }
+      }
+    },
+    {
+      "id": "EMOTION_CHIP",
+      "fields": {
+        "name": {
+          "before": "情感晶片",
+          "after": "情感芯片"
+        }
+      }
+    },
+    {
+      "id": "FENCING_MANUAL",
+      "fields": {
+        "name": {
+          "before": "擊劍手冊",
+          "after": "擊劍指南"
+        }
+      }
+    },
+    {
+      "id": "FESTIVE_POPPER",
+      "fields": {
+        "name": {
+          "before": "節慶拉炮",
+          "after": "節日拉炮"
+        }
+      }
+    },
+    {
+      "id": "FROZEN_EGG",
+      "fields": {
+        "name": {
+          "before": "冰凍之蛋",
+          "after": "凍結之蛋"
+        }
+      }
+    },
+    {
+      "id": "FUR_COAT",
+      "fields": {
+        "name": {
+          "before": "毛皮大衣",
+          "after": "皮草大衣"
+        }
+      }
+    },
+    {
+      "id": "GALACTIC_DUST",
+      "fields": {
+        "name": {
+          "before": "銀河塵埃",
+          "after": "星系塵埃"
+        },
+        "descEn": {
+          "before": "For every 10 <e/> spent, gain 10 Block.",
+          "after": "For every 10 <s/> spent, gain 10 Block."
+        }
+      }
+    },
+    {
+      "id": "GLASS_EYE",
+      "fields": {
+        "name": {
+          "before": "玻璃眼",
+          "after": "玻璃眼珠"
+        }
+      }
+    },
+    {
+      "id": "GLITTER",
+      "fields": {
+        "name": {
+          "before": "亮粉",
+          "after": "亮片"
+        }
+      }
+    },
+    {
+      "id": "GNARLED_HAMMER",
+      "fields": {
+        "name": {
+          "before": "多節戰鎚",
+          "after": "扭曲錘子"
+        }
+      }
+    },
+    {
+      "id": "HELICAL_DART",
+      "fields": {
+        "name": {
+          "before": "螺旋鏢",
+          "after": "螺線飛鏢"
+        }
+      }
+    },
+    {
+      "id": "HORN_CLEAT",
+      "fields": {
+        "name": {
+          "before": "羊角繫纜栓",
+          "after": "船夾板"
+        }
+      }
+    },
+    {
+      "id": "INTIMIDATING_HELMET",
+      "fields": {
+        "name": {
+          "before": "威嚇頭盔",
+          "after": "駭人頭盔"
+        }
+      }
+    },
+    {
+      "id": "JEWELED_MASK",
+      "fields": {
+        "name": {
+          "before": "珠寶面具",
+          "after": "寶石面具"
+        }
+      }
+    },
+    {
+      "id": "JUZU_BRACELET",
+      "fields": {
+        "name": {
+          "before": "佛珠手環",
+          "after": "佛珠手鍊"
+        }
+      }
+    },
+    {
+      "id": "KUSARIGAMA",
+      "fields": {
+        "name": {
+          "before": "鎖鎌",
+          "after": "鎖鐮"
+        }
+      }
+    },
+    {
+      "id": "LASTING_CANDY",
+      "fields": {
+        "name": {
+          "before": "持久糖果",
+          "after": "吃不完的糖"
+        }
+      }
+    },
+    {
+      "id": "LOOMING_FRUIT",
+      "fields": {
+        "name": {
+          "before": "織機之果",
+          "after": "布質果實"
+        }
+      }
+    },
+    {
+      "id": "LUCKY_FYSH",
+      "fields": {
+        "name": {
+          "before": "幸運異魚",
+          "after": "招財異魚"
+        }
+      }
+    },
+    {
+      "id": "LUNAR_PASTRY",
+      "fields": {
+        "descEn": {
+          "before": "At the end of your turn, gain <e/>.",
+          "after": "At the end of your turn, gain <s/>."
+        }
+      }
+    },
+    {
+      "id": "MASSIVE_SCROLL",
+      "fields": {
+        "name": {
+          "before": "巨型卷軸",
+          "after": "巨大卷軸"
+        }
+      }
+    },
+    {
+      "id": "MEAT_CLEAVER",
+      "fields": {
+        "name": {
+          "before": "剁肉刀",
+          "after": "切肉刀"
+        }
+      }
+    },
+    {
+      "id": "MINI_REGENT",
+      "fields": {
+        "descEn": {
+          "before": "The first time you spend <e/> each turn, gain 1 Strength.",
+          "after": "The first time you spend <s/> each turn, gain 1 Strength."
+        }
+      }
+    },
+    {
+      "id": "MINIATURE_CANNON",
+      "fields": {
+        "name": {
+          "before": "微型大砲",
+          "after": "微型大炮"
+        }
+      }
+    },
+    {
+      "id": "MUMMIFIED_HAND",
+      "fields": {
+        "name": {
+          "before": "木乃伊之手",
+          "after": "乾癟之手"
+        }
+      }
+    },
+    {
+      "id": "MYSTIC_LIGHTER",
+      "fields": {
+        "name": {
+          "before": "秘術打火機",
+          "after": "神秘打火機"
+        }
+      }
+    },
+    {
+      "id": "NUNCHAKU",
+      "fields": {
+        "name": {
+          "before": "雙節棍",
+          "after": "雙截棍"
+        }
+      }
+    },
+    {
+      "id": "ORANGE_DOUGH",
+      "fields": {
+        "name": {
+          "before": "橘色團塊",
+          "after": "橙色團塊"
+        }
+      }
+    },
+    {
+      "id": "ORNAMENTAL_FAN",
+      "fields": {
+        "name": {
+          "before": "精緻扇子",
+          "after": "精緻摺扇"
+        }
+      }
+    },
+    {
+      "id": "PANDORAS_BOX",
+      "fields": {
+        "name": {
+          "before": "潘朵拉魔盒",
+          "after": "潘多拉魔盒"
+        }
+      }
+    },
+    {
+      "id": "PAPER_PHROG",
+      "fields": {
+        "name": {
+          "before": "紙異蛙",
+          "after": "紙蛙"
+        }
+      }
+    },
+    {
+      "id": "PARRYING_SHIELD",
+      "fields": {
+        "name": {
+          "before": "招架盾牌",
+          "after": "招架盾"
+        }
+      }
+    },
+    {
+      "id": "PLANISPHERE",
+      "fields": {
+        "name": {
+          "before": "星座盤",
+          "after": "活動星圖"
+        }
+      }
+    },
+    {
+      "id": "PRESERVED_FOG",
+      "fields": {
+        "name": {
+          "before": "封存活霧",
+          "after": "醃製活霧"
+        }
+      }
+    },
+    {
+      "id": "RADIANT_PEARL",
+      "fields": {
+        "name": {
+          "before": "光輝珍珠",
+          "after": "發光珍珠"
+        }
+      }
+    },
+    {
+      "id": "REGALITE",
+      "fields": {
+        "name": {
+          "before": "皇室礦",
+          "after": "君王礦石"
+        }
+      }
+    },
+    {
+      "id": "REPTILE_TRINKET",
+      "fields": {
+        "name": {
+          "before": "爬蟲飾品",
+          "after": "爬行動物飾品"
+        }
+      }
+    },
+    {
+      "id": "RINGING_TRIANGLE",
+      "fields": {
+        "name": {
+          "before": "鳴響三角鐵",
+          "after": "三角鈴鼓"
+        }
+      }
+    },
+    {
+      "id": "RUINED_HELMET",
+      "fields": {
+        "name": {
+          "before": "破損頭盔",
+          "after": "損毀頭盔"
+        }
+      }
+    },
+    {
+      "id": "SEAL_OF_GOLD",
+      "fields": {
+        "name": {
+          "before": "黃金印記",
+          "after": "黃金印"
+        }
+      }
+    },
+    {
+      "id": "SELF_FORMING_CLAY",
+      "fields": {
+        "name": {
+          "before": "自塑黏土",
+          "after": "自成型黏土"
+        }
+      }
+    },
+    {
+      "id": "SERE_TALON",
+      "fields": {
+        "name": {
+          "before": "枯萎之爪",
+          "after": "原初之爪"
+        }
+      }
+    },
+    {
+      "id": "SHURIKEN",
+      "fields": {
+        "name": {
+          "before": "手裏劍",
+          "after": "手裡劍"
+        }
+      }
+    },
+    {
+      "id": "SIGNET_RING",
+      "fields": {
+        "name": {
+          "before": "印戒",
+          "after": "圖章戒指"
+        }
+      }
+    },
+    {
+      "id": "SPIKED_GAUNTLETS",
+      "fields": {
+        "name": {
+          "before": "帶刺護手",
+          "after": "帶刺手甲"
+        }
+      }
+    },
+    {
+      "id": "STONE_CALENDAR",
+      "fields": {
+        "name": {
+          "before": "石製日曆",
+          "after": "歷石"
+        }
+      }
+    },
+    {
+      "id": "STONE_CRACKER",
+      "fields": {
+        "name": {
+          "before": "碎石器",
+          "after": "碎石鑽"
+        }
+      }
+    },
+    {
+      "id": "STURDY_CLAMP",
+      "fields": {
+        "name": {
+          "before": "堅固夾具",
+          "after": "堅固鉗子"
+        }
+      }
+    },
+    {
+      "id": "THROWING_AXE",
+      "fields": {
+        "name": {
+          "before": "飛斧",
+          "after": "投斧"
+        }
+      }
+    },
+    {
+      "id": "TINY_MAILBOX",
+      "fields": {
+        "name": {
+          "before": "迷你郵箱",
+          "after": "小郵箱"
+        }
+      }
+    },
+    {
+      "id": "TOASTY_MITTENS",
+      "fields": {
+        "name": {
+          "before": "暖烘烘手套",
+          "after": "烘焙手套"
+        }
+      }
+    },
+    {
+      "id": "TOUGH_BANDAGES",
+      "fields": {
+        "name": {
+          "before": "堅韌繃帶",
+          "after": "結實繃帶"
+        }
+      }
+    },
+    {
+      "id": "TOY_BOX",
+      "fields": {
+        "name": {
+          "before": "玩具箱",
+          "after": "玩具盒"
+        }
+      }
+    },
+    {
+      "id": "TRI_BOOMERANG",
+      "fields": {
+        "name": {
+          "before": "三刃迴力鏢",
+          "after": "三刃迴旋鏢"
+        }
+      }
+    },
+    {
+      "id": "TUNGSTEN_ROD",
+      "fields": {
+        "name": {
+          "before": "鎢合金棒",
+          "after": "鎢合金棍"
+        }
+      }
+    },
+    {
+      "id": "UNDYING_SIGIL",
+      "fields": {
+        "name": {
+          "before": "不死印記",
+          "after": "不死符文"
+        }
+      }
+    },
+    {
+      "id": "VAMBRACE",
+      "fields": {
+        "name": {
+          "before": "臂鎧",
+          "after": "臂甲"
+        }
+      }
+    },
+    {
+      "id": "VENERABLE_TEA_SET",
+      "fields": {
+        "name": {
+          "before": "古老茶具組",
+          "after": "古茶具套裝"
+        }
+      }
+    },
+    {
+      "id": "VERY_HOT_COCOA",
+      "fields": {
+        "name": {
+          "before": "滾燙可可",
+          "after": "燙嘴可可"
+        }
+      }
+    },
+    {
+      "id": "VEXING_PUZZLEBOX",
+      "fields": {
+        "name": {
+          "before": "惱人謎盒",
+          "after": "煩人機關盒"
+        }
+      }
+    },
+    {
+      "id": "VITRUVIAN_MINION",
+      "fields": {
+        "name": {
+          "before": "維特魯威手下",
+          "after": "維特魯威僕從"
+        }
+      }
+    },
+    {
+      "id": "WAR_HAMMER",
+      "fields": {
+        "name": {
+          "before": "戰鎚",
+          "after": "戰錘"
+        }
+      }
+    },
+    {
+      "id": "WHITE_STAR",
+      "fields": {
+        "name": {
+          "before": "白色星星",
+          "after": "白星"
+        }
+      }
+    },
+    {
+      "id": "FAKE_ANCHOR",
+      "fields": {
+        "descEn": {
+          "before": "Start each combat with 10 Block.",
+          "after": "Start each combat with 4 Block."
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "BIG_MUSHROOM",
+      "fields": {
+        "name": {
+          "before": "巨大蘑菇",
+          "after": "大蘑菇"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "BING_BONG",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_BLOOD_VIAL",
+      "fields": {
+        "name": {
+          "before": "血瓶？？？",
+          "after": "小血瓶？？？"
+        },
+        "descEn": {
+          "before": "At the start of each combat, heal 2 HP.",
+          "after": "At the start of each combat, heal 1 HP."
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "BONE_TEA",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "BOUND_PHYLACTERY",
+      "fields": {
+        "name": {
+          "before": "禁縛命匣",
+          "after": "縛魂命匣"
+        }
+      }
+    },
+    {
+      "id": "BYRDPIP",
+      "fields": {
+        "name": {
+          "before": "異鳥雛鳥",
+          "after": "異鳥寶寶"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "DARKSTONE_PERIAPT",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "DAUGHTER_OF_THE_WIND",
+      "fields": {
+        "name": {
+          "before": "風之女兒",
+          "after": "風的女兒"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "DIVINE_DESTINY",
+      "fields": {
+        "name": {
+          "before": "神授天命",
+          "after": "天命所歸"
+        },
+        "descEn": {
+          "before": "At the start of each combat, gain <e/><e/><e/><e/><e/><e/><e/>.",
+          "after": "At the start of each combat, gain <s/><s/><s/><s/><s/><s/><s/>."
+        }
+      }
+    },
+    {
+      "id": "DIVINE_RIGHT",
+      "fields": {
+        "name": {
+          "before": "神授君權",
+          "after": "天賦君權"
+        },
+        "descEn": {
+          "before": "At the start of each combat, gain <e/><e/><e/>.",
+          "after": "At the start of each combat, gain <s/><s/><s/>."
+        }
+      }
+    },
+    {
+      "id": "DREAM_CATCHER",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "EMBER_TEA",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FORGOTTEN_SOUL",
+      "fields": {
+        "name": {
+          "before": "被遺忘之魂",
+          "after": "遺忘之魂"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FRAGRANT_MUSHROOM",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FRESNEL_LENS",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "HAND_DRILL",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_HAPPY_FLOWER",
+      "fields": {
+        "descEn": {
+          "before": "Every 3 turns, gain <e/>.",
+          "after": "Every 5 turns, gain <e/>."
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "HISTORY_COURSE",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_LEES_WAFFLE",
+      "fields": {
+        "name": {
+          "before": "李家鬆餅？？？",
+          "after": "李家華夫餅？？？"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "LOST_WISP",
+      "fields": {
+        "name": {
+          "before": "迷途幽火",
+          "after": "迷失鬼火"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_MANGO",
+      "fields": {
+        "descEn": {
+          "before": "Upon pickup, raise your Max HP by 14.",
+          "after": "Upon pickup, raise your Max HP by 3."
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "MAW_BANK",
+      "fields": {
+        "name": {
+          "before": "巨口撲滿",
+          "after": "巨口儲蓄罐"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "MR_STRUGGLES",
+      "fields": {
+        "name": {
+          "before": "苦鬥先生",
+          "after": "抱抱先生"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_ORICHALCUM",
+      "fields": {
+        "descEn": {
+          "before": "If you end your turn without Block, gain 6 Block.",
+          "after": "If you end your turn without Block, gain 3 Block."
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "POLLINOUS_CORE",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "ROYAL_POISON",
+      "fields": {
+        "name": {
+          "before": "王室毒藥",
+          "after": "王室猛毒"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_SNECKO_EYE",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_STRIKE_DUMMY",
+      "fields": {
+        "descEn": {
+          "before": "Cards containing “Strike” deal 3 additional damage.",
+          "after": "Cards containing “Strike” deal 1 additional damage."
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "SWORD_OF_JADE",
+      "fields": {
+        "name": {
+          "before": "玉劍",
+          "after": "玉之劍"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "SWORD_OF_STONE",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "TEA_OF_DISCOURTESY",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "THE_BOOT",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "CHOSEN_CHEESE",
+      "fields": {
+        "name": {
+          "before": "天選起司",
+          "after": "天選芝士"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_MERCHANTS_RUG",
+      "fields": {
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "FAKE_VENERABLE_TEA_SET",
+      "fields": {
+        "name": {
+          "before": "古老茶具組？？？",
+          "after": "古茶具套裝？？？"
+        },
+        "descEn": {
+          "before": "Whenever you enter a Rest Site, start the next combat with an additional <e/><e/>.",
+          "after": "Whenever you enter a Rest Site, start the next combat with an additional <e/>."
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "WONGO_CUSTOMER_APPRECIATION_BADGE",
+      "fields": {
+        "name": {
+          "before": "萬戈顧客感謝徽章",
+          "after": "旺購客戶感恩徽章"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    },
+    {
+      "id": "WONGOS_MYSTERY_TICKET",
+      "fields": {
+        "name": {
+          "before": "萬戈的神祕票券",
+          "after": "旺購神秘券"
+        },
+        "pool": {
+          "before": "Shared",
+          "after": "Event"
+        }
+      }
+    }
+  ]
+}

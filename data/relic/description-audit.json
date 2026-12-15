@@ -1,8 +1,70 @@
 {
-  "source": "https://sts2.untapped.gg/en/relics",
-  "checkedAt": "2026-11-23T15:06:07.288Z",
-  "total": 297,
-  "matched": 297,
-  "changes": [],
+  "source": "https://sts2.untapped.gg/en/relics?patch=v0.115.0",
+  "patch": "v0.115.0",
+  "checkedAt": "2026-12-15T14:33:19.874Z",
+  "total": 314,
+  "matched": 314,
+  "changes": [
+    {
+      "id": "GALACTIC_DUST",
+      "before": "For every 10 <e/> spent, gain 10 Block.",
+      "after": "For every 10 <s/> spent, gain 10 Block."
+    },
+    {
+      "id": "LUNAR_PASTRY",
+      "before": "At the end of your turn, gain <e/>.",
+      "after": "At the end of your turn, gain <s/>."
+    },
+    {
+      "id": "MINI_REGENT",
+      "before": "The first time you spend <e/> each turn, gain 1 Strength.",
+      "after": "The first time you spend <s/> each turn, gain 1 Strength."
+    },
+    {
+      "id": "FAKE_ANCHOR",
+      "before": "Start each combat with 10 Block.",
+      "after": "Start each combat with 4 Block."
+    },
+    {
+      "id": "FAKE_BLOOD_VIAL",
+      "before": "At the start of each combat, heal 2 HP.",
+      "after": "At the start of each combat, heal 1 HP."
+    },
+    {
+      "id": "DIVINE_DESTINY",
+      "before": "At the start of each combat, gain <e/><e/><e/><e/><e/><e/><e/>.",
+      "after": "At the start of each combat, gain <s/><s/><s/><s/><s/><s/><s/>."
+    },
+    {
+      "id": "DIVINE_RIGHT",
+      "before": "At the start of each combat, gain <e/><e/><e/>.",
+      "after": "At the start of each combat, gain <s/><s/><s/>."
+    },
+    {
+      "id": "FAKE_HAPPY_FLOWER",
+      "before": "Every 3 turns, gain <e/>.",
+      "after": "Every 5 turns, gain <e/>."
+    },
+    {
+      "id": "FAKE_MANGO",
+      "before": "Upon pickup, raise your Max HP by 14.",
+      "after": "Upon pickup, raise your Max HP by 3."
+    },
+    {
+      "id": "FAKE_ORICHALCUM",
+      "before": "If you end your turn without Block, gain 6 Block.",
+      "after": "If you end your turn without Block, gain 3 Block."
+    },
+    {
+      "id": "FAKE_STRIKE_DUMMY",
+      "before": "Cards containing “Strike” deal 3 additional damage.",
+      "after": "Cards containing “Strike” deal 1 additional damage."
+    },
+    {
+      "id": "FAKE_VENERABLE_TEA_SET",
+      "before": "Whenever you enter a Rest Site, start the next combat with an additional <e/><e/>.",
+      "after": "Whenever you enter a Rest Site, start the next combat with an additional <e/>."
+    }
+  ],
   "unmatched": []
 }
