@@ -8,12 +8,6 @@ const navigation = require('./site-navigation.cjs');
 
 const cards = JSON.parse(fs.readFileSync('data/cards/cards-source.json', 'utf8'));
 const singlePlayerCount=cards.filter(card=>!require('./multiplayer-card.cjs')(card)).length;
-const eventPoolOrder=['ironclad','silent','regent','necrobinder','defect','colorless'];
-const eventCardPoolRanks=Object.fromEntries(cards.filter(card=>card.rarity==='Event').map(card=>{
-  const source=require('../../data/cards/downloaded-card-images.json').cards[card.id]?.source||'';
-  const character=source.match(/\/cards\/(ironclad|silent|regent|necrobinder|defect)\//)?.[1]||'colorless';
-  return [card.id,eventPoolOrder.indexOf(character)];
-}));
 const chineseSource = JSON.parse(fs.readFileSync('data/cards/cards-zh-TW.json','utf8'));
 const chineseCards = new Map(chineseSource.cards.map(c=>[c.id,c]));
 const tierSource = JSON.parse(fs.readFileSync('data/cards/tiers-source.json', 'utf8'));
@@ -21,7 +15,6 @@ const buildSource = JSON.parse(fs.readFileSync('data/builds/source.json', 'utf8'
 const buildsByCard = buildSource.byCard;
 const tiers = new Map(tierSource.rankings.map(c=>[c.id,c.tier]));
 const {categories, category, groups, group, filterCategory} = require('./card-categories.cjs');
-const betaChanges = require('../../data/cards/beta-changes.json').cards;
 const filterLabels = {added:'New in beta',modified:'Beta changes',Basic:'Starter', Event:'Event', Curse:'Curse', Other:'Other'};
 
 
@@ -63,51 +56,14 @@ const poolIcons=Object.fromEntries(Object.entries(iconNames).map(([pool,name])=>
   return [pool,'data:image/webp;base64,'+image.toString('base64')];
 }));
 
-const typeLabels={Attack:'攻擊',Skill:'技能',Power:'能力',Curse:'詛咒',Status:'狀態',Quest:'任務'};
-const typeColors={Attack:'#ff6568',Skill:'#74b3e6',Power:'#05df72',Curse:'#e3e8ee',Quest:'#e3e8ee'};
 const rarityLabels={Basic:'基礎',Common:'普通',Uncommon:'罕見',Rare:'稀有',Ancient:'先古之民',Event:'事件',Curse:'詛咒',Status:'狀態',Token:'衍生',Quest:'任務'};
-const displayedRarities=['Basic','Common','Uncommon','Rare','Ancient'];
 const canUpgrade=c=>!!c.upgrade||c.descBase!==c.descUpgraded;
-const renderEffect=value=>esc(value||'—').replace(/&lt;g&gt;/g,'<span class="effect-keyword">').replace(/&lt;\/g&gt;/g,'</span>').replace(/&lt;e\/&gt;/g,'<span class="effect-resource" title="Energy">'+resourceIcons.energy+'</span>').replace(/&lt;e&gt;(.*?)&lt;\/e&gt;/g,(_,amount)=>'<span class="effect-resource" title="Energy">'+amount.replace(/\s+/g,'')+resourceIcons.energy+'</span>').replace(/&lt;s&gt;(.*?)&lt;\/s&gt;/g,(_,amount)=>'<span class="effect-star" title="Stars">'+amount.replace(/\s+/g,'')+resourceIcons.star+'</span>').replace(/\\n|\r?\n/g,'<br>');
-function upgradedEnergy(c){const delta=c.upgrade?.energy;if(delta===undefined||c.energy===undefined)return c.energy;return typeof delta==='string'&&/^[+-]/.test(delta)?c.energy+Number(delta):Number(delta);}
-function renderUpgraded(c){
-  const zh=chineseCards.get(c.id),parts=[];
-  if(canUpgrade(c)&&zh.descBase.trim()!==zh.descUpgraded.trim())parts.push(renderEffect(zh.descUpgraded));
-  const nextCost=upgradedEnergy(c);
-  if(c.energy!==undefined&&nextCost<c.energy)parts.push('<span class="upgraded-cost">Cost：'+esc(costLabel(c.energy))+' → '+esc(costLabel(nextCost))+'</span>');
-  return parts.length?parts.join('<br>'):'<span class="not-available">—</span>';
-}
-
-const costLabel=value=>value===undefined?'—':value===-1?'X':String(value);
-function renderEnergy(c){
-  if(c.energy===undefined)return '<span class="not-available" title="No cost (unplayable)">—</span>';
-  let result='<span class="energy-value">'+esc(costLabel(c.energy))+'</span>';
-  if(c.starCost!==undefined)result+='<span class="star-cost" title="Additional star cost">'+esc(costLabel(c.starCost))+resourceIcons.star+'</span>';
-  return result;
-}
 const localBuildUrl=b=>b.url;
-function renderBuilds(c){const builds=buildsByCard[c.id]||[];if(!builds.length)return '<span class="not-available">—</span>';return '<div class="build-inline-list">'+builds.map(b=>'<div class="build-association"><a data-build-pool="'+esc(b.characterPool)+'" style="--build-color:'+poolColors[b.characterPool]+'" href="'+esc(localBuildUrl(b))+'">'+esc(b.name)+'</a><span class="build-role-label">'+(b.role==='core'?'核心卡片':'輔助卡片')+'</span></div>').join('')+'</div>';}
-
-const columns=[['english','ID'],['name','Name'],['effect','Effect'],['upgraded','Upgraded'],['tier','Tier'],['builds','Builds'],['type','Type'],['energy','Cost'],['rarity','Rarity'],['pool','Category']];
-const visibleColumns=new Set(columns.map(([key])=>key));
-const buildNameWidth=Math.max(...Object.values(buildsByCard).flat().map(b=>Array.from(b.name).reduce((width,char)=>width+(/[\u2e80-\uffff]/.test(char)?24:14),0)));
-const fixedColumnWidths={english:196,name:144,builds:Math.ceil(buildNameWidth)+24,type:112,energy:112,tier:100,rarity:120,pool:144};
-const flexibleColumnWeights={effect:1,upgraded:1};
-const fixedWidth=Object.entries(fixedColumnWidths).filter(([key])=>visibleColumns.has(key)).reduce((sum,[,width])=>sum+width,0);
-const flexibleWeight=Object.values(flexibleColumnWeights).reduce((sum,weight)=>sum+weight,0);
-const columnGroup='<colgroup>'+columns.filter(([key])=>visibleColumns.has(key)).map(([key])=>'<col data-column="'+key+'" style="width:'+(fixedColumnWidths[key]?(fixedColumnWidths[key]+'px'):'calc((100% - '+fixedWidth+'px) * '+(flexibleColumnWeights[key]/flexibleWeight).toFixed(8)+')')+'">').join('')+'</colgroup>';
-
-function heading(key,label,rowspan=''){return '<th scope="col" data-field="'+key+'"'+(key==='pool'?' class="category-column"':'')+(rowspan?' rowspan="2"':'')+(key==='english'?' class="english-name"':'')+' aria-sort="'+(key==='rarity'?'ascending':'none')+'"><button type="button" class="sort-button" data-sort="'+key+'" aria-label="'+label+(key==='rarity'?', ascending; click to sort descending':', click to sort ascending')+'">'+label+'<span class="sort-icon" aria-hidden="true">'+(key==='rarity'?'↑':'↕')+'</span></button></th>';}
-const tableHead='<thead role="rowgroup"><tr>'+columns.filter(([key])=>visibleColumns.has(key)).map(([key,label])=>heading(key,label)).join('')+'</tr></thead>';
-
-const sections = groups.map(pool => {
-  const list = cards.filter(c => group(c) === pool).sort((a,b) => compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)}));
-  const rows = list.map(c => {
-    const values={english:'<a class="name-en" href="'+esc(require('./wiki-card-link.cjs')(c))+'" target="_blank" rel="noopener noreferrer">'+esc(c.name)+'</a>',name:'<span class="name-zh" lang="zh-Hant" data-rarity="'+esc(c.rarity)+'">'+esc(chineseCards.get(c.id).name)+'</span>',type:'<span class="type" data-type="'+esc(c.type)+'">'+esc(typeLabels[c.type])+'</span>',energy:renderEnergy(c),effect:renderEffect(chineseCards.get(c.id).descBase)+(chineseCards.get(c.id).notes?'<br><small>'+renderEffect(chineseCards.get(c.id).notes)+'</small>':''),upgraded:renderUpgraded(c),rarity:'<span class="rarity" data-rarity="'+esc(c.rarity)+'">'+esc(displayedRarities.includes(c.rarity)?rarityLabels[c.rarity]:'—')+'</span>',tier:'<span class="tier" data-tier="'+(tiers.get(c.id)||'unranked')+'"'+(tiers.has(c.id)?'':' title="Not ranked by source"')+'>'+(tiers.get(c.id)||'—')+'</span>',builds:renderBuilds(c),pool:esc(pool)};
-    return '<tr id="card-'+esc(c.id)+'" role="row" data-name="'+esc((c.name+' '+chineseCards.get(c.id).name).toLowerCase())+'" data-id="'+esc(c.id)+'" data-search-only="'+require('./search-only-cards.cjs').has(c.id)+'" data-character-pool="'+esc(c.pool)+'" data-beta="'+(betaChanges[c.id]?.kind||'')+'" data-search="'+esc([c.id,c.name,chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases||[]),chineseCards.get(c.id).notes||'',chineseCards.get(c.id).descBase,canUpgrade(c)?chineseCards.get(c.id).descUpgraded:''].join(' ').replace(/<[^>]*>/g,'').toLowerCase())+'" data-type="'+esc(c.type)+'" data-rarity="'+esc(c.rarity)+'">'+columns.map(([key,label])=>'<td role="cell" data-field="'+key+'" data-label="'+label+'"'+(key==='energy'?' data-sort-value="'+esc(costLabel(c.energy))+'"':key==='name'?' data-sort-value="'+esc(c.name)+'"':key==='rarity'?' data-sort-value="'+esc(c.rarity)+'"':key==='type'?' data-sort-value="'+esc(c.type)+'"':'')+' class="'+({english:'english-name',name:'name',pool:'category',effect:'effect',upgraded:'effect upgraded',builds:'builds',energy:'energy'}[key]||key)+'">'+values[key]+'</td>').join('')+'</tr>';
-  }).join('\n');
-  return `<section data-pool="${pool}" data-filter-category="${filterCategory(pool)}"${pool === 'Ironclad' ? '' : ' hidden'} style="--accent:${poolColors[pool]}"><h2 class="grid-pool-heading"><img src="${poolIcons[pool]}" alt="" width="28" height="28">${pool} <span class="grid-pool-count">(${list.length})</span></h2><div class="mobile-sort"><label for="sort-${pool}">⇅</label><select id="sort-${pool}" class="mobile-sort-key">${columns.filter(([key])=>visibleColumns.has(key)).map(([key,label])=>`<option value="${key}"${key==='pool'?' hidden disabled':''}${key==='rarity'?' selected':''}>${label}</option>`).join('')}</select><button type="button" class="mobile-sort-direction" aria-label="Ascending; click to sort descending">↑ Asc</button></div><div class="table-wrap"><table role="table"><caption class="sr-only">${pool} 卡片名稱，共 ${list.length} 張</caption>${columnGroup}${tableHead}<tbody role="rowgroup">${rows}</tbody></table></div></section>`;
-}).join('\n');
+const catalogGroups=groups.map(pool=>({
+  pool,icon:poolIcons[pool],color:poolColors[pool],
+  cards:cards.filter(card=>group(card)===pool&&!require('./multiplayer-card.cjs')(card)).sort((a,b)=>compareCards(a,b))
+}));
+assert.equal(catalogGroups.reduce((total,group)=>total+group.cards.length,0),singlePlayerCount);
 const html = `<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4"><link rel="icon" type="image/x-icon" href="assets/cards/icons/site-favicon.ico?v=4"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slay the Spire 2｜${cards.length} 張卡片名稱索引</title>
 <style>
@@ -326,37 +282,41 @@ html body main#main-content,html body .site-header>.site-header-inner{width:100%
 ${fs.readFileSync('assets/cards/compact-cards.css','utf8')}
 ${fs.readFileSync('assets/cards/search-control.css','utf8')}
 </style></head><body data-view="grid">${navigation.renderHeader('cards')}<main id="main-content">
-<div class="tools" id="tools"><div class="card-toolbar-row"><div class="inline-search card-search"><label class="sr-only" for="search">搜尋關鍵字</label><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍︎</span></button></div></div>${renderCardFilters([['Character','character',["Ironclad","Silent","Regent","Necrobinder","Defect","Fool","Colorless","Other"]],['TYPE','type',['Attack','Skill','Power']],['RARITY','rarity',['Common','Uncommon','Rare']]])}</div><button id="synergy-toggle" type="button" aria-controls="synergy-list" aria-pressed="false">Synergy Cards</button><p id="card-filter-result" class="card-filter-result" role="status" aria-live="polite" aria-atomic="true">符合張數 / 總卡片數：0 / ${cards.length}</p></div>
-<div id="synergy-list" hidden>${require('./card-synergies.cjs').renderAll()}</div>
-<div id="card-scroll" class="card-scroll" role="region" aria-label="卡牌表格" tabindex="0">${sections}<p id="empty" hidden>找不到符合條件的卡片，請調整搜尋文字、分類或稀有度。</p>
+<div class="tools" id="tools"><div class="card-toolbar-row"><div class="inline-search card-search"><label class="sr-only" for="search">搜尋關鍵字</label><div class="search-control"><input id="search" type="text" inputmode="search" role="searchbox" placeholder="搜尋關鍵字" autocomplete="off"><button type="button" class="search-clear" aria-label="清除搜尋關鍵字" title="清除搜尋關鍵字"><span class="search-icon" aria-hidden="true">🔍︎</span></button></div></div>${renderCardFilters([['Character','character',["Ironclad","Silent","Regent","Necrobinder","Defect","Fool","Colorless","Other"]],['TYPE','type',['Attack','Skill','Power']],['RARITY','rarity',['Common','Uncommon','Rare']]])}</div><p id="card-filter-result" class="card-filter-result" role="status" aria-live="polite" aria-atomic="true">符合張數 / 總卡片數：0 / ${cards.length}</p></div>
+<div id="synergy-list" role="region" aria-label="卡牌">
+<div id="linked-card"></div>
+<!--card-references-->
+<!--card-catalog-->
+<p id="empty" role="status" hidden>找不到符合條件的卡片，請調整搜尋文字或篩選項目。</p>
+${require('./card-wiki-sections.cjs').renderCredit()}
 </div>
 </main>
 <script>
 
 const search=document.getElementById('search');
 const characterFilter=document.getElementById('card-filter-character');
-const poolStorageKey='sts2.cards.pool';
 const poolOptions=new Set([...characterFilter.querySelectorAll('button')].map(button=>button.value));
+function readCardSetting(name){
+  try {return localStorage.getItem('sts2.cards.'+name);} catch {return null;}
+}
+function saveCardSetting(name,value){
+  try {localStorage.setItem('sts2.cards.'+name,value);} catch {}
+}
 function loadCardPools(){
+  const saved=readCardSetting('pool');
+  if(poolOptions.has(saved))return [saved];
   try {
-    const saved=localStorage.getItem(poolStorageKey);
-    if(poolOptions.has(saved))return [saved];
     const values=JSON.parse(saved);
     if(Array.isArray(values)){
-      const pools=values.filter(value=>poolOptions.has(value));
-      if(pools.length)return pools;
+      const pools=[...new Set(values.filter(value=>poolOptions.has(value)))];
+      if(pools.length||!values.length)return pools;
     }
   } catch {}
   return ['Ironclad'];
 }
-function cardPoolForRow(row){
-  return row.dataset.searchOnly==='true'?'Other':row.dataset.characterPool;
-}
-
 const typeFilter={filterValues:new Set()};
 const rarityFilter={filterValues:new Set()};
-const energyFilter={filterValues:new Set()};
-const betaFilter={filterValues:new Set()};
+const filterGroups={type:typeFilter,rarity:rarityFilter};
 function setFilterValues(group, values) {
   if(group.filterValues){group.filterValues=new Set(values);return;}
   for (const button of group.querySelectorAll('button')) {
@@ -367,36 +327,11 @@ function selectedValues(group) {
   if(group.filterValues)return new Set(group.filterValues);
   return new Set([...group.querySelectorAll('button[aria-pressed="true"]')].map(button => button.value));
 }
-const synergyToggle=document.getElementById('synergy-toggle');
 const synergyList=document.getElementById('synergy-list');
-const cardList=document.getElementById('card-scroll');
-const synergyEmpty=document.createElement('p');
-synergyEmpty.textContent='所選的 Pool 目前沒有 Synergy Cards。';
-synergyEmpty.setAttribute('role','status');
-synergyList.append(synergyEmpty);
-function showSynergies(show){
-  if(show){
-    const roles=new Set([...selectedValues(characterFilter)].map(pool=>pool.toLowerCase()));
-    for(const group of synergyList.querySelectorAll('.synergy-role-group')){
-      group.closest('.synergy-top20').hidden=roles.size>0&&!roles.has(group.dataset.synergyRole);
-    }
-    synergyEmpty.hidden=!!synergyList.querySelector('.synergy-top20:not([hidden])');
-    synergyList.scrollTop=0;
-  }
-  if(show===!synergyList.hidden)return;
-  if(show){
-    const width=cardList.querySelector('tr:not([hidden]) .downloaded-card-art')?.getBoundingClientRect().width;
-    if(width)synergyList.dataset.cardWidth=width;
-  }
-  synergyToggle.setAttribute('aria-pressed',String(show));
-  synergyList.hidden=!show;
-  cardList.hidden=show;
-}
-synergyToggle.addEventListener('click',()=>{
-  cancelCardSearch();
-  showSynergies(synergyList.hidden);
-  scrollCardListToTop();
-});
+const linkedCard=document.getElementById('linked-card');
+const createSynergyIndex=${require('./card-synergies.cjs').createSynergyIndex.toString()};
+const synergyIndex=createSynergyIndex(synergyList);
+(${require('./wiki-card-tooltip.cjs').toString()})(synergyList);
 characterFilter.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button)return;
@@ -405,113 +340,80 @@ characterFilter.addEventListener('click',event=>{
   else pools.add(button.value);
   cancelCardSearch();
   selectedChoiceSort='default';
+  saveCardSetting('sort',selectedChoiceSort);
   setFilterValues(characterFilter,[...pools]);
-  try {localStorage.setItem(poolStorageKey,JSON.stringify([...pools]));} catch {}
-  filter({keepSynergies:true});
+  saveCardSetting('pool',JSON.stringify([...pools]));
+  filter();
 });
-const compactCardMedia=window.matchMedia('(max-width:1024px), (max-width:1366px) and (hover:none) and (pointer:coarse)');
-const sections=[...document.querySelectorAll('section[data-pool]')];
 search.value='';
-function selectedCardFilters() {
-  return {characters:selectedValues(characterFilter), rarities:selectedValues(rarityFilter), types:selectedValues(typeFilter), energies:selectedValues(energyFilter), betas:selectedValues(betaFilter)};
-}
-function cardMatchesFilters(row, selected) {
-  const {characters, rarities, types, energies, betas}=selected;
-  const baseEnergy=row.dataset.baseEnergy;
-  const energyGroup=baseEnergy||'none';
-  return row.dataset.multiplayer!=='true' && (!characters.size||characters.has(cardPoolForRow(row)))
-    && (!rarities.size||rarities.has(row.dataset.rarity))
-    && (!types.size||types.has(row.dataset.type))
-    && (!betas.size||betas.has(row.dataset.beta))
-    && (!energies.size||energies.has(energyGroup)||(energies.has('X')&&row.dataset.id==='STARDUST'));
-}
-function filter({resetScroll=true,keepSynergies=false}={}) {
-  showSynergies(keepSynergies&&!synergyList.hidden);
-  const queries=cardSearchQueries(),selected=selectedCardFilters();let count=0;
-  const role=[...selected.characters].find(pool=>pool!=='Other'&&pool!=='Colorless');
+function filter() {
+  linkedCard.replaceChildren();
+  const pools=selectedValues(characterFilter);
+  const role=[...pools].find(pool=>pool!=='Other'&&pool!=='Colorless');
   window.updateCardChoiceStats?.(role||'Ironclad');
-  const fields={energy:selected.energies,type:selected.types,rarity:selected.rarities};
+  const fields={type:selectedValues(typeFilter),rarity:selectedValues(rarityFilter)};
   for(const button of document.querySelectorAll('button[data-card-filter-kind]'))button.setAttribute('aria-pressed',String(fields[button.dataset.cardFilterKind].has(button.dataset.cardFilterValue)));
-  for(const section of sections){
-    let found=0;
-    for(const row of section.querySelectorAll('tbody tr')){
-      row.classList.remove('is-selected');
-      row.hidden=!cardMatchesFilters(row,selected)||(queries.length>0&&!cardMatchesSearch(row,queries));
-      if(!row.hidden)found++;
-    }
-    section.hidden=!found;
-    const poolCount=section.querySelector('.grid-pool-count');if(poolCount)poolCount.textContent='('+found+')';
-    count+=found;
-  }
-  document.getElementById('empty').hidden=count!==0;
+  const count=synergyIndex(({dataset})=>
+    (!pools.size||pools.has(dataset.characterPool))&&
+    (!fields.type.size||fields.type.has(dataset.type))&&
+    (!fields.rarity.size||fields.rarity.has(dataset.rarity)),cardSearchQueries(),search.value);
   document.getElementById('card-filter-result').textContent='符合張數 / 總卡片數：'+count+' / ${singlePlayerCount}';
-  if(resetScroll)scrollCardListToTop();
-  document.dispatchEvent(new Event('cardfilterschange'));
+  scrollCardListToTop();
 }
 
 function cardSearchQueries() {
   return [...new Set(search.value.toLowerCase().split(/[\\s、，,+]+/).filter(Boolean))];
-}
-function cardMatchesSearch(row, queries) {
-  const query = search.value.trim().toLowerCase();
-  if (query.length >= 2 && query.startsWith('"') && query.endsWith('"')) {
-    const name = query.slice(1, -1);
-    return [row.dataset.nameEn,row.dataset.nameZh,...[...row.querySelectorAll('.detail-name-en,.detail-name-zh')].map(node => node.textContent.trim().toLowerCase())].includes(name);
-  }
-  return queries.some(value => row.dataset.search.includes(value));
 }
 function searchAllCards() {
   // Never rewrite the input value while typing: doing so cancels native IME composition.
   filter();
 }
 const cancelCardSearch=window.bindSearchInput(search,searchAllCards);
+function searchNoteKeyword(keyword) {
+  const text=keyword.textContent.replace(/\\s+/g,' ').trim();
+  if(!text)return;
+  search.value=text;
+  search.dispatchEvent(new Event('input',{bubbles:true}));
+  search.focus({preventScroll:true});
+}
+document.addEventListener('dblclick',event=>{
+  const keyword=event.target.closest('.synergy-notes b');
+  if(!keyword)return;
+  event.preventDefault();
+  searchNoteKeyword(keyword);
+});
+let lastKeywordTap;
+document.addEventListener('click',event=>{
+  if(event.pointerType!=='touch')return;
+  const keyword=event.target.closest('.synergy-notes b');
+  if(keyword&&lastKeywordTap?.keyword===keyword&&event.timeStamp-lastKeywordTap.time<400){
+    lastKeywordTap=undefined;
+    searchNoteKeyword(keyword);
+    return;
+  }
+  lastKeywordTap=keyword?{keyword,time:event.timeStamp}:undefined;
+});
 function clearCardSearchFilters() {
   cancelCardSearch();
   search.value='';
-  for (const group of [typeFilter, rarityFilter, betaFilter, energyFilter]) setFilterValues(group, []);
+  for (const group of Object.values(filterGroups)) setFilterValues(group, []);
   filter();
 }
 document.querySelector('#tools .search-clear').addEventListener('click',event=>{
   event.stopImmediatePropagation();
   clearCardSearchFilters();
+  for(const kind of Object.keys(filterGroups))saveCardSetting(kind,'');
   search.focus({preventScroll:true});
 },true);
 
-setFilterValues(characterFilter,loadCardPools());
-filter();
-
-
-const eventCardPoolRanks=${JSON.stringify(eventCardPoolRanks)};
-${compareCards.toString()}
-for(const table of document.querySelectorAll('table')){
-  const tbody=table.querySelector('tbody'),section=table.closest('section');
-  const sortSelect=section.querySelector('.mobile-sort-key'),directionButton=section.querySelector('.mobile-sort-direction');
-  let sortKey='rarity',sortDirection=1;
-  function applySort(key,direction){
-    sortKey=key;sortDirection=direction;
-    const rows=[...tbody.rows];
-    const values=row=>({...JSON.parse(row.dataset.sortValues),id:row.dataset.id});
-    rows.sort((a,b)=>compareCards(values(a),values(b),sortKey,sortDirection));
-    tbody.append(...rows);
-    sortSelect.value=sortKey;
-    directionButton.textContent=sortDirection===1?'↑ Asc':'↓ Desc';
-    directionButton.setAttribute('aria-label',sortDirection===1?'Ascending; click to sort descending':'Descending; click to sort ascending');
-    for(const headerButton of table.querySelectorAll('[data-sort]')){
-      const active=headerButton.dataset.sort===sortKey;
-      headerButton.closest('th').setAttribute('aria-sort',active?(sortDirection===1?'ascending':'descending'):'none');
-      headerButton.querySelector('.sort-icon').textContent=active?(sortDirection===1?'↑':'↓'):'↕';
-      const label=headerButton.closest('th').textContent.replace(/[↑↓↕]/g,'').trim();
-      headerButton.setAttribute('aria-label',label+(active?(sortDirection===1?', ascending; click to sort descending':', descending; click to sort ascending'):', click to sort ascending'));
-    }
-  }
-  for(const button of table.querySelectorAll('[data-sort]'))button.addEventListener('click',()=>applySort(button.dataset.sort,sortKey===button.dataset.sort?-sortDirection:1));
-  sortSelect.addEventListener('change',()=>applySort(sortSelect.value,1));
-  directionButton.addEventListener('click',()=>applySort(sortKey,-sortDirection));
-}
-let selectedChoiceSort='default';
-const originalChoiceRows=new Map(sections.map(section=>[section,[...section.querySelector('tbody').rows]]));
+const savedChoiceSort=readCardSetting('sort');
+let selectedChoiceSort=savedChoiceSort&&synergyList.querySelector('button[data-choice-sort="'+CSS.escape(savedChoiceSort)+'"]')
+  ?savedChoiceSort:'default';
+let appliedChoiceSort='default';
 function applyChoiceSort(){
   const choiceSortValue=selectedChoiceSort;
+  if(choiceSortValue==='default'&&appliedChoiceSort==='default')return;
+  appliedChoiceSort=choiceSortValue;
   for(const button of document.querySelectorAll('.card-choice-stats button[data-choice-sort]')){
     const active=button.dataset.choiceSort===choiceSortValue;
     button.setAttribute('aria-pressed',String(active));
@@ -523,81 +425,93 @@ function applyChoiceSort(){
   for(const cell of document.querySelectorAll('.card-choice-stats [role=cell][data-stat]')){
     cell.classList.toggle('choice-sort-selected-cell',cell.dataset.stat===choiceSortStat&&(!selectedAct||cell.dataset.act===selectedAct));
   }
-  if(choiceSortValue==='default'){
-    for(const [section,rows] of originalChoiceRows)section.querySelector('tbody').append(...rows);
-    return;
-  }
   const [metric,act]=choiceSortValue.split('-');
   const value=row=>{
     const cell=row.querySelector('.card-choice-stats [role=cell][data-stat="'+metric+'"]'+(act?'[data-act="'+act+'"]':''));
     const raw=cell?.getAttribute('data-rate');
     return raw===null||raw===undefined?null:Number(raw);
   };
-  for(const section of sections){
-    const tbody=section.querySelector('tbody');
-    const rows=[...tbody.rows];
+  for(const group of synergyList.querySelectorAll('.synergy-role-group')){
+    const rows=[...group.querySelectorAll('.synergy-entry')].sort((a,b)=>a.dataset.defaultOrder-b.dataset.defaultOrder);
+    if(choiceSortValue==='default'){
+      group.append(...rows);
+      continue;
+    }
     const rates=new Map(rows.map(row=>[row,value(row)]));
+    if([...rates.values()].every(rate=>rate===null)){
+      group.append(...rows);
+      continue;
+    }
     rows.sort((a,b)=>{
       const av=rates.get(a),bv=rates.get(b);
       if(av===null&&bv!==null)return 1;
       if(bv===null&&av!==null)return -1;
       if(av!==null&&bv!==null&&av!==bv)return bv-av;
-      const name=row=>row.querySelector('[data-card-name-en]')?.dataset.cardNameEn||row.dataset.id;
-      return name(a).localeCompare(name(b),'en')||a.dataset.id.localeCompare(b.dataset.id);
+      return a.dataset.cardNameEn.localeCompare(b.dataset.cardNameEn,'en')||a.dataset.synergyId.localeCompare(b.dataset.synergyId);
     });
-    tbody.append(...rows);
+    group.append(...rows);
   }
 }
 function scrollCardListToTop(){
  window.scrollSitePageToTop?.();
  window.scrollTo({top:0,left:0,behavior:'instant'});
- document.getElementById('card-scroll').scrollTo({top:0,left:0,behavior:'instant'});
  document.dispatchEvent(new Event('cardlistreset'));
 }
-function toggleChoiceSort(value){selectedChoiceSort=selectedChoiceSort===value?'default':value;applyChoiceSort();scrollCardListToTop();}
+function toggleChoiceSort(value){
+  selectedChoiceSort=selectedChoiceSort===value?'default':value;
+  saveCardSetting('sort',selectedChoiceSort);
+  applyChoiceSort();
+  scrollCardListToTop();
+}
 document.addEventListener('click',event=>{
  const button=event.target.closest('button[data-card-filter-kind]');if(!button)return;
- event.preventDefault();const group={energy:energyFilter,type:typeFilter,rarity:rarityFilter}[button.dataset.cardFilterKind];
- if(!group)return;const value=button.dataset.cardFilterValue;
- setFilterValues(group,selectedValues(group).has(value)?[]:[value]);filter();
+ event.preventDefault();
+ const {cardFilterKind:kind,cardFilterValue:value}=button.dataset;
+ const group=filterGroups[kind];
+ if(!group)return;
+ const selected=selectedValues(group).has(value)?[]:[value];
+ setFilterValues(group,selected);
+ saveCardSetting(kind,selected[0]||'');
+ filter();
 });
 document.addEventListener('click',event=>{const button=event.target.closest('.card-choice-stats button[data-choice-sort]');if(!button)return;event.preventDefault();toggleChoiceSort(button.dataset.choiceSort);});
+setFilterValues(characterFilter,loadCardPools());
+for(const [kind,group] of Object.entries(filterGroups)){
+  const saved=readCardSetting(kind);
+  const buttons=document.querySelectorAll('#card-filter-'+kind+' button');
+  if([...buttons].some(button=>button.dataset.cardFilterValue===saved))setFilterValues(group,[saved]);
+}
+filter();
 applyChoiceSort();
 const siteHeader=document.querySelector('.site-header');
 function updateSiteHeaderHeight(){document.documentElement.style.setProperty('--site-header-height',siteHeader.getBoundingClientRect().height+'px');}
 new ResizeObserver(updateSiteHeaderHeight).observe(siteHeader);updateSiteHeaderHeight();
-window.updateCardPreviewBounds=()=>{
- const tools=(document.querySelector('.card-preview-tools-home')||document.getElementById('tools')).getBoundingClientRect();
- const root=document.documentElement;
- root.style.setProperty('--card-overlay-top',Math.max(0,Math.min(tools.bottom,innerHeight-80))+'px');
- root.style.setProperty('--card-overlay-left',tools.left+'px');
- root.style.setProperty('--card-overlay-width',tools.width+'px');
-};
-const cardBoundsObserver=new ResizeObserver(window.updateCardPreviewBounds);
-cardBoundsObserver.observe(document.getElementById('tools'));cardBoundsObserver.observe(document.getElementById('main-content'));
-window.addEventListener('resize',window.updateCardPreviewBounds);document.addEventListener('scroll',window.updateCardPreviewBounds,true);window.updateCardPreviewBounds();
-const compactView=window.matchMedia('(max-width: 1799px)');
-function updateSortFocus(){for(const button of document.querySelectorAll('.sort-button')){if(compactView.matches)button.setAttribute('tabindex','-1');else button.removeAttribute('tabindex');}}
-compactView.addEventListener('change',updateSortFocus);updateSortFocus();
-
-function selectCardRow(row){for(const current of document.querySelectorAll('.card-scroll tbody tr.is-selected'))current.classList.remove('is-selected');row.classList.add('is-selected');}
-function scrollToCard(row){const area=document.getElementById('card-scroll'),head=row.closest('table').querySelector('thead'),pageScroll=getComputedStyle(area).overflowY==='visible';const headerHeight=pageScroll?document.querySelector('.site-header').getBoundingClientRect().height+(compactView.matches?0:head.getBoundingClientRect().height):compactView.matches?0:head.getBoundingClientRect().height;row.style.scrollMarginTop=(headerHeight+12)+'px';if(pageScroll){row.scrollIntoView({block:'start',behavior:'instant'});return;}const top=area.scrollTop+row.getBoundingClientRect().top-area.getBoundingClientRect().top-headerHeight-12;area.scrollTo({top:Math.max(0,top),behavior:'instant'});}
-function revealLinkedCard(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}if(!id.startsWith('card-'))return;const row=document.getElementById(id);if(!row)return;const section=row.closest('section[data-pool]');if(!section)return;const pools=selectedValues(characterFilter);pools.add(cardPoolForRow(row));setFilterValues(characterFilter,[...pools]);search.value='';setFilterValues(rarityFilter,[]);setFilterValues(typeFilter,[]);setFilterValues(energyFilter,[]);setFilterValues(betaFilter,[]);filter();selectCardRow(row);requestAnimationFrame(()=>scrollToCard(row));}
-window.addEventListener('hashchange',revealLinkedCard);revealLinkedCard();
-
-
-
-
+function revealLinkedCard(){
+  let id;
+  try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+  linkedCard.replaceChildren();
+  if(!id.startsWith('card-'))return;
+  const reference=document.getElementById('reference-'+id.slice(5));
+  if(reference)linkedCard.append(reference.content.cloneNode(true));
+  const target=document.getElementById(id);
+  const entry=target?.closest('.synergy-entry');
+  if(!entry)return;
+  if(entry.hidden){
+    const pools=selectedValues(characterFilter);
+    if(pools.size)pools.add(entry.dataset.characterPool);
+    setFilterValues(characterFilter,[...pools]);
+    clearCardSearchFilters();
+  }
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+}
+window.addEventListener('hashchange',revealLinkedCard);
+revealLinkedCard();
 </script></body></html>`;
 const {setupStats,formatStats}=require('./spirenet-choice-stats.cjs');
 const choiceStatsRuntime='<script>('+setupStats.toString()+')('+JSON.stringify(require('../../data/cards/spirenet-choice-stats.json')).replace(/</g,'\\u003c')+','+formatStats.toString()+');</script>';
-const synergyRuntime='<script>('+require('./card-synergies.cjs').setupSynergies.toString()+')();</script>';
-const compactScriptVersion=require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/cards/compact-cards.js')).digest('hex').slice(0,12);
-require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>',choiceStatsRuntime+synergyRuntime+'<script src="assets/cards/search-controls.js"></script><script src="assets/cards/compact-cards.js?v='+compactScriptVersion+'"></script></body>'));
+require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>',choiceStatsRuntime+'<script src="assets/cards/search-controls.js"></script></body>'));
 const manifest={source:'https://slaythespire2.net/card',chineseSource:chineseSource.source,retrievedDate:chineseSource.retrievedDate,version:chineseSource.version,balanceUpdate:chineseSource.balanceUpdate,tierSource:tierSource.source,tierRetrievedDate:tierSource.retrievedDate,total:cards.length,categories:Object.fromEntries(categories.map((p,i)=>[p,expected[i]])),cards:groups.flatMap(pool=>cards.filter(c=>group(c)===pool).sort((a,b)=>compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)})).map(c=>({id:c.id,name:c.name,nameZh:chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases?{aliases:chineseCards.get(c.id).aliases}:{}),...(chineseCards.get(c.id).notes?{notes:chineseCards.get(c.id).notes}:{}),...(c.availability?{availability:c.availability}:{}),...(require('./multiplayer-card.cjs')(c)?{multiplayerOnly:true,multiplayerLabel:'多人遊戲卡牌'}:{}),...(c.canGenerateInCombat!==undefined?{canGenerateInCombat:c.canGenerateInCombat}:{}),category:category(c),originalPool:c.pool,type:c.type,rarity:c.rarity,rarityZh:rarityLabels[c.rarity],tier:tiers.get(c.id)||null,effect:{base:chineseCards.get(c.id).descBase,upgraded:canUpgrade(c)?chineseCards.get(c.id).descUpgraded:null},energy:c.energy??null,starCost:c.starCost??null,upgrade:c.upgrade??null,builds:(buildsByCard[c.id]||[]).map(b=>({...b,sourceUrl:b.url,url:localBuildUrl(b)})),url:c.sourceZh||'https://slaythespire2.net/zh-TW/card/'+c.slug})))};
 fs.writeFileSync('data/cards/cards.json',JSON.stringify(manifest,null,2));
-assert.equal((html.match(/<tr id="card-[^"]+" role="row" data-name=/g)||[]).length,cards.length);
-assert.equal((html.match(/<section data-pool=/g)||[]).length,groups.length);
 console.log(JSON.stringify({total:cards.length,categories:manifest.categories,htmlBytes:Buffer.byteLength(html)},null,2));
 
-require('./build-card1.cjs')({output:'cards'});
+require('./build-card1.cjs')({output:'cards',groups:catalogGroups});

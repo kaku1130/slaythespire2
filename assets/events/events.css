@@ -1138,36 +1138,30 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number {grid-area:1/1;position:relative;color:#fff;font:900 30px/1 Georgia,"Times New Roman",serif;-webkit-text-stroke:1px #25232c;paint-order:stroke fill;text-shadow:0 2px 2px #000,1px 0 #25232c,-1px 0 #25232c}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number-upgraded {color:#7fff00}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-facts,.card-upgrade-info) {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {container:catalog-card / inline-size;--card-name-size:28px;--card-gap:4px}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-facts {display:grid;grid-template-columns:minmax(0,1fr) clamp(44px,24%,64px) minmax(0,1fr);gap:4px;margin-top:-4cqi}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts>div {display:grid;place-items:center;min-width:0;padding:1px 3px}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dt {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dd {display:flex;align-items:center;justify-content:center;gap:5px;min-height:32px;margin:0;font-weight:700}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts img {display:block;object-fit:contain}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dd:is([data-fact-rarity],[data-fact-type]) {line-height:32px;white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dd[data-fact-type] {justify-self:start}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dd[data-fact-rarity] {justify-self:end}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts:has([data-fact-rarity="Uncommon"]) dd {font-size:min(1em,4.6cqi);letter-spacing:-.025em}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Attack"] {color:#ff6568}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Skill"] {color:#05df72}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Power"] {color:#efc851}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Curse"] {color:#cf8098}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Status"] {color:#aab6c4}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Quest"] {color:#c8ab79}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Starter"] {color:#b9c2cc}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Common"] {color:#05df72}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Uncommon"] {color:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Rare"] {color:#efc851}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Ancient"] {color:#c5a2e8}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Shop"] {color:#b08968}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Event"] {color:#6ac1b4}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="None"] {color:#b9c2cc}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Basic"] {color:#b9c2cc}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Curse"] {color:#cf8098}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Quest"] {color:#c8ab79}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Status"] {color:#aab6c4}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Token"] {color:#84cfd7}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-facts {display:block;margin:0 0 6px;text-align:center;font:700 16px/2 var(--synergy-text-font)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts dt {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts dd {margin:0;text-align:center;font:inherit}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Attack"] {color:#ff6568}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Skill"] {color:#05df72}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Power"] {color:#efc851}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Curse"] {color:#cf8098}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Status"] {color:#aab6c4}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Quest"] {color:#c8ab79}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Starter"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Common"] {--card-name-color:#05df72}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Uncommon"] {--card-name-color:#88bcec}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Rare"] {--card-name-color:#efc851}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Ancient"] {--card-name-color:#c5a2e8}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Shop"] {--card-name-color:#b08968}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Event"] {--card-name-color:#6ac1b4}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="None"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Basic"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Curse"] {--card-name-color:#cf8098}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Quest"] {--card-name-color:#c8ab79}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Status"] {--card-name-color:#aab6c4}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Token"] {--card-name-color:#84cfd7}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info {padding:0 8px 10px;color:#cbd5df;font-weight:700;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info>h3 {display:block;margin:10px 0 0;color:#7fff00;font:700 22px/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info>h3>.downloaded-card-source {color:inherit;font:inherit;text-decoration:none}
@@ -1179,9 +1173,27 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .effect-cost.reduced {color:#7fff00}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .effect-cost img.energy-resource-icon {display:inline-block;width:1em!important;height:1em!important;margin:0 0 0 3px!important;vertical-align:-.125em;object-fit:contain}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info p[hidden] {display:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-synergy-link {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;max-width:90%;margin-top:auto;padding:6px 18px;border:1px solid #466783;border-radius:9px;background:#192c3d;color:#bde2ff;font:700 16px/1.4 Arial,sans-serif;text-decoration:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-synergy-link:is(:hover,:focus-visible) {background:#233f56;border-color:#88bcec;color:#fff}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-synergy-link:focus-visible {outline:2px solid #88bcec;outline-offset:2px}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-wiki {display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin:0 0 16px;padding:12px;border:1px solid color-mix(in srgb,var(--synergy-role-color) 40%,#354454);border-left:4px solid var(--synergy-role-color);border-radius:8px;background:color-mix(in srgb,var(--synergy-role-color) 12%,#0d131a);font:700 clamp(26px,2.4vw,34px)/1.35 Arial,"Microsoft JhengHei",sans-serif;color:#f0f4f8;--site-button-height:auto;flex:none;gap:6px;width:90%;min-height:42px;margin:auto 0 0;padding:8px clamp(6px,3cqi,12px);font-size:clamp(13px,6cqi,18px);cursor:pointer}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-wiki img {display:block;flex:none;width:clamp(18px,9cqi,24px);height:auto;object-fit:contain}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-wiki:is(:hover,:focus-visible) {border-color:var(--synergy-role-color);filter:brightness(1.15)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-wiki:focus-visible {outline:2px solid var(--synergy-role-color);outline-offset:2px}
+html body main#main-content#main-content #synergy-list .synergy-entry .card-wiki-body {padding:0 2px;text-align:left}
+html body main#main-content#main-content #synergy-list .synergy-entry .card-wiki-body [hidden] {display:none!important}
+html body main#main-content#main-content #synergy-list .synergy-entry :is(h4,h5) {display:block;margin:16px 0 6px;padding:0;color:#f0f4f8;font:700 22px/1.4 var(--synergy-text-font);text-align:left}
+html body main#main-content#main-content #synergy-list .synergy-entry h5 {margin-top:10px;color:var(--synergy-role-color);font-size:20px}
+html body main#main-content#main-content #synergy-list .synergy-entry :is(ul,p) {display:block;margin:4px 0 0;padding:0;text-align:left;font:inherit;color:inherit}
+html body main#main-content#main-content #synergy-list .synergy-entry ul {list-style:disc;padding-inline-start:1.1em}
+html body main#main-content#main-content #synergy-list .synergy-entry ul ul {list-style:circle}
+html body main#main-content#main-content #synergy-list .synergy-entry li {display:list-item;margin:4px 0;padding:0}
+html body main#main-content#main-content #synergy-list .synergy-entry li::marker {color:var(--synergy-role-color)}
+html body main#main-content#main-content #synergy-list .synergy-entry b {color:#efc851;font-weight:600}
+html body main#main-content#main-content #synergy-list .synergy-entry strong {color:#f0f4f8}
+html body main#main-content#main-content #synergy-list .synergy-entry .energy-resource-icon {vertical-align:-.15em;object-fit:contain}
+html body main#main-content#main-content #synergy-list .synergy-entry a {font-weight:600;color:#88cafa;text-decoration:none}
+html body main#main-content#main-content #synergy-list .synergy-entry a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+html body main#main-content#main-content #synergy-list .synergy-entry .wiki-values>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0;text-align:center;border-bottom:1px solid #293a4c;font-size:16px}
+html body main#main-content#main-content #synergy-list .synergy-entry .wiki-values>div:first-child {font-weight:700;color:#88bcec}
+html body main#main-content#main-content #synergy-list .synergy-entry .wiki-empty {margin-top:12px}
 .card-beta-status {--beta-color:#008fbb;box-sizing:border-box;min-width:0;max-width:100%;margin:12px 0;color:#cbd5df;text-align:left;font:18px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
 .card-beta-status.beta-added {--beta-color:#388d00}
 .card-beta-status .card-beta-label {display:table;padding:2px 12px;border-radius:9px 9px 0 0;background:var(--beta-color);color:#fff;font-weight:700;text-decoration:none;line-height:1.5}
@@ -1213,35 +1225,38 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:90%;max-width:90%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(13px,6.2cqw,20px);font-variant-numeric:tabular-nums}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-row {grid-template-columns:repeat(6,minmax(0,1fr));font-size:clamp(12px,5cqw,18px)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-header img {display:block;width:28px;height:28px;max-height:28px;margin:0;padding:0;object-fit:contain;cursor:inherit}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values {border-top:1px solid #41535d66}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=picked] {--choice-accent:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=upgraded] {--choice-accent:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:700;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:min(1em,5.6cqw)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-sort:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:90%;max-width:90%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(13px,6.2cqw,20px);font-variant-numeric:tabular-nums}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row>* {min-width:0;white-space:nowrap}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-row {grid-template-columns:repeat(6,minmax(0,1fr));font-size:clamp(12px,5cqw,18px)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header img {display:block;width:28px;height:28px;max-height:28px;margin:0;padding:0;object-fit:contain;cursor:inherit}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values {border-top:1px solid #41535d66}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta [data-stat=picked] {--choice-accent:#88bcec}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta [data-stat=upgraded] {--choice-accent:#7fff00}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:700;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:min(1em,5.6cqw)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
 /* Compare only the three Act pick rates; the double-width smith cell shows count and priority rate. */
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-upgrade-info,.card-choice-stats) {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:clamp(12px,6cqi,16px)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>:is(.card-facts,.card-choice-stats) {font-family:var(--synergy-text-font)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-choice-stats {width:100%;max-width:100%;margin:0;font-size:clamp(13px,5.4cqi,18px)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-sort-selected-cell {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);border-radius:4px}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {font-size:clamp(12px,6cqi,16px)}
 @container catalog-card (min-width:262px) {
- html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:14px}
+ html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {font-size:14px}
 }
 @container catalog-card (min-width:310px) {
- html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:16px}
+ html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {font-size:16px}
 }
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-choice-stats:not(.colorless-choice-stats) .choice-stats-row,
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-choice-stats .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:inherit}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-choice-stats:not(.colorless-choice-stats) .choice-stats-row,
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-choice-stats .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:inherit}
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--card-gap);box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
@@ -2287,36 +2302,30 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number {grid-area:1/1;position:relative;color:#fff;font:900 30px/1 Georgia,"Times New Roman",serif;-webkit-text-stroke:1px #25232c;paint-order:stroke fill;text-shadow:0 2px 2px #000,1px 0 #25232c,-1px 0 #25232c}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout] .detail-cost-orb>.detail-cost-number-upgraded {color:#7fff00}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-facts,.card-upgrade-info) {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {container:catalog-card / inline-size;--card-name-size:28px;--card-gap:4px}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-facts {display:grid;grid-template-columns:minmax(0,1fr) clamp(44px,24%,64px) minmax(0,1fr);gap:4px;margin-top:-4cqi}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts>div {display:grid;place-items:center;min-width:0;padding:1px 3px}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dt {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dd {display:flex;align-items:center;justify-content:center;gap:5px;min-height:32px;margin:0;font-weight:700}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts img {display:block;object-fit:contain}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dd:is([data-fact-rarity],[data-fact-type]) {line-height:32px;white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dd[data-fact-type] {justify-self:start}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts dd[data-fact-rarity] {justify-self:end}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts:has([data-fact-rarity="Uncommon"]) dd {font-size:min(1em,4.6cqi);letter-spacing:-.025em}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Attack"] {color:#ff6568}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Skill"] {color:#05df72}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Power"] {color:#efc851}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Curse"] {color:#cf8098}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Status"] {color:#aab6c4}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-type="Quest"] {color:#c8ab79}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Starter"] {color:#b9c2cc}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Common"] {color:#05df72}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Uncommon"] {color:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Rare"] {color:#efc851}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Ancient"] {color:#c5a2e8}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Shop"] {color:#b08968}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Event"] {color:#6ac1b4}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="None"] {color:#b9c2cc}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Basic"] {color:#b9c2cc}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Curse"] {color:#cf8098}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Quest"] {color:#c8ab79}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Status"] {color:#aab6c4}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-facts [data-fact-rarity="Token"] {color:#84cfd7}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-facts {display:block;margin:0 0 6px;text-align:center;font:700 16px/2 var(--synergy-text-font)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts dt {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts dd {margin:0;text-align:center;font:inherit}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Attack"] {color:#ff6568}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Skill"] {color:#05df72}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Power"] {color:#efc851}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Curse"] {color:#cf8098}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Status"] {color:#aab6c4}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-facts [data-fact-type="Quest"] {color:#c8ab79}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Starter"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Common"] {--card-name-color:#05df72}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Uncommon"] {--card-name-color:#88bcec}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Rare"] {--card-name-color:#efc851}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Ancient"] {--card-name-color:#c5a2e8}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Shop"] {--card-name-color:#b08968}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Event"] {--card-name-color:#6ac1b4}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="None"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Basic"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Curse"] {--card-name-color:#cf8098}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Quest"] {--card-name-color:#c8ab79}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Status"] {--card-name-color:#aab6c4}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Token"] {--card-name-color:#84cfd7}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info {padding:0 8px 10px;color:#cbd5df;font-weight:700;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info>h3 {display:block;margin:10px 0 0;color:#7fff00;font:700 22px/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info>h3>.downloaded-card-source {color:inherit;font:inherit;text-decoration:none}
@@ -2328,9 +2337,27 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .effect-cost.reduced {color:#7fff00}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .effect-cost img.energy-resource-icon {display:inline-block;width:1em!important;height:1em!important;margin:0 0 0 3px!important;vertical-align:-.125em;object-fit:contain}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info p[hidden] {display:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-synergy-link {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;max-width:90%;margin-top:auto;padding:6px 18px;border:1px solid #466783;border-radius:9px;background:#192c3d;color:#bde2ff;font:700 16px/1.4 Arial,sans-serif;text-decoration:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-synergy-link:is(:hover,:focus-visible) {background:#233f56;border-color:#88bcec;color:#fff}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-synergy-link:focus-visible {outline:2px solid #88bcec;outline-offset:2px}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-wiki {display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin:0 0 16px;padding:12px;border:1px solid color-mix(in srgb,var(--synergy-role-color) 40%,#354454);border-left:4px solid var(--synergy-role-color);border-radius:8px;background:color-mix(in srgb,var(--synergy-role-color) 12%,#0d131a);font:700 clamp(26px,2.4vw,34px)/1.35 Arial,"Microsoft JhengHei",sans-serif;color:#f0f4f8;--site-button-height:auto;flex:none;gap:6px;width:90%;min-height:42px;margin:auto 0 0;padding:8px clamp(6px,3cqi,12px);font-size:clamp(13px,6cqi,18px);cursor:pointer}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-wiki img {display:block;flex:none;width:clamp(18px,9cqi,24px);height:auto;object-fit:contain}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-wiki:is(:hover,:focus-visible) {border-color:var(--synergy-role-color);filter:brightness(1.15)}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-wiki:focus-visible {outline:2px solid var(--synergy-role-color);outline-offset:2px}
+html body main#main-content#main-content #synergy-list .synergy-entry .card-wiki-body {padding:0 2px;text-align:left}
+html body main#main-content#main-content #synergy-list .synergy-entry .card-wiki-body [hidden] {display:none!important}
+html body main#main-content#main-content #synergy-list .synergy-entry :is(h4,h5) {display:block;margin:16px 0 6px;padding:0;color:#f0f4f8;font:700 22px/1.4 var(--synergy-text-font);text-align:left}
+html body main#main-content#main-content #synergy-list .synergy-entry h5 {margin-top:10px;color:var(--synergy-role-color);font-size:20px}
+html body main#main-content#main-content #synergy-list .synergy-entry :is(ul,p) {display:block;margin:4px 0 0;padding:0;text-align:left;font:inherit;color:inherit}
+html body main#main-content#main-content #synergy-list .synergy-entry ul {list-style:disc;padding-inline-start:1.1em}
+html body main#main-content#main-content #synergy-list .synergy-entry ul ul {list-style:circle}
+html body main#main-content#main-content #synergy-list .synergy-entry li {display:list-item;margin:4px 0;padding:0}
+html body main#main-content#main-content #synergy-list .synergy-entry li::marker {color:var(--synergy-role-color)}
+html body main#main-content#main-content #synergy-list .synergy-entry b {color:#efc851;font-weight:600}
+html body main#main-content#main-content #synergy-list .synergy-entry strong {color:#f0f4f8}
+html body main#main-content#main-content #synergy-list .synergy-entry .energy-resource-icon {vertical-align:-.15em;object-fit:contain}
+html body main#main-content#main-content #synergy-list .synergy-entry a {font-weight:600;color:#88cafa;text-decoration:none}
+html body main#main-content#main-content #synergy-list .synergy-entry a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+html body main#main-content#main-content #synergy-list .synergy-entry .wiki-values>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0;text-align:center;border-bottom:1px solid #293a4c;font-size:16px}
+html body main#main-content#main-content #synergy-list .synergy-entry .wiki-values>div:first-child {font-weight:700;color:#88bcec}
+html body main#main-content#main-content #synergy-list .synergy-entry .wiki-empty {margin-top:12px}
 .card-beta-status {--beta-color:#008fbb;box-sizing:border-box;min-width:0;max-width:100%;margin:12px 0;color:#cbd5df;text-align:left;font:18px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
 .card-beta-status.beta-added {--beta-color:#388d00}
 .card-beta-status .card-beta-label {display:table;padding:2px 12px;border-radius:9px 9px 0 0;background:var(--beta-color);color:#fff;font-weight:700;text-decoration:none;line-height:1.5}
@@ -2362,35 +2389,38 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:90%;max-width:90%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(13px,6.2cqw,20px);font-variant-numeric:tabular-nums}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-row>* {min-width:0;white-space:nowrap}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-row {grid-template-columns:repeat(6,minmax(0,1fr));font-size:clamp(12px,5cqw,18px)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-header img {display:block;width:28px;height:28px;max-height:28px;margin:0;padding:0;object-fit:contain;cursor:inherit}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values {border-top:1px solid #41535d66}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=picked] {--choice-accent:#88bcec}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] [data-stat=upgraded] {--choice-accent:#7fff00}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:700;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:min(1em,5.6cqw)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-sort:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:90%;max-width:90%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(13px,6.2cqw,20px);font-variant-numeric:tabular-nums}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row>* {min-width:0;white-space:nowrap}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-row {grid-template-columns:repeat(6,minmax(0,1fr));font-size:clamp(12px,5cqw,18px)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header img {display:block;width:28px;height:28px;max-height:28px;margin:0;padding:0;object-fit:contain;cursor:inherit}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values {border-top:1px solid #41535d66}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta [data-stat=picked] {--choice-accent:#88bcec}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta [data-stat=upgraded] {--choice-accent:#7fff00}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-heading-icon {display:inline-flex;align-items:center;justify-content:center;font-size:1.1em;line-height:1}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:700;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:min(1em,5.6cqw)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
 /* Compare only the three Act pick rates; the double-width smith cell shows count and priority rate. */
 
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-upgrade-info,.card-choice-stats) {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:clamp(12px,6cqi,16px)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>:is(.card-facts,.card-choice-stats) {font-family:var(--synergy-text-font)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-choice-stats {width:100%;max-width:100%;margin:0;font-size:clamp(13px,5.4cqi,18px)}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-sort-selected-cell {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);border-radius:4px}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
+html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {font-size:clamp(12px,6cqi,16px)}
 @container catalog-card (min-width:262px) {
- html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:14px}
+ html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {font-size:14px}
 }
 @container catalog-card (min-width:310px) {
- html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:16px}
+ html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {font-size:16px}
 }
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-choice-stats:not(.colorless-choice-stats) .choice-stats-row,
-html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-choice-stats .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:inherit}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-choice-stats:not(.colorless-choice-stats) .choice-stats-row,
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .card-choice-stats .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:inherit}
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--card-gap);box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}

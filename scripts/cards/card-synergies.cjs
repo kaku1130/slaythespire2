@@ -1,100 +1,154 @@
-const snapshot=require('../../data/cards/spirenet-synergy-pairs.json');
-const names=require('./card-display-names.cjs');
-const roles=['ironclad','silent','regent','necrobinder','defect','fool'];
-const poolColors=require('./pool-colors.cjs');
-const cards=new Map(require('../../data/cards/cards-source.json').map(card=>[card.id,card]));
-const colors={...require('./rarity-text-colors.cjs'),Basic:'#b9c2cc',Uncommon:'#4f9bd9',Curse:'#cf8098',Status:'#aab6c4',Quest:'#6ac1b4',Token:'#aab6c4'};
+const images=require('../../data/cards/downloaded-card-images.json').cards;
+const wiki=require('./card-wiki-sections.cjs');
+const wikiLink=require('./wiki-card-link.cjs');
+const searchText=require('./card-search-text.cjs');
+const searchOnly=require('./search-only-cards.cjs');
+const choiceStats=require('./render-choice-stats.cjs');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const notes=require('../../data/cards/synergy-notes-zh-TW.json');
-function cardButton(id){
-  const card=cards.get(id),name=names.get(id);
-  const title=encodeURIComponent(card.name.replaceAll(' ','_')).replaceAll("'","%27");
-  const url='https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:'+title;
-  return '<a href="'+url+'" class="card-synergy-link" target="_blank" rel="noopener noreferrer" data-synergy-card="'+esc(id)+'" data-rarity="'+esc(card.rarity)+'" style="--synergy-color:'+colors[card.rarity]+'" aria-label="在新分頁開啟 Wiki：'+esc(name)+'">'+esc(name)+'</a>';
-}
-function renderPair(role,pair){
-  const key=pair.cardIds.join('|');
-  const note=notes[role]?.[key]||notes[role]?.[pair.cardIds.slice().reverse().join('|')];
-  if(!note)throw Error('Missing synergy note: '+role+' '+key);
-  return '<li data-synergy-rank="'+pair.rank+'" data-synergy-cards="'+esc(key)+'">'+
-    '<span class="synergy-rank" aria-hidden="true">'+pair.rank+'.</span><span class="synergy-pair-zh">'+
-    pair.cardIds.map(cardButton).join('<span class="synergy-plus">＋</span>')+'</span>'+
-    '<span class="synergy-note" data-no-autolink>'+esc(note)+'</span></li>';
-}
-function renderTop20(role){
-  const id='card-synergy-'+role+'-title',data=snapshot.roles[role];
-  if(!data)throw Error('Missing synergy pairs: '+role);
-  return '<div class="synergy-top20"><section class="synergy-role-group" lang="zh-Hant" data-synergy-role="'+role+'" aria-labelledby="'+id+'">'+
-    '<h2 id="'+id+'" lang="en"><img class="synergy-role-icon" src="assets/cards/icons/'+role+'.webp" alt="" width="28" height="28"><span>'+role.charAt(0).toUpperCase()+role.slice(1)+' Synergy Cards</span></h2>'+
-    '<ol data-synergy-role="'+role+'" data-source="'+esc(data.source)+'">'+data.pairs.map(pair=>renderPair(role,pair)).join('')+'</ol></section></div>';
-}
-function setupSynergies(){
- const hideCardTooltip=(()=>{
-  const tooltip=document.createElement('div');tooltip.id='synergy-card-tooltip';tooltip.setAttribute('role','tooltip');tooltip.setAttribute('popover','manual');tooltip.hidden=true;
-  const image=document.createElement('img');tooltip.append(image);document.body.append(tooltip);
-  let trigger=null,describedBy=null;
-  function hide(){if(tooltip.hidePopover&&tooltip.matches(':popover-open'))tooltip.hidePopover();tooltip.hidden=true;delete tooltip.dataset.open;if(trigger){if(describedBy===null)trigger.removeAttribute('aria-describedby');else trigger.setAttribute('aria-describedby',describedBy);}trigger=null;}
-  function show(button){
-   const source=document.getElementById('card-'+button.dataset.synergyCard)?.querySelector('.downloaded-card-image:not([hidden])');if(!source)return;
-   if(trigger!==button)hide();
-   const host=document.body;
-   if(tooltip.parentElement!==host){hide();host.prepend(tooltip);}
-   if(!trigger){trigger=button;describedBy=button.getAttribute('aria-describedby');}
-   const bounds=button.getBoundingClientRect(),menu=document.getElementById('tools').getBoundingClientRect();
-   const topEdge=Math.max(12,Math.min(menu.bottom+8,innerHeight-80));
-   const listWidth=source.getBoundingClientRect().width||Number(document.getElementById('synergy-list').dataset.cardWidth)||280;
-   const ratio=source.naturalWidth/source.naturalHeight||512/654,width=Math.min(listWidth,innerWidth-24,Math.max(60,innerHeight-topEdge-12)*ratio),height=width/ratio;
-   let left=bounds.right+12;if(left+width>innerWidth-12)left=bounds.left-width-12;left=Math.max(12,Math.min(left,innerWidth-width-12));
-   const top=Math.max(topEdge,Math.min(bounds.top+(bounds.height-height)/2,innerHeight-height-12));
-   image.src=source.currentSrc||source.src;image.alt=source.alt;
-   tooltip.style.left=left+'px';tooltip.style.top=top+'px';tooltip.style.width=width+'px';tooltip.style.height=height+'px';tooltip.hidden=false;tooltip.dataset.open='true';
-   button.setAttribute('aria-describedby',tooltip.id);if(tooltip.showPopover&&!tooltip.matches(':popover-open'))tooltip.showPopover();
+const external='target="_blank" rel="noopener noreferrer"';
+
+function renderEntry(card,pool,order){
+  const image=images[card.id];
+  const url=wikiLink(card);
+  const variants=image.variants||[];
+  const title='<h2 aria-label="'+esc([card.character,card.name,card.nameZh,card.rarity].join(' · '))+'">'+
+    '<img src="'+esc(card.characterIcon)+'" alt="'+esc(card.character)+'" width="32" height="32" loading="lazy">'+
+    '<span lang="en">'+esc(card.name)+'</span><span lang="zh-Hant">'+esc(card.nameZh)+'</span></h2>';
+  const stats=choiceStats(card);
+  const meta=stats?'<div class="synergy-meta">'+stats+'</div>':'';
+  const credit='<a class="synergy-wiki-link" href="'+esc(url)+'" '+external+' aria-label="'+esc(card.nameZh)+' · wiki.gg">wiki.gg</a>';
+  function layout(art,notes,last){
+    const source=art.source||require('./card-source-link.cjs')(card);
+    const pictures=['base','upgraded'].map(version=>{
+      if(!art[version]||(version==='upgraded'&&card.effect.upgraded===null))return '';
+      const revision=image[version+'Revision'];
+      const src=art[version]+(revision?'?v='+revision.slice(0,12):'');
+      const alt=card.nameZh+(art.label?' · '+art.label:'')+(version==='upgraded'?'（升級後）':'（升級前）');
+      return '<a href="'+esc(source)+'" '+external+' aria-label="'+esc(alt)+' · Untapped">'+
+        '<img src="'+esc(src)+'" alt="'+esc(alt)+'" width="512" height="654" loading="lazy" decoding="async"></a>';
+    }).join('');
+    return '<div class="synergy-layout"><div class="synergy-presentation"><div class="synergy-images">'+pictures+'</div></div>'+
+      '<div class="synergy-notes card-wiki-body" lang="en">'+meta+notes+(last?credit:'')+'</div></div>';
   }
-  document.addEventListener('pointerover',event=>{if(event.pointerType==='touch')return;const button=event.target.closest('[data-synergy-card]');if(button&&button!==trigger)show(button);});
-  document.addEventListener('pointerout',event=>{if(trigger&&trigger.contains(event.target)&&!trigger.contains(event.relatedTarget))hide();});
-  document.addEventListener('focusin',event=>{const button=event.target.closest('[data-synergy-card]');if(button?.matches(':focus-visible'))show(button);});
-  document.addEventListener('focusout',event=>{if(trigger===event.target)hide();});
-  document.addEventListener('click',hide);document.addEventListener('scroll',hide,true);window.addEventListener('resize',hide);
-  document.addEventListener('keydown',event=>{if(event.key==='Escape')hide();});
-  return hide;
- })();
- window.updateCardSynergies=()=>{hideCardTooltip();};
+  const content=wiki.content(card,new URL(url),variants,(variant,notes,index)=>
+    '<div id="card-'+esc(card.id)+'--'+esc(variant.slug)+'" data-effect-variant="'+esc(variant.slug)+'"><h3>'+esc(variant.label)+'</h3>'+
+      layout(variant,notes,index===variants.length-1)+'</div>');
+  return '<article class="synergy-entry" id="card-'+esc(card.id)+'" tabindex="-1" data-synergy-id="'+esc(card.id)+'" data-default-order="'+order+'"'+
+    ' data-card-name-en="'+esc(card.name)+'" data-character-pool="'+esc(searchOnly.has(card.id)?'Other':pool)+'"'+
+    ' data-type="'+esc(card.type)+'" data-rarity="'+esc(card.rarity)+'" data-search="'+esc(searchText(card))+'">'+
+    title+(variants.length?content:layout(image,content,true))+'</article>';
 }
-const panels='html body #main-content #synergy-list>.synergy-top20';
+
+function renderGroups(groups,details){
+  return groups.map(({pool,icon,color,cards})=>{
+    const entries=cards.map(({id,pool},index)=>renderEntry(details.get(id),pool,index));
+    return '<section class="synergy-role-group" data-synergy-role="'+esc(pool.toLowerCase())+'" style="--synergy-role-color:'+esc(color)+'"'+(pool==='Ironclad'?'':' hidden')+'>'+
+      '<h2 class="synergy-title"><img src="'+esc(icon)+'" alt="" width="28" height="28">'+esc(pool)+' Synergy Cards <span class="synergy-count">('+entries.length+')</span></h2>'+
+      entries.join('\n')+'</section>';
+  }).join('\n');
+}
+
+// References to multiplayer cards must not change the single-player list or counts.
+function renderReferences(groups,details){
+  const colors=new Map(groups.map(group=>[group.pool,group.color]));
+  return [...details.values()].filter(require('./multiplayer-card.cjs')).map(card=>
+    '<template id="reference-'+esc(card.id)+'"><section style="--synergy-role-color:'+esc(colors.get(card.character)||colors.get('Colorless'))+'">'+
+    '<h2 class="synergy-title">多人遊戲卡牌</h2>'+renderEntry(card,card.character,0)+'</section></template>'
+  ).join('');
+}
+
+// Cache the searchable text once, independent of the current statistics sort.
+function createSynergyIndex(list){
+  // Measure each bilingual name in em once. CSS fits it to the available width on resize.
+  const measure=document.createElement('canvas').getContext('2d');
+  if(measure)measure.font='italic 700 100px '+getComputedStyle(list).fontFamily;
+  const groups=Array.from(list.querySelectorAll('.synergy-role-group'),group=>{
+    const count=group.querySelector('.synergy-count');
+    const entries=Array.from(group.querySelectorAll('.synergy-entry'),item=>{
+      const heading=item.querySelector('h2');
+      const names=Array.from(heading.querySelectorAll('span'),node=>node.textContent.toLowerCase());
+      // Allow for the 1.2em character icon, two .4em gaps and rounding.
+      if(measure)heading.style.setProperty('--name-width',measure.measureText(heading.textContent).width/100+2.15);
+      const text=[item.dataset.search,...Array.from(item.querySelectorAll('h3,h4,p,li,.wiki-values'),node=>node.textContent)]
+        .join(' ').toLowerCase().replace(/\s+/g,' ');
+      return {item,names,text};
+    });
+    return {group,count,entries};
+  });
+  const empty=list.querySelector('#empty');
+  return function filterWiki(matches,queries,value){
+    const query=value.trim().toLowerCase();
+    const exact=query.length>=2&&query.startsWith('"')&&query.endsWith('"');
+    let total=0;
+    for(const {group,count,entries} of groups){
+      let found=0;
+      for(const {item,names,text} of entries){
+        const match=exact ? names.includes(query.slice(1,-1)) : !queries.length||queries.some(q=>text.includes(q));
+        item.hidden=!match||!matches(item);
+        if(!item.hidden)found++;
+      }
+      group.hidden=!found;
+      count.textContent='('+found+')';
+      total+=found;
+    }
+    empty.hidden=!!total;
+    return total;
+  };
+}
+const panels='html body main#main-content#main-content #synergy-list';
 const headingStyle='display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin:0 0 16px;padding:12px;border:1px solid color-mix(in srgb,var(--synergy-role-color) 40%,#354454);border-left:4px solid var(--synergy-role-color);border-radius:8px;background:color-mix(in srgb,var(--synergy-role-color) 12%,#0d131a);font:700 clamp(26px,2.4vw,34px)/1.35 Arial,"Microsoft JhengHei",sans-serif;color:#f0f4f8';
 const styles=`
-html body #main-content #card-scroll[hidden],html body #main-content #synergy-list[hidden] {display:none!important}
-html body main#main-content#main-content#main-content#main-content #tools :is(button[aria-pressed],#synergy-toggle) {font-size:20px!important;font-weight:700!important}
-html body #main-content #tools #synergy-toggle {--selection-color:#b595dd;position:relative;width:100%;margin:0;border:1px solid currentColor;border-radius:8px;background:#101923;color:var(--selection-color)!important;cursor:pointer}
-html body #main-content #tools #synergy-toggle:is(:hover,:focus-visible) {filter:brightness(1.12)}
-html body #main-content #tools #synergy-toggle[aria-pressed=true] {background:color-mix(in srgb,currentColor 35%,#0d131a)!important;border-color:currentColor!important;box-shadow:inset 0 0 0 2px currentColor,0 0 8px color-mix(in srgb,currentColor 35%,transparent)!important}
-html body #main-content #tools #synergy-toggle[aria-pressed=true]::after {content:'✓';position:absolute;right:4px;top:1px;color:inherit;font:700 12px/1 Arial,sans-serif;pointer-events:none}
-
-${panels} {display:block;flex:none;grid-column:1/-1;order:100;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:24px 0 16px;padding:16px;border:1px solid #354454;border-radius:10px;background:#0d131a;color:#cbd5df;text-align:left;container:synergy-panel / inline-size;--synergy-font-size:clamp(20px,1.45vw,26px)}
-${panels}[hidden],${panels}>ol[hidden] {display:none!important}
-${panels}>.synergy-role-group {min-width:0;scroll-margin-top:0}
-${roles.map(role=>panels+'>.synergy-role-group[data-synergy-role="'+role+'"] {--synergy-role-color:'+poolColors[role.charAt(0).toUpperCase()+role.slice(1)]+'}').join('\n')}
-${panels} .synergy-role-group>h2 {${headingStyle}}
-${panels} .synergy-role-group>h2>span {min-width:0;overflow-wrap:anywhere}
-${panels} .synergy-role-group>h2>.synergy-role-icon {display:block;flex:none;width:32px;height:32px;max-height:32px;margin:0;object-fit:contain;cursor:inherit}
-${panels} .synergy-role-group>ol {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;list-style:none;margin:0;padding:0}
-${panels} li {display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px .3em;min-width:0;margin:0;padding:12px;background:#141e29;border:1px solid #293a4c;border-radius:8px;overflow-wrap:anywhere;font:500 var(--synergy-font-size)/1.6 Arial,"Microsoft JhengHei",sans-serif}
-${panels} .synergy-pair-zh {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .3em;min-width:0}
-${panels} .synergy-rank {font-size:inherit;font-variant-numeric:tabular-nums;min-width:1.6em;color:#a4b3c4}
-${panels} .synergy-plus {color:#a4b3c4}
-${panels} .synergy-note {grid-column:2;font-size:clamp(16px,1.15vw,20px);line-height:1.65;color:#cbd5df}
-${panels} .card-synergy-link {--site-button-height:auto;display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;max-width:100%;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:var(--synergy-color);font:inherit;font-weight:700;line-height:inherit;white-space:normal;text-align:left;vertical-align:baseline;cursor:pointer;text-decoration:none}
-${panels} .card-synergy-link:hover {filter:brightness(1.2);text-decoration:underline;text-underline-offset:3px}
-${panels} .card-synergy-link:focus-visible {outline:2px solid currentColor;outline-offset:2px}
-@media (max-width:767px), (max-width:1000px) and (pointer:coarse) {
- ${panels} {--synergy-font-size:17px;padding:10px}
- ${panels} .synergy-role-group>h2 {gap:8px;padding:10px;font-size:clamp(12px,5cqw,22px)}
- ${panels} .synergy-role-group>h2>span {white-space:nowrap;overflow-wrap:normal}
- ${panels} .synergy-role-group>h2>.synergy-role-icon {width:28px;height:28px;max-height:28px}
+html body main#main-content {--other-pool-color:#ff8fbe;--card-common-color:${require('./rarity-text-colors.cjs').Common}}
+html body main#main-content #tools #card-filter-character button[value="Other"] {--selection-color:var(--other-pool-color)}
+html body main#main-content#main-content#main-content#main-content #tools button[aria-pressed] {font-size:20px!important;font-weight:700!important}
+${panels} {--synergy-text-font:Arial,"Microsoft JhengHei",sans-serif;box-sizing:border-box;min-width:0;width:100%;text-align:left;color:#cbd5df;font:16px/1.6 var(--synergy-text-font);overflow-wrap:anywhere}
+${panels} [hidden] {display:none!important}
+${panels} .synergy-role-group {margin:20px 0;min-width:0}
+${panels} .synergy-title {${headingStyle};font-size:clamp(18px,2vw,26px);flex-wrap:wrap;margin-bottom:12px}
+${panels} .synergy-count {font-size:16px;color:var(--synergy-role-color)}
+${panels} .synergy-entry {--entry-padding:clamp(14px,2vw,24px);container-type:inline-size;scroll-margin-top:calc(var(--site-header-height,80px) + 12px);display:block;box-sizing:border-box;margin:0 0 14px;padding:var(--entry-padding);border:1px solid var(--synergy-role-color);border-radius:10px;background:#101923;white-space:normal}
+${panels} .synergy-entry[data-character-pool="Other"] {border-color:var(--other-pool-color)}
+${panels} .synergy-entry>h2 {display:flex;justify-content:center;align-items:center;gap:.4em;margin:0;padding:.1em 0 calc(10px + .1em);border-bottom:1px solid #324151;text-align:center;white-space:nowrap;color:var(--card-name-color,#fff);font:italic 700 min(clamp(24px,2vw,28px),calc(100cqi / var(--name-width,16)))/1 var(--synergy-text-font)}
+${panels} .synergy-entry>h2>* {box-sizing:border-box;flex:none;height:1.2em}
+${panels} .synergy-entry>h2 img {width:1.2em;object-fit:contain}
+${panels} .synergy-entry>h2 span {display:flex;align-items:center}
+/* Center the CJK glyphs on the Latin capitals rather than their shared baseline. */
+${panels} .synergy-entry>h2 [lang="zh-Hant"] {padding-top:.1em}
+${panels} .synergy-layout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,22px);margin:14px 0 0}
+${panels} .synergy-entry .synergy-notes.card-wiki-body {min-width:0;padding:14px clamp(12px,1.4vw,20px);border-left:2px solid #466078;border-radius:0 8px 8px 0;background:#0b141e;font-size:var(--wiki-h4-size);line-height:1.5}
+${panels} .synergy-notes>section:first-child>h3:first-child {margin-top:0}
+${panels} .synergy-presentation {align-self:start;box-sizing:border-box;width:80%;margin-inline:auto}
+${panels} .synergy-meta {container-type:inline-size}
+${panels} .synergy-images {display:flex;flex-direction:column;gap:4px}
+${panels} .synergy-images a {display:block;min-width:0;width:100%;border-radius:8px}
+${panels} .synergy-images a:focus-visible {outline:2px solid #88cafa}
+${panels} .synergy-images img {display:block;width:100%;height:auto;object-fit:contain}
+${panels} .synergy-wiki-link {display:block;width:fit-content;margin-top:16px;color:#88cafa;font-weight:700;text-decoration:none}
+${panels} .synergy-wiki-link:is(:hover,:focus-visible) {text-decoration:underline}
+@media (max-width:767px), (max-width:1000px) and (max-height:500px) and (pointer:coarse) {
+ ${panels} .synergy-layout {grid-template-columns:minmax(0,1fr);gap:16px}
+ ${panels} .synergy-entry .synergy-notes.card-wiki-body {border-left:0;border-top:2px solid #466078;border-radius:0 0 8px 8px}
+ /* Fill the inside of the card border without clipping the star cost. */
+ ${panels} .synergy-presentation {width:auto;justify-self:stretch;margin-inline:calc(-1 * var(--entry-padding))}
 }
-html body #synergy-card-tooltip#synergy-card-tooltip {position:fixed;inset:auto;z-index:1000;display:none;margin:0;padding:0;border:0;outline:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;pointer-events:none;max-width:none;max-height:none}
-html body #synergy-card-tooltip#synergy-card-tooltip[data-open=true] {display:block}
-html body #synergy-card-tooltip#synergy-card-tooltip[hidden] {display:none!important}
-html body #synergy-card-tooltip#synergy-card-tooltip>img {display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;object-fit:contain;filter:drop-shadow(0 8px 14px #0009)}
+${panels} .card-wiki-body section:not(.card-choice-stats) {display:block;margin:0;padding:0;border:0;background:none}
+${panels} .card-wiki-body a {color:#88cafa}
+${panels} .card-synergy-link:hover {text-decoration:underline}
+#synergy-card-tooltip {position:fixed;inset:auto;z-index:1000;box-sizing:border-box;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none}
+#synergy-card-tooltip>img {display:block;width:100%;height:auto;filter:drop-shadow(0 4px 10px #000b)}
+#synergy-card-tooltip .wiki-item-preview {display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;padding:14px;border:1px solid var(--item-color);border-radius:12px;background:linear-gradient(155deg,#192937,#0d1620 80%);box-shadow:0 6px 20px #000a;color:#fff6e2;font:17px/1.45 Arial,"Microsoft JhengHei",sans-serif;text-align:left;overflow-wrap:anywhere}
+#synergy-card-tooltip .wiki-item-preview img {display:block;width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+#synergy-card-tooltip .wiki-item-name {font-size:18px;line-height:1.3;font-weight:700;color:var(--item-color)}
+#synergy-card-tooltip .wiki-item-name span {display:block;margin-top:3px;font-size:16px}
+#synergy-card-tooltip .wiki-item-effect {grid-column:1/-1;border-top:1px solid #405460;padding-top:9px;white-space:pre-line}
+@media (max-height:340px) {
+ #synergy-card-tooltip .wiki-item-preview {font-size:15px;padding:9px;gap:6px 10px}
+ #synergy-card-tooltip .wiki-item-preview img {width:44px;height:44px}
+}
+@media (any-pointer:coarse) {
+ ${panels} .synergy-notes a:is([href^="cards.html#card-"],[data-wiki-relic-rarity],[data-wiki-potion-rarity]) {-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+}
+${panels} .wiki-credit {margin:16px 0;text-align:center;color:#aab6c4;font-size:14px}
+${panels} .wiki-credit a {color:#88cafa}
 `;
-module.exports={renderAll:()=>roles.map(renderTop20).join(''),setupSynergies,styles,headingStyle};
+module.exports={renderGroups,renderReferences,createSynergyIndex,styles,headingStyle};

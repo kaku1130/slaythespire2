@@ -9,10 +9,11 @@ function formatStats(stats){
 function setupStats(snapshot,format){
  const roles=Object.keys(snapshot.roles);
  window.updateCardChoiceStats=selectedRole=>{
-  for(const table of document.querySelectorAll('#card-scroll .card-choice-stats[data-card-id]')){
+  for(const table of document.querySelectorAll('#synergy-list .card-choice-stats[data-card-id]')){
    if(table.classList.contains('colorless-choice-stats'))continue;
    const ownRole=table.dataset.cardPool.toLowerCase();
    const role=roles.includes(ownRole)?ownRole:String(selectedRole||'').toLowerCase();
+   if(table.dataset.statsRole===role)continue;
    const stats=snapshot.roles[role]?.cards[table.dataset.cardId];
    const values=format(stats);
    table.dataset.statsRole=role;
@@ -31,7 +32,6 @@ function setupStats(snapshot,format){
     cell.setAttribute('aria-label',metric+(metric==='picked'?' A'+cell.dataset.act:'')+' '+(missing?'尚無資料':value));
    }
   }
-  window.updateCardSynergies?.(selectedRole);
   window.applyChoiceSort?.();
  };
  const selected=document.querySelector('#card-filter-character button[aria-pressed=true]');

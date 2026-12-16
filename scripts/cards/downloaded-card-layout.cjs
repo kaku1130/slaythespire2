@@ -1,22 +1,16 @@
 const catalogCard='main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]';
 const card='html body '+catalogCard;
 const wiki=card+'>.card-wiki';
-const factTypes={Attack:'#ff6568',Skill:'#05df72',Power:'#efc851',Curse:'#cf8098',Status:'#aab6c4',Quest:'#c8ab79'};
-const factRarities={...require('./rarity-text-colors.cjs'),Basic:'#b9c2cc',Common:factTypes.Skill,Curse:'#cf8098',Quest:'#c8ab79',Status:'#aab6c4',Token:'#84cfd7'};
+const wikiContent='html body main#main-content#main-content #synergy-list .synergy-entry';
+const wikiNotes='html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes';
+const presentation=wikiContent+' .synergy-meta';
+const rarityColors=require('./rarity-text-colors.cjs');
+const factRarities={...rarityColors,Basic:'#b9c2cc',Curse:'#cf8098',Quest:'#c8ab79',Status:'#aab6c4',Token:'#84cfd7'};
 module.exports=`
-${card}>:is(.card-facts,.card-upgrade-info) {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
+${card}>.card-upgrade-info {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
 ${card} {container:catalog-card / inline-size;--card-name-size:28px;--card-gap:4px}
-${card}>.card-facts {display:grid;grid-template-columns:minmax(0,1fr) clamp(44px,24%,64px) minmax(0,1fr);gap:4px;margin-top:-4cqi}
-${card} .card-facts>div {display:grid;place-items:center;min-width:0;padding:1px 3px}
-${card} .card-facts dt {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-${card} .card-facts dd {display:flex;align-items:center;justify-content:center;gap:5px;min-height:32px;margin:0;font-weight:700}
-${card} .card-facts img {display:block;object-fit:contain}
-${card} .card-facts dd:is([data-fact-rarity],[data-fact-type]) {line-height:32px;white-space:nowrap}
-${card} .card-facts dd[data-fact-type] {justify-self:start}
-${card} .card-facts dd[data-fact-rarity] {justify-self:end}
-${card} .card-facts:has([data-fact-rarity="Uncommon"]) dd {font-size:min(1em,4.6cqi);letter-spacing:-.025em}
-${Object.entries(factTypes).map(([key,color])=>card+' .card-facts [data-fact-type="'+key+'"] {color:'+color+'}').join('\n')}
-${Object.entries(factRarities).map(([key,color])=>card+' .card-facts [data-fact-rarity="'+key+'"] {color:'+color+'}').join('\n')}
+${Object.entries(factRarities).map(([key,color])=>
+  wikiContent+'[data-rarity="'+key+'"],'+wikiNotes+' a[data-card-rarity="'+key+'"] {--card-name-color:'+color+'}').join('\n')}
 ${card} .card-upgrade-info {padding:0 8px 10px;color:#cbd5df;font-weight:700;text-align:center}
 ${card} .card-upgrade-info>h3 {display:block;margin:10px 0 0;color:#7fff00;font:700 22px/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 ${card} .card-upgrade-info>h3>.downloaded-card-source {color:inherit;font:inherit;text-decoration:none}
@@ -28,33 +22,35 @@ ${card} .effect-cost {display:inline;white-space:nowrap;color:#fff6e2;font:inher
 ${card} .effect-cost.reduced {color:#7fff00}
 ${card} .effect-cost img.energy-resource-icon {display:inline-block;width:1em!important;height:1em!important;margin:0 0 0 3px!important;vertical-align:-.125em;object-fit:contain}
 ${card} .card-upgrade-info p[hidden] {display:none}
-${wiki} {box-sizing:border-box;flex:none;width:90%;min-width:0;margin:auto 0 0;text-align:left;white-space:normal;color:#cbd5df;font:16px/1.55 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
-${wiki}>summary {${require('./card-synergies.cjs').headingStyle};gap:6px;min-height:46px;margin:0;padding:8px clamp(6px,3cqi,12px);font-size:clamp(14px,7cqi,22px);list-style:none;cursor:pointer}
-${wiki}>summary::-webkit-details-marker {display:none}
-${wiki}>summary>h3 {display:flex;align-items:center;gap:clamp(5px,2.5cqi,10px);min-width:0;margin:0;padding:0;font:inherit;color:inherit}
-${wiki}>summary img {display:block;flex:none;width:clamp(18px,9cqi,28px);height:auto;object-fit:contain}
-${wiki}>summary::after {content:"";flex:none;width:.42em;height:.42em;margin:0 4px .2em auto;border:solid var(--synergy-role-color);border-width:0 2px 2px 0;transform:rotate(45deg)}
-${wiki}[open]>summary::after {transform:rotate(225deg);margin-block:.2em 0}
-${wiki}>summary:is(:hover,:focus-visible) {border-color:var(--synergy-role-color);filter:brightness(1.15)}
-${wiki}>summary:focus-visible {outline:2px solid var(--synergy-role-color);outline-offset:2px}
-${wiki} .card-wiki-body {padding:0 2px;text-align:left}
-${wiki} .card-wiki-body [hidden] {display:none!important}
-${wiki} :is(h4,h5) {display:block;margin:14px 0 5px;padding:0;color:#f0f4f8;font:700 18px/1.4 Arial,sans-serif;text-align:left}
-${wiki} h5 {margin-top:8px;color:var(--synergy-role-color);font-size:16px}
-${wiki} :is(ul,p) {display:block;margin:4px 0 0;padding:0;text-align:left;font:inherit;color:inherit}
-${wiki} ul {list-style:disc;padding-inline-start:1.1em}
-${wiki} ul ul {list-style:circle}
-${wiki} li {display:list-item;margin:4px 0;padding:0}
-${wiki} li::marker {color:var(--synergy-role-color)}
-${wiki} b {color:#efc851;font-weight:600}
-${wiki} strong {color:#f0f4f8}
-${wiki} .energy-resource-icon {vertical-align:-.15em;object-fit:contain}
-${wiki} a {font-weight:600;color:#88cafa;text-decoration:none}
-${wiki} a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
-${wiki} .wiki-values>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0;text-align:center;border-bottom:1px solid #293a4c;font-size:14px}
-${wiki} .wiki-values>div:first-child {font-weight:700;color:#88bcec}
-${wiki} .wiki-empty {margin-top:12px}
-${wiki} .wiki-credit {margin-top:12px;padding-top:8px;border-top:1px solid #293a4c;color:#aab6c4;font:14px/1.6 Arial,"Microsoft JhengHei",sans-serif}
+${wiki} {${require('./card-synergies.cjs').headingStyle};--site-button-height:auto;flex:none;gap:6px;width:90%;min-height:42px;margin:auto 0 0;padding:8px clamp(6px,3cqi,12px);font-size:clamp(13px,6cqi,18px);cursor:pointer}
+${wiki} img {display:block;flex:none;width:clamp(18px,9cqi,24px);height:auto;object-fit:contain}
+${wiki}:is(:hover,:focus-visible) {border-color:var(--synergy-role-color);filter:brightness(1.15)}
+${wiki}:focus-visible {outline:2px solid var(--synergy-role-color);outline-offset:2px}
+${wikiContent} {--wiki-h4-size:clamp(20px,1.55vw,22px)}
+${wikiContent} .card-wiki-body {padding:0 2px;text-align:left}
+${wikiContent} .card-wiki-body [hidden] {display:none!important}
+${wikiContent} :is(h3,h4) {display:block;margin:16px 0 6px;padding:0;color:#f0f4f8;font:700 calc(var(--wiki-h4-size) + 4px)/1.4 var(--synergy-text-font);text-align:left}
+${wikiNotes} h3 {color:var(--synergy-role-color)}
+${wikiContent} h4 {margin-top:10px;color:var(--synergy-role-color);font-size:var(--wiki-h4-size)}
+${wikiContent} :is(ul,p) {display:block;margin:4px 0 0;padding:0;text-align:left;font:inherit;color:inherit}
+${wikiContent} ul {list-style:disc;padding-inline-start:1.1em}
+${wikiContent} ul ul {list-style:circle}
+${wikiContent} li {display:list-item;margin:4px 0;padding:0}
+${wikiContent} li::marker {color:var(--synergy-role-color)}
+${wikiNotes} b {color:#efc851;font-weight:600;cursor:pointer}
+@media(pointer:coarse){${wikiNotes} {touch-action:manipulation}}
+${wikiContent} strong {color:#f0f4f8}
+${wikiContent} .energy-resource-icon {vertical-align:-.15em;object-fit:contain}
+${wikiContent} a {font-weight:600;color:#88cafa;text-decoration:none}
+${wikiNotes} a:is([data-card-rarity],[data-wiki-relic-rarity],[data-wiki-potion-rarity],[data-wiki-enchantment]) {font-style:italic;font-weight:700}
+${wikiNotes} a[data-card-rarity] {color:var(--card-name-color)}
+${wikiNotes} a[data-wiki-enchantment] {color:#f472b6}
+${Object.entries(rarityColors).map(([key,color])=>
+  wikiNotes+' a:is([data-wiki-relic-rarity="'+key+'"],[data-wiki-potion-rarity="'+key+'"]) {color:'+color+'}').join('\n')}
+${wikiContent} a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+${wikiContent} .wiki-values>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0;text-align:center;border-bottom:1px solid #293a4c}
+${wikiContent} .wiki-values>div:first-child {font-weight:700;color:#88bcec}
+${wikiContent} .wiki-empty {margin-top:12px}
 .card-beta-status {--beta-color:#008fbb;box-sizing:border-box;min-width:0;max-width:100%;margin:12px 0;color:#cbd5df;text-align:left;font:18px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
 .card-beta-status.beta-added {--beta-color:#388d00}
 .card-beta-status .card-beta-label {display:table;padding:2px 12px;border-radius:9px 9px 0 0;background:var(--beta-color);color:#fff;font-weight:700;text-decoration:none;line-height:1.5}
@@ -85,20 +81,20 @@ ${card} .card-metadata-filter[data-card-filter-kind=type][data-card-filter-value
 ${card} .downloaded-card-title>.card-upgrades-toggle {--site-button-height:1em;grid-column:3;grid-row:1;position:static;align-self:center;justify-self:end;transform:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:1em!important;height:1em!important;min-width:0!important;min-height:0!important;padding:0;margin:0;border:1px solid #7fff00;border-radius:3px;background:#0d131a;color:#7fff00;font:inherit;line-height:1;cursor:pointer}
 ${card} .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 ${card} .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
-${require('./choice-stats-style.cjs')(card)}
-${card}>:is(.card-upgrade-info,.card-choice-stats) {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
-${card}>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:clamp(12px,6cqi,16px)}
+${require('./choice-stats-style.cjs')(presentation)}
+${presentation}>.card-choice-stats {width:100%;max-width:100%;margin:0;font-family:var(--synergy-text-font);font-size:clamp(13px,5.4cqi,18px)}
+${presentation} .choice-sort-selected-cell {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);border-radius:4px}
+${card}>.card-upgrade-info {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
+${card}>.card-upgrade-info {font-size:clamp(12px,6cqi,16px)}
 @container catalog-card (min-width:262px) {
- ${card}>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:14px}
+ ${card}>.card-upgrade-info {font-size:14px}
 }
 @container catalog-card (min-width:310px) {
- ${card}>:is(.card-facts,.card-upgrade-info,.card-choice-stats) {font-size:16px}
+ ${card}>.card-upgrade-info {font-size:16px}
 }
-${card} .card-choice-stats:not(.colorless-choice-stats) .choice-stats-row,
-${card} .card-choice-stats .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:inherit}
+${presentation} .card-choice-stats:not(.colorless-choice-stats) .choice-stats-row,
+${presentation} .card-choice-stats .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:inherit}
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
-/* An open Wiki section must not lengthen the frames of neighbouring cards. */
-html body[data-view=grid] main#main-content#main-content#main-content #card-scroll tbody:has(>.card-detail-row:not([hidden]) .card-wiki[open])>.card-detail-row:not([hidden]) {align-self:start}
 ${card} {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--card-gap);box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 ${card}>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}
 ${card} .downloaded-card-heading>.downloaded-card-title {position:static;display:flex;flex-direction:column;align-items:center;gap:2px;box-sizing:border-box;width:100%;min-height:0;margin:0;color:#e3e8ee;font:700 var(--card-name-size)/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;overflow-wrap:anywhere}

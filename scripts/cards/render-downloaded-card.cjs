@@ -59,7 +59,7 @@ function cardSummary(card,variants,source){
  }
  const upgrade=card.effect.upgraded||variants.length?'<div class="card-upgrade-info"><h3>'+englishNameLink(card.name+'+',source)+'</h3>'+upgradedDescription()+'</div>':'';
  const stats=require('./render-choice-stats.cjs')(card);
- return facts+upgrade+stats;
+ return upgrade+'<template class="synergy-meta">'+facts+stats+'</template>';
 }
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 module.exports=(card,{prefix='detail-'+card.id.toLowerCase(),showTierRating=true}={})=>{

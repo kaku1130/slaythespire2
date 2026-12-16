@@ -7,10 +7,10 @@ module.exports=`
  html body #card-image-dialog#card-image-dialog .card-image-versions img[role=button] {height:auto!important;min-height:0!important;max-height:none!important}
  html:has(#card-filter-character) {height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important}
  html body:has(#card-filter-character) {position:static!important;inset:auto!important;display:block!important;width:100%;height:auto!important;min-height:100dvh!important;overflow:visible!important}
- ${main}:has(>#card-scroll) {display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:auto!important;padding:8px 16px 24px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ ${main}:has(>#synergy-list) {display:block!important;box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:auto!important;padding:8px 16px 24px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
  ${main}>#tools {position:static!important;top:auto!important;z-index:auto;display:flex!important;flex-direction:column;align-items:stretch;gap:8px!important;box-sizing:border-box;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 0 8px!important;padding:0 0 8px!important;overflow:visible!important;background:#040609;container:card-controls / inline-size}
  html body .site-page-scroll main#main-content#main-content#main-content#main-content#main-content#main-content>#tools {top:auto!important}
- ${main}>#card-scroll {position:static!important;box-sizing:border-box;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+ ${main}>#synergy-list {position:static!important;box-sizing:border-box;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important}
  ${main}>#tools .card-toolbar-row>.card-search {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;flex:none;min-width:0;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
  ${main}>#tools .card-toolbar-row>.card-search>.search-control {grid-area:1 / 1;min-width:0;width:100%}
  ${main}>#tools>.card-toolbar-row {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;width:100%}
@@ -30,7 +30,7 @@ module.exports=`
  html body:has(#card-image-dialog#card-image-dialog[open])>.site-page-scroll {overflow-y:hidden!important}
 }
 @media screen and (min-width:1025px) and (hover:hover) and (pointer:fine), screen and (min-width:1441px) {
- ${main}:has(>#card-scroll) {width:60%!important}
+ ${main}:has(>#synergy-list) {width:60%!important}
  html body #card-image-dialog#card-image-dialog:has(#card-image-choice-stats) {--card-preview-gutter:0px}
 }
 `;

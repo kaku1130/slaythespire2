@@ -26,6 +26,31 @@
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = document.getElementById(id);
+    if (id.startsWith('ancient-')) {
+      const buttons = [...document.querySelectorAll('[data-catalog-filter="ancient"]')];
+      const selected = buttons.find(button => button.value === id.slice(8));
+      if (selected) {
+        search.value = '';
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected));
+        window.filter?.();
+        showSearch();
+        return;
+      }
+    }
+    if (target?.matches('.monster-card,.event-card')) {
+      const eventRole = target.closest('.event-role-panel')?.dataset.role;
+      const button = eventRole
+        ? document.querySelector('button[data-event-role="'+CSS.escape(eventRole)+'"]')
+        : document.querySelector('.monster-filters button[value="'+CSS.escape(target.dataset.region)+'"]');
+      search.value = '';
+      button?.click();
+      requestAnimationFrame(() => {
+        const tools = document.querySelector('.monster-tools,.event-tools');
+        target.style.scrollMarginTop = ((tools?.offsetHeight || 0) + 12) + 'px';
+        target.scrollIntoView({block:'start',behavior:'instant'});
+      });
+      return;
+    }
     if (target?.matches('.related-card-detail')) {
       searchFor(target);
       special.hidden = false;

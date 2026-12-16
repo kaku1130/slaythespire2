@@ -15,6 +15,9 @@ ${card} .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:min(1em,
 ${card} .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
 ${card} .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
 ${card} .choice-stats-sort:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
+${card} [aria-sort="descending"]>.choice-stats-sort::after {content:"";flex:0 0 .7em;height:.85em;background:currentColor;clip-path:polygon(39% 0,61% 0,61% 61%,84% 42%,100% 56%,50% 100%,0 56%,16% 42%,39% 61%)}
+${card} .colorless-choice-stats [aria-sort="descending"]>.choice-stats-sort {gap:1px}
+${card} .colorless-choice-stats [aria-sort="descending"] img {min-width:0;flex-shrink:1}
 ${card} .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
 /* Compare only the three Act pick rates; the double-width smith cell shows count and priority rate. */
 `;

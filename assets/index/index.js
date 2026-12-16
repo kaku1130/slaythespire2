@@ -121,7 +121,10 @@
   }
   function applyHash(entry,hash){
     const win=entry.frame.contentWindow;
-    if(win.location.hash===hash)return;
+    if(win.location.hash===hash){
+      if(hash&&entry.key==='cards')win.revealLinkedCard?.();
+      return;
+    }
     win.location.replace(win.location.href.split('#')[0]+hash);
     if(hash){
       let id;

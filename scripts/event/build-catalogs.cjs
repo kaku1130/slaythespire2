@@ -44,6 +44,11 @@ for(const f of ['cards.html']){if(!fs.existsSync(f))continue;let h=fs.readFileSy
 for(const kind of Object.keys(kinds).filter(kind=>!only||kind===only)){const name=file(kind);let html=fs.readFileSync(name,'utf8');if(!html.includes('src="assets/cards/search-controls.js"'))html=html.replace('</body>','<script src="assets/cards/search-controls.js"></script></body>');
 
  if(['relic','potion'].includes(kind)) html=html.replace('</body>','<link rel="stylesheet" href="assets/'+kind+'s/'+kind+'-desktop.css"></body>');
+ if(kind==='potion'){
+   const references=require('../potion/referenced-potions.cjs');
+   html=html.replace(/<div id="catalog-scroll"[^>]*>/,tag=>tag+references.render(esc))
+     .replace('</body>','<style>'+references.styles+'</style></body>');
+ }
  if(kind==='relic') html=html.replace('</body>','<style>'+require('../relic/relic-card.cjs').styles+'</style></body>');
  if(kind==='relic'){const version=require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/relics/relic-stats.js')).digest('hex').slice(0,12);html=html.replace('</body>','<script src="assets/relics/relic-stats.js?v='+version+'"></script></body>');}
  if(kind==='potion'){const version=require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/potions/potion-stats.js')).digest('hex').slice(0,12);html=html.replace('</body>','<script src="assets/potions/potion-stats.js?v='+version+'"></script></body>');}
