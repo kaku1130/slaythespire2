@@ -1,6 +1,6 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {parse,palette}=require('../relic/sync-untapped-descriptions.cjs');
+const {parse,palette}=require('../relics/sync-untapped-descriptions.cjs');
 async function main(){
  const file='data/cards/english-details.json',data=JSON.parse(fs.readFileSync(file,'utf8'));
  const cache='data/cards/source/untapped-effects.json',source='https://sts2.untapped.gg/en/cards';

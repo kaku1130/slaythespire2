@@ -1,3 +1,4 @@
+const cardImagePath=require('./asset-paths.cjs');
 process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const cards=require('../../data/cards/english-details.json').cards;
@@ -41,13 +42,13 @@ function save(){fs.writeFileSync(file,JSON.stringify(manifest,null,2)+'\n');}
    const item=previous.get(slug)||{slug,label:suffix[0].toUpperCase()+suffix.slice(1),source};
    if(!item.effect){
     const page=await fetch(source,{signal:AbortSignal.timeout(30000)});assert(page.ok,'Variant page '+page.status);
-    const html=await page.text(),{parse}=require('../relic/sync-untapped-descriptions.cjs');
+    const html=await page.text(),{parse}=require('../relics/sync-untapped-descriptions.cjs');
     const text=parts=>parts.map(p=>p.resource?'<'+(p.resource==='energy'?'e':'s')+'/>':p.text).join('');
     item.effect={base:text(parse(html)),upgraded:text(parse(html,'upgradeDetails'))};
    }
    for(const version of ['base','upgraded']){
     if(item[version]&&fs.existsSync(item[version]))continue;
-    const target='assets/cards/images/downloaded/'+slug+(version==='upgraded'?'-upgraded':'')+'.png';
+    const target=cardImagePath(card.character,slug,version==='upgraded');
     let error;
     for(let attempt=0;attempt<3;attempt++)try{
      const response=await fetch(source,{method:'POST',headers:{'Next-Action':action,'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(['en',slug,version==='upgraded','png']),signal:AbortSignal.timeout(45000)});
@@ -64,7 +65,7 @@ function save(){fs.writeFileSync(file,JSON.stringify(manifest,null,2)+'\n');}
  }
  for(const variant of ['base',...(card.effect.upgraded!==null?['upgraded']:[])]){
   if(entry[variant]&&fs.existsSync(entry[variant]))continue;
-  const target='assets/cards/images/downloaded/'+card.id.toLowerCase()+(variant==='upgraded'?'-upgraded':'')+'.png';
+  const target=cardImagePath(card.character,card.id.toLowerCase(),variant==='upgraded');
   let error;
   for(let attempt=0;attempt<3;attempt++)try{
    const response=await fetch(url,{method:'POST',headers:{'Next-Action':action,'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(['en',slug,variant==='upgraded','png']),signal:AbortSignal.timeout(45000)});

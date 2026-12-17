@@ -1,9 +1,9 @@
 const {pages,rights} = require('../../data/cards/source/wiki-card-sections.json');
 const {resource,prose} = require('./wiki-resource-links.cjs');
 const {cards} = require('../../data/cards/english-details.json');
-const {items:relics} = require('../../data/relic/catalog.json');
-const {items:potions} = require('../../data/potion/catalog.json');
-const {extra:extraPotions} = require('../potion/referenced-potions.cjs');
+const {items:relics} = require('../../data/relics/catalog.json');
+const {items:potions} = require('../../data/potions/catalog.json');
+const {extra:extraPotions} = require('../potions/referenced-potions.cjs');
 const {items:enchantments} = require('../../data/enchantments/catalog.json');
 const {names:enchantmentNamesZh} = require('../../data/enchantments/names-zh-tw.json');
 const cardNamesZh = require('./card-display-names.cjs');
@@ -25,10 +25,15 @@ const potionsById = new Map([
 ]);
 const enchantmentNamesById = new Map(enchantments.map(item=>[item.id,enchantmentNamesZh[item.slug]]));
 const linkedItems = new Map();
+const keywords=require('./keyword-tooltips.cjs').createKeywordTips();
+function keyword(name,label){
+  // Use the Wiki target even when the prose uses an inflected label.
+  return '<b'+keywords.attributes(name)+'>'+escape(label)+'</b>';
+}
 // Repeated references share one inert template. Icons load only when the tooltip opens.
 function renderItemTooltips(){
-  const assets=require('./data-assets.cjs').load();
-  const renderEffect=require('../event/untapped-effect.cjs');
+  const assets=require('../index/data-assets.cjs').load();
+  const renderEffect=require('./untapped-effect.cjs');
   return Array.from(linkedItems,([key,item])=>{
     const src=assets[item.imagePath];
     if(!src)throw Error('Missing Wiki tooltip image: '+key);
@@ -37,9 +42,9 @@ function renderItemTooltips(){
       .replace(/\[blue\](.*?)\[\/blue\]/g,'<span style="color:#87ceeb">$1</span>');
     return '<template id="wiki-'+escape(key)+'"><div class="wiki-item-preview" lang="en">'+
       '<img src="'+escape(src)+'" width="56" height="56" alt="">'+
-      '<div class="wiki-item-name">'+escape(item.nameEn)+'<span lang="zh-Hant">'+escape(item.name)+'</span></div>'+
+      '<div class="wiki-item-name">'+escape(item.nameEn)+'</div>'+
       '<div class="wiki-item-effect">'+effect+'</div></div></template>';
-  }).join('\n');
+  }).join('\n')+keywords.render(assets);
 }
 function link(url,label) {
   const cardId = url.match(/^cards\.html#card-([^#]+?)(?:--[^#]+)?$/)?.[1];
@@ -84,6 +89,7 @@ function template(value,card) {
     case 'FilteredQuery': return escape(value.match(/Display=([^|]+)/)?.[1]||name);
     case 'Asc2': return escape(alias||'Ascension '+name);
     case 'Clear': case 'Ancient Relic Sources': return '';
+    case 'KW': case 'KW2': case 'BD': case 'BD2': return keyword(name,label);
     default: return '<b>'+escape(label||type)+'</b>';
   }
 }
@@ -98,7 +104,10 @@ function inline(text,card) {
     }
     return prose(part,escape,link,card);
   }).join('').replace(/(?:&#39;){3}(.+?)(?:&#39;){3}/g,'<strong>$1</strong>')
-    .replace(/(?:&#39;){2}(.+?)(?:&#39;){2}/g,'<i>$1</i>');
+    .replace(/(?:&#39;){2}(.+?)(?:&#39;){2}/g,'<i>$1</i>')
+    // Wiki possessives can follow a link or its closing emphasis. Keep them with the English name.
+    .replace(/ (<span lang="zh-Hant">[^<]+<\/span><\/a>)((?:<\/(?:strong|i)>)*)((?:&#39;|’)(?:s\b|(?=\s)))/g,'$3 $1$2')
+    .replace(/<\/b>((?:&#39;|’)s\b)/g,'$1</b>');
 }
 
 function body(text,card) {

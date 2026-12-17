@@ -1,3 +1,4 @@
+const cardImagePath=require('./asset-paths.cjs');
 process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('node:fs'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const snapshot=require('../../data/cards/source/untapped-catalog-latest.json');
@@ -13,7 +14,8 @@ async function main(){let cursor=0,done=0;const errors=[];
   const entry=manifest.cards[card.id]||{source:card.url};
   for(const version of ['base',...(card.effect.upgraded?['upgraded']:[])]){
    if(entry[version]&&fs.existsSync(entry[version])&&(!refresh.has(card.id)||entry[version+'Revision']===revision))continue;
-   const target='assets/cards/images/downloaded/'+card.id.toLowerCase()+(version==='upgraded'?'-upgraded':'')+'.png';
+   const target=cardImagePath(card.card.color,card.id.toLowerCase(),version==='upgraded');
+   fs.mkdirSync(require('node:path').dirname(target),{recursive:true});
    for(let attempt=0;attempt<3;attempt++)try{
     const r=await fetch(card.url,{method:'POST',headers:{'Next-Action':action,'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(['en',slug,version==='upgraded','png']),signal:AbortSignal.timeout(60000)});assert(r.ok,card.id+' HTTP '+r.status);
     fs.writeFileSync(target,png(Buffer.from(await r.arrayBuffer())));entry[version]=target;entry[version+'Revision']=revision;break;

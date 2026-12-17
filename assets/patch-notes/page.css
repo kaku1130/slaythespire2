@@ -27,6 +27,7 @@ html body main#main-content#main-content#main-content#main-content.patch-page {w
 .patch-body a {color:#8bcaff;text-decoration:none;font-weight:600}
 .patch-body a:hover {color:#b7e2ff;text-decoration:underline;text-underline-offset:3px}
 .patch-body .patch-item {--site-button-height:auto;display:inline;max-width:100%;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:#8bcaff;font:inherit;font-weight:600;vertical-align:baseline;text-align:inherit;white-space:normal;overflow-wrap:anywhere}
+.change [lang="zh-Hant"] {word-break:keep-all}
 .patch-body .patch-item:is(:hover,:focus-visible) {color:#b7e2ff;text-decoration:underline;text-underline-offset:3px}
 .patch-body .patch-item[aria-pressed=true] {color:#ffe094;background:#45371c;box-shadow:0 0 0 2px #45371c}
 .patch-body .source {font-size:15px;white-space:nowrap}
@@ -41,12 +42,12 @@ html body main#main-content#main-content#main-content#main-content.patch-page {w
 .patch-role[aria-pressed=true] {background:color-mix(in srgb,var(--group-color) 15%,#101923);box-shadow:inset 0 0 0 1px var(--group-color)}
 .change-group img {object-fit:contain}
 .change-group ul {padding-left:1.5em}
-.change-group .change {font-size:17px;line-height:1.65}
+.change-group .change {font-size:clamp(20px,1.55vw,22px);line-height:1.5}
 .change-group .change::marker {color:var(--group-color)}
 .change-group .change+.change,.change-group ul+p,.change-group p+ul {margin-top:9px}
 .change-group strong {color:#f0deb7}
 .change-group li>ul {margin-top:4px;color:#b5c4d3}
-.change-group li>ul .change {font-size:16px;margin-top:3px}
+.change-group li>ul .change {margin-top:3px}
 .change-group ul:not(:has(>li:not([hidden]))) {display:none}
 #no-patches {padding:24px;text-align:center;color:#b5c4d3}
 @media(max-width:850px) {
@@ -57,7 +58,6 @@ html body main#main-content#main-content#main-content#main-content.patch-page {w
   .release-head h2 {font-size:21px}
   .patch-body .source {font-size:14px}
   .changes h3 {margin-top:14px;font-size:16px}
-  .change-group .change {font-size:16px}
   .change-group ul {padding-left:1.18em}
   .change-group h4 {font-size:18px}
   .change-group h4:not(:has(.patch-role)),.patch-role {padding:6px 9px}

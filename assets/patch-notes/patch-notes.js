@@ -76,7 +76,7 @@
     }
     selection ??= {query:search.value, top:scroller.scrollTop, trigger:item};
     selection.key = key;
-    search.value = item.dataset.patchRole || item.textContent;
+    search.value = item.dataset.patchRole || item.dataset.patchName;
     filterChanges(key);
     filter();
     window.scrollSitePageToTop();

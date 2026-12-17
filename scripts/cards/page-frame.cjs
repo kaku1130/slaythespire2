@@ -14,7 +14,7 @@ html body main#main-content {padding-block:20px 24px}
 /* Let menus and details fill the shared page frame at tablet widths. */
 @media screen and (min-width:600px) and (max-width:1366px) {
   html body main#main-content:is(.event-browser[data-event-step],.monster-browser[data-monster-step]) .split-body,
-  html body main#main-content>:is(.character-sidebar,.tier-sidebar,.relic-filters,.potion-filters),
+  html body main#main-content>:is(.tier-sidebar,.relic-filters,.potion-filters),
   html body main#main-content>.build-layout .build-content,
   html body main#main-content:has(>.relic-filters,>.potion-filters)>.catalog-scroll {
     width:100%;

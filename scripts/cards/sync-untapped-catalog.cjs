@@ -1,7 +1,7 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {parseStats}=require('./sync-card-choice-stats.cjs');
-const {palette}=require('../relic/sync-untapped-descriptions.cjs');
+const {palette}=require('../relics/sync-untapped-descriptions.cjs');
 const decode=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&(amp|lt|gt|quot|apos|nbsp);/g,(_,n)=>({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '}[n]));
 function parts(html){
  const result=[],stack=[];

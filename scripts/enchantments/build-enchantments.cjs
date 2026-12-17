@@ -1,8 +1,8 @@
 process.chdir(require('node:path').resolve(__dirname, '../..'));
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
-const nav = require('../cards/site-navigation.cjs');
-const potion = require('../potion/potion-controls.cjs');
+const nav = require('../index/site-navigation.cjs');
+const potion = require('../potions/potion-controls.cjs');
 const {writeDesktopPage} = require('../cards/desktop-page-css.cjs');
 const catalog = require('../../data/enchantments/catalog.json');
 const localizedNames = require('../../data/enchantments/names-zh-tw.json');

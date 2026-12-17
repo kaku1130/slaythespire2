@@ -1,3 +1,4 @@
+const cardImagePath=require('./asset-paths.cjs');
 process.chdir(require('node:path').resolve(__dirname,'../..'));
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),write=(p,d)=>fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n');
@@ -27,7 +28,7 @@ for(const raw of source.cards){
  cards.push(card);zh.push({...priorZh,id:raw.id,name:nameZh,slug,descBase:baseZh,descUpgraded:upgradedZh});
  details.push({...prior,id:raw.id,name:raw.name,nameZh,character:pool,type,rarity,source:raw.url,sourceEn:raw.url,effect,effectParts:raw.effectParts,
   stats:[{label:'Energy cost',value:energy===undefined?'No cost (unplayable)':(energy===-1?'X':energy)+'<e/>'},{label:'Type',value:type},{label:'Rarity',value:rarity},{label:'Character',value:pool}],
-  image:prior?.image||'assets/cards/images/downloaded/'+raw.id.toLowerCase()+'.png',characterIcon:'assets/cards/icons/'+(['Fool','Ironclad','Silent','Regent','Necrobinder','Defect','Colorless'].includes(pool)?pool.toLowerCase():'other')+'.webp',builds:prior?.builds||[],keywords:prior?.keywords||[],aliases:priorZh?.aliases||[]});
+  image:prior?.image||cardImagePath(pool,raw.id.toLowerCase()),characterIcon:'assets/cards/icons/'+(['Fool','Ironclad','Silent','Regent','Necrobinder','Defect','Colorless'].includes(pool)?pool.toLowerCase():'other')+'.webp',builds:prior?.builds||[],keywords:prior?.keywords||[],aliases:priorZh?.aliases||[]});
  if(!previous)added.push(raw.id);
  else if(effects(prior?.effect.base)!==effects(effect.base)||effects(prior?.effect.upgraded)!==effects(effect.upgraded)||previous.energy!==energy||raw.beta)changed.push(raw.id);
  if(raw.beta)beta[raw.id]={...raw.beta,source:raw.url,character:pool};
@@ -44,8 +45,3 @@ const auditPath='data/cards/untapped-update-audit.json';
 const previousAudit=fs.existsSync(auditPath)?read(auditPath):null;
 if(!previousAudit||previousAudit.checkedAt!==source.checkedAt)write(auditPath,{checkedAt:source.checkedAt,source:source.source,sourceCount:source.cards.length,catalogCount:cards.length,added,changed,betaLabels:Object.keys(beta).length,fool:cards.filter(c=>c.pool==='Fool').length,refreshImages:[...added,...changed]});
 console.log(JSON.stringify({cards:cards.length,added:added.length,changed:changed.length,beta:Object.keys(beta).length,fool:cards.filter(c=>c.pool==='Fool').length}));
-
-const characters=read('data/builds/characters.json');
-const fool=characters.characters.find(c=>c.id==='fool');
-fool.cards=source.cards.filter(c=>c.card.color==='fool').map(c=>({id:c.id,name:c.name,rarity:c.tags[0].toLowerCase(),type:c.tags[1].toLowerCase(),cost:c.metadata.Cost||'',description:c.effect.base.replace(/<e\/>/g,'[E]').replace(/<s\/>/g,'[S]'),image:'assets/cards/images/downloaded/'+c.id.toLowerCase()+'.png'}));
-write('data/builds/characters.json',characters);

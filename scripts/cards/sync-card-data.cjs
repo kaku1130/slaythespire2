@@ -37,7 +37,7 @@ async function main(){
  const before=JSON.parse(fs.readFileSync('data/cards/cards-source.json','utf8')),old=new Map(before.map(card=>[card.id,card]));
  const oldDetails=new Map(JSON.parse(fs.readFileSync('data/cards/english-details.json','utf8')).cards.map(card=>[card.id,card]));
  const oldChinese=new Map(JSON.parse(fs.readFileSync('data/cards/cards-zh-TW.json','utf8')).cards.map(card=>[card.id,card]));
- const assets=JSON.parse(fs.readFileSync('data/cards/assets.json','utf8')),sharedAssets=require('./data-assets.cjs').load();
+ const assets=JSON.parse(fs.readFileSync('data/cards/assets.json','utf8')),sharedAssets=require('../index/data-assets.cjs').load();
  const art=new Map();let cursor=0;
  await Promise.all(Array.from({length:4},async()=>{while(cursor<reference.length){
   const card=reference[cursor++];assert.ok(/^\/images\/cards\/[a-z0-9_/]+\.webp$/.test(card.imagePath),card.id+' image path');

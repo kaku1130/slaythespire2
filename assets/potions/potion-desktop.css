@@ -125,10 +125,9 @@ html body main#main-content .potion-role-rate>dd {width:100%;min-width:0;min-hei
 @container potion-rates (max-width:260px) {html body main#main-content .potion-shop-rates>dl {grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Potion role icons sort results using the same selection treatment as relics. */
-html body main#main-content .potion-rate-sort {position:relative;min-height:50px;margin:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--role-color);cursor:pointer}
+html body main#main-content .potion-rate-sort {min-height:50px;margin:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--role-color);cursor:pointer}
 html body main#main-content .potion-rate-sort:is(:hover,[aria-pressed=true]) {border-color:var(--role-color);background:color-mix(in srgb,var(--role-color) 18%,transparent);box-shadow:0 0 7px color-mix(in srgb,var(--role-color) 35%,transparent)}
 html body main#main-content .potion-rate-sort:focus-visible {outline:2px solid var(--role-color);outline-offset:2px}
-html body main#main-content .potion-rate-sort[aria-pressed=true]::after {content:'✓';position:absolute;right:1px;top:1px;color:var(--role-color);font:700 11px/1 Arial,sans-serif;pointer-events:none}
 html body main#main-content[data-potion-sort]>.catalog-scroll>.potion-section {display:none!important}
 html body main#main-content#main-content#main-content#main-content .potion-sorted-catalog {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;min-width:0;margin:0 0 28px}
 @media(max-width:639px) {html body main#main-content#main-content#main-content#main-content .potion-sorted-catalog {grid-template-columns:minmax(0,1fr)}}

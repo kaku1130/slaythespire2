@@ -1,6 +1,6 @@
 // Keep Wiki template types separate. A power or keyword may share a card's name.
 const cards=require('../../data/cards/english-details.json').cards;
-const relicCategory=require('../relic/relic-category.cjs');
+const relicCategory=require('../relics/relic-category.cjs');
 const key=name=>name.trim().replaceAll('’',"'").replaceAll('_',' ').toLowerCase();
 const cardPages=new Map(),relicPages=new Map(),potionPages=new Map(),enchantments=new Map();
 const monsters=new Map(),events=new Map();
@@ -12,26 +12,26 @@ for(const card of cards){
 }
 for(const variant of require('../../data/cards/downloaded-card-images.json').cards.MAD_SCIENCE.variants)
   cardPages.set(key('Mad Science ('+variant.label+')'),'cards.html#card-MAD_SCIENCE--'+variant.slug);
-for(const item of require('../../data/relic/catalog.json').items){
+for(const item of require('../../data/relics/catalog.json').items){
   const page=relicCategory(item)==='Ancient'?'ancient':'relics';
   relicPages.set(key(item.nameEn),page+'.html#'+item.id);
   proseNames.add(item.nameEn);
 }
-for(const item of [...require('../../data/potion/catalog.json').items,...require('../potion/referenced-potions.cjs').extra]){
+for(const item of [...require('../../data/potions/catalog.json').items,...require('../potions/referenced-potions.cjs').extra]){
   const name=item.nameEn||item.name;
   potionPages.set(key(name),'potions.html#'+item.id);
   proseNames.add(name);
 }
 for(const item of require('../../data/enchantments/catalog.json').items)
   enchantments.set(key(item.name),'enchantments.html#enchantment-'+item.id);
-for(const [role,data] of Object.entries(require('../../data/event/catalog.json').roles)){
+for(const [role,data] of Object.entries(require('../../data/events/catalog.json').roles)){
   for(const event of data.events){
     const name=key(event.en);
     if(!events.has(name))events.set(name,new Map());
     events.get(name).set(role,'events.html#event-'+role+'-'+event.id);
   }
 }
-const encounters=require('../../data/monster/catalog.json').items.filter(item=>['Boss','Elite','Hard','Easy'].includes(item.type));
+const encounters=require('../../data/monsters/catalog.json').items.filter(item=>['Boss','Elite','Hard','Easy'].includes(item.type));
 // Prefer encounters named after the monster, then the smallest matching lineup.
 for(const item of encounters.sort((a,b)=>b.members.length-a.members.length))
   for(const member of item.members)monsters.set(key(member.name),'monsters.html#monster-'+item.id);

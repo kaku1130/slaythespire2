@@ -4,14 +4,14 @@ const toolbarRwd=require('./card-toolbar-rwd.cjs');
 const resourceIcons=require('./resource-icons.cjs');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
-const navigation = require('./site-navigation.cjs');
+const navigation = require('../index/site-navigation.cjs');
 
 const cards = JSON.parse(fs.readFileSync('data/cards/cards-source.json', 'utf8'));
 const singlePlayerCount=cards.filter(card=>!require('./multiplayer-card.cjs')(card)).length;
 const chineseSource = JSON.parse(fs.readFileSync('data/cards/cards-zh-TW.json','utf8'));
 const chineseCards = new Map(chineseSource.cards.map(c=>[c.id,c]));
 const tierSource = JSON.parse(fs.readFileSync('data/cards/tiers-source.json', 'utf8'));
-const buildSource = JSON.parse(fs.readFileSync('data/builds/source.json', 'utf8'));
+const buildSource = JSON.parse(fs.readFileSync('data/cards/source/builds.json', 'utf8'));
 const buildsByCard = buildSource.byCard;
 const tiers = new Map(tierSource.rankings.map(c=>[c.id,c.tier]));
 const {categories, category, groups, group, filterCategory} = require('./card-categories.cjs');
@@ -23,7 +23,7 @@ function renderCardFilters(groups) {
     let buttons = values.map(value => {
       const selected = key === 'character' && value === 'Ironclad';
       const filterAction=['type','rarity'].includes(key)?' data-card-filter-kind="'+key+'" data-card-filter-value="'+value+'"':'';
-      return '<button type="button" value="' + value + '" aria-pressed="' + selected + '"'+filterAction + (key === 'energy' && value === 'gain' ? ' aria-label="增加能量" title="增加能量"' : '') + '>' + (key === 'energy' && value === 'gain' ? '' : (filterLabels[value] || value || 'All')) + (key === 'energy' ? resourceIcons.energy : '') + (key === 'energy' && value === 'gain' ? '<span>Gain Energy</span>' : '') + '</button>';
+      return '<button type="button" value="' + value + '" aria-pressed="' + selected + '"'+filterAction + (key === 'type' && value === 'Power' ? ' style="--selection-color:#efc851"' : '') + (key === 'energy' && value === 'gain' ? ' aria-label="增加能量" title="增加能量"' : '') + '>' + (key === 'energy' && value === 'gain' ? '' : (filterLabels[value] || value || 'All')) + (key === 'energy' ? resourceIcons.energy : '') + (key === 'energy' && value === 'gain' ? '<span>Gain Energy</span>' : '') + '</button>';
     }).join('');
     if (key === 'character') buttons = require('./character-filter.cjs')(buttons, {
       iconPaths:{Colorless:'assets/cards/icons/colorless.webp', Ancient:'assets/cards/icons/event.webp', Other:'assets/cards/icons/other.webp', Curse:'assets/cards/icons/other.webp'},
@@ -37,7 +37,7 @@ assert.equal(new Set(cards.map(c => c.id)).size, cards.length);
 assert.equal(expected.reduce((sum,count)=>sum+count,0), cards.length);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const poolLabels={Fool:'Fool',Status:'狀態',Token:'衍生',Ironclad:'鐵甲戰士',Silent:'靜默獵手',Defect:'故障機器人',Necrobinder:'亡靈契約師',Regent:'儲君',Colorless:'無色',Ancient:'遠古',Curse:'詛咒',Event:'事件',Quest:'任務'};
-const poolColors={Fool:'#edc65d',Ironclad:'#dc6c68',Silent:'#70bf8b',Regent:'#e3bf72',Necrobinder:'#b595dd',Defect:'#6faeee',Colorless:'#aab6c4',Ancient:'#c49aef',Curse:'#cf8098',Status:'#aab6c4',Event:'#6ac1b4',Token:'#aab6c4',Quest:'#c8ab79'};
+const poolColors={Fool:'#edc65d',Ironclad:'#dc6c68',Silent:'#70bf8b',Regent:'#e3bf72',Necrobinder:'#b595dd',Defect:'#6faeee',Colorless:'#aab6c4',Ancient:'#c49aef',Curse:'#cf8098',Status:'#aab6c4',Event:require('./rarity-text-colors.cjs').Event,Token:'#aab6c4',Quest:'#c8ab79'};
 function compareCards(a,b,key='rarity',direction=1){
   const rarityOrder=['Basic','Common','Uncommon','Rare','Event','Curse','Status','Token','Quest','Ancient'];
   const text=(x,y)=>String(x).localeCompare(String(y),'en',{sensitivity:'base'});
@@ -70,7 +70,7 @@ const html = `<!doctype html>
 :root{color-scheme:dark;--ink:#e3e8ee;--muted:#86909b;--line:#1a222b;--paper:#080e14;--bg:#040609;--link:#0a8fd1;--focus:#37a8ec}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Microsoft JhengHei",sans-serif;font-size:14px;line-height:1.6}main{max-width:2200px;margin:0 auto;padding:28px 32px 48px}a{color:var(--link);text-underline-offset:4px}a:hover{color:#19affe}input,select,button{font:inherit}input,select{width:100%;height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}input::placeholder{color:var(--muted)}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .tools{margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--line)}.controls{display:flex;align-items:end;gap:14px}.field{flex:1}label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.category-field{max-width:250px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips button{display:inline-flex;align-items:center;gap:8px;--accent:var(--ink);border:1px solid var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:6px;padding:6px 12px;background:var(--paper);background:color-mix(in srgb,var(--accent) 7%,var(--paper));color:var(--accent);cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}.chips button:hover{border-color:var(--accent);background:#141b24;background:color-mix(in srgb,var(--accent) 16%,var(--paper))}.chips button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);font-weight:600}.result{font-size:12px;color:var(--muted);margin:16px 0 0;font-variant-numeric:tabular-nums}
-section{margin-bottom:32px;scroll-margin-top:20px}h2{font-size:22px;font-weight:650;line-height:1.4;display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--accent)}.section-count{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}table{width:100%;min-width:1700px;border-collapse:collapse;text-align:left;font-size:14px}th{padding:11px 18px;background:#11171d;border-bottom:1px solid var(--line);font-size:12px;font-weight:500;color:var(--muted)}td{padding:10px 18px;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}tbody tr{transition:background .15s}tbody tr:hover{background:#141b24}.name{min-width:165px;font-weight:600}.name a{color:var(--rarity-color,#aab6c4);text-decoration:none}.name a:hover{color:var(--rarity-color,#aab6c4);text-decoration:underline}.num{width:76px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}td.category{color:var(--accent);font-size:13px}.type,.rarity{font-size:13px}.type[data-type=Attack]{color:#ff6568}.type[data-type=Skill]{color:#74b3e6}.type[data-type=Power]{color:#05df72}.type[data-type=Curse],.type[data-type=Quest]{color:var(--ink)}.rarity{color:var(--rarity-color,#aab6c4)}[data-rarity]{--rarity-color:#aab6c4}[data-rarity=Uncommon]{--rarity-color:#74b3e6}[data-rarity=Rare]{--rarity-color:#e3bf72}[data-rarity=Ancient]{--rarity-color:#c49aef}[data-rarity=Curse]{--rarity-color:#cf8098}[data-rarity=Event],[data-rarity=Quest]{--rarity-color:#6ac1b4}
+section{margin-bottom:32px;scroll-margin-top:20px}h2{font-size:22px;font-weight:650;line-height:1.4;display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--accent)}.section-count{font-size:13px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}table{width:100%;min-width:1700px;border-collapse:collapse;text-align:left;font-size:14px}th{padding:11px 18px;background:#11171d;border-bottom:1px solid var(--line);font-size:12px;font-weight:500;color:var(--muted)}td{padding:10px 18px;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}tbody tr{transition:background .15s}tbody tr:hover{background:#141b24}.name{min-width:165px;font-weight:600}.name a{color:var(--rarity-color,#aab6c4);text-decoration:none}.name a:hover{color:var(--rarity-color,#aab6c4);text-decoration:underline}.num{width:76px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}td.category{color:var(--accent);font-size:13px}.type,.rarity{font-size:13px}.type[data-type=Attack]{color:#ff6568}.type[data-type=Skill]{color:#74b3e6}.type[data-type=Power]{color:#05df72}.type[data-type=Curse],.type[data-type=Quest]{color:var(--ink)}.rarity{color:var(--rarity-color,#aab6c4)}[data-rarity]{--rarity-color:#aab6c4}[data-rarity=Uncommon]{--rarity-color:#74b3e6}[data-rarity=Rare]{--rarity-color:#e3bf72}[data-rarity=Ancient]{--rarity-color:#c49aef}[data-rarity=Curse]{--rarity-color:#cf8098}[data-rarity=Event]{--rarity-color:${poolColors.Event}}[data-rarity=Quest]{--rarity-color:#6ac1b4}
 footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#empty{padding:40px;text-align:center;color:var(--muted)}
 @media(max-width:640px){main{padding:20px 16px 32px}.controls{flex-direction:column;align-items:stretch}.category-field{max-width:none}.chips{gap:6px}.chips button{padding:5px 10px;font-size:12px}td,th{padding:10px 12px}h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -331,7 +331,8 @@ const synergyList=document.getElementById('synergy-list');
 const linkedCard=document.getElementById('linked-card');
 const createSynergyIndex=${require('./card-synergies.cjs').createSynergyIndex.toString()};
 const synergyIndex=createSynergyIndex(synergyList);
-(${require('./wiki-card-tooltip.cjs').toString()})(synergyList);
+const searchNoteKeyword=${require('./wiki-card-tooltip.cjs').search.toString()};
+(${require('./wiki-card-tooltip.cjs').toString()})(synergyList,searchNoteKeyword);
 characterFilter.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button)return;
@@ -339,8 +340,6 @@ characterFilter.addEventListener('click',event=>{
   if(pools.has(button.value))pools.delete(button.value);
   else pools.add(button.value);
   cancelCardSearch();
-  selectedChoiceSort='default';
-  saveCardSetting('sort',selectedChoiceSort);
   setFilterValues(characterFilter,[...pools]);
   saveCardSetting('pool',JSON.stringify([...pools]));
   filter();
@@ -349,8 +348,6 @@ search.value='';
 function filter() {
   linkedCard.replaceChildren();
   const pools=selectedValues(characterFilter);
-  const role=[...pools].find(pool=>pool!=='Other'&&pool!=='Colorless');
-  window.updateCardChoiceStats?.(role||'Ironclad');
   const fields={type:selectedValues(typeFilter),rarity:selectedValues(rarityFilter)};
   for(const button of document.querySelectorAll('button[data-card-filter-kind]'))button.setAttribute('aria-pressed',String(fields[button.dataset.cardFilterKind].has(button.dataset.cardFilterValue)));
   const count=synergyIndex(({dataset})=>
@@ -369,23 +366,17 @@ function searchAllCards() {
   filter();
 }
 const cancelCardSearch=window.bindSearchInput(search,searchAllCards);
-function searchNoteKeyword(keyword) {
-  const text=keyword.textContent.replace(/\\s+/g,' ').trim();
-  if(!text)return;
-  search.value=text;
-  search.dispatchEvent(new Event('input',{bubbles:true}));
-  search.focus({preventScroll:true});
-}
+// Plain event choices have no preview, so they keep direct double-click search.
 document.addEventListener('dblclick',event=>{
-  const keyword=event.target.closest('.synergy-notes b');
+  const keyword=event.target.closest('.synergy-notes b:not([data-wiki-keyword])');
   if(!keyword)return;
   event.preventDefault();
   searchNoteKeyword(keyword);
 });
 let lastKeywordTap;
 document.addEventListener('click',event=>{
-  if(event.pointerType!=='touch')return;
-  const keyword=event.target.closest('.synergy-notes b');
+  if(event.pointerType!=='touch'||event.defaultPrevented)return;
+  const keyword=event.target.closest('.synergy-notes b:not([data-wiki-keyword])');
   if(keyword&&lastKeywordTap?.keyword===keyword&&event.timeStamp-lastKeywordTap.time<400){
     lastKeywordTap=undefined;
     searchNoteKeyword(keyword);
@@ -406,62 +397,10 @@ document.querySelector('#tools .search-clear').addEventListener('click',event=>{
   search.focus({preventScroll:true});
 },true);
 
-const savedChoiceSort=readCardSetting('sort');
-let selectedChoiceSort=savedChoiceSort&&synergyList.querySelector('button[data-choice-sort="'+CSS.escape(savedChoiceSort)+'"]')
-  ?savedChoiceSort:'default';
-let appliedChoiceSort='default';
-function applyChoiceSort(){
-  const choiceSortValue=selectedChoiceSort;
-  if(choiceSortValue==='default'&&appliedChoiceSort==='default')return;
-  appliedChoiceSort=choiceSortValue;
-  for(const button of document.querySelectorAll('.card-choice-stats button[data-choice-sort]')){
-    const active=button.dataset.choiceSort===choiceSortValue;
-    button.setAttribute('aria-pressed',String(active));
-    button.closest('[role=columnheader]')?.setAttribute('aria-sort',active?'descending':'none');
-  }
-  const choiceSortStat=choiceSortValue.split('-')[0];
-  document.body.dataset.choiceSortStat=choiceSortStat;
-  const selectedAct=choiceSortValue.split('-')[1];
-  for(const cell of document.querySelectorAll('.card-choice-stats [role=cell][data-stat]')){
-    cell.classList.toggle('choice-sort-selected-cell',cell.dataset.stat===choiceSortStat&&(!selectedAct||cell.dataset.act===selectedAct));
-  }
-  const [metric,act]=choiceSortValue.split('-');
-  const value=row=>{
-    const cell=row.querySelector('.card-choice-stats [role=cell][data-stat="'+metric+'"]'+(act?'[data-act="'+act+'"]':''));
-    const raw=cell?.getAttribute('data-rate');
-    return raw===null||raw===undefined?null:Number(raw);
-  };
-  for(const group of synergyList.querySelectorAll('.synergy-role-group')){
-    const rows=[...group.querySelectorAll('.synergy-entry')].sort((a,b)=>a.dataset.defaultOrder-b.dataset.defaultOrder);
-    if(choiceSortValue==='default'){
-      group.append(...rows);
-      continue;
-    }
-    const rates=new Map(rows.map(row=>[row,value(row)]));
-    if([...rates.values()].every(rate=>rate===null)){
-      group.append(...rows);
-      continue;
-    }
-    rows.sort((a,b)=>{
-      const av=rates.get(a),bv=rates.get(b);
-      if(av===null&&bv!==null)return 1;
-      if(bv===null&&av!==null)return -1;
-      if(av!==null&&bv!==null&&av!==bv)return bv-av;
-      return a.dataset.cardNameEn.localeCompare(b.dataset.cardNameEn,'en')||a.dataset.synergyId.localeCompare(b.dataset.synergyId);
-    });
-    group.append(...rows);
-  }
-}
 function scrollCardListToTop(){
  window.scrollSitePageToTop?.();
  window.scrollTo({top:0,left:0,behavior:'instant'});
  document.dispatchEvent(new Event('cardlistreset'));
-}
-function toggleChoiceSort(value){
-  selectedChoiceSort=selectedChoiceSort===value?'default':value;
-  saveCardSetting('sort',selectedChoiceSort);
-  applyChoiceSort();
-  scrollCardListToTop();
 }
 document.addEventListener('click',event=>{
  const button=event.target.closest('button[data-card-filter-kind]');if(!button)return;
@@ -474,7 +413,6 @@ document.addEventListener('click',event=>{
  saveCardSetting(kind,selected[0]||'');
  filter();
 });
-document.addEventListener('click',event=>{const button=event.target.closest('.card-choice-stats button[data-choice-sort]');if(!button)return;event.preventDefault();toggleChoiceSort(button.dataset.choiceSort);});
 setFilterValues(characterFilter,loadCardPools());
 for(const [kind,group] of Object.entries(filterGroups)){
   const saved=readCardSetting(kind);
@@ -482,7 +420,7 @@ for(const [kind,group] of Object.entries(filterGroups)){
   if([...buttons].some(button=>button.dataset.cardFilterValue===saved))setFilterValues(group,[saved]);
 }
 filter();
-applyChoiceSort();
+(${require('./spirenet-choice-stats.cjs').toString()})(synergyList,readCardSetting,saveCardSetting,scrollCardListToTop);
 const siteHeader=document.querySelector('.site-header');
 function updateSiteHeaderHeight(){document.documentElement.style.setProperty('--site-header-height',siteHeader.getBoundingClientRect().height+'px');}
 new ResizeObserver(updateSiteHeaderHeight).observe(siteHeader);updateSiteHeaderHeight();
@@ -507,9 +445,7 @@ function revealLinkedCard(){
 window.addEventListener('hashchange',revealLinkedCard);
 revealLinkedCard();
 </script></body></html>`;
-const {setupStats,formatStats}=require('./spirenet-choice-stats.cjs');
-const choiceStatsRuntime='<script>('+setupStats.toString()+')('+JSON.stringify(require('../../data/cards/spirenet-choice-stats.json')).replace(/</g,'\\u003c')+','+formatStats.toString()+');</script>';
-require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>',choiceStatsRuntime+'<script src="assets/cards/search-controls.js"></script></body>'));
+require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>','<script src="assets/cards/search-controls.js"></script></body>'));
 const manifest={source:'https://slaythespire2.net/card',chineseSource:chineseSource.source,retrievedDate:chineseSource.retrievedDate,version:chineseSource.version,balanceUpdate:chineseSource.balanceUpdate,tierSource:tierSource.source,tierRetrievedDate:tierSource.retrievedDate,total:cards.length,categories:Object.fromEntries(categories.map((p,i)=>[p,expected[i]])),cards:groups.flatMap(pool=>cards.filter(c=>group(c)===pool).sort((a,b)=>compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)})).map(c=>({id:c.id,name:c.name,nameZh:chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases?{aliases:chineseCards.get(c.id).aliases}:{}),...(chineseCards.get(c.id).notes?{notes:chineseCards.get(c.id).notes}:{}),...(c.availability?{availability:c.availability}:{}),...(require('./multiplayer-card.cjs')(c)?{multiplayerOnly:true,multiplayerLabel:'多人遊戲卡牌'}:{}),...(c.canGenerateInCombat!==undefined?{canGenerateInCombat:c.canGenerateInCombat}:{}),category:category(c),originalPool:c.pool,type:c.type,rarity:c.rarity,rarityZh:rarityLabels[c.rarity],tier:tiers.get(c.id)||null,effect:{base:chineseCards.get(c.id).descBase,upgraded:canUpgrade(c)?chineseCards.get(c.id).descUpgraded:null},energy:c.energy??null,starCost:c.starCost??null,upgrade:c.upgrade??null,builds:(buildsByCard[c.id]||[]).map(b=>({...b,sourceUrl:b.url,url:localBuildUrl(b)})),url:c.sourceZh||'https://slaythespire2.net/zh-TW/card/'+c.slug})))};
 fs.writeFileSync('data/cards/cards.json',JSON.stringify(manifest,null,2));
 console.log(JSON.stringify({total:cards.length,categories:manifest.categories,htmlBytes:Buffer.byteLength(html)},null,2));

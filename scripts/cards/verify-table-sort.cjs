@@ -1,23 +1,107 @@
 process.chdir(require('node:path').resolve(__dirname,'../..'));
 const path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
-(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});try{for(const width of [1440,390]){
- const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage(),errors=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));await page.goto(pathToFileURL(path.resolve('index.html')).href);await page.locator('.site-nav>a[aria-label=Cards]').click();const root=page.frameLocator('iframe[data-page=cards]');await root.locator('#card-BASH .choice-stats-sort').first().waitFor({state:'attached'});
- assert.deepEqual(await root.locator('#card-choice-sort button').evaluateAll(bs=>bs.map(b=>b.value)),[]);
- const ids=()=>root.locator('section[data-pool=Ironclad] tbody tr:not([hidden])').evaluateAll(rows=>rows.map(r=>r.dataset.id));const original=await ids();
- for(const key of ['picked-1','picked-2','picked-3','upgraded']){
- const button=()=>root.locator('#card-scroll tr:not([hidden]) button[data-choice-sort="'+key+'"]').first();await button().click();assert.equal(await button().getAttribute('aria-pressed'),'true');assert.equal(await root.locator('body').getAttribute('data-choice-sort-stat'),key.split('-')[0]);
- const rates=await root.locator('section[data-pool=Ironclad] tbody tr:not([hidden])').evaluateAll((rows,key)=>{const [metric,act]=key.split('-');return rows.map(row=>{const raw=row.querySelector('.card-choice-stats [role=cell][data-stat="'+metric+'"]'+(act?'[data-act="'+act+'"]':''))?.getAttribute('data-rate');return raw===null||raw===undefined?null:Number(raw);});},key);
- let missing=false,previous=Infinity;for(const rate of rates){if(rate===null){missing=true;continue;}assert(!missing,key+' known values must precede blanks');assert(rate<=previous,key+' descending order');previous=rate;}
- assert.equal(await button().locator('..').getAttribute('aria-sort'),'descending');await button().click();assert.equal(await button().getAttribute('aria-pressed'),'false');assert.deepEqual(await ids(),original);
+const {roles}=require('../../data/cards/spirenet-choice-stats.json');
+const columns={
+ pick:c=>c.performance.pickRate,win:c=>c.performance.pickWinRate,deck:c=>c.performance.deckHoldRate,
+ shop:c=>c.shopAffordBuyRate,smith:c=>c.smithPriorityRate,play:c=>c.performance.turnPlayRate,
+ 'picked-1':c=>c.actPickRate[0],'picked-2':c=>c.actPickRate[1],'picked-3':c=>c.actPickRate[2]
+};
+async function verify(browser,width){
+ const phone=width===390;
+ const context=await browser.newContext({viewport:{width,height:1050},hasTouch:phone,isMobile:phone});
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.goto(pathToFileURL(path.resolve('index.html')).href);
+ await page.locator('.site-nav>a[aria-label=Cards]').click();
+ const root=page.frameLocator('iframe[data-page=cards]');
+ const click=(node,options)=>phone?node.tap(options):node.click(options);
+ const group=role=>root.locator('[data-synergy-role="'+role+'"]');
+ const pool=name=>root.locator('#card-filter-character button[value="'+name+'"]');
+ const heading=(key,role='ironclad')=>group(role).locator('button[data-choice-sort="'+key+'"]').first();
+ const order=()=>group('ironclad').locator('.synergy-entry').evaluateAll(rows=>rows.map(r=>r.dataset.synergyId));
+ await root.locator('#card-BASH .spire-performance').waitFor();
+ const original=await order();
+ const selected=async(key,role='ironclad')=>{
+  const button=heading(key,role);
+  await button.waitFor();
+  const visible=await button.evaluate(b=>{
+   const panel=b.closest('.spire-performance'),tile=b.closest('dl>div');
+   return {
+    checked:[...panel.querySelectorAll('button[aria-pressed=true]')].map(n=>n.dataset.choiceSort),
+    checkmark:getComputedStyle(b,'::after').content.includes('✓'),frame:getComputedStyle(tile).boxShadow!=='none',
+    overflow:[...panel.querySelectorAll('button')].some(n=>n.scrollWidth>n.clientWidth+1)
+   };
+  });
+  assert.deepEqual(visible,{checked:[key],checkmark:true,frame:true,overflow:false},role+' '+key);
+ };
+ async function verifyOrder(key){
+  const groups=await root.locator('.synergy-role-group:has(.spire-performance)').evaluateAll(groups=>groups.map(g=>({
+   role:g.dataset.synergyRole,ids:[...g.querySelectorAll('.synergy-entry')].map(el=>el.dataset.synergyId),
+   checked:[...g.querySelectorAll('.spire-performance button[aria-pressed=true]')].map(n=>n.dataset.choiceSort)
+  })));
+  assert.equal(groups.length,6);
+  for(const {role,ids,checked} of groups){
+   const cards=roles[role].cards;
+   assert.deepEqual(checked,ids.filter(id=>cards[id]?.performance).map(()=>key));
+   let previous=Infinity;
+   for(const id of ids){
+    const value=cards[id]?.performance?columns[key](cards[id]):null;
+    const rate=value??-Infinity;
+    assert(rate<=previous,role+' '+key+' out of order at '+id);
+    previous=rate;
+   }
+  }
  }
- const a1=root.locator('#card-BASH button[data-choice-sort="picked-1"]');await a1.focus();await a1.press('Enter');assert.equal(await a1.getAttribute('aria-pressed'),'true');
- const upgraded=root.locator('#card-BASH [role=cell][data-stat=upgraded]');
- assert.equal(await root.locator('.choice-stats-values [data-stat=upgraded] button').count(),0);
- assert.match(await upgraded.innerText(),/^\d+\(.*%\)$/);
- const sorted=await ids();
- await upgraded.click();
- assert.deepEqual(await ids(),sorted);
- assert.equal(await a1.getAttribute('aria-pressed'),'true');
- const layout=await root.locator('#card-BASH .card-choice-stats').evaluate(table=>{const heads=[...table.querySelectorAll('[role=columnheader]')],cells=[...table.querySelectorAll('[role=cell]')];return{fit:table.scrollWidth<=table.clientWidth,align:heads.every((h,i)=>Math.abs(h.getBoundingClientRect().x-cells[i].getBoundingClientRect().x)<1)};});assert(layout.fit&&layout.align);assert.deepEqual(errors,[]);console.log('PASS '+width+': header sorting, descending values, toggle reset, keyboard, non-interactive upgrade values, removed sidebar controls and aligned table.');await context.close();
-}}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+ for(const key of Object.keys(columns)){
+  const tile=group('ironclad').locator('.spire-performance dl>div:has(button[data-choice-sort="'+key+'"])').first();
+  if(key==='pick')await click(tile,{position:{x:3,y:20}});
+  else if(key==='win')await click(tile.locator('.spire-change'));
+  else if(key==='deck'||key==='play')await click(tile.locator('dd:last-child'));
+  else if(key.startsWith('picked-'))await click(tile.locator('.spire-track'));
+  else await click(tile.locator('dt+dd'));
+  await selected(key);
+  await verifyOrder(key);
+  if(key==='shop'||key==='picked-3'){
+   const panel=root.locator('#card-BATTLE_TRANCE .spire-performance');
+   await panel.evaluate(el=>el.scrollIntoView({block:'center'}));
+   await panel.screenshot({path:'assets/cards/previews/sort-'+key+'-'+width+'.png'});
+  }
+ }
+ console.log('PASS '+width+' nine descending columns for all roles, missing values last, selected labels highlighted');
+ await click(heading('picked-3'));
+ assert.deepEqual(await order(),original);
+ assert.equal(await root.locator('.spire-performance button[aria-pressed=true]').count(),0);
+ const pick=heading('pick');
+ await pick.press('Enter');
+ await selected('pick');
+ const sorted=await order();
+ await click(group('ironclad').locator('.spire-heading').first());
+ assert.deepEqual(await order(),sorted);
+ await click(pool('Silent'));
+ await click(pool('Ironclad'));
+ await selected('pick','silent');
+ await click(pool('Colorless'));
+ await click(group('colorless').locator('button[data-choice-sort="colorless-regent"]').first());
+ await selected('pick','silent');
+ await page.reload();
+ await selected('pick','silent');
+ await verifyOrder('pick');
+ assert.equal(await group('colorless').locator('button[data-choice-sort="colorless-regent"]').first().getAttribute('aria-pressed'),'true');
+ await click(pool('Ironclad'));
+ await selected('pick');
+ assert.deepEqual(await order(),sorted);
+ await click(heading('pick'));
+ await page.reload();
+ await root.locator('#card-BASH .spire-performance').waitFor();
+ assert.deepEqual(await order(),original);
+ assert.equal(await root.locator('.spire-performance button[aria-pressed=true]').count(),0);
+ assert.deepEqual(errors,[]);
+ console.log('PASS '+width+' keyboard, full tiles, character switching, independent colorless sort, persistence and reset');
+ await context.close();
+}
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ try{for(const width of [1440,390])await verify(browser,width);}
+ finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

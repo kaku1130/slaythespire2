@@ -194,10 +194,6 @@ html body main#main-content#main-content#main-content .relic-ancient-subfilters 
 
 html body main#main-content .relic-category-block{container-type:inline-size}
 
-/* Make the remembered character sort visible on every matching card icon. */
-html body main#main-content .relic-rate-sort{position:relative}
-html body main#main-content .relic-rate-sort[aria-pressed=true]::after{content:'✓';position:absolute;right:1px;top:1px;color:var(--role-color);font:700 11px/1 Arial,sans-serif;pointer-events:none}
-
 /* Acquisition categories use their supplied icons. */
 html body main#main-content #relic-filter-category>button{display:flex;align-items:center;justify-content:center}
 html body main#main-content #relic-filter-category .relic-category-icon{display:block;width:32px;height:32px;object-fit:contain;margin:0}

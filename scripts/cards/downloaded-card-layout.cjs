@@ -92,8 +92,6 @@ ${card}>.card-upgrade-info {font-size:clamp(12px,6cqi,16px)}
 @container catalog-card (min-width:310px) {
  ${card}>.card-upgrade-info {font-size:16px}
 }
-${presentation} .card-choice-stats:not(.colorless-choice-stats) .choice-stats-row,
-${presentation} .card-choice-stats .choice-stats-values>[role=cell][data-stat=upgraded] {font-size:inherit}
 html body[data-view=grid] main#main-content#main-content#main-content #card-scroll .card-detail-row:has([data-card-presentation="download"]) {grid-row:auto;grid-column:auto;align-self:stretch}
 ${card} {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--card-gap);box-sizing:border-box;width:100%;height:100%;margin:0;padding:12px 0;text-align:center}
 ${card}>.card-related-resources {box-sizing:border-box;width:90%;max-width:90%;margin:4px 0;font:15px/1.5 Arial,"Microsoft JhengHei",sans-serif;overflow-wrap:anywhere;color:#cbd5df}

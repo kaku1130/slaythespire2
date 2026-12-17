@@ -19,13 +19,13 @@ function cardUrl(card){
   ||(card.sourceEn?.startsWith('https://sts2.untapped.gg/en/')?card.sourceEn:'https://sts2.untapped.gg/en/cards/'+card.character.toLowerCase()+'/'+slug(card.name));
 }
 for(const card of cards)remember(card,'cards.html#card-'+card.id,'cards');
-for(const category of ['relic','potion'])for(const item of read('data/'+category+'/catalog.json').items)remember(item,(category==='relic'&&require('../relic/relic-category.cjs')(item)==='Ancient'?'ancient':category+'s')+'.html#'+item.id,category+'s');
+for(const category of ['relic','potion'])for(const item of read('data/'+category+'s/catalog.json').items)remember(item,(category==='relic'&&require('../relics/relic-category.cjs')(item)==='Ancient'?'ancient':category+'s')+'.html#'+item.id,category+'s');
 const enchantmentNames=read('data/enchantments/names-zh-tw.json').names;
 for(const item of read('data/enchantments/catalog.json').items)remember({...item,nameZh:enchantmentNames[item.slug]},'enchantments.html#enchantment-'+item.id,'enchantments');
 const names=[...byName.keys()].sort((a,b)=>b.length-a.length);
 const escape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // These names also denote powers; an explicit card link still resolves normally.
-const powerNames=new Set(cards.filter(card=>['BUFFER','ABUNDANCE'].includes(card.id)).flatMap(card=>[card.name,card.nameZh]));
+const powerNames=new Set(cards.filter(card=>['BUFFER','ABUNDANCE','STRENGTH'].includes(card.id)).flatMap(card=>[card.name,card.nameZh]));
 const pattern=new RegExp('(?<![A-Za-z0-9])(?:'+names.filter(name=>name.length>1&&!powerNames.has(name)).map(name=>name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?:s)?(?![A-Za-z0-9])','g');
 const unlinkedMention=text=>/^(?:Strikes|Defends)$/i.test(text);
 function references(text,character){

@@ -1,9 +1,9 @@
 (() => {
   const main = document.getElementById('main-content');
   // Native touch scrolling also needs a bounded container inside the homepage iframe.
-  const touchCatalog=matchMedia('(any-pointer:coarse)').matches&&(document.body.matches('.characters-page')||main?.querySelector(':scope > .relic-filters,:scope > .potion-filters'));
+  const touchCatalog=matchMedia('(any-pointer:coarse)').matches&&main?.querySelector(':scope > .relic-filters,:scope > .potion-filters');
   const embeddedEvents = main?.matches('.events-page');
-  if (!touchCatalog && !embeddedEvents && (window.parent !== window || document.body.matches('.characters-page,.enchantments-page'))) return;
+  if (!touchCatalog && !embeddedEvents && (window.parent !== window || document.body.matches('.enchantments-page'))) return;
   if (!main || main.closest('.site-page-scroll')) return;
   const style = document.createElement('style');
   style.textContent = `
@@ -12,7 +12,7 @@ html body:has(>.site-page-scroll):has(main#main-content#main-content) {position:
 html body:has(>.site-page-scroll):has(main#main-content#main-content)>.site-header {position:relative!important;top:0!important;flex:0 0 auto;width:100%!important;max-width:none!important;z-index:100}
 html body>.site-page-scroll {display:block;flex:1 1 0;min-height:0;width:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom;overscroll-behavior-y:contain;scrollbar-gutter:auto}
 html body>.site-page-scroll main#main-content#main-content#main-content {display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
-html body>.site-page-scroll main#main-content#main-content#main-content>:is(.tools,.filters,.card-scroll,.catalog-scroll,.split-body,.mobile-search-row,.character-sidebar,.tier-sidebar,.build-layout),
+html body>.site-page-scroll main#main-content#main-content#main-content>:is(.tools,.filters,.card-scroll,.catalog-scroll,.split-body,.mobile-search-row,.tier-sidebar,.build-layout),
 html body>.site-page-scroll main#main-content#main-content#main-content :is(.split-detail,.build-content) {position:static!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto}
 `;
   document.head.append(style);

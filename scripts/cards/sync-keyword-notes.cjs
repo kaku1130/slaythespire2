@@ -40,7 +40,7 @@ async function main(){
   }catch(error){if(attempt===3)throw error;await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));}
   results.set(card.id,notes);done++;if(done%25===0)fs.writeFileSync(cacheFile,JSON.stringify([...results]));if(done%50===0||done===cards.length)console.log('Checked '+done+'/'+cards.length);
  }}));
- const assetFile='data/cards/assets.json',cardAssets=JSON.parse(fs.readFileSync(assetFile,'utf8')),allAssets=require('./data-assets.cjs').load(),downloaded=[];
+ const assetFile='data/cards/assets.json',cardAssets=JSON.parse(fs.readFileSync(assetFile,'utf8')),allAssets=require('../index/data-assets.cjs').load(),downloaded=[];
  const urls=[...new Set([...results.values()].flat().flatMap(note=>[note.frameSource,note.iconSource]).filter(Boolean))];
  for(const url of urls){
   assert.ok(/^\/images\/[a-z0-9_./-]+\.webp$/.test(url),'Unexpected tooltip asset '+url);
@@ -50,7 +50,7 @@ async function main(){
    const bytes=Buffer.from(await response.arrayBuffer());assert.equal(bytes.toString('ascii',0,4),'RIFF',url);assert.equal(bytes.toString('ascii',8,12),'WEBP',url);
    if(process.argv.includes('--write')){fs.mkdirSync(require('node:path').dirname(target),{recursive:true});fs.writeFileSync(target,bytes);}downloaded.push(target);
   }
-  allAssets[url]=target;if(!cardAssets[url]&&!Object.values(require('./data-assets.cjs').load()).includes(target))cardAssets[url]=target;
+  allAssets[url]=target;if(!cardAssets[url]&&!Object.values(require('../index/data-assets.cjs').load()).includes(target))cardAssets[url]=target;
  }
  for(const notes of results.values())for(const note of notes){note.frame=allAssets[note.frameSource];delete note.frameSource;if(note.iconSource){note.icon=allAssets[note.iconSource];delete note.iconSource;}}
  const changed=[],added=[];

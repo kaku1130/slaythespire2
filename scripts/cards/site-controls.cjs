@@ -25,8 +25,7 @@ main#main-content .entry{padding:var(--panel-padding)}
 main#main-content .card-scroll section{margin-bottom:var(--section-gap)}
 main#main-content .card-scroll .grid-pool-heading{margin:0 0 var(--group-gap)}
 main#main-content .build-layout{gap:var(--section-gap)}
-main#main-content :is(.character-nav,.tier-sidebar .tier-index){gap:var(--control-gap)}
-main#main-content .character-sidebar .character-nav a{min-height:var(--control-height);font-size:var(--control-font);line-height:1.4;padding:8px 14px;border-radius:var(--control-radius)}
+main#main-content :is(.tier-sidebar .tier-index){gap:var(--control-gap)}
 main#main-content .tier-sidebar .tier-index-item{min-height:var(--control-height);font-size:var(--control-font);padding:8px 14px;border-radius:var(--control-radius);gap:var(--control-gap)}
 main#main-content .build-content .build-panel{padding:var(--panel-padding)}
 main#main-content>footer{margin-top:var(--section-gap)}
@@ -37,7 +36,7 @@ main#main-content>footer{margin-top:var(--section-gap)}
 module.exports += `
 .site-header .site-nav a{border:1px solid transparent}
 .site-header .site-nav a:hover,.site-header .site-nav a[aria-current=page]:hover{border-color:currentColor!important;box-shadow:none!important}
-main#main-content :is(.character-nav a,.tier-index-item):hover{border-color:currentColor}
+main#main-content :is(.tier-index-item):hover{border-color:currentColor}
 main#main-content :is(.tools,.filters) #search{appearance:none;outline:none;box-shadow:none;border:1px solid var(--control-border)}
 main#main-content :is(.tools,.filters) #search:hover{border-color:var(--muted)}
 main#main-content :is(.tools,.filters) #search:focus{border-color:var(--focus,#37a8ec);outline:none;box-shadow:0 0 0 1px var(--focus,#37a8ec)}

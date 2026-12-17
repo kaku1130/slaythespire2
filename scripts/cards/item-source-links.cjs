@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ids=Object.fromEntries(['relic','potion'].map(kind=>{
- const data=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../data/'+kind+'/source/spirebird-'+kind+'_data.json'),'utf8'));
+ const data=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../data/'+kind+'s/source/spirebird-'+kind+'_data.json'),'utf8'));
  return [kind,new Set(data[kind+'s'].map(item=>item.id))];
 }));
 function render(item,kind,prefix=''){

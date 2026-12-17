@@ -38,8 +38,8 @@ html = html.replace(/href="assets\/cards\/cards\.css(?:\?[^" ]*)?"/, 'href="asse
 html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>' + (output === 'cards' ? 'Slay the Spire 2' : 'Card 1') + '｜' + count + ' 張卡牌詳細資料</title>');
 html = html.replace(/href="(?:cards|card1)\.html#card-/g, 'href="' + (output === 'cards' ? 'cards' : output) + '.html#card-');
 const baseCss = fs.readFileSync('assets/cards/cards.css', 'utf8').split('/* Each card occupies one full row with seven detail sections. */')[0].replaceAll('#tools > .card-filter-rows','#tools .card-filter-rows').trimEnd();
-fs.writeFileSync('assets/cards/' + output + '.css', baseCss + '\n' + fs.readFileSync('assets/cards/card1-detail.css', 'utf8') + require('./navigation-icons.cjs').styles + require('./desktop-content-width.cjs') + require('./filter-frames.cjs') + require('./page-scroll.cjs').replaceAll('.card-scroll','#synergy-list') + require('./tier-colors.cjs') + require('./tier-labels.cjs') + require('./card-content-width.cjs'));
-fs.writeFileSync((output === 'cards' ? 'cards' : output) + '.html', require('./page-load-progress.cjs')(html));
+fs.writeFileSync('assets/cards/' + output + '.css', baseCss + '\n' + fs.readFileSync('assets/cards/card1-detail.css', 'utf8') + require('../index/navigation-icons.cjs').styles + require('./desktop-content-width.cjs') + require('./filter-frames.cjs') + require('./page-scroll.cjs').replaceAll('.card-scroll','#synergy-list') + require('./tier-colors.cjs') + require('./tier-labels.cjs') + require('./card-content-width.cjs'));
+fs.writeFileSync((output === 'cards' ? 'cards' : output) + '.html', require('../index/page-load-progress.cjs')(html));
 fs.appendFileSync('assets/cards/' + output + '.css', require('./rarity-labels.cjs') + fs.readFileSync('assets/cards/search-control.css','utf8'));
 fs.appendFileSync('assets/cards/'+output+'.css','\n/* Shared filters inside the scrolling preview. */\n'+require('./preview-menu-styles.cjs')(fs.readFileSync('assets/cards/'+output+'.css','utf8')));
 require('./version-stylesheet.cjs')((output === 'cards' ? 'cards' : output) + '.html','assets/cards/' + output + '.css');

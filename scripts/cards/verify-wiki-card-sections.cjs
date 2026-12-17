@@ -26,6 +26,9 @@ for (const card of cards) {
   const html=content(card,new URL(urls[card.id]),images[card.id].variants||[]);
   assert(!/\{\{|\}\}|\[\[|\]\]|&#39;&#39;|Infobox|&lt;tabber&gt;|SortedQuery/.test(html),card.id);
   assert(html.includes('<h3>')!==html.includes('wiki-empty'),card.id);
+  assert.doesNotMatch(html,/<span lang="zh-Hant">[^<]+<\/span><\/a>(?:<\/(?:strong|i)>)*(?:&#39;|’)s\b/,card.id);
+  assert.doesNotMatch(html,/<\/b>(?:&#39;|’)s\b/,card.id);
+  if(card.id==='STONE_ARMOR')assert(html.includes('Stone Armor&#39;s <span lang="zh-Hant">岩石鎧甲</span>'));
   if (card.id==='SENTRY_MODE') assert(!html.includes('Sweeping Gaze+'));
   if (card.id==='SWEEPING_GAZE') {
     assert.equal(html.match(/<h3>Notes<\/h3>/g)?.length,1);
@@ -53,7 +56,7 @@ async function verify(browser,width) {
   const borderColor=button=>button.evaluate(el=>getComputedStyle(el).borderTopColor);
   assert.equal(await borderColor(other),'rgb(255, 143, 190)');
   assert.equal(await list.locator('.card-facts,[data-fact-type],[data-fact-rarity]').count(),0);
-  assert.equal(await list.locator('.card-choice-stats:not(.synergy-notes > .synergy-meta:first-child > .card-choice-stats)').count(),0);
+  assert.equal(await list.locator('.spire-performance:not(.synergy-notes > .synergy-meta:first-child > .spire-performance)').count(),0);
   const entries=await list.locator('.synergy-entry').evaluateAll(nodes=>nodes.map(row=>({
     id:row.dataset.synergyId,headingLinked:!!row.querySelector('h2 a'),
     link:row.querySelector('.synergy-notes .synergy-wiki-link')?.href,
@@ -77,25 +80,25 @@ async function verify(browser,width) {
   const geometry=await bash.evaluate(el=>{
     const rect=selector=>el.querySelector(selector).getBoundingClientRect();
     const first=rect('.synergy-images a:first-child img'),last=rect('.synergy-images a:last-child img');
-    const table=rect('.card-choice-stats'),notes=rect('.synergy-notes'),left=rect('.synergy-presentation');
+    const table=rect('.spire-performance'),notes=rect('.synergy-notes'),left=rect('.synergy-presentation');
     const heading=rect('.synergy-notes h3'),paragraph=rect('.synergy-notes p');
     const size=selector=>parseFloat(getComputedStyle(el.querySelector('.synergy-notes '+selector)).fontSize);
     const subheading=getComputedStyle(document.querySelector('#synergy-list .synergy-notes h4'));
     const subheadingSize=parseFloat(subheading.fontSize);
-    const title=rect('h2'),icon=rect('h2 img'),zh=rect('h2 [lang=zh-Hant]'),en=rect('h2 [lang=en]');
+    const title=rect('h2'),zh=rect('h2 [lang=zh-Hant]'),en=rect('h2 [lang=en]');
     const card=el.getBoundingClientRect(),menu=document.querySelector('#tools').getBoundingClientRect();
     const font=getComputedStyle(document.querySelector('#card-filter-type button')).fontFamily;
     return {tableAbove:table.top>=notes.top&&table.bottom<heading.top&&
         Math.abs(table.left-heading.left)<1&&Math.abs(table.right-paragraph.right)<1,
-      nameCentered:Math.abs(title.left+title.right-icon.left-zh.right)<1&&icon.right<en.left&&en.right<zh.left&&
-        [zh,en].every(rect=>Math.abs(rect.top+rect.bottom-icon.top-icon.bottom)<1),
-      sameFont:subheading.fontFamily===font&&['h2 span[lang=en]','h3','.synergy-notes p','[role=cell]'].every(s=>getComputedStyle(el.querySelector(s)).fontFamily===font),
+      nameCentered:title.bottom<=first.top&&Math.abs(first.left+first.right-en.left-zh.right)<1&&en.right<zh.left&&
+        Math.abs(zh.top+zh.bottom-en.top-en.bottom)<1,
+      sameFont:subheading.fontFamily===font&&['h2 span[lang=en]','h3','.synergy-notes p'].every(s=>getComputedStyle(el.querySelector(s)).fontFamily===font),
       enlarged:size('h3')>subheadingSize&&subheadingSize>=20&&size('p')===subheadingSize&&size('li')===subheadingSize,
       aligned:Math.abs(card.left-menu.left)<1&&Math.abs(card.right-menu.right)<1,
       fullWidth:[first,last].every(img=>Math.abs(img.left-card.left-el.clientLeft)<1&&Math.abs(img.width-el.clientWidth)<1),
       stacked:last.top>=first.bottom&&Math.abs(first.left-last.left)<1,
       notesBelow:notes.top>=last.bottom,
-      adjacent:notes.left>left.right&&Math.abs(first.top-notes.top)<1&&
+      adjacent:notes.left>left.right&&Math.abs(title.top-notes.top)<1&&
         [first,last].every(img=>Math.abs(img.width-notes.width*.8)<1&&Math.abs(img.left-rect('.synergy-layout').left-notes.width*.1)<1),
       overflow:document.documentElement.scrollWidth-innerWidth};
   });
@@ -104,16 +107,16 @@ async function verify(browser,width) {
   assert(geometry.stacked&&(phone?geometry.aligned&&geometry.notesBelow&&geometry.fullWidth:geometry.adjacent)&&geometry.overflow<=1,JSON.stringify(geometry));
   await page.screenshot({path:'assets/cards/previews/wiki-cards-'+width+'.png'});
   if(phone){
-    await bash.locator('.card-choice-stats').evaluate(el=>el.scrollIntoView({block:'center'}));
+    await bash.locator('.spire-performance').evaluate(el=>el.scrollIntoView({block:'center'}));
     await page.screenshot({path:'assets/cards/previews/wiki-stats-'+width+'.png'});
   }
   const sort=list.locator('.synergy-entry:visible [data-choice-sort="picked-1"]').first();
-  const sortIcons=()=>sort.evaluate(button=>Array.from(button.closest('[role=row]').querySelectorAll('[data-choice-sort]'))
+  const sortIcons=()=>sort.evaluate(button=>Array.from(button.closest('.spire-performance').querySelectorAll('[data-choice-sort]'))
     .filter(b=>getComputedStyle(b,'::after').content!=='none').map(b=>b.dataset.choiceSort));
   await click(sort);
   assert.equal(await sort.getAttribute('aria-pressed'),'true');
   assert.deepEqual(await sortIcons(),['picked-1']);
-  const rates=await list.locator('.synergy-entry:visible [role=cell][data-stat=picked][data-act="1"]').evaluateAll(cells=>cells.map(c=>Number(c.dataset.rate??-1)));
+  const rates=await list.locator('.synergy-entry:visible [data-choice-sort="picked-1"]').evaluateAll(cells=>cells.map(c=>Number(c.dataset.rate??-1)));
   assert(rates.length>1&&rates.every((v,i)=>!i||v<=rates[i-1]),'Act 1 order');
   await click(sort);
   assert.equal(await sort.getAttribute('aria-pressed'),'false');
@@ -159,7 +162,7 @@ async function verify(browser,width) {
       const heading=card.querySelector('h2');
       const color=getComputedStyle(card).getPropertyValue('--card-name-color');
       return getComputedStyle(card).borderTopColor!==borders.get(card.dataset.characterPool)||
-        !color||!heading.querySelector(':scope>img:first-child')||heading.scrollWidth>heading.clientWidth+1||
+        !color||heading.querySelector('img')||heading.scrollWidth>heading.clientWidth+1||
         Array.from(heading.querySelectorAll('span')).some(span=>getComputedStyle(span).color!==getComputedStyle(heading).color);
     }).map(card=>card.id);
   });
@@ -183,7 +186,7 @@ async function verify(browser,width) {
       const link=frame.locator('#card-'+from+' .synergy-notes a[href="'+file+'.html#'+id+'"]').first();
       await link.evaluate(el=>el.scrollIntoView({block:'center'}));
       const initialTop=await link.evaluate(el=>el.getBoundingClientRect().top);
-      const [popup]=await Promise.all([page.waitForEvent('popup'),click(link)]);
+      const [popup]=await Promise.all([page.waitForEvent('popup'),file==='cards'?link.dblclick():click(link)]);
       await popup.waitForLoadState('load');
       assert.equal(popup.url(),pathToFileURL(path.resolve(file+'.html')).href+'#'+id);
       const target=popup.locator('#'+id);

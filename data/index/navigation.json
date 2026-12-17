@@ -1,0 +1,46 @@
+{
+  "primary": [
+    [
+      "cards",
+      "Cards",
+      "cards.html"
+    ],
+    [
+      "ancient",
+      "Ancient",
+      "ancient.html"
+    ],
+    [
+      "relic",
+      "Relics",
+      "relics.html"
+    ],
+    [
+      "potion",
+      "Potions",
+      "potions.html"
+    ],
+    [
+      "monster",
+      "Monster",
+      "monsters.html"
+    ],
+    [
+      "event",
+      "Events",
+      "events.html"
+    ]
+  ],
+  "more": [
+    [
+      "enchantments",
+      "Enchantments",
+      "enchantments.html"
+    ],
+    [
+      "patch-notes",
+      "Patch Notes",
+      "patch-notes.html"
+    ]
+  ]
+}

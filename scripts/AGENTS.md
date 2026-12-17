@@ -12,11 +12,11 @@
 
 # 資料分類
 
-`data/` 僅使用 `ancient`、`builds`、`cards`、`monster`、`potion`、`relic`、`enchantments` 分類目錄，不使用 offline 命名。分類清單為 `catalog.json`，原始 HTML 放在各分類的 `source/`，詳細內容 HTML 放在該分類目錄。各分類的 `assets.json` 保存素材對照，透過 `data-assets.cjs` 統一讀寫。
+`data/` 與 `assets/` 目錄名稱一致，包含 `index`、`cards`、`ancient`、`relics`、`potions`、`monsters`、`events`、`enchantments` 和 `patch-notes`。分類清單為 `catalog.json`，來源快照放在各分類的 `source/`。素材對照由 `scripts/index/data-assets.cjs` 統一讀寫。
 
 # 程式分類與執行
 
-程式依既有六個分類及 `enchantments` 分類存放。各頁入口為 `node scripts/<分類>/build-<分類>.cjs`。共用導覽、配色、資料及素材工具歸於 `cards/`；共用目錄與詳細內容工具歸於 `event/`。各目錄透過相對路徑重用共用程式，不複製。程式的工作目錄統一解析至專案根目錄。
+`scripts/` 與 `assets/` 使用相同的頁面目錄。各頁入口為 `node scripts/<頁名>/build-<頁名>.cjs`。共用導覽與素材對照工具放在 `index/`，共用目錄建置工具為 `relics/build-catalogs.cjs`。各目錄透過相對路徑重用共用程式，不複製。程式的工作目錄統一解析至專案根目錄。
 
 # 桌機主頁 CSS
 
@@ -24,7 +24,7 @@
 
 # 清理範圍
 
-目前維護上述六個主頁。Ancient 主頁取代角色頁面，不再產生 characters.html；Ancient 僅顯示 Ancient 遺物，遺物頁僅顯示 Shop、Event、Starter。遠古之民圖示放在 `assets/relics`，排序程式歸於 `scripts/relic` 分類；共用配色歸於 `cards` 分類。清理素材前應同時檢查頁面引用與產生程式依賴。
+目前維護上述六個主頁。Ancient 主頁取代角色頁面，不再產生 characters.html；Ancient 僅顯示 Ancient 遺物，遺物頁僅顯示 Shop、Event、Starter。遠古之民圖示放在 `assets/ancient/icons/`，排序資料放在 `data/ancient/order.json`。清理素材前應同時檢查頁面引用與產生程式依賴。
 
 # Enchantments 頁面
 
@@ -32,9 +32,9 @@
 
 # Events 頁面
 
-依使用者指示新增 `events.html`，產生入口為 `node scripts/event/build-event.cjs`，資料同步使用 `node scripts/event/sync-events.cjs`。資料放在 `data/event/`，頁面樣式與互動放在 `assets/events/`。Events 導覽位於 Monster 右側，重用 `assets/relics/icons/categories/event.png`，不再放在 Game Info；Enchantments 保留於 Game Info。Events 顯示 SpireNet 五個角色的事件、各階段選項及可重複事件分布，以角色選單切換。重建所有受影響頁面後執行 `node scripts/cards/build-index.cjs`，並從首頁驗證桌機及手機寬度。
+依使用者指示新增 `events.html`，產生入口為 `node scripts/events/build-events.cjs`，資料同步使用 `node scripts/events/sync-events.cjs`。資料放在 `data/events/`，頁面樣式與互動放在 `assets/events/`。Events 導覽位於 Monster 右側，重用 `assets/relics/icons/categories/event.png`，不再放在 Game Info；Enchantments 保留於 Game Info。Events 顯示 SpireNet 五個角色的事件、各階段選項及可重複事件分布，以角色選單切換。重建所有受影響頁面後執行 `node scripts/index/build-index.cjs`，並從首頁驗證桌機及手機寬度。
 
-Events 角色選單只顯示 icon，與共用搜尋列置頂；不顯示章節、類型、排序控制。事件內容使用單欄，以整頁捲動，不另設內容捲動框。來源文字在建置時透過 `scripts/event/vendor/opencc-cn2t.cjs`（OpenCC.js 1.0.5，MIT 授權附於同目錄）轉為台灣繁體，原始資料仍保留來源文字。
+Events 角色選單只顯示 icon，與共用搜尋列置頂；不顯示章節、類型、排序控制。事件內容使用單欄，以整頁捲動，不另設內容捲動框。來源文字在建置時透過 `scripts/events/vendor/opencc-cn2t.cjs`（OpenCC.js 1.0.5，MIT 授權附於同目錄）轉為台灣繁體，原始資料仍保留來源文字。
 
 Events 搜尋列排在角色圖示上方，事件依第一幕、第二幕、第三幕、全幕共享順序排列，各幕內依事件英文名稱 A–Z 排序。Monster 與 Events 的搜尋焦點框線使用內縮樣式，避免被置頂容器裁切。
 

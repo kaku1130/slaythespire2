@@ -45,6 +45,9 @@ html body main#main-content a.monster-card[href]:is(:hover,:focus-visible,:activ
 .monster-member img {display:block;object-fit:contain;width:100%;height:148px;min-width:0}
 .monster-combat-stats {margin-top:auto;padding-top:12px;border-top:1px solid #354454}
 .monster-combat-stats dl {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0}
+@container (max-width:430px) {
+  .monster-combat-stats dl {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+}
 .monster-role-stat {display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;color:var(--role-color)}
 .monster-role-stat dt {display:flex;align-items:center;justify-content:center;height:36px;margin:0}
 .monster-role-stat dt img {display:block;width:28px;height:28px;object-fit:contain}

@@ -1,7 +1,7 @@
 process.chdir(require('node:path').resolve(__dirname, '../..'));
 const fs = require('node:fs');
 const {createHash} = require('node:crypto');
-const nav = require('../cards/site-navigation.cjs');
+const nav = require('../index/site-navigation.cjs');
 const {writeDesktopPage} = require('../cards/desktop-page-css.cjs');
 const {source, patches:catalog} = require('../../data/patch-notes/catalog.json');
 const patches = catalog.map(patch => ({
@@ -12,6 +12,7 @@ const patches = catalog.map(patch => ({
 })).filter(patch => patch.sections.length);
 const colors = require('../cards/pool-colors.cjs');
 const icons = require('../cards/resource-icons.cjs');
+const {effectPattern} = require('../cards/keyword-tooltips.cjs');
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const branch = patch => patch.title.startsWith('Major') ? 'major' : 'beta';
 const roles = new Set(['Ironclad','Silent','Regent','Necrobinder','Defect','Fool','Colorless']);
@@ -19,12 +20,26 @@ const rolePattern = new RegExp('\\b(' + [...roles].join('|') + ')\\b', 'gi');
 const groupRole = heading => heading === 'Colorless Cards' ? 'Colorless' : heading;
 
 // A source item can have several names across releases. Index its aliases
-// before rendering so an unlinked mention also uses the same filter.
+// before rendering so an unlinked mention also resolves to the same item.
 const items = new Map();
-for (const card of require('../../data/cards/english-details.json').cards) items.set(card.name, 'cards/' + card.id);
-for (const category of ['relic','potion']) {
+const resources = new Map();
+const cardNamesZh = require('../cards/card-display-names.cjs');
+const images = require('../../data/cards/downloaded-card-images.json').cards;
+function indexItem(category, item, zh) {
+  const prefix = category + '/';
+  const record = {id:item.id, zh};
+  items.set(item.nameEn || item.name, prefix + item.id);
+  // Patch links use slugs, while plain-text mentions can resolve to a catalog ID.
+  const keys = [item.id, item.id.toLowerCase().replaceAll('_','-'), item.sourceEn?.split('?')[0].split('/').pop()];
+  if (category === 'cards') keys.push(images[item.id]?.source?.split('/').pop());
+  for (const key of keys) if (key) resources.set(prefix + key, record);
+}
+for (const card of require('../../data/cards/english-details.json').cards) {
+  indexItem('cards', card, cardNamesZh.get(card.id));
+}
+for (const category of ['relics','potions']) {
   for (const item of require('../../data/' + category + '/catalog.json').items) {
-    items.set(item.nameEn || item.name, category + 's/' + item.id);
+    indexItem(category, item, item.name);
   }
 }
 function indexLinks(entries) {
@@ -36,37 +51,69 @@ function indexLinks(entries) {
   }
 }
 for (const patch of patches) for (const section of patch.sections) for (const group of section.groups) indexLinks(group.entries);
+for (const name of ['Shiv', 'Soul', 'Strike', 'Defend']) items.set(name + 's', items.get(name));
 const names = [...items.keys()].sort((a,b) => b.length - a.length).map(name => name.replace(/[.*+?^$()|[\]\\]/g, '\\$&'));
-const mention = new RegExp('(?<![a-zA-Z0-9])(' + names.join('|') + ')(?![a-zA-Z0-9])', 'g');
+const mention = new RegExp("(?<![a-zA-Z0-9])(" + names.join('|') + ")(?![a-zA-Z0-9])(?:['’]s\\b|\\+)?", 'g');
+
+function bilingual(name, zh) {
+  return esc(name) + ' <span lang="zh-Hant">' + esc(zh) + '</span>';
+}
 
 function itemButton(key, text) {
-  return '<button type="button" class="patch-item" data-patch-item="' + esc(key) + '" aria-pressed="false">' + esc(text) + '</button>';
+  const item = resources.get(key);
+  if (!item?.zh) throw new Error('Missing patch item translation for ' + key);
+  const name = text.replace(/:$/, '');
+  const label = bilingual(name, item.zh);
+  const punctuation = text.slice(name.length);
+  // Plural basic cards refer to every character's copies.
+  if (name === 'Strikes' || name === 'Defends') return label + punctuation;
+  if (key.startsWith('cards/')) {
+    return '<a class="patch-item" href="cards.html#card-' + item.id + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' + punctuation;
+  }
+  return '<button type="button" class="patch-item" data-patch-item="' + esc(key) + '" data-patch-name="' + esc(name) + '" aria-pressed="false">' + label + '</button>' + punctuation;
 }
+
+// Older releases also use bold text for items without a source link.
+const aliases = new Map([
+  ['Soulstorm', 'Soul Storm'], ['Sealed Throne', 'The Sealed Throne'], ['Spoils of War', 'Spoils of Battle'],
+  ["Orobas' Sand Castle", 'Sand Castle'], ["Orobos' Sand Castle", 'Sand Castle'], ["Tezcatara's Toybox", 'Toy Box']
+]);
+// Retired names have no current entry. Keep them distinct from their replacements.
+const retired = new Map([
+  ['Rapid Shot', '速射'], ['Scare', '驚嚇'], ['Follow Through', '乘勝追擊'],
+  ['Grapple', '擒抱'], ['Prepare', '準備'], ['Deprecated Card', '已棄用卡牌']
+]);
 
 // Earlier updates and multiplayer changes also name characters outside their own sections.
 function roleMentions(text, heading) {
-  if (roles.has(groupRole(heading))) return esc(text);
-  return esc(text).replace(rolePattern, name => {
+  const prose = esc(text).replace(effectPattern, '<span style="color:#efc851">$&</span>');
+  if (roles.has(groupRole(heading))) return prose;
+  return prose.replace(rolePattern, name => {
     const role = name[0].toUpperCase() + name.slice(1).toLowerCase();
     return '<button type="button" class="patch-item" data-patch-role="' + role + '" aria-pressed="false">' + name + '</button>';
   });
 }
 
 function plainReferences(text, heading) {
-  return text.split(mention).map((part, index) => {
-    if (index % 2 === 0 || part === 'The Fool') return roleMentions(part, heading);
-    const key = items.get(part);
-    // These plain-text mentions refer to a power or event option.
-    if (part === 'Strength' || (heading === 'Events' && part === 'Chaos')) return esc(part);
-    return itemButton(key, part);
-  }).join('');
+  let html = '', end = 0;
+  for (const match of text.matchAll(mention)) {
+    const name = match[1];
+    // These plain-text mentions refer to a character, power or event option.
+    if (name === 'The Fool' || name === 'Strength' || (heading === 'Events' && name === 'Chaos')) continue;
+    html += roleMentions(text.slice(end, match.index), heading);
+    html += itemButton(items.get(name), match[0]);
+    end = match.index + match[0].length;
+  }
+  return html + roleMentions(text.slice(end), heading);
 }
 
 function renderPart(part, heading) {
   if (typeof part === 'string') return plainReferences(part, heading);
   if (part.energy) return icons.energy;
   if (part.link) return itemButton(part.link.slice(4), part.text);
-  const text = roleMentions(part.text, heading);
+  if (aliases.has(part.text)) return itemButton(items.get(aliases.get(part.text)), part.text);
+  if (part.text === 'Red Mask rarity') return itemButton(items.get('Red Mask'), 'Red Mask') + ' rarity';
+  const text = retired.has(part.text) ? bilingual(part.text, retired.get(part.text)) : roleMentions(part.text, heading);
   if (part.style === 'b') return '<strong>' + text + '</strong>';
   if (part.style === 'i') return '<em>' + text + '</em>';
   return text;

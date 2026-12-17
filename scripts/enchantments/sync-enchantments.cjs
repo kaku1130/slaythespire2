@@ -2,7 +2,7 @@ process.chdir(require('node:path').resolve(__dirname, '../..'));
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const {parse: parseEffect} = require('../relic/sync-untapped-descriptions.cjs');
+const {parse: parseEffect} = require('../relics/sync-untapped-descriptions.cjs');
 const source = 'https://sts2.untapped.gg/en/enchantments';
 const sourceDir = 'data/enchantments/source';
 const decode = text => text.replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))

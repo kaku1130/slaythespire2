@@ -1,5 +1,5 @@
 const colors = require('../../data/cards/tier-palette.json');
-const selector = 'html body :is(.card-detail .detail-tier,.card-detail .detail-build-tier,body.character-guide-page .build-tier,body.character-guide-page .card-tier-badge)';
+const selector = 'html body :is(.card-detail .detail-tier,.card-detail .detail-build-tier)';
 const colorSelector = 'html body #main-content :is(.card-detail .detail-tier,.card-detail .detail-build-tier,.build-tier,.card-tier-badge,.tier,.relic-tier-label,.font-extrabold)';
 module.exports = '\n/* Solid tier labels, matching the ancient ranking label presentation. */\n' + `
 ${selector}[data-tier] {
