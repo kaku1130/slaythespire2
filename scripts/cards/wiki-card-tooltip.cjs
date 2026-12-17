@@ -38,7 +38,7 @@ module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
       const base=target?.querySelector('.synergy-images img');
       const src=link.dataset.cardPreview||base?.getAttribute('src');
       if(!src)return;
-      const cardWidth=link.closest('.synergy-layout')?.querySelector('.synergy-images')?.getBoundingClientRect().width||320;
+      const cardWidth=link.closest('.synergy-layout')?.querySelector('.synergy-images img')?.getBoundingClientRect().width||320;
       const iw=Number(base?.getAttribute('width')||512),ih=Number(base?.getAttribute('height')||654);
       const ratio=ih/iw;
       const vertical=(Math.max(box.top,h-box.bottom)-2*gap)/ratio;

@@ -121,26 +121,35 @@ ${panels} .synergy-presentation>h2 span {display:flex;align-items:center;box-siz
 /* Center the CJK glyphs on the Latin capitals rather than their shared baseline. */
 ${panels} .synergy-presentation>h2 [lang="zh-Hant"] {padding-top:.1em}
 ${panels} .synergy-presentation>h3 {margin:8px 0;text-align:center}
-${panels} .synergy-layout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.5vw,22px);margin:14px 0 0}
-${panels} .synergy-entry .synergy-notes.card-wiki-body {min-width:0;padding:14px clamp(12px,1.4vw,20px);border-left:2px solid #466078;border-radius:0 8px 8px 0;font-size:var(--wiki-h4-size);line-height:1.5}
-${panels} .synergy-notes>section:first-child>h3:first-child {margin-top:0}
-${panels} .synergy-presentation {align-self:start;min-width:0;container-type:inline-size}
+${panels} .synergy-layout {
+ --synergy-columns:repeat(2,minmax(0,1fr));--synergy-gap:clamp(12px,1.5vw,22px);
+ margin:14px 0 0;
+}
+${panels} .synergy-entry .synergy-notes.card-wiki-body {
+ display:grid;grid-template-columns:var(--synergy-columns);gap:14px var(--synergy-gap);
+ min-width:0;padding:14px 0 0;font-size:var(--wiki-h4-size);line-height:1.5;
+}
+${panels} .synergy-notes>section>h3:first-child {margin-top:0}
+${panels} .synergy-notes>:is(.synergy-meta,.wiki-empty,.synergy-wiki-link) {grid-column:1/-1}
 ${panels} .synergy-meta {container-type:inline-size}
 ${require('./spirenet-card-performance.cjs').styles}
-${panels} .synergy-images {display:flex;flex-direction:column;gap:4px;width:80%;margin-inline:auto}
-${panels} .synergy-images a {display:block;min-width:0;width:100%;border-radius:8px}
+${panels} .synergy-images {display:grid;grid-template-columns:var(--synergy-columns);gap:var(--synergy-gap);justify-items:center}
+${panels} .synergy-images a {display:block;min-width:0;width:80%;border-radius:8px}
+${panels} .synergy-images a:only-child {grid-column:1/-1;width:calc((100% - var(--synergy-gap)) * .4)}
 ${panels} .synergy-images a:focus-visible {outline:2px solid #88cafa}
 ${panels} .synergy-images img {display:block;width:100%;height:auto;object-fit:contain}
-${panels} .synergy-entry .synergy-notes:has(>.synergy-wiki-link) {display:flex;flex-direction:column;padding-bottom:0}
-${panels} .synergy-wiki-link {display:flex;align-items:center;box-sizing:border-box;width:min(88px,100%);min-height:44px;margin:auto auto 0;padding-top:8px;border-radius:6px}
+${panels} .synergy-wiki-link {display:flex;align-items:center;box-sizing:border-box;width:min(88px,100%);min-height:44px;margin:0 auto;border-radius:6px}
 ${panels} .synergy-wiki-link img {display:block;width:100%;height:auto}
 ${panels} .synergy-wiki-link:hover img {filter:brightness(1.15)}
 ${panels} .synergy-wiki-link:focus-visible {outline:2px solid #88cafa;outline-offset:3px}
-@media (max-width:767px), (max-width:1000px) and (max-height:500px) and (pointer:coarse) {
- ${panels} .synergy-layout {grid-template-columns:minmax(0,1fr);gap:16px}
- ${panels} .synergy-entry .synergy-notes.card-wiki-body {border-left:0;border-top:2px solid #466078;border-radius:0 0 8px 8px}
+/* Stack the entire reading order on phones and iPad mini, including landscape. */
+@media (max-width:768px), (max-width:1133px) and (max-height:809px) and (pointer:coarse) {
+ ${panels} .synergy-layout {--synergy-columns:minmax(0,1fr);--synergy-gap:14px}
+ ${panels} .synergy-entry .synergy-notes.card-wiki-body {margin-top:16px;border-top:2px solid #466078;padding-inline:clamp(12px,1.4vw,20px)}
  /* Fill the inside of the card border without clipping the star cost. */
- ${panels} .synergy-images {width:auto;margin-inline:calc(-1 * var(--entry-padding))}
+ ${panels} .synergy-images {gap:4px;margin-inline:calc(-1 * var(--entry-padding))}
+ ${panels} .synergy-images a,${panels} .synergy-images a:only-child {width:min(100%,512px)}
+ ${panels} .spire-performance .spire-metrics>div {padding-inline:10px}
 }
 ${panels} .card-wiki-body section:not(.card-choice-stats) {display:block;margin:0;padding:0;border:0;background:none}
 ${panels} .card-wiki-body a {color:#88cafa}

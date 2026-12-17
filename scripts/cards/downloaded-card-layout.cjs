@@ -82,8 +82,6 @@ ${card} .downloaded-card-title>.card-upgrades-toggle {--site-button-height:1em;g
 ${card} .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 ${card} .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 ${require('./choice-stats-style.cjs')(presentation)}
-${presentation}>.card-choice-stats {width:100%;max-width:100%;margin:0;font-family:var(--synergy-text-font);font-size:clamp(13px,5.4cqi,18px)}
-${presentation} .choice-sort-selected-cell {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);border-radius:4px}
 ${card}>.card-upgrade-info {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
 ${card}>.card-upgrade-info {font-size:clamp(12px,6cqi,16px)}
 @container catalog-card (min-width:262px) {

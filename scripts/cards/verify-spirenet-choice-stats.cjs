@@ -31,7 +31,9 @@ async function verifyPerformance(root,width){
  assert.deepEqual(await sample.locator('.spire-metrics dt').allTextContents(),
   ['Pick Rate','Win Rate on Pick / Lift','Final Deck / Upgrade','Shop Buy Rate','Campfire Smith Rate','Turn Play Rate']);
  assert.deepEqual(await sample.locator('.spire-metrics dd:last-child').allTextContents(),
-  ['502/618','-2.3pp','506 runs · 39% upg.','102/215 · Avg 65G','122/1648 eligible','19.6 plays/run']);
+  ['502/618','-2.3pp','506 runs · 39% upg.','102/215 · Avg 65G','122/1648','19.6 plays/run']);
+ assert.deepEqual(await root.locator('#card-FORGOTTEN_RITUAL .spire-metrics dd:last-child').allTextContents(),
+  ['38/612','+6.5pp','57 runs · 34% upg.','1/236 · Avg 65G','0/98','6.9 plays/run']);
  assert.deepEqual(await sample.locator('.spire-acts dt').allTextContents(),['Act 1','Act 2','Act 3']);
  await sample.evaluate(el=>el.scrollIntoView({block:'center'}));
  const layout=await sample.evaluate(el=>{
@@ -39,25 +41,59 @@ async function verifyPerformance(root,width){
   const drift=el.querySelector('.spire-drift');
   const badge=drift.getBoundingClientRect();
   const ownRow=badge.top>drift.previousElementSibling.getBoundingClientRect().bottom;
+  const matchesActs=[...el.querySelectorAll('.spire-acts>div')].every(row=>{
+   const box=row.getBoundingClientRect();
+   return Math.abs(box.left-badge.left)<1&&Math.abs(box.width-badge.width)<1&&Math.abs(box.height-badge.height)<1;
+  });
+  const rows=[...el.querySelectorAll('.spire-performance dl>div')];
+  const stackedMetrics=[...el.querySelectorAll('.spire-metrics>div')].every(tile=>{
+   const [label,rate,detail]=[...tile.children].map(n=>n.getBoundingClientRect());
+   return label.bottom<=rate.top&&rate.bottom<=detail.top&&
+    Math.abs(label.left-rate.left)<1&&Math.abs(rate.left-detail.left)<1;
+  });
+  const twoRows=[...el.querySelectorAll('.spire-acts>div')].every(row=>{
+   const [label,rate,detail]=[...row.children].map(n=>n.getBoundingClientRect());
+   const center=box=>(box.top+box.bottom)/2;
+   return label.bottom<=Math.min(rate.top,detail.top)&&rate.right<=detail.left&&
+    Math.abs(center(rate)-center(detail))<1;
+  });
+  const tracksFirst=[...el.querySelectorAll('.spire-acts dt+dd')].every(dd=>{
+   const track=dd.querySelector('.spire-track').getBoundingClientRect();
+   const rate=dd.lastElementChild.getBoundingClientRect();
+   return track.width>0&&track.right<=rate.left&&Math.abs(track.top+track.bottom-rate.top-rate.bottom)<2;
+  });
+  const colorsMatch=rows.every(row=>{
+   const color=getComputedStyle(row.querySelector('dt+dd')).color;
+   return [...row.querySelectorAll('dd,dd span')].every(n=>getComputedStyle(n).color===color);
+  });
   const centered=[...el.querySelectorAll(".spire-heading > *")].every(item=>{
    const box=item.getBoundingClientRect(),row=item.parentElement.getBoundingClientRect();
    return Math.abs((box.left+box.right-row.left-row.right)/2)<1 && getComputedStyle(item).textAlign==="center";
   });
-  return {ownRow,centered,columns:columns('.spire-metrics'),acts:columns('.spire-acts'),
+  const bodySize=getComputedStyle(el.closest('.synergy-notes')).fontSize;
+  const textMatches=[...el.querySelectorAll('.spire-metrics dt+dd,.spire-acts dt button,.spire-acts dd,.spire-heading .spire-change')].every(n=>getComputedStyle(n).fontSize===bodySize)&&
+   [...el.querySelectorAll('.spire-metrics dt button,.spire-metrics .spire-detail')].every(n=>parseFloat(getComputedStyle(n).fontSize)>=13);
+  const largerTitles=[...el.querySelectorAll('.spire-heading>span:first-child')].every(n=>parseFloat(getComputedStyle(n).fontSize)===parseFloat(bodySize)+2);
+  return {ownRow,centered,matchesActs,stackedMetrics,twoRows,tracksFirst,colorsMatch,smith:getComputedStyle(el.querySelector('.spire-smith dd')).color,textMatches,largerTitles,panels:columns('.spire-performance'),columns:columns('.spire-metrics'),acts:columns('.spire-acts'),
    clickable:[...el.querySelectorAll('.spire-performance dl>div')].filter(tile=>getComputedStyle(tile).cursor==='pointer').length,
    pick:getComputedStyle(el.querySelector('.spire-pick dd')).color,
    bars:[...el.querySelectorAll('.spire-track')].every(t=>getComputedStyle(t,'::before').backgroundColor==='rgb(224, 82, 82)'),
    overflow:[...el.querySelectorAll('.spire-performance, .spire-performance *')].some(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+1)};
  });
  await sample.screenshot({path:'assets/cards/previews/spirenet-performance-'+width+'.png'});
- const mobile=width<768;
- assert.deepEqual(layout,{ownRow:true,centered:true,columns:mobile?1:3,acts:mobile?1:3,clickable:9,pick:'rgb(255, 123, 107)',bars:true,overflow:false},'Stats layout at '+width+'px');
- if(mobile){
-  const rows=await sample.locator('.spire-performance dl>div').evaluateAll(tiles=>tiles.map(t=>{
-   const box=t.getBoundingClientRect();
-   return {top:box.top,bottom:box.bottom,width:box.width,parent:t.parentElement.getBoundingClientRect().width};
-  }));
-  assert(rows.every((r,i)=>Math.abs(r.width-r.parent)<1&&r.bottom-r.top>=44&&(!i||r.top>=rows[i-1].bottom)),'One full-width tap target per row');
+ const columns=width<=768?1:2;
+ assert.deepEqual(layout,{ownRow:true,centered:true,matchesActs:true,stackedMetrics:true,twoRows:true,tracksFirst:true,colorsMatch:true,smith:'rgb(127, 255, 0)',textMatches:true,largerTitles:true,panels:columns,columns,acts:1,clickable:9,pick:'rgb(255, 123, 107)',bars:true,overflow:false},'Stats layout at '+width+'px');
+ for(const [selector,count] of [['.spire-metrics',columns],['.spire-acts',1]]){
+  const gridFits=await sample.locator(selector).evaluate((grid,count)=>{
+   const boxes=[...grid.children].map(tile=>tile.getBoundingClientRect());
+   const rates=[...grid.querySelectorAll('dt+dd')].map(rate=>rate.getBoundingClientRect().top);
+   const gap=parseFloat(getComputedStyle(grid).columnGap);
+   const width=(grid.getBoundingClientRect().width-gap*(count-1))/count;
+   return boxes.every((box,i)=>box.height>=44&&Math.abs(box.width-width)<1&&
+    (i<count||box.top>=boxes[i-count].bottom)&&
+    (i%count===0||box.left>=boxes[i-1].right&&box.top===boxes[i-1].top&&rates[i]===rates[i-1]));
+  },count);
+  assert(gridFits,selector+' has '+count+' equal-width columns at '+width+'px');
  }
  assert.equal(await root.locator('.spire-performance .spire-role,.spire-performance .spire-heading img').count(),0);
  console.log('PASS homepage '+width+' '+panels.length+' performance panels');
@@ -93,7 +129,10 @@ async function verifyDrift(root,width){
   assert.equal(await icon.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).d<0),asc);
   assert.equal(await button.getAttribute('aria-pressed'),'true');
   assert.equal(await button.evaluate(b=>getComputedStyle(b,'::after').content),'"✓"');
-  assert(await button.evaluate(b=>b.closest('.spire-heading').scrollWidth<=b.closest('.spire-heading').clientWidth+1));
+  assert(await button.evaluate(b=>{
+   const heading=b.closest('.spire-heading'),act=heading.nextElementSibling.firstElementChild;
+   return heading.scrollWidth<=heading.clientWidth+1&&b.offsetWidth===act.offsetWidth&&b.offsetHeight===act.offsetHeight;
+  }));
  }
  await press();
  assert.deepEqual(await order(),original);
@@ -145,7 +184,7 @@ async function verifyChecks(root,width){
    assert.equal(await root.locator('#card-BASH .spire-pick dt+dd').textContent(),'—');
    assert.equal(await root.locator('#card-BASH [data-choice-sort="pick"]').getAttribute('data-rate'),null);
    assert.equal(await root.locator('#card-choice-sort button').count(),0);
-   for(const size of width===1440?[1920,1280]:[320]){
+   for(const size of width===1440?[1920,1025,1280]:[320]){
     await page.setViewportSize({width:size,height:1100});
     await verifyPerformance(root,size);
    }

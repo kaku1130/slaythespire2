@@ -178,18 +178,20 @@ function renderSections(sections,card) {
       groups.push(group);
     }
   }
-  const priority = ['Notes','Interactions','Order','Synergies','Neutral','Anti-Synergies'];
+  const priority = ['Notes','Order','Interactions','Cards','Relics','Synergies','Neutral','Anti-Synergies'];
   const order = group=>priority.includes(group.heading) ? priority.indexOf(group.heading) : priority.length;
   const render = ({heading,html})=>'<section><h3>'+escape(heading)+'</h3>'+html+'</section>';
-  return groups.sort((a,b)=>order(a)-order(b)).map(({heading,html,children})=>{
-    if(!html)return children.map(render).join('');
-    let nested='', siblings='';
+  // Sort after promoting Cards and Relics, which can be nested in a Wiki section.
+  const sectionsToShow=groups.flatMap(({heading,html,children})=>{
+    if(!html)return children;
+    const siblings=[];
     for(const child of children){
-      if(child.heading==='Cards'||child.heading==='Relics')siblings+=render(child);
-      else nested+='<h4>'+escape(child.heading)+'</h4>'+child.html;
+      if(child.heading==='Cards'||child.heading==='Relics')siblings.push(child);
+      else html+='<h4>'+escape(child.heading)+'</h4>'+child.html;
     }
-    return render({heading,html:html+nested})+siblings;
-  }).join('') ||
+    return [{heading,html},...siblings];
+  });
+  return sectionsToShow.sort((a,b)=>order(a)-order(b)).map(render).join('') ||
     '<p lang="zh-Hant" class="wiki-empty">Wiki 目前沒有這張卡的筆記或搭配說明。</p>';
 }
 function content(card,url,variants,renderVariant) {

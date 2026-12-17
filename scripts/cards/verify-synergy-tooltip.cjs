@@ -85,7 +85,7 @@ async function verify(browser,width,touch){
       const {cardWidth,clear}=await anchor.evaluate(a=>{
         const text=a.closest('section').getBoundingClientRect();
         const preview=document.getElementById('synergy-card-tooltip').getBoundingClientRect();
-        const cardWidth=a.closest('.synergy-layout').querySelector('.synergy-images').getBoundingClientRect().width;
+        const cardWidth=a.closest('.synergy-layout').querySelector('.synergy-images img').getBoundingClientRect().width;
         return {cardWidth,clear:preview.right<=text.left||preview.left>=text.right};
       });
       assert(clear,'The preview should leave room for the explanation');

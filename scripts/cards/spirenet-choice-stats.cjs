@@ -12,17 +12,17 @@ module.exports=function setupChoiceSort(list,readSetting,saveSetting,scrollToTop
    for(const row of rows){
     for(const button of row.querySelectorAll('button[data-choice-sort]')){
      const key=button.dataset.choiceSort;
-     const header=colorless?button.closest('[role=columnheader]'):null;
-     const cell=header&&row.querySelector('[role=cell][data-role="'+header.dataset.role+'"]');
+     const header=colorless?button.closest('[role=rowheader]'):null;
+     const cell=header?.nextElementSibling;
      if(!columns.has(key))columns.set(key,[]);
-     columns.get(key).push({button,header,cell,row,rate:Number((cell||button).dataset.rate)});
+     columns.get(key).push({button,header,row,rate:Number((cell||button).dataset.rate)});
     }
    }
   }
   let active=null,ascending=false;
   function mark(key,pressed){
    const rates=new Map();
-   for(const {button,header,cell,row,rate} of columns.get(key)||[]){
+   for(const {button,header,row,rate} of columns.get(key)||[]){
     button.setAttribute('aria-pressed',String(pressed));
     if(key==='drift'){
      if(pressed)button.dataset.direction=ascending?'ascending':'descending';
@@ -30,7 +30,6 @@ module.exports=function setupChoiceSort(list,readSetting,saveSetting,scrollToTop
      button.title=!pressed?'Not sorted':ascending?'Ascending':'Descending';
     }
     header?.setAttribute('aria-sort',pressed?'descending':'none');
-    cell?.classList.toggle('choice-sort-selected-cell',pressed);
     if(pressed&&Number.isFinite(rate))rates.set(row,rate);
    }
    return rates;
@@ -54,7 +53,7 @@ module.exports=function setupChoiceSort(list,readSetting,saveSetting,scrollToTop
   else if(columns.has(initial))apply(initial);
   list.addEventListener('click',event=>{
    const button=colorless
-    ?event.target.closest('.colorless-choice-stats button[data-choice-sort]')
+    ?event.target.closest('.colorless-choice-stats .choice-stats-row')?.querySelector('button[data-choice-sort]')
     :event.target.closest('button.spire-drift')||event.target.closest('.spire-performance dl>div')?.querySelector('button[data-choice-sort]');
    const key=button?.dataset.choiceSort;
    if(!columns.has(key))return;

@@ -36,9 +36,10 @@ for (const card of cards) {
   }
   if(html.includes('<h3>'))filled++;
 }
-async function verify(browser,width) {
+async function verify(browser,width,height=950) {
   const phone=width<600;
-  const page=await browser.newPage({offline:true,viewport:{width,height:950},isMobile:phone,hasTouch:phone});
+  const stacked=width<=768||width===1133;
+  const page=await browser.newPage({offline:true,viewport:{width,height},isMobile:stacked,hasTouch:stacked});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(15000);
@@ -59,12 +60,17 @@ async function verify(browser,width) {
   assert.equal(await list.locator('.spire-performance:not(.synergy-notes > .synergy-meta:first-child > .spire-performance)').count(),0);
   const entries=await list.locator('.synergy-entry').evaluateAll(nodes=>nodes.map(row=>({
     id:row.dataset.synergyId,headingLinked:!!row.querySelector('h2 a'),
+    sections:Array.from(row.querySelectorAll('.synergy-notes'),notes=>
+      Array.from(notes.querySelectorAll(':scope > section > h3'),h=>h.textContent)),
     link:row.querySelector('.synergy-notes .synergy-wiki-link')?.href,
     count:row.querySelectorAll('.synergy-wiki-link').length,
     untapped:Array.from(row.querySelectorAll('.synergy-images a'),a=>a.href)
   })));
   assert.equal(entries.length,cards.filter(card=>!require('./multiplayer-card.cjs')(card)).length);
-  for(const {id,headingLinked,link,count,untapped} of entries){
+  const order=['Notes','Order','Interactions','Cards','Relics','Synergies','Neutral','Anti-Synergies'];
+  const rank=heading=>order.includes(heading)?order.indexOf(heading):order.length;
+  for(const {id,headingLinked,link,count,untapped,sections} of entries){
+    for(const titles of sections)assert.deepEqual(titles,[...titles].sort((a,b)=>rank(a)-rank(b)),id);
     assert.equal(headingLinked,false,id);
     assert.equal(link,urls[id],id);
     assert.equal(count,1,id);
@@ -77,34 +83,37 @@ async function verify(browser,width) {
     el.scrollIntoView({block:'start'});
     await Promise.all(Array.from(el.querySelectorAll('.synergy-images img'),img=>img.decode()));
   });
-  const geometry=await bash.evaluate(el=>{
+  const geometry=await bash.evaluate((el,stacked)=>{
     const rect=selector=>el.querySelector(selector).getBoundingClientRect();
     const first=rect('.synergy-images a:first-child img'),last=rect('.synergy-images a:last-child img');
-    const table=rect('.spire-performance'),notes=rect('.synergy-notes'),left=rect('.synergy-presentation');
-    const heading=rect('.synergy-notes h3'),paragraph=rect('.synergy-notes p');
+    const table=rect('.spire-performance');
+    const stats=[...el.querySelectorAll('.spire-performance>div')].map(node=>node.getBoundingClientRect());
+    const sections=[...el.querySelectorAll('.synergy-notes>section')].map(node=>node.getBoundingClientRect());
+    const inOrder=boxes=>boxes.every((box,i)=>!i||(stacked ? box.top>=boxes[i-1].bottom :
+      i%2 ? Math.abs(box.top-boxes[i-1].top)<1&&box.left>=boxes[i-1].right :
+      box.top>=Math.max(boxes[i-2].bottom,boxes[i-1].bottom)));
     const size=selector=>parseFloat(getComputedStyle(el.querySelector('.synergy-notes '+selector)).fontSize);
     const subheading=getComputedStyle(document.querySelector('#synergy-list .synergy-notes h4'));
     const subheadingSize=parseFloat(subheading.fontSize);
     const title=rect('h2'),zh=rect('h2 [lang=zh-Hant]'),en=rect('h2 [lang=en]');
     const card=el.getBoundingClientRect(),menu=document.querySelector('#tools').getBoundingClientRect();
     const font=getComputedStyle(document.querySelector('#card-filter-type button')).fontFamily;
-    return {tableAbove:table.top>=notes.top&&table.bottom<heading.top&&
-        Math.abs(table.left-heading.left)<1&&Math.abs(table.right-paragraph.right)<1,
-      nameCentered:title.bottom<=first.top&&Math.abs(first.left+first.right-en.left-zh.right)<1&&en.right<zh.left&&
+    return {tableAbove:table.top>=Math.max(first.bottom,last.bottom)&&table.bottom<sections[0].top,
+      readingOrder:inOrder([first,last])&&inOrder(stats)&&inOrder(sections),
+      columnsAligned:[first,last].every((img,i)=>Math.abs(img.left+img.right-stats[i].left-stats[i].right)<1&&
+        Math.abs(stats[i].left-sections[i].left)<1&&Math.abs(stats[i].right-sections[i].right)<1),
+      nameCentered:title.bottom<=first.top&&Math.abs(first.left+last.right-en.left-zh.right)<1&&en.right<zh.left&&
         Math.abs(zh.top+zh.bottom-en.top-en.bottom)<1,
       sameFont:subheading.fontFamily===font&&['h2 span[lang=en]','h3','.synergy-notes p'].every(s=>getComputedStyle(el.querySelector(s)).fontFamily===font),
       enlarged:size('h3')>subheadingSize&&subheadingSize>=20&&size('p')===subheadingSize&&size('li')===subheadingSize,
       aligned:Math.abs(card.left-menu.left)<1&&Math.abs(card.right-menu.right)<1,
       fullWidth:[first,last].every(img=>Math.abs(img.left-card.left-el.clientLeft)<1&&Math.abs(img.width-el.clientWidth)<1),
-      stacked:last.top>=first.bottom&&Math.abs(first.left-last.left)<1,
-      notesBelow:notes.top>=last.bottom,
-      adjacent:notes.left>left.right&&Math.abs(title.top-notes.top)<1&&
-        [first,last].every(img=>Math.abs(img.width-notes.width*.8)<1&&Math.abs(img.left-rect('.synergy-layout').left-notes.width*.1)<1),
       overflow:document.documentElement.scrollWidth-innerWidth};
-  });
+  },stacked);
   assert(geometry.tableAbove,JSON.stringify(geometry));
   assert(geometry.nameCentered&&geometry.sameFont&&geometry.enlarged,JSON.stringify(geometry));
-  assert(geometry.stacked&&(phone?geometry.aligned&&geometry.notesBelow&&geometry.fullWidth:geometry.adjacent)&&geometry.overflow<=1,JSON.stringify(geometry));
+  assert(geometry.readingOrder&&geometry.columnsAligned&&geometry.overflow<=1,JSON.stringify(geometry));
+  if(phone)assert(geometry.aligned&&geometry.fullWidth,JSON.stringify(geometry));
   await page.screenshot({path:'assets/cards/previews/wiki-cards-'+width+'.png'});
   if(phone){
     await bash.locator('.spire-performance').evaluate(el=>el.scrollIntoView({block:'center'}));
@@ -124,8 +133,8 @@ async function verify(browser,width) {
   assert.equal(await list.locator('.synergy-entry:visible').first().getAttribute('id'),'card-BASH');
   for(const [id,query,expected] of [
     ['PERFECTED_STRIKE','"Perfected Strike"',null],
-    ['BASH','"Bash"',['Notes','Synergies','Relics']],
-    ['DEFEND_IRONCLAD','"Defend"',['Synergies','Cards','Relics']],
+    ['BASH','"Bash"',['Notes','Relics','Synergies']],
+    ['DEFEND_IRONCLAD','"Defend"',['Cards','Relics','Synergies']],
     ['ANGER','"Anger"',['Order','Synergies','Neutral','Anti-Synergies']],
     ['EXPECT_A_FIGHT','"Expect a Fight"',['Notes','Synergies','Neutral','Anti-Synergies']],
     ['SHRUG_IT_OFF','"Shrug It Off"',[]]
@@ -140,7 +149,7 @@ async function verify(browser,width) {
     if(expected)assert.deepEqual(await entry.locator('.synergy-notes h3:visible').allTextContents(),expected);
     if(id==='BASH'){
       assert(await entry.locator('ul ul li').count()>1);
-      assert.equal(await entry.locator('.synergy-notes > section > h3').last().innerText(),'Relics');
+      assert.equal(await entry.locator('.synergy-notes > section > h3').last().innerText(),'Synergies');
     }
     if(id==='EXPECT_A_FIGHT')assert.match(await entry.innerText(),/Thunderclap/);
     if(expected&&expected.length===0)assert(await entry.locator('.wiki-empty').isVisible());
@@ -186,7 +195,7 @@ async function verify(browser,width) {
       const link=frame.locator('#card-'+from+' .synergy-notes a[href="'+file+'.html#'+id+'"]').first();
       await link.evaluate(el=>el.scrollIntoView({block:'center'}));
       const initialTop=await link.evaluate(el=>el.getBoundingClientRect().top);
-      const [popup]=await Promise.all([page.waitForEvent('popup'),file==='cards'?link.dblclick():click(link)]);
+      const [popup]=await Promise.all([page.waitForEvent('popup'),link.dblclick()]);
       await popup.waitForLoadState('load');
       assert.equal(popup.url(),pathToFileURL(path.resolve(file+'.html')).href+'#'+id);
       const target=popup.locator('#'+id);
@@ -210,6 +219,6 @@ async function verify(browser,width) {
   fs.mkdirSync('assets/cards/previews',{recursive:true});
   console.log(filled+' cards with Wiki notes in the source data');
   const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
-  try {for(const width of [1440,390,768,320])await verify(browser,width);}
+  try {for(const [width,height] of [[1440],[390],[768,1024],[1133,744],[320]])await verify(browser,width,height);}
   finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
