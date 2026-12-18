@@ -26,6 +26,8 @@ main#main-content>.relic-filters {
 `;
 const script = `const entries=[...document.querySelectorAll('.entry')];
 const search=document.getElementById('search');
+const catalogSearchTerms=${require('../index/catalog-search.cjs').toString()};
+search.value=window.frameElement?.dataset.initialSearch||'';
 const buttons=[...document.querySelectorAll('[data-catalog-filter]')];
 const categoryButtons=buttons.filter(button=>button.dataset.catalogFilter==='relicCategory');
 const ancientButtons=buttons.filter(button=>button.dataset.catalogFilter==='ancient');
@@ -37,10 +39,10 @@ function restoreRelicCategory(){
  for(const button of categoryButtons)button.setAttribute('aria-pressed',String(button.value===rememberedCategory.category));
  for(const button of ancientButtons)button.setAttribute('aria-pressed',String(rememberedCategory.category==='Ancient'&&button.value===rememberedCategory.ancient));
 }
-restoreRelicCategory();
+if(!search.value)restoreRelicCategory();
+else for(const button of buttons)button.setAttribute('aria-pressed','false');
 function filter(){
- const query=search.value.trim().toLowerCase();
- const queries=[...new Set(query.split(/[\\s、，,+]+/).filter(Boolean))];
+ const queries=catalogSearchTerms(search.value);
  const selected={};
  for(const button of buttons){const key=button.dataset.catalogFilter;selected[key]??=new Set();if(button.getAttribute('aria-pressed')==='true')selected[key].add(button.value);}
  const selectedCategory=[...(selected.relicCategory||[])][0];
@@ -49,8 +51,8 @@ function filter(){
  for(const entry of entries){
   const starterRole=document.getElementById('main-content').dataset.relicSortRole;
   const matches=Object.entries(selected).every(([key,values])=>!values.size||values.has(entry.dataset[key]));
-  const exact=query.length>=2&&query.startsWith('"')&&query.endsWith('"');
-  const matchesSearch=exact?[...entry.querySelectorAll('.relic-name-en,.relic-name-zh,.catalog-name-en')].some(node=>node.textContent.trim().toLowerCase()===query.slice(1,-1)):!queries.length||queries.some(value=>entry.textContent.toLowerCase().includes(value));
+  const text=entry.textContent.toLowerCase().replace(/\\s+/g,' ');
+  const matchesSearch=!queries.length||queries.some(value=>text.includes(value));
   const exclusiveRole=entry.dataset.pool?.toLowerCase();
   const matchesRole=!starterRole||selectedCategory==='Starter'||!['ironclad','silent','regent','necrobinder','defect','fool'].includes(exclusiveRole)||exclusiveRole===starterRole;
   entry.hidden=!matchesRole||!matches||!matchesSearch;if(!entry.hidden)count++;

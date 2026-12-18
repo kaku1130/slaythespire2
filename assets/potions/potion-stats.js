@@ -6,7 +6,7 @@
  let role='ironclad';
  try{const saved=localStorage.getItem(storageKey);if(saved===''||roles.includes(saved))role=saved;}catch{}
  function linkedRole(){try{const target=document.getElementById(decodeURIComponent(location.hash.slice(1))),pool=target?.dataset.pool?.toLowerCase();return roles.includes(pool)?pool:null;}catch{return null;}}
- role=linkedRole()||role;
+ role=window.frameElement?.dataset.initialSearch?'':linkedRole()||role;
  const cards=[...main.querySelectorAll('.entry.potion')],sorted=document.createElement('div');
  sorted.className='catalog potion-sorted-catalog';document.getElementById('empty').before(sorted);
  const name=card=>card.querySelector('.catalog-name-en')?.textContent.trim()||card.id;

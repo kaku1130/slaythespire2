@@ -330,9 +330,9 @@ function selectedValues(group) {
 const synergyList=document.getElementById('synergy-list');
 const linkedCard=document.getElementById('linked-card');
 const createSynergyIndex=${require('./card-synergies.cjs').createSynergyIndex.toString()};
-const synergyIndex=createSynergyIndex(synergyList);
-const searchNoteKeyword=${require('./wiki-card-tooltip.cjs').search.toString()};
-(${require('./wiki-card-tooltip.cjs').toString()})(synergyList,searchNoteKeyword);
+const synergyIndex=createSynergyIndex(synergyList,matchMedia(${JSON.stringify(require('./card-synergies.cjs').stackedMedia)}));
+const bindContentsHover=${require('./wiki-card-tooltip.cjs').hover.toString()};
+(${require('./wiki-card-tooltip.cjs').toString()})(synergyList,undefined,bindContentsHover);
 characterFilter.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button)return;
@@ -344,7 +344,9 @@ characterFilter.addEventListener('click',event=>{
   saveCardSetting('pool',JSON.stringify([...pools]));
   filter();
 });
-search.value='';
+const catalogSearchTerms=${require('../index/catalog-search.cjs').toString()};
+const initialSearch=window.frameElement?.dataset.initialSearch||'';
+search.value=initialSearch;
 function filter() {
   linkedCard.replaceChildren();
   const pools=selectedValues(characterFilter);
@@ -353,37 +355,16 @@ function filter() {
   const count=synergyIndex(({dataset})=>
     (!pools.size||pools.has(dataset.characterPool))&&
     (!fields.type.size||fields.type.has(dataset.type))&&
-    (!fields.rarity.size||fields.rarity.has(dataset.rarity)),cardSearchQueries(),search.value);
+    (!fields.rarity.size||fields.rarity.has(dataset.rarity)),catalogSearchTerms(search.value));
   document.getElementById('card-filter-result').textContent='符合張數 / 總卡片數：'+count+' / ${singlePlayerCount}';
   scrollCardListToTop();
 }
 
-function cardSearchQueries() {
-  return [...new Set(search.value.toLowerCase().split(/[\\s、，,+]+/).filter(Boolean))];
-}
 function searchAllCards() {
   // Never rewrite the input value while typing: doing so cancels native IME composition.
   filter();
 }
 const cancelCardSearch=window.bindSearchInput(search,searchAllCards);
-// Plain event choices have no preview, so they keep direct double-click search.
-document.addEventListener('dblclick',event=>{
-  const keyword=event.target.closest('.synergy-notes b:not([data-wiki-keyword])');
-  if(!keyword)return;
-  event.preventDefault();
-  searchNoteKeyword(keyword);
-});
-let lastKeywordTap;
-document.addEventListener('click',event=>{
-  if(event.pointerType!=='touch'||event.defaultPrevented)return;
-  const keyword=event.target.closest('.synergy-notes b:not([data-wiki-keyword])');
-  if(keyword&&lastKeywordTap?.keyword===keyword&&event.timeStamp-lastKeywordTap.time<400){
-    lastKeywordTap=undefined;
-    searchNoteKeyword(keyword);
-    return;
-  }
-  lastKeywordTap=keyword?{keyword,time:event.timeStamp}:undefined;
-});
 function clearCardSearchFilters() {
   cancelCardSearch();
   search.value='';
@@ -413,8 +394,8 @@ document.addEventListener('click',event=>{
  saveCardSetting(kind,selected[0]||'');
  filter();
 });
-setFilterValues(characterFilter,loadCardPools());
-for(const [kind,group] of Object.entries(filterGroups)){
+setFilterValues(characterFilter,initialSearch?[]:loadCardPools());
+if(!initialSearch)for(const [kind,group] of Object.entries(filterGroups)){
   const saved=readCardSetting(kind);
   const buttons=document.querySelectorAll('#card-filter-'+kind+' button');
   if([...buttons].some(button=>button.dataset.cardFilterValue===saved))setFilterValues(group,[saved]);
@@ -443,7 +424,16 @@ function revealLinkedCard(){
   requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
 }
 window.addEventListener('hashchange',revealLinkedCard);
-revealLinkedCard();
+if(initialSearch){
+  // A multiplayer-only card is normally available only as a reference.
+  const name=initialSearch.replace(/^"|"$/g,'');
+  const reference=Array.from(document.querySelectorAll('template[id^="reference-"]'))
+    .find(t=>t.content.querySelector('.synergy-entry')?.dataset.cardNameEn===name);
+  if(reference){
+    linkedCard.append(reference.content.cloneNode(true));
+    document.getElementById('empty').hidden=true;
+  }
+}else revealLinkedCard();
 </script></body></html>`;
 require('./desktop-page-css.cjs').writeDesktopPage('cards.html',navigation.openPageLinksInNewTab(html).replace('</body>','<script src="assets/cards/search-controls.js"></script></body>'));
 const manifest={source:'https://slaythespire2.net/card',chineseSource:chineseSource.source,retrievedDate:chineseSource.retrievedDate,version:chineseSource.version,balanceUpdate:chineseSource.balanceUpdate,tierSource:tierSource.source,tierRetrievedDate:tierSource.retrievedDate,total:cards.length,categories:Object.fromEntries(categories.map((p,i)=>[p,expected[i]])),cards:groups.flatMap(pool=>cards.filter(c=>group(c)===pool).sort((a,b)=>compareCards({...a,tier:tiers.get(a.id)},{...b,tier:tiers.get(b.id)})).map(c=>({id:c.id,name:c.name,nameZh:chineseCards.get(c.id).name,...(chineseCards.get(c.id).aliases?{aliases:chineseCards.get(c.id).aliases}:{}),...(chineseCards.get(c.id).notes?{notes:chineseCards.get(c.id).notes}:{}),...(c.availability?{availability:c.availability}:{}),...(require('./multiplayer-card.cjs')(c)?{multiplayerOnly:true,multiplayerLabel:'多人遊戲卡牌'}:{}),...(c.canGenerateInCombat!==undefined?{canGenerateInCombat:c.canGenerateInCombat}:{}),category:category(c),originalPool:c.pool,type:c.type,rarity:c.rarity,rarityZh:rarityLabels[c.rarity],tier:tiers.get(c.id)||null,effect:{base:chineseCards.get(c.id).descBase,upgraded:canUpgrade(c)?chineseCards.get(c.id).descUpgraded:null},energy:c.energy??null,starCost:c.starCost??null,upgrade:c.upgrade??null,builds:(buildsByCard[c.id]||[]).map(b=>({...b,sourceUrl:b.url,url:localBuildUrl(b)})),url:c.sourceZh||'https://slaythespire2.net/zh-TW/card/'+c.slug})))};

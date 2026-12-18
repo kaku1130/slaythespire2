@@ -1,20 +1,48 @@
 // Share one preview across the catalog, including filtered and multiplayer cards.
-module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
+module.exports=function setupWikiCardTooltip(list,searchNoteKeyword,bindHover){
+  const notes=list.id==='synergy-list';
   const clickSelector='a[href^="cards.html#card-"],a[data-wiki-relic-rarity],a[data-wiki-potion-rarity],[data-wiki-keyword]';
   const tip=document.createElement('div');
   tip.id='synergy-card-tooltip';
-  tip.setAttribute('role','tooltip');
+  tip.setAttribute('role',notes?'dialog':'tooltip');
   tip.hidden=true;
   if(tip.showPopover)tip.popover='manual';
   document.body.append(tip);
   let active,lastClick;
+  const hover=bindHover?.(list,tip,clickSelector,show,hide);
   const host=window.frameElement?.ownerDocument;
-  function onKey(event){if(event.key==='Escape')hide();}
+  function onKey(event){
+    if(event.key!=='Escape')return;
+    const trigger=tip.contains(document.activeElement)&&active;
+    hide();
+    if(trigger)trigger.focus({preventScroll:true});
+  }
+  function dismissOutside(target){
+    if(notes&&list.contains(target)&&target.closest(clickSelector))return;
+    if(!active?.contains(target)&&!tip.contains(target))hide();
+  }
+  function onNoteTouch(event){
+    if(event.touches.length!==1)return;
+    const {clientX,clientY}=event.touches[0];
+    const hit=document.elementFromPoint(clientX,clientY);
+    if(!hit)return;
+    // Mobile browsers can redirect a tap on blank space to a nearby button.
+    // Use the actual touch point for the boundary and suppress redirected taps.
+    const inside=tip.contains(hit);
+    if(inside!==tip.contains(event.target)||
+       (inside&&hit.closest('.note-action')!==event.target.closest('.note-action')))event.preventDefault();
+    dismissOutside(hit);
+  }
 
   function hide(){
+    hover?.cancel();
     lastClick=null;
     if(!active)return;
     host?.removeEventListener('keydown',onKey);
+    if(notes){
+      host?.removeEventListener('pointerdown',hide,true);
+      document.removeEventListener('touchstart',onNoteTouch,true);
+    }
     active.removeAttribute('aria-describedby');
     active.setAttribute('aria-expanded','false');
     active.removeAttribute('aria-controls');
@@ -33,7 +61,9 @@ module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
     const gap=10,w=document.documentElement.clientWidth,h=window.innerHeight;
     const side=Math.max(box.left,w-box.right)-2*gap;
     let content,width;
-    if(kind==='card'){
+    const template=document.getElementById('wiki-'+(kind==='card'?id:kind+'-'+id));
+    // Other catalogs only ship a card image. Cards notes provide item templates.
+    if(kind==='card'&&!template){
       const target=document.getElementById(id)||document.getElementById('reference-'+id.slice(5))?.content;
       const base=target?.querySelector('.synergy-images img');
       const src=link.dataset.cardPreview||base?.getAttribute('src');
@@ -47,9 +77,14 @@ module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
       content.alt=base?.alt||link.textContent.trim()+'（升級前）';
       content.src=src;
     }else{
-      const template=document.getElementById('wiki-'+kind+'-'+id);
       if(!template)return;
       content=template.content.cloneNode(true);
+      // A card and its buff share the preview text, but use different images.
+      if(link.dataset.noteBuff){
+        const art=content.querySelector('.wiki-card-art');
+        art.classList.remove('wiki-card-art');
+        art.querySelector('img').src=link.querySelector('.note-item-icon').getAttribute('src');
+      }
       tip.style.setProperty('--item-color',getComputedStyle(link).color);
       width=Math.min(keyword?350:304,w-2*gap);
     }
@@ -60,6 +95,7 @@ module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
     link.setAttribute('aria-expanded','true');
     link.setAttribute('aria-describedby',tip.id);
     tip.replaceChildren(content);
+    if(notes)tip.setAttribute('aria-label',tip.querySelector('.wiki-item-name')?.textContent||link.textContent);
     Object.assign(tip.style,{left:'0',top:'0',width:width+'px'});
     tip.hidden=false;
     tip.showPopover?.();
@@ -68,8 +104,12 @@ module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
     const clamp=(value,max)=>Math.max(gap,Math.min(value,max-gap));
     let x=clamp((box.left+box.right-width)/2,w-width);
     let y=clamp((box.top+box.bottom-height)/2,h-height);
-    // Prefer the margin next to the text so the explanation stays readable.
-    if(w-column.right>=width+2*gap)x=column.right+gap;
+    // Keep an interactive hover preview within a short mouse movement.
+    if(hover?.enabled()){
+      if(w-box.right>=width+2*gap)x=box.right+gap;
+      else if(box.left>=width+2*gap)x=box.left-gap-width;
+      else y=box.top>=h-box.bottom?box.top-gap-height:box.bottom+gap;
+    }else if(w-column.right>=width+2*gap)x=column.right+gap;
     else if(column.left>=width+2*gap)x=column.left-gap-width;
     else if(side>=width)x=box.left>=width+2*gap?box.left-gap-width:box.right+gap;
     else y=box.top>=h-box.bottom?box.top-gap-height:box.bottom+gap;
@@ -78,13 +118,24 @@ module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
     tip.style.top=clamp(y,h-height)+'px';
     active=link;
     host?.addEventListener('keydown',onKey);
+    if(notes){
+      host?.addEventListener('pointerdown',hide,true);
+      document.addEventListener('touchstart',onNoteTouch,{capture:true,passive:false});
+    }
   }
 
-  // Use the second click's native link navigation. Touch browsers may report
-  // detail=1 on both taps, so also check the time between taps on the same term.
   list.addEventListener('click',event=>{
     const link=event.target.closest(clickSelector);
     if(!link)return hide();
+    // Touch and keyboard users can still toggle the same preview.
+    if(notes){
+      event.preventDefault();
+      if(hover?.enabled()&&event.detail&&event.pointerType!=='touch')return;
+      if(active===link)hide();
+      else show(link);
+      return;
+    }
+    // Other catalogs still use double activation.
     const repeat=active===link&&(event.detail===2||event.detail===0||
       (lastClick!=null&&event.timeStamp-lastClick<400));
     if(repeat&&(!link.dataset.wikiKeyword||searchNoteKeyword)){
@@ -99,14 +150,29 @@ module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
     lastClick=event.timeStamp;
   });
   list.addEventListener('keydown',event=>{
+    if(notes&&event.key==='Tab'&&!event.shiftKey&&event.target===active){
+      event.preventDefault();
+      tip.querySelector('.note-action')?.focus({preventScroll:true});
+      return;
+    }
     if(!event.target.matches('[data-wiki-keyword]')||!['Enter',' '].includes(event.key))return;
     event.preventDefault();
     if(!event.repeat)event.target.click();
   });
-  tip.addEventListener('click',hide);
+  if(notes){
+    window.addEventListener('hashchange',hide);
+    window.addEventListener('pagehide',hide);
+    tip.addEventListener('keydown',event=>{
+      if(event.key==='Tab'&&event.shiftKey&&event.target===tip.querySelector('.note-action')){
+        event.preventDefault();
+        active?.focus({preventScroll:true});
+      }
+    });
+  }else tip.addEventListener('click',hide);
 
   document.addEventListener('pointerdown',event=>{
-    if(!active?.contains(event.target)&&!tip.contains(event.target))hide();
+    if(notes&&event.pointerType==='touch'&&'ontouchstart' in window)return;
+    dismissOutside(event.target);
   });
   document.addEventListener('focusin',event=>{
     if(active&&!active.contains(event.target)&&!tip.contains(event.target))hide();
@@ -118,9 +184,42 @@ module.exports=function setupWikiCardTooltip(list,searchNoteKeyword){
   document.addEventListener('pointercancel',hide);
 };
 
+module.exports.hover=function bindContentsHover(list,tip,selector,show,hide){
+  const desktop=matchMedia('(min-width:769px) and (hover:hover) and (pointer:fine)');
+  const enabled=()=>desktop.matches;
+  let timer,candidate;
+  function cancel(){clearTimeout(timer);candidate=null;}
+  function leave(event){
+    if(!enabled()||event.pointerType!=='mouse')return;
+    cancel();
+    if(!tip.hidden)timer=setTimeout(hide,250);
+  }
+  // Revealing content underneath a dismissed popup can produce pointerover
+  // without any mouse movement. Start the dwell only on a real move.
+  list.addEventListener('pointermove',event=>{
+    if(!enabled()||event.pointerType!=='mouse')return;
+    const link=event.target.closest(selector);
+    if(!link||candidate===link)return;
+    cancel();
+    candidate=link;
+    timer=setTimeout(()=>{
+      if(link.matches(':hover'))show(link);
+      else hide();
+    },350);
+  });
+  list.addEventListener('pointerout',event=>{
+    const link=event.target.closest(selector);
+    if(link&&!link.contains(event.relatedTarget))leave(event);
+  });
+  tip.addEventListener('pointerenter',cancel);
+  tip.addEventListener('pointerleave',leave);
+  desktop.addEventListener('change',hide);
+  return {enabled,cancel};
+};
+
 module.exports.search=function searchNoteKeyword(keyword) {
   const search=document.getElementById('search');
-  const text=keyword.textContent.replace(/\s+/g,' ').trim();
+  const text=(typeof keyword==='string'?keyword:keyword.textContent).replace(/\s+/g,' ').trim();
   if(!text)return;
   search.value=text;
   search.dispatchEvent(new Event('input',{bubbles:true}));

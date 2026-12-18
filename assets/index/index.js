@@ -6,6 +6,12 @@
   const frames=new Map();
   const root=new URL('.',location.href);
   const selectionStorageKey='sts2:last-page:'+root.href;
+  function searchRoute(){
+    const params=new URLSearchParams(location.hash.slice(1));
+    const query=params.get('q')?.trim();
+    const key=Object.keys(pages).find(key=>pages[key].file===params.get('page')+'.html');
+    if(query&&key)return {key,query};
+  }
   function savedPage(){
     try{
       const key=localStorage.getItem(selectionStorageKey);
@@ -76,7 +82,9 @@
   });
   function updateRoute(route,push){
     const method=push?'pushState':'replaceState';
-    history[method]({siteIndex:route},'',location.href);
+    const url=new URL(location.href);
+    if(!route.query&&url.hash.startsWith('#page='))url.hash='';
+    history[method]({siteIndex:route},'',url.href);
   }
   function routeFor(url){
     return Object.entries(pages).find(([,page])=>{
@@ -134,15 +142,15 @@
   }
   function show(route,push=false){
     if(!pages[route?.key])route={key:'cards',hash:''};
-    const {key,hash=''}=route;
-    if(selected!==key){
+    const {key,hash='',query=''}=route;
+    if(selected!==key||frames.get(key)?.query!==query){
       for(const entry of frames.values())entry.frame.remove();
       frames.clear();
     }
     selected=key;
-    try{localStorage.setItem(selectionStorageKey,key);}catch{}
+    if(!query)try{localStorage.setItem(selectionStorageKey,key);}catch{}
     clearTimeout(completionTimer);
-    updateRoute({key,hash},push);
+    updateRoute({key,hash,query},push);
     for(const link of document.querySelectorAll('.site-nav a[data-same-tab]')){
       if(new URL(link.href).pathname===new URL(pages[key].file,root).pathname)link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
@@ -161,8 +169,9 @@
     const frame=document.createElement('iframe');
     frame.title=pages[key].label;
     frame.dataset.page=key;
+    if(query)frame.dataset.initialSearch=query;
     frame.style.visibility='hidden';
-    entry={key,frame,ready:false,hash,progress:10,resourceCount:0};
+    entry={key,frame,ready:false,hash,query,progress:10,resourceCount:0};
     frames.set(key,entry);
     showLoading(entry);
     const fail=()=>{
@@ -178,7 +187,7 @@
       const retry=document.createElement('button');
       retry.type='button';
       retry.textContent='重試';
-      retry.addEventListener('click',()=>show({key,hash:entry.hash}));
+      retry.addEventListener('click',()=>show({key,hash:entry.hash,query}));
       loading.append(retry);
     };
     frame.addEventListener('load',()=>{
@@ -230,5 +239,5 @@
     if(event.key==='Escape')for(const menu of document.querySelectorAll('.game-info-dropdown[open]'))menu.open=false;
   });
   window.addEventListener('popstate',event=>show(event.state?.siteIndex||{key:'cards',hash:''}));
-  show(history.state?.siteIndex||savedPage());
+  show(searchRoute()||history.state?.siteIndex||savedPage());
 })();

@@ -48,7 +48,7 @@ function eventPage(name,card){
 const catalogs=new Map([
   ['cards list','cards.html#search'],['cards','cards.html#search'],
   ['relics list','relics.html'],['relics','relics.html'],['relic','relics.html'],
-  ['potions list','potions.html'],['potions','potions.html'],
+  ['potions list','potions.html'],['potions','potions.html'],['potion','potions.html'],
   ['enchantments','enchantments.html'],['enchantment','enchantments.html'],
   ['enemies','monsters.html']
 ]);

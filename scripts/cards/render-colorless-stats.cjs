@@ -10,6 +10,6 @@ module.exports=card=>'<section class="card-choice-stats colorless-choice-stats" 
   return '<div class="choice-stats-row" role="row" style="--choice-accent:'+colors[name]+'">'+
    '<span role="rowheader" data-role="'+role+'" aria-label="'+name+'" aria-sort="none">'+
    '<button type="button" class="choice-stats-sort" data-choice-sort="colorless-'+role+'" aria-pressed="false" aria-label="依 '+name+' 可負擔購買率由高至低排序" title="'+name+' · 購買率排序">'+
-   '<img src="assets/cards/icons/'+role+'.webp" alt="'+name+'" width="28" height="28"><span>'+name+'</span></button></span>'+
+   '<img src="assets/cards/icons/'+role+'.webp" alt="'+name+'" width="28" height="28"></button></span>'+
    '<strong role="cell" data-stat="colorless" data-act="'+role+'" data-role="'+role+'"'+(available?' data-rate="'+rate+'"':' data-missing="true"')+' title="'+tooltip+'" aria-label="'+name+' '+text+' · '+tooltip+'">'+text+'</strong></div>';
  }).join('')+'</section>';

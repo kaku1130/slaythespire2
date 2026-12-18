@@ -7,7 +7,7 @@
  let role='ironclad';
  try{const saved=localStorage.getItem(storageKey);if(saved===''||roles.includes(saved))role=saved;}catch{}
  function linkedRole(){try{const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));const value=target?.dataset.pool?.toLowerCase();return roles.includes(value)?value:null;}catch{return null;}}
- role=linkedRole()||role;
+ role=window.frameElement?.dataset.initialSearch?'':linkedRole()||role;
  const cards=[...main.querySelectorAll('.catalog-relic-card[data-relic-id]')];
  const homes=new Map(cards.map((card,index)=>[card,{index,poolColor:getComputedStyle(card).getPropertyValue('--pool-color')}]));
  const sorted=document.createElement('div');sorted.className='catalog relic-sorted-catalog';

@@ -26,13 +26,20 @@ for (const card of cards) {
   const html=content(card,new URL(urls[card.id]),images[card.id].variants||[]);
   assert(!/\{\{|\}\}|\[\[|\]\]|&#39;&#39;|Infobox|&lt;tabber&gt;|SortedQuery/.test(html),card.id);
   assert(html.includes('<h3>')!==html.includes('wiki-empty'),card.id);
-  assert.doesNotMatch(html,/<span lang="zh-Hant">[^<]+<\/span><\/a>(?:<\/(?:strong|i)>)*(?:&#39;|’)s\b/,card.id);
   assert.doesNotMatch(html,/<\/b>(?:&#39;|’)s\b/,card.id);
-  if(card.id==='STONE_ARMOR')assert(html.includes('Stone Armor&#39;s <span lang="zh-Hant">岩石鎧甲</span>'));
-  if (card.id==='SENTRY_MODE') assert(!html.includes('Sweeping Gaze+'));
+  // Check the text across the inline icon and first-word wrapper.
+  const text=html.replace(/<[^>]*>/g,'');
+  assert.doesNotMatch(text,/[\u4e00-\u9fff]/,card.id);
+  if(card.id==='STONE_ARMOR')assert(text.includes('Stone Armor&#39;s'));
+  if (card.id==='SENTRY_MODE') assert(text.includes('Creating Sweeping Gaze')&&text.includes('Sweeping Gaze+'));
+  assert.doesNotMatch(text,/Names? in Other Languages|Update History|<gallery|#var:/i,card.id);
+  if(card.id==='MYTHIC_FORM')assert.equal(html.match(/<figure>/g)?.length,22);
+  if(card.id==='BASH')assert(text.includes('Obtaining Bash'));
+  if(card.id==='LUMINESCE')assert(text.includes('Spawn Restrictions'));
+  if(card.id==='MAD_SCIENCE')assert.equal(text.match(/Obtaining Mad Science/g)?.length,images[card.id].variants.length);
   if (card.id==='SWEEPING_GAZE') {
     assert.equal(html.match(/<h3>Notes<\/h3>/g)?.length,1);
-    assert(html.includes('Sweeping Gaze+'));
+    assert(text.includes('Sweeping Gaze+'));
   }
   if(html.includes('<h3>'))filled++;
 }
@@ -61,7 +68,7 @@ async function verify(browser,width,height=950) {
   const entries=await list.locator('.synergy-entry').evaluateAll(nodes=>nodes.map(row=>({
     id:row.dataset.synergyId,headingLinked:!!row.querySelector('h2 a'),
     sections:Array.from(row.querySelectorAll('.synergy-notes'),notes=>
-      Array.from(notes.querySelectorAll(':scope > section > h3'),h=>h.textContent)),
+      Array.from(notes.querySelectorAll('.card-note > section > h3'),h=>h.textContent)),
     link:row.querySelector('.synergy-notes .synergy-wiki-link')?.href,
     count:row.querySelectorAll('.synergy-wiki-link').length,
     untapped:Array.from(row.querySelectorAll('.synergy-images a'),a=>a.href)
@@ -78,6 +85,57 @@ async function verify(browser,width,height=950) {
     const sources=(art.variants||[art]).map(v=>v.source);
     assert(untapped.length&&untapped.every(url=>sources.includes(url)),id);
   }
+  // Exercise the native target=_blank link without contacting the external site.
+  await page.context().route('https://sts2.untapped.gg/**',route=>route.fulfill({contentType:'text/html',body:'OK'}));
+  const art=bash.locator('.synergy-images a'),base=art.first(),upgrade=art.last();
+  assert.equal(await art.count(),2);
+  assert(await base.isVisible());
+  assert.equal(await upgrade.isVisible(),!stacked);
+  if(stacked){
+    for(const [from,to] of [[base,upgrade],[upgrade,base]]){
+      // Check during the click itself, before a delayed switch could run.
+      const probe=await to.evaluateHandle(link=>{
+        const state={};
+        document.addEventListener('click',()=>{
+          state.visible=getComputedStyle(link).visibility==='visible';
+        },{once:true});
+        return state;
+      });
+      await from.tap();
+      assert(await probe.evaluate(state=>state.visible));
+      await probe.dispose();
+      assert(await from.isHidden());
+      await page.waitForTimeout(400); // Separate this gesture from the next one.
+    }
+  }else{
+    await base.click();
+  }
+  assert.equal(page.context().pages().length,1);
+  async function doubleActivate(interval){
+    if(!stacked)return upgrade.dblclick();
+    // Resolve the target once so locator stability checks don't delay the second tap.
+    const box=await base.boundingBox();
+    const tap=()=>page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+    await tap();
+    await page.waitForTimeout(interval);
+    await tap();
+  }
+  if(stacked){
+    await doubleActivate(250);
+    await page.waitForTimeout(250);
+    assert(await base.isVisible());
+    assert.equal(page.context().pages().length,1,'Two separate switches must not open a link');
+  }
+  const [source]=await Promise.all([page.waitForEvent('popup'),doubleActivate(100)]);
+  await source.waitForLoadState();
+  assert.equal(source.url(),images.BASH.source);
+  await source.close();
+  assert(await base.isVisible());
+  assert.equal(await upgrade.isVisible(),!stacked);
+  console.log(width+'px: card versions and double activation OK');
+  assert.equal(await bash.locator('.detail-toggle').getAttribute('aria-expanded'),String(!stacked));
+  if(stacked)await click(bash.locator('.detail-toggle'));
+  if(await bash.locator('.combat-toggle').isVisible())await click(bash.locator('.combat-toggle'));
   await bash.evaluate(async el=>{
     await document.fonts.ready;
     el.scrollIntoView({block:'start'});
@@ -88,7 +146,7 @@ async function verify(browser,width,height=950) {
     const first=rect('.synergy-images a:first-child img'),last=rect('.synergy-images a:last-child img');
     const table=rect('.spire-performance');
     const stats=[...el.querySelectorAll('.spire-performance>div')].map(node=>node.getBoundingClientRect());
-    const sections=[...el.querySelectorAll('.synergy-notes>section')].map(node=>node.getBoundingClientRect());
+    const sections=[...el.querySelectorAll('.card-note>section')].map(node=>node.getBoundingClientRect());
     const inOrder=boxes=>boxes.every((box,i)=>!i||(stacked ? box.top>=boxes[i-1].bottom :
       i%2 ? Math.abs(box.top-boxes[i-1].top)<1&&box.left>=boxes[i-1].right :
       box.top>=Math.max(boxes[i-2].bottom,boxes[i-1].bottom)));
@@ -99,9 +157,9 @@ async function verify(browser,width,height=950) {
     const card=el.getBoundingClientRect(),menu=document.querySelector('#tools').getBoundingClientRect();
     const font=getComputedStyle(document.querySelector('#card-filter-type button')).fontFamily;
     return {tableAbove:table.top>=Math.max(first.bottom,last.bottom)&&table.bottom<sections[0].top,
-      readingOrder:inOrder([first,last])&&inOrder(stats)&&inOrder(sections),
+      readingOrder:(stacked?first.top===last.top:inOrder([first,last]))&&inOrder(stats)&&inOrder(sections),
       columnsAligned:[first,last].every((img,i)=>Math.abs(img.left+img.right-stats[i].left-stats[i].right)<1&&
-        Math.abs(stats[i].left-sections[i].left)<1&&Math.abs(stats[i].right-sections[i].right)<1),
+        Math.abs(stats[i].left+stats[i].right-sections[i].left-sections[i].right)<2),
       nameCentered:title.bottom<=first.top&&Math.abs(first.left+last.right-en.left-zh.right)<1&&en.right<zh.left&&
         Math.abs(zh.top+zh.bottom-en.top-en.bottom)<1,
       sameFont:subheading.fontFamily===font&&['h2 span[lang=en]','h3','.synergy-notes p'].every(s=>getComputedStyle(el.querySelector(s)).fontFamily===font),
@@ -133,23 +191,29 @@ async function verify(browser,width,height=950) {
   assert.equal(await list.locator('.synergy-entry:visible').first().getAttribute('id'),'card-BASH');
   for(const [id,query,expected] of [
     ['PERFECTED_STRIKE','"Perfected Strike"',null],
-    ['BASH','"Bash"',['Notes','Relics','Synergies']],
-    ['DEFEND_IRONCLAD','"Defend"',['Cards','Relics','Synergies']],
+    ['BASH','"Bash"',['Notes','Relics','Synergies','Obtaining Bash']],
+    ['DEFEND_IRONCLAD','"Defend"',['Cards','Relics','Synergies','Obtaining Defend']],
     ['ANGER','"Anger"',['Order','Synergies','Neutral','Anti-Synergies']],
     ['EXPECT_A_FIGHT','"Expect a Fight"',['Notes','Synergies','Neutral','Anti-Synergies']],
     ['SHRUG_IT_OFF','"Shrug It Off"',[]]
   ]){
     await search.fill(query);
     const entry=list.locator('#card-'+id);
+    const phrase=query.slice(1,-1).toLowerCase();
+    await page.waitForFunction(term=>{
+      const doc=document.querySelector('iframe[data-page=cards]').contentDocument;
+      return [...doc.querySelectorAll('.synergy-entry')].every(node=>
+        !node.hidden===(node.dataset.characterPool==='Ironclad'&&node.dataset.search.includes(term)));
+    },phrase);
     await entry.waitFor();
-    await list.locator('.synergy-entry:visible').nth(1).waitFor({state:'hidden'});
     assert.equal(await search.inputValue(),query);
     assert.equal(await page.context().pages().length,1);
     assert.equal(page.url(),home);
+    if(expected&&await entry.locator('.detail-toggle').getAttribute('aria-expanded')==='false')await click(entry.locator('.detail-toggle'));
     if(expected)assert.deepEqual(await entry.locator('.synergy-notes h3:visible').allTextContents(),expected);
     if(id==='BASH'){
       assert(await entry.locator('ul ul li').count()>1);
-      assert.equal(await entry.locator('.synergy-notes > section > h3').last().innerText(),'Synergies');
+      assert.equal(await entry.locator('.card-note > section > h3').last().innerText(),'Obtaining Bash');
     }
     if(id==='EXPECT_A_FIGHT')assert.match(await entry.innerText(),/Thunderclap/);
     if(expected&&expected.length===0)assert(await entry.locator('.wiki-empty').isVisible());
@@ -172,7 +236,7 @@ async function verify(browser,width,height=950) {
       const color=getComputedStyle(card).getPropertyValue('--card-name-color');
       return getComputedStyle(card).borderTopColor!==borders.get(card.dataset.characterPool)||
         !color||heading.querySelector('img')||heading.scrollWidth>heading.clientWidth+1||
-        Array.from(heading.querySelectorAll('span')).some(span=>getComputedStyle(span).color!==getComputedStyle(heading).color);
+        Array.from(heading.querySelectorAll('span')).some(span=>getComputedStyle(span).fontStyle!=='normal'||getComputedStyle(span).color!==getComputedStyle(heading).color);
     }).map(card=>card.id);
   });
   assert.deepEqual(invalidCards,[]);
@@ -192,22 +256,18 @@ async function verify(browser,width,height=950) {
       ['BASH','ancient','ARCHAIC_TOOTH'],
       ['BLOOD_WALL','potions','LUCKY_TONIC']
     ]){
+      const toggle=frame.locator('#card-'+from+' .detail-toggle');
+      if(await toggle.getAttribute('aria-expanded')==='false')await click(toggle);
       const link=frame.locator('#card-'+from+' .synergy-notes a[href="'+file+'.html#'+id+'"]').first();
       await link.evaluate(el=>el.scrollIntoView({block:'center'}));
       const initialTop=await link.evaluate(el=>el.getBoundingClientRect().top);
-      const [popup]=await Promise.all([page.waitForEvent('popup'),link.dblclick()]);
-      await popup.waitForLoadState('load');
-      assert.equal(popup.url(),pathToFileURL(path.resolve(file+'.html')).href+'#'+id);
-      const target=popup.locator('#'+id);
-      await target.waitFor();
-      await target.evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-      assert(await target.evaluate(el=>{
-        const box=el.getBoundingClientRect();
-        return location.hash==='#'+el.id&&box.top>=-1&&box.top<innerHeight;
-      }),file+'#'+id+' was not revealed');
-      assert.equal(page.context().pages().length,2);
+      const icon=link.locator('.note-item-icon');
+      if(phone)await icon.tap();else await icon.hover();
+      await frame.locator('#synergy-card-tooltip').waitFor();
+      if(phone)await icon.tap();else await page.mouse.move(5,100);
+      await frame.locator('#synergy-card-tooltip').waitFor({state:'hidden'});
+      assert.equal(page.context().pages().length,1);
       assert.equal(page.url(),home);
-      await popup.close();
       assert(Math.abs(await link.evaluate(el=>el.getBoundingClientRect().top)-initialTop)<2);
     }
   }

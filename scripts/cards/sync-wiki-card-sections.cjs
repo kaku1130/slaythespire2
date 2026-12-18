@@ -16,7 +16,7 @@ async function batch(titles) {
   });
   for (let attempt=0; ; attempt++) {
     try {
-      const response = await fetch(source+'?'+query, {signal:AbortSignal.timeout(30000)});
+      const response = await fetch(source+'?'+query, {headers:{'User-Agent':'STS2-Notes-Sync/1.0 (personal offline reference; Node.js)'},signal:AbortSignal.timeout(30000)});
       if (response.status===429 && attempt<3) {
         const seconds = Number(response.headers.get('retry-after')) || 60*(attempt+1);
         console.log('Wiki rate limit, waiting '+seconds+'s.');
@@ -38,10 +38,16 @@ async function batch(titles) {
 function sections(text) {
   text = text.replace(/<!--[\s\S]*?-->/g,'');
   const headings = [...text.matchAll(/^(={2,6})\s*([^=\n]+?)\s*\1[ \t]*$/gm)];
+  // Skip the two excluded sections together with their subheadings.
+  let hidden;
   return headings.map((match,i) => ({
     level:match[1].length, heading:match[2].trim(),
     text:text.slice(match.index+match[0].length,headings[i+1]?.index).trim()
-  })).filter(section=>!/^((?:Obtaining|Acquiring)\b|Names? in Other Languages|Update History|Gallery|Trivia|References|See Also|History)/i.test(section.heading));
+  })).filter(({heading,level})=>{
+    if(hidden&&level>hidden)return false;
+    hidden=/^(?:Names? in Other Languages|Update History)$/i.test(heading)?level:undefined;
+    return !hidden;
+  });
 }
 
 async function main() {

@@ -4,7 +4,7 @@ const snapshot=require('../../data/cards/spirenet-choice-stats.json');
 const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 (async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});try{
  for(const width of [1440,390]){
-  const page=await browser.newPage({viewport:{width,height:1100}}),errors=[];page.on('pageerror',error=>errors.push(error.message));
+  const page=await browser.newPage({viewport:{width,height:1100},offline:true,isMobile:width===390,hasTouch:width===390}),errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(pathToFileURL(path.resolve('index.html')).href);await page.locator('.site-nav>a[aria-label=Cards]').click();const root=page.frameLocator('iframe[data-page=cards]');
   await root.locator('#card-BASH').waitFor();await root.locator('#card-filter-character button[value=Colorless]').click();
   assert.equal(await root.locator('#card-BASH h2 [lang=zh-Hant]').textContent(),'痛擊');
@@ -22,18 +22,26 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
   assert.equal(await target.locator('.colorless-choice-stats [data-stat=picked],.colorless-choice-stats [data-stat=upgraded]').count(),0);
   const preview=target.locator('.colorless-choice-stats');
   assert.equal(await preview.locator('[role=cell][data-role=ironclad]').textContent(),'74%');assert.equal(await preview.locator('[role=cell][data-role=ironclad]').getAttribute('title'),'89/171');
-  const singleColumn=await preview.evaluate(table=>{
-   const size=getComputedStyle(table.closest('.synergy-notes')).fontSize;
-   const rows=[...table.querySelectorAll('[role=row]')];
-   return rows.length===6&&rows.every((row,i)=>{
-    const box=row.getBoundingClientRect(),cell=row.querySelector('[role=cell]');
-    return (!i||box.top>=rows[i-1].getBoundingClientRect().bottom)&&box.height>=44&&
-     getComputedStyle(cell).fontSize===size&&row.scrollWidth<=row.clientWidth+1&&
-     row.querySelector('img').getBoundingClientRect().right<cell.getBoundingClientRect().left;
-   });
-  });
-  assert(singleColumn,'Each role and its rate share a full-width row');
-  fs.mkdirSync('assets/cards/previews',{recursive:true});await page.screenshot({path:'assets/cards/previews/colorless-stats-'+width+'.png'});
+  fs.mkdirSync('assets/cards/previews',{recursive:true});
+  for(const size of width===390?[390,320]:[1440,768]){
+   await page.setViewportSize({width:size,height:1100});
+   await preview.evaluate(el=>el.scrollIntoView({block:'center'}));
+   const invalid=await root.locator('.colorless-choice-stats').evaluateAll((tables,cols)=>tables.filter(table=>{
+    const rows=[...table.querySelectorAll('[role=row]')];
+    if(rows.length!==6||table.scrollWidth>table.clientWidth+1)return true;
+    return rows.some((row,i)=>{
+     const box=row.getBoundingClientRect(),head=row.querySelector('[role=rowheader]');
+     const icon=head.querySelector('img').getBoundingClientRect(),cell=row.querySelector('[role=cell]').getBoundingClientRect();
+     const first=rows[i-i%cols].getBoundingClientRect();
+     return head.textContent.trim()||!head.getAttribute('aria-label')||box.height<44||
+      row.scrollWidth>row.clientWidth+1||icon.width<=0||icon.right>=cell.left||
+      Math.abs(icon.top+icon.bottom-cell.top-cell.bottom)>2||box.top!==first.top||
+      (i>=cols&&box.top<rows[i-cols].getBoundingClientRect().bottom);
+    });
+   }).map(table=>table.dataset.cardId),size>=768?6:3);
+   assert.deepEqual(invalid,[],'Colorless icon and percentage layout at '+size+'px');
+   await page.screenshot({path:'assets/cards/previews/colorless-stats-'+size+'.png'});
+  }
   await root.locator('#card-filter-character button[value=Ironclad]').click();assert.equal(await root.locator('#card-STONE_ARMOR .spire-smith dt+dd').textContent(),'74.0%');
   assert.deepEqual(errors,[]);await page.close();console.log('PASS '+width+': six role icons, all colorless percentages/tooltips, Eternal Armor 74% / 89/171, preview layout and class smith rate.');
  }

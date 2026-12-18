@@ -10,7 +10,7 @@ module.exports=`
 ${card}>.card-upgrade-info {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
 ${card} {container:catalog-card / inline-size;--card-name-size:28px;--card-gap:4px}
 ${Object.entries(factRarities).map(([key,color])=>
-  wikiContent+'[data-rarity="'+key+'"],'+wikiNotes+' a[data-card-rarity="'+key+'"] {--card-name-color:'+color+'}').join('\n')}
+  wikiContent+'[data-rarity="'+key+'"] {--card-name-color:'+color+'}').join('\n')}
 ${card} .card-upgrade-info {padding:0 8px 10px;color:#cbd5df;font-weight:700;text-align:center}
 ${card} .card-upgrade-info>h3 {display:block;margin:10px 0 0;color:#7fff00;font:700 22px/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 ${card} .card-upgrade-info>h3>.downloaded-card-source {color:inherit;font:inherit;text-decoration:none}
@@ -42,11 +42,10 @@ ${wikiNotes} b {color:#efc851;font-weight:600;cursor:pointer}
 ${wikiContent} strong {color:#f0f4f8}
 ${wikiContent} .energy-resource-icon {vertical-align:-.15em;object-fit:contain}
 ${wikiContent} a {font-weight:600;color:#88cafa;text-decoration:none}
-${wikiNotes} a:is([data-card-rarity],[data-wiki-relic-rarity],[data-wiki-potion-rarity],[data-wiki-enchantment]) {font-style:italic;font-weight:700}
-${wikiNotes} a[data-card-rarity] {color:var(--card-name-color)}
-${wikiNotes} a[data-wiki-enchantment] {color:#f472b6}
-${Object.entries(rarityColors).map(([key,color])=>
-  wikiNotes+' a:is([data-wiki-relic-rarity="'+key+'"],[data-wiki-potion-rarity="'+key+'"]) {color:'+color+'}').join('\n')}
+${wikiNotes} .card-note a:is([data-card-rarity],[data-wiki-relic-rarity],[data-wiki-potion-rarity],[data-original-item]) {color:var(--ink);font-style:italic;font-weight:700}
+${Object.entries(factRarities).map(([rarity,color])=>
+  `${wikiNotes} .card-note a:is([data-card-rarity="${rarity}"],[data-wiki-relic-rarity="${rarity}"],[data-wiki-potion-rarity="${rarity}"]) {color:${color}}`).join('\n')}
+${wikiNotes} a[data-wiki-enchantment] {color:#f472b6;font-style:italic;font-weight:700}
 ${wikiContent} a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
 ${wikiContent} .wiki-values>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0;text-align:center;border-bottom:1px solid #293a4c}
 ${wikiContent} .wiki-values>div:first-child {font-weight:700;color:#88bcec}

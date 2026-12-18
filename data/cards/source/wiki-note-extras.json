@@ -1,0 +1,48 @@
+{
+  "source": "https://slaythespire.wiki.gg/api.php",
+  "forge": [
+    {
+      "heading": "Cards",
+      "level": 3,
+      "text": "* {{C2|Wrought in War}} - Deal 7 (9) damage. {{KW2|Forge}} 7 (9).\n* {{C2|Refine Blade}} - {{KW2|Forge}} 8 (12). Next turn, gain {{Icon2|RE}}.\n* {{C2|Spoils of Battle}} - {{KW2|Forge}} 6 (9). Draw 2 cards.\n* {{C2|Bulwark}} - Gain 12 (15) {{KW2|Block}}. {{KW2|Forge}} 10 (13).\n* {{C2|Conqueror}} - {{KW2|Forge}} 3 (5). {{C2|Sovereign Blade}} deals double damage to the enemy this turn.\n* {{C2|Summon Forth}} - Put {{C2|Sovereign Blade}} into your Hand from anywhere. {{KW2|Forge}} 8 (11).\n* {{C2|Beat into Shape}} - Deal 5 (7) damage. {{KW2|Forge}} 5 (7). {{KW2|Forge|Forges}} an additional 5 (7) for every other time you've hit the enemy this turn.\n* {{C2|Big Bang}} - ({{KW2|Innate}}.)Draw 1 card. Gain {{Icon2|RE}}. Gain {{Icon2|ST}}. {{KW2|Forge}} 5. {{KW2|Exhaust}}.\n* {{C2|The Smith}} - {{KW2|Forge}} 30 (40).\n* {{C2|Seeking Edge}} - {{KW2|Forge}} 7 (11). {{C2|Sovereign Blade}} now deals damage to ALL enemies."
+    },
+    {
+      "heading": "Relics",
+      "level": 3,
+      "text": "* {{R2|Fencing Manual}} - At the start of each combat, {{KW2|Forge}} 10."
+    },
+    {
+      "heading": "Potions",
+      "level": 3,
+      "text": "* {{P2|King's Courage}} - {{KW2|Forge}} 15."
+    },
+    {
+      "heading": "Powers",
+      "level": 3,
+      "text": "* {{BD2|Furnace}} - At the start of your turn, {{KW2|Forge}} X.\n* {{BD2|Hammer Time}} - Whenever you {{KW2|Forge}}, all allies {{KW2|Forge}} as well."
+    }
+  ],
+  "colorless": "{{C2|{{PAGENAME}}}} is a {{QueryLink2|Cards|color:Colorless|Colorless|2}}{{#if:{{#var:multiplayer}}|&#32;{{QueryLink2|Cards|multiplayer:true&color:Colorless|Multiplayer}}}} card, and therefore can be obtained in the following ways:\n* Can be bought from the {{2|Merchant}}.\n* Can be obtained from {{2|Monsters}} and {{2|Elites}} with {{R2|Dingy Rug}}.\n** Can also appear in your starting Deck in the {{2|Custom Mode|Daily Climb}} with the {{KW2|All Star}} modifier.\n* Can be obtained from {{R2|Lead Paperweight}}{{#if:{{#var:multiplayer}}|&#32;and {{R2|Massive Scroll}}}}.\n* Can be obtained from a card reward from the {{Frame|Rip the Leech Off}} option at {{E2|Brain Leech}}.\n* Can be obtained from the {{Frame|Grab Something Off the Belt}} option at {{E2|Endless Conveyor}} if Fried Eel is offered.",
+  "gallery": {
+    "StS2_Icon_DrumOfBattle.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Icon_DrumOfBattle.png/180px-StS2_Icon_DrumOfBattle.png?f4cd9e",
+    "StS2_Colorless-StarlightSword-Art.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-StarlightSword-Art.png/180px-StS2_Colorless-StarlightSword-Art.png?4469b3",
+    "StS2_Beta-Colorless-Wither-Art.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Beta-Colorless-Wither-Art.png/180px-StS2_Beta-Colorless-Wither-Art.png?84f3d8",
+    "StS2_Colorless-Wither.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-Wither.png/180px-StS2_Colorless-Wither.png?4da8fe",
+    "StS2_Colorless-Wither-Plus2-Art.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-Wither-Plus2-Art.png/180px-StS2_Colorless-Wither-Plus2-Art.png?52aae5",
+    "StS2_Colorless-Wither-Plus-Art.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-Wither-Plus-Art.png/180px-StS2_Colorless-Wither-Plus-Art.png?c82ca2",
+    "StS2_Colorless-WitherPlus.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-WitherPlus.png/180px-StS2_Colorless-WitherPlus.png?46074a",
+    "StS2_Ironclad_Demon_Form.webp": "https://slaythespire.wiki.gg/images/StS2_Ironclad_Demon_Form.webp?ac2318",
+    "StS2_Silent_Serpent_Form.webp": "https://slaythespire.wiki.gg/images/StS2_Silent_Serpent_Form.webp?9079ab",
+    "StS2_Regent_Void_Form.webp": "https://slaythespire.wiki.gg/images/StS2_Regent_Void_Form.webp?49897c",
+    "StS2_Necrobinder_Reaper_Form.webp": "https://slaythespire.wiki.gg/images/StS2_Necrobinder_Reaper_Form.webp?56502c",
+    "StS2_Defect_Echo_Form.webp": "https://slaythespire.wiki.gg/images/StS2_Defect_Echo_Form.webp?7863cf",
+    "StS2_Fool-RapidShot-Art.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Fool-RapidShot-Art.png/180px-StS2_Fool-RapidShot-Art.png?c39197",
+    "StS2_Colorless-DingyDagger-Art.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-DingyDagger-Art.png/180px-StS2_Colorless-DingyDagger-Art.png?da11e1",
+    "StS2_Colorless-FineDagger-Art.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-FineDagger-Art.png/180px-StS2_Colorless-FineDagger-Art.png?83f1b6",
+    "StS2_Colorless-PristineDagger-Art.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-PristineDagger-Art.png/180px-StS2_Colorless-PristineDagger-Art.png?2c71a1",
+    "StS2_Colorless-DingyDagger.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-DingyDagger.png/180px-StS2_Colorless-DingyDagger.png?b7aa9a",
+    "StS2_Colorless-DingyDaggerPlus3.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-DingyDaggerPlus3.png/180px-StS2_Colorless-DingyDaggerPlus3.png?ca5bfe",
+    "StS2_Colorless-DingyDaggerPlus6.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-DingyDaggerPlus6.png/180px-StS2_Colorless-DingyDaggerPlus6.png?de7bbd",
+    "StS2_Colorless-WitherPlus2.png": "https://slaythespire.wiki.gg/images/thumb/StS2_Colorless-WitherPlus2.png/180px-StS2_Colorless-WitherPlus2.png?d72581"
+  }
+}

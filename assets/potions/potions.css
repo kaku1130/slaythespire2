@@ -1154,19 +1154,19 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {container:catalog-card / inline-size;--card-name-size:28px;--card-gap:4px}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Starter"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Starter"] {--card-name-color:#b9c2cc}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Common"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Common"] {--card-name-color:#a8dca4}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Uncommon"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Uncommon"] {--card-name-color:#88bcec}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Rare"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Rare"] {--card-name-color:#efc851}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Ancient"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Ancient"] {--card-name-color:#c5a2e8}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Shop"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Shop"] {--card-name-color:#b08968}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Event"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Event"] {--card-name-color:#ff8fbe}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="None"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="None"] {--card-name-color:#b9c2cc}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Basic"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Basic"] {--card-name-color:#b9c2cc}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Curse"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Curse"] {--card-name-color:#cf8098}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Quest"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Quest"] {--card-name-color:#c8ab79}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Status"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Status"] {--card-name-color:#aab6c4}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Token"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Token"] {--card-name-color:#84cfd7}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Starter"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Common"] {--card-name-color:#a8dca4}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Uncommon"] {--card-name-color:#88bcec}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Rare"] {--card-name-color:#efc851}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Ancient"] {--card-name-color:#c5a2e8}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Shop"] {--card-name-color:#b08968}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Event"] {--card-name-color:#ff8fbe}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="None"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Basic"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Curse"] {--card-name-color:#cf8098}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Quest"] {--card-name-color:#c8ab79}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Status"] {--card-name-color:#aab6c4}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Token"] {--card-name-color:#84cfd7}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info {padding:0 8px 10px;color:#cbd5df;font-weight:700;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info>h3 {display:block;margin:10px 0 0;color:#7fff00;font:700 22px/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info>h3>.downloaded-card-source {color:inherit;font:inherit;text-decoration:none}
@@ -1198,17 +1198,8 @@ html body main#main-content#main-content :is(#synergy-list,#linked-card) .synerg
 html body main#main-content#main-content #synergy-list .synergy-entry strong {color:#f0f4f8}
 html body main#main-content#main-content #synergy-list .synergy-entry .energy-resource-icon {vertical-align:-.15em;object-fit:contain}
 html body main#main-content#main-content #synergy-list .synergy-entry a {font-weight:600;color:#88cafa;text-decoration:none}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-card-rarity],[data-wiki-relic-rarity],[data-wiki-potion-rarity],[data-wiki-enchantment]) {font-style:italic;font-weight:700}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity] {color:var(--card-name-color)}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-wiki-enchantment] {color:#f472b6}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Starter"],[data-wiki-potion-rarity="Starter"]) {color:#b9c2cc}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Common"],[data-wiki-potion-rarity="Common"]) {color:#a8dca4}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Uncommon"],[data-wiki-potion-rarity="Uncommon"]) {color:#88bcec}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Rare"],[data-wiki-potion-rarity="Rare"]) {color:#efc851}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Ancient"],[data-wiki-potion-rarity="Ancient"]) {color:#c5a2e8}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Shop"],[data-wiki-potion-rarity="Shop"]) {color:#b08968}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Event"],[data-wiki-potion-rarity="Event"]) {color:#ff8fbe}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="None"],[data-wiki-potion-rarity="None"]) {color:#b9c2cc}
+html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes .card-note a:is([data-card-rarity],[data-wiki-relic-rarity],[data-wiki-potion-rarity],[data-original-item]) {color:var(--ink);font-style:italic;font-weight:700}
+html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-wiki-enchantment] {color:#f472b6;font-style:italic;font-weight:700}
 html body main#main-content#main-content #synergy-list .synergy-entry a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
 html body main#main-content#main-content #synergy-list .synergy-entry .wiki-values>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0;text-align:center;border-bottom:1px solid #293a4c}
 html body main#main-content#main-content #synergy-list .synergy-entry .wiki-values>div:first-child {font-weight:700;color:#88bcec}
@@ -1244,25 +1235,30 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:90%;max-width:90%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(12px,5cqw,18px);font-variant-numeric:tabular-nums}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row>* {min-width:0;white-space:nowrap}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header img {display:block;width:28px;height:28px;max-height:28px;margin:0;padding:0;object-fit:contain;cursor:inherit}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values {border-top:1px solid #41535d66}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:700;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort:hover {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header button.choice-stats-sort[aria-pressed=true] {position:relative;background:color-mix(in srgb,currentColor 35%,#0d131a);box-shadow:inset 0 0 0 2px currentColor,0 0 8px color-mix(in srgb,currentColor 35%,transparent);font-weight:700}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort[aria-pressed=true]::after {content:'✓';position:absolute;right:4px;top:3px;color:inherit;font:700 12px/1 Arial,sans-serif;pointer-events:none}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header button[aria-pressed=true] {padding-right:clamp(2px,calc(58px - 16cqi),13px)}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats [aria-pressed=true] img {min-width:0;flex-shrink:1}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.colorless-choice-stats {
+ display:flex;flex-wrap:wrap;gap:6px;box-sizing:border-box;width:100%;
+ padding:8px;margin:0;border:1px solid #94a3b824;border-radius:12px;background:#0f1420b8;
+ font-size:clamp(16px,6cqi,var(--wiki-h4-size));line-height:1.35;font-variant-numeric:tabular-nums;
+}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row {
+ position:relative;display:flex;flex:1 0 4.65em;align-items:center;justify-content:center;gap:.25em;min-height:44px;
+ color:var(--choice-accent);background:#090c128e;border-radius:8px;cursor:pointer;touch-action:manipulation;
+}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort {
+ --site-button-height:44px;display:flex;align-items:center;justify-content:center;
+ box-sizing:border-box;margin:0;padding:0;border:0;border-radius:6px;background:none;
+ box-shadow:none;color:inherit;font:inherit;cursor:pointer;
+}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort img {display:block;flex:none;width:clamp(24px,1.4em,28px);height:28px;object-fit:contain}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row [role=cell] {font-weight:700;color:var(--choice-accent);white-space:nowrap}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row [data-missing] {color:#7e929f}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row:hover {box-shadow:inset 0 0 0 1px currentColor}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row:has([aria-pressed=true]) {
+ background:color-mix(in srgb,currentColor 20%,#0d131a);box-shadow:inset 0 0 0 2px currentColor,0 0 8px color-mix(in srgb,currentColor 35%,transparent);
+}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row:has([aria-pressed=true])::after {content:'✓';position:absolute;right:0;top:-4px;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--choice-accent);color:#101923;font:700 12px/1 Arial,sans-serif;pointer-events:none}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row:has(:focus-visible) {outline:2px solid currentColor;outline-offset:2px}
 
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-choice-stats {width:100%;max-width:100%;margin:0;font-family:var(--synergy-text-font);font-size:clamp(13px,5.4cqi,18px)}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-sort-selected-cell {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);border-radius:4px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {font-size:clamp(12px,6cqi,16px)}
 @container catalog-card (min-width:262px) {
@@ -1727,7 +1723,7 @@ html body main#main-content#main-content#main-content#main-content .potion-sorte
 @media(max-width:639px) {html body main#main-content#main-content#main-content#main-content .potion-sorted-catalog {grid-template-columns:minmax(0,1fr)}}
 
 .referenced-potion {display:none}
-.referenced-potion:target {display:block;margin:0 0 20px;padding:18px;border:1px solid #52697d;border-radius:10px;background:#101923;color:#cbd5df;font:18px/1.5 Arial,sans-serif}
+.referenced-potion:is(:target,[data-search-match]):not([hidden]) {display:block;margin:0 0 20px;padding:18px;border:1px solid #52697d;border-radius:10px;background:#101923;color:#cbd5df;font:18px/1.5 Arial,sans-serif}
 .referenced-potion h2,.referenced-potion p {margin:0 0 6px}
 .referenced-potion strong {color:#efc851}
 
@@ -2610,19 +2606,19 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {box-sizing:border-box;width:90%;margin:0;text-align:center;overflow-wrap:anywhere;font:16px/1.4 Arial,sans-serif;color:#e3e8ee}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] {container:catalog-card / inline-size;--card-name-size:28px;--card-gap:4px}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Starter"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Starter"] {--card-name-color:#b9c2cc}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Common"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Common"] {--card-name-color:#a8dca4}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Uncommon"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Uncommon"] {--card-name-color:#88bcec}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Rare"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Rare"] {--card-name-color:#efc851}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Ancient"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Ancient"] {--card-name-color:#c5a2e8}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Shop"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Shop"] {--card-name-color:#b08968}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Event"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Event"] {--card-name-color:#ff8fbe}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="None"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="None"] {--card-name-color:#b9c2cc}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Basic"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Basic"] {--card-name-color:#b9c2cc}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Curse"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Curse"] {--card-name-color:#cf8098}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Quest"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Quest"] {--card-name-color:#c8ab79}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Status"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Status"] {--card-name-color:#aab6c4}
-html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Token"],html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity="Token"] {--card-name-color:#84cfd7}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Starter"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Common"] {--card-name-color:#a8dca4}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Uncommon"] {--card-name-color:#88bcec}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Rare"] {--card-name-color:#efc851}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Ancient"] {--card-name-color:#c5a2e8}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Shop"] {--card-name-color:#b08968}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Event"] {--card-name-color:#ff8fbe}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="None"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Basic"] {--card-name-color:#b9c2cc}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Curse"] {--card-name-color:#cf8098}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Quest"] {--card-name-color:#c8ab79}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Status"] {--card-name-color:#aab6c4}
+html body main#main-content#main-content #synergy-list .synergy-entry[data-rarity="Token"] {--card-name-color:#84cfd7}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info {padding:0 8px 10px;color:#cbd5df;font-weight:700;text-align:center}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info>h3 {display:block;margin:10px 0 0;color:#7fff00;font:700 22px/1.3 Arial,"Microsoft JhengHei",sans-serif;text-align:center;text-wrap:balance;overflow-wrap:anywhere}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .card-upgrade-info>h3>.downloaded-card-source {color:inherit;font:inherit;text-decoration:none}
@@ -2654,17 +2650,8 @@ html body main#main-content#main-content :is(#synergy-list,#linked-card) .synerg
 html body main#main-content#main-content #synergy-list .synergy-entry strong {color:#f0f4f8}
 html body main#main-content#main-content #synergy-list .synergy-entry .energy-resource-icon {vertical-align:-.15em;object-fit:contain}
 html body main#main-content#main-content #synergy-list .synergy-entry a {font-weight:600;color:#88cafa;text-decoration:none}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-card-rarity],[data-wiki-relic-rarity],[data-wiki-potion-rarity],[data-wiki-enchantment]) {font-style:italic;font-weight:700}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-card-rarity] {color:var(--card-name-color)}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-wiki-enchantment] {color:#f472b6}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Starter"],[data-wiki-potion-rarity="Starter"]) {color:#b9c2cc}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Common"],[data-wiki-potion-rarity="Common"]) {color:#a8dca4}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Uncommon"],[data-wiki-potion-rarity="Uncommon"]) {color:#88bcec}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Rare"],[data-wiki-potion-rarity="Rare"]) {color:#efc851}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Ancient"],[data-wiki-potion-rarity="Ancient"]) {color:#c5a2e8}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Shop"],[data-wiki-potion-rarity="Shop"]) {color:#b08968}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="Event"],[data-wiki-potion-rarity="Event"]) {color:#ff8fbe}
-html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a:is([data-wiki-relic-rarity="None"],[data-wiki-potion-rarity="None"]) {color:#b9c2cc}
+html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes .card-note a:is([data-card-rarity],[data-wiki-relic-rarity],[data-wiki-potion-rarity],[data-original-item]) {color:var(--ink);font-style:italic;font-weight:700}
+html body main#main-content#main-content :is(#synergy-list,#linked-card) .synergy-notes a[data-wiki-enchantment] {color:#f472b6;font-style:italic;font-weight:700}
 html body main#main-content#main-content #synergy-list .synergy-entry a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
 html body main#main-content#main-content #synergy-list .synergy-entry .wiki-values>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0;text-align:center;border-bottom:1px solid #293a4c}
 html body main#main-content#main-content #synergy-list .synergy-entry .wiki-values>div:first-child {font-weight:700;color:#88bcec}
@@ -2700,25 +2687,30 @@ html body main#main-content#main-content#main-content #card-scroll .card-detail[
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle[aria-pressed=true] {background:#7fff00!important;border-color:#7fff00!important;color:#000!important;box-shadow:none!important}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"] .downloaded-card-title>.card-upgrades-toggle:focus-visible {outline:2px solid #7fff00;outline-offset:3px}
 
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-choice-stats {display:block;flex:none;box-sizing:border-box;width:90%;max-width:90%;margin:4px 0 8px;padding:4px 0;border:0;border-radius:7px;background:linear-gradient(180deg,#172731,#0c1821);box-shadow:inset 0 0 0 1px #405460,inset 0 1px 0 #d9ebee24,0 3px 8px #0004;color:#cbd5df;container-type:inline-size;font:16px/1.55 Arial,sans-serif}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;align-items:center;padding-block:4px;text-align:center;font-size:clamp(12px,5cqw,18px);font-variant-numeric:tabular-nums}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row>* {min-width:0;white-space:nowrap}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header img {display:block;width:28px;height:28px;max-height:28px;margin:0;padding:0;object-fit:contain;cursor:inherit}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header button.choice-stats-sort {--site-button-height:36px;padding:2px}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values {border-top:1px solid #41535d66}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header>[role=columnheader] {display:flex;align-items:center;justify-content:center;gap:3px;color:var(--choice-accent);font-weight:600;line-height:1.25}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell] {padding:2px 0;color:var(--choice-accent);font-weight:700;font-size:1em;border-radius:0;background:transparent;box-shadow:none;text-shadow:none}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-values>[role=cell][data-missing=true] {color:#7e929f;background:transparent;text-shadow:none}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header button.choice-stats-sort {--site-button-height:1.6em;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:100%;margin:0;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;line-height:inherit;cursor:pointer}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort:hover {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);box-shadow:inset 0 0 0 1px var(--choice-accent)}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-header button.choice-stats-sort[aria-pressed=true] {position:relative;background:color-mix(in srgb,currentColor 35%,#0d131a);box-shadow:inset 0 0 0 2px currentColor,0 0 8px color-mix(in srgb,currentColor 35%,transparent);font-weight:700}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort[aria-pressed=true]::after {content:'✓';position:absolute;right:4px;top:3px;color:inherit;font:700 12px/1 Arial,sans-serif;pointer-events:none}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats .choice-stats-header button[aria-pressed=true] {padding-right:clamp(2px,calc(58px - 16cqi),13px)}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .colorless-choice-stats [aria-pressed=true] img {min-width:0;flex-shrink:1}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort:focus-visible {outline:2px solid var(--choice-accent);outline-offset:1px}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.colorless-choice-stats {
+ display:flex;flex-wrap:wrap;gap:6px;box-sizing:border-box;width:100%;
+ padding:8px;margin:0;border:1px solid #94a3b824;border-radius:12px;background:#0f1420b8;
+ font-size:clamp(16px,6cqi,var(--wiki-h4-size));line-height:1.35;font-variant-numeric:tabular-nums;
+}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row {
+ position:relative;display:flex;flex:1 0 4.65em;align-items:center;justify-content:center;gap:.25em;min-height:44px;
+ color:var(--choice-accent);background:#090c128e;border-radius:8px;cursor:pointer;touch-action:manipulation;
+}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort {
+ --site-button-height:44px;display:flex;align-items:center;justify-content:center;
+ box-sizing:border-box;margin:0;padding:0;border:0;border-radius:6px;background:none;
+ box-shadow:none;color:inherit;font:inherit;cursor:pointer;
+}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-sort img {display:block;flex:none;width:clamp(24px,1.4em,28px);height:28px;object-fit:contain}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row [role=cell] {font-weight:700;color:var(--choice-accent);white-space:nowrap}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row [data-missing] {color:#7e929f}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row:hover {box-shadow:inset 0 0 0 1px currentColor}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row:has([aria-pressed=true]) {
+ background:color-mix(in srgb,currentColor 20%,#0d131a);box-shadow:inset 0 0 0 2px currentColor,0 0 8px color-mix(in srgb,currentColor 35%,transparent);
+}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row:has([aria-pressed=true])::after {content:'✓';position:absolute;right:0;top:-4px;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--choice-accent);color:#101923;font:700 12px/1 Arial,sans-serif;pointer-events:none}
+html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-stats-row:has(:focus-visible) {outline:2px solid currentColor;outline-offset:2px}
 
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta>.card-choice-stats {width:100%;max-width:100%;margin:0;font-family:var(--synergy-text-font);font-size:clamp(13px,5.4cqi,18px)}
-html body main#main-content#main-content #synergy-list .synergy-entry .synergy-meta .choice-sort-selected-cell {background:color-mix(in srgb,var(--choice-accent) 22%,transparent);border-radius:4px}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {box-sizing:border-box;width:90%;margin:4px 0 0;border:1px solid #354454;border-radius:9px;background:#101923;box-shadow:none}
 html body main#main-content#main-content#main-content #card-scroll .card-detail[data-catalog-layout][data-card-presentation="download"]>.card-upgrade-info {font-size:clamp(12px,6cqi,16px)}
 @container catalog-card (min-width:262px) {

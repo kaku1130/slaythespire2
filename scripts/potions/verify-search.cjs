@@ -16,11 +16,18 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(mode==='file'?pathToFileURL(path.resolve('potions.html')).href:'http://potions.test/potions.html');
    const search=page.locator('#search');
+   // Start with every character, as when arriving from a Contents search.
+   const role=page.locator('button[data-potion-sort-role][aria-pressed=true]:visible').first();
+   if(await role.count())await role.click();
    const visibleIds=()=>page.locator('.entry.potion:visible').evaluateAll(nodes=>nodes.map(n=>n.id).sort());
-   const entries=await page.locator('.entry.potion').evaluateAll(nodes=>nodes.map(n=>({id:n.id,en:n.querySelector('.catalog-name-en').textContent,rarity:n.dataset.rarity})));
+   const entries=await page.locator('.entry.potion').evaluateAll(nodes=>nodes.map(n=>({id:n.id,en:n.querySelector('.catalog-name-en').textContent,text:n.textContent.replace(/\s+/g,' ')})));
+   const waitForResults=value=>page.waitForFunction(term=>Array.from(document.querySelectorAll('.entry.potion')).every(node=>
+     !node.hidden===node.textContent.toLowerCase().replace(/\s+/g,' ').includes(term)),value.toLowerCase().replace(/^"|"$/g,''));
+   const fill=async value=>{await search.fill(value);await waitForResults(value);};
+   const clear=async()=>{await page.locator('.search-clear').click();await waitForResults('');};
    assert.equal((await visibleIds()).length,64);
    for(const query of ['力量','strength','STRENGTH','poison','中毒','"Strength Potion"','不存在的藥水']){
-    await search.fill(query);
+    await fill(query);
     const actual=await visibleIds();
     const intended=await page.locator('.entry.potion:not([hidden])').evaluateAll(nodes=>nodes.map(n=>n.id).sort());
     assert.deepEqual(actual,intended,mode+' actual display matches filter state: '+query);
@@ -30,21 +37,28 @@ const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtime
     if(query==='不存在的藥水'){assert.deepEqual(actual,[]);assert(await page.locator('#empty').isVisible());}
    }
    for(const entry of entries){
-    await search.fill('"'+entry.en+'"');
-    assert.deepEqual(await visibleIds(),[entry.id],'exact-name search shows only '+entry.id);
+    await fill('"'+entry.en+'"');
+    const expected=entries.filter(item=>item.text.toLowerCase().includes(entry.en.toLowerCase())).map(item=>item.id).sort();
+    assert.deepEqual(await visibleIds(),expected,'literal phrase search for '+entry.id);
    }
-   await page.locator('.search-clear').click();assert.equal((await visibleIds()).length,64);
-   await search.fill('poison');assert.deepEqual(await visibleIds(),['POISON_POTION']);
+   await clear();assert.equal((await visibleIds()).length,64);
+   for(const {id,name} of require('./referenced-potions.cjs').extra){
+    await fill('"'+name+'"');
+    await page.locator('#'+id).waitFor();
+    assert(!await page.locator('#empty').isVisible());
+   }
+   await clear();assert.equal(await page.locator('.referenced-potion:visible').count(),0);
+   await fill('poison');assert.deepEqual(await visibleIds(),['POISON_POTION']);
    assert.equal(await page.locator('[data-catalog-filter][aria-pressed=true]').count(),0,'no rarity controls remain');
-   await page.locator('.search-clear').click();assert.equal((await visibleIds()).length,64);
+   await clear();assert.equal((await visibleIds()).length,64);
    for(const width of [1280,1920]){
-    await page.setViewportSize({width,height:1000});await search.fill('"Strength Potion"');
+    await page.setViewportSize({width,height:1000});await fill('"Strength Potion"');
     assert.deepEqual(await visibleIds(),['STRENGTH_POTION'],'filtered cards stay hidden at '+width);
    }
    await page.setViewportSize({width:1440,height:1000});
    if(mode==='file')await page.screenshot({path:'assets/potions/previews/search-fixed-1440.png'});
    assert.deepEqual(errors,[]);
-   console.log('PASS '+mode+': Chinese/English and all 64 exact-name searches show only matching potions; reset, empty results and desktop widths verified.');
+   console.log('PASS '+mode+' Chinese/English and all 64 phrase searches, reset, empty results and desktop widths.');
    await context.close();
   }
  }finally{await browser.close();}

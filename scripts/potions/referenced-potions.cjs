@@ -12,7 +12,7 @@ function render(esc){
 }
 const styles=`
 .referenced-potion {display:none}
-.referenced-potion:target {display:block;margin:0 0 20px;padding:18px;border:1px solid #52697d;border-radius:10px;background:#101923;color:#cbd5df;font:18px/1.5 Arial,sans-serif}
+.referenced-potion:is(:target,[data-search-match]):not([hidden]) {display:block;margin:0 0 20px;padding:18px;border:1px solid #52697d;border-radius:10px;background:#101923;color:#cbd5df;font:18px/1.5 Arial,sans-serif}
 .referenced-potion h2,.referenced-potion p {margin:0 0 6px}
 .referenced-potion strong {color:#efc851}
 `;
